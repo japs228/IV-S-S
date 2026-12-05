@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>IV-Safety &amp; Security — Shared</title>
+<title>IV-Safety &amp; Security — Editable</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
     color-scheme: light dark;
     --bg:#eef1f5; --surface:#ffffff; --surface2:#f6f8fa; --text:#1c2733; --body:#33404e; --dim:#5b6b7c;
     --border:#d9dfe7; --navy:#12283f; --navy2:#0f2440; --coral:#e4572e; --teal:#0e8a7a; --link:#0f4c8c;
-    --chip:#eef2f7;
+    --chip:#eef2f7; --danger:#b3261e; --ok:#1da673;
   }
   @media (prefers-color-scheme: dark){
     :root{ --bg:#0d1117; --surface:#161c24; --surface2:#1b232e; --text:#eef2f7; --body:#c3cedb; --dim:#93a3b5; --border:#2b3644; --link:#7db3e8; --chip:#1e2938; }
@@ -22,26 +22,84 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.55}
-  button,[role="button"],select,summary,input{min-height:2.25rem}
-  button{font:inherit;cursor:pointer}
+  button,select,input,textarea{font:inherit}
+  button{cursor:pointer;min-height:2.25rem}
   a{color:var(--link)}
-  .wrap{max-width:1060px;margin:0 auto;padding:14px 14px 48px}
   .disp{font-family:'Archivo',sans-serif}
-
-  .snapnote{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px}
-  .snapnote strong{font-size:13px;letter-spacing:.4px}
-  .snapnote span{font-size:13px;color:var(--dim)}
-
+  .wrap{max-width:1060px;margin:0 auto;padding:14px 14px 48px}
+  .topbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+  .topbar .who{font-size:13px;color:var(--dim)}
+  .btn{border:1px solid var(--border);background:var(--surface);color:var(--body);border-radius:8px;padding:6px 14px;font-weight:600;font-size:14px}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+  .btn.danger{color:var(--danger);border-color:var(--danger)}
+  .btn.small{padding:3px 10px;font-size:13px;min-height:2rem}
   .regions{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-  .regions button{border:1px solid var(--border);background:var(--surface);color:var(--body);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;min-height:2.25rem}
+  .regions button{border:1px solid var(--border);background:var(--surface);color:var(--body);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
   .regions button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
   @media (prefers-color-scheme: dark){ .regions button[aria-pressed="true"]{background:#2e5f8a;border-color:#2e5f8a} }
-
-  .views{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:16px}
+  .views{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
   .views button{border:0;background:none;color:var(--dim);font-weight:700;font-size:15px;padding:8px 16px;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:2.75rem}
   .views button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--coral)}
   .panel[hidden]{display:none}
-
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  .card h3{margin:0 0 8px;font-size:15px}
+  label.fl{display:block;font-size:12.5px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 4px}
+  input[type="text"],input[type="email"],input[type="password"],input[type="url"],input[type="date"],select,textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--surface);color:var(--text)}
+  textarea{resize:vertical}
+  .rowflex{display:flex;flex-wrap:wrap;gap:10px}
+  .rowflex>div{flex:1 1 160px}
+  table.grid{border-collapse:collapse;width:100%;font-size:13.5px}
+  table.grid th,table.grid td{border:1px solid var(--border);padding:5px 7px;text-align:left}
+  table.grid th{background:var(--surface2);font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--dim)}
+  table.grid input[type="number"]{width:64px;border:1px solid var(--border);border-radius:6px;padding:4px 6px;background:var(--surface);color:var(--text)}
+  .scrollx{overflow-x:auto}
+  .rep{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--surface2)}
+  .rep .rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .rep .rh strong{font-size:13px}
+  .statusline{font-size:13.5px;color:var(--dim);margin:8px 0}
+  .statusline.err{color:var(--danger)}
+  .statusline.ok{color:var(--ok)}
+  .center-screen{max-width:440px;margin:8vh auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px 26px 20px}
+  .center-screen h1{font-size:21px;margin:0 0 6px}
+  .center-screen p{color:var(--body);font-size:14.5px}
+  .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+  .totals button{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:left}
+  .totals button[aria-pressed="true"]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral) inset}
+  .totals .n{font-size:24px;font-weight:800;font-family:'Archivo',sans-serif}
+  .totals .l{font-size:12.5px;color:var(--dim);font-weight:600}
+  .newssec{border:1px solid var(--border);border-radius:10px;background:var(--surface);margin-bottom:12px;overflow:hidden}
+  .newssec .hd{width:100%;display:flex;gap:10px;align-items:center;background:none;border:0;padding:10px 14px;text-align:left;color:var(--text)}
+  .newssec .hd h3{margin:0;font-size:16px}
+  .newssec .cnt{background:var(--chip);border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px}
+  .newssec .hint{color:var(--dim);font-size:12.5px}
+  .newssec .secbody{padding:4px 14px 12px}
+  .nitem{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--border)}
+  .nitem:first-child{border-top:0}
+  .nitem h4{margin:0 0 2px;font-size:15px}
+  .nitem .meta{font-size:12.5px;color:var(--dim)}
+  .nitem p{margin:4px 0;font-size:14px;color:var(--body)}
+  .bdg{background:var(--coral);color:#fff;border-radius:8px;text-align:center;padding:5px 0;width:52px;flex-shrink:0;height:fit-content}
+  .bdg.navy{background:var(--navy)}
+  .bdg .mo{font-size:9.5px;font-weight:700;letter-spacing:1px}
+  .bdg .dy{font-size:19px;font-weight:800;font-family:'Archivo',sans-serif;line-height:1.1}
+  .movedtag{display:inline-block;background:#e7f6ef;color:#0d6e4f;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px}
+  @media (prefers-color-scheme: dark){ .movedtag{background:#123528;color:#7fe0b6} }
+  .moveto{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+  .moveto label{font-size:13px;font-weight:700}
+  .moveto select{width:auto}
+  details.srcdir{margin-top:22px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:6px 14px}
+  details.srcdir summary{font-weight:700;cursor:pointer;padding:8px 0}
+  details.srcdir summary span{font-weight:400;color:var(--dim);font-size:13px}
+  .srcrow{padding:6px 0;border-top:1px solid var(--border);font-size:13.5px}
+  .srcrow .tp{display:inline-block;background:var(--chip);border-radius:4px;font-size:10.5px;font-weight:700;padding:1px 6px;margin-right:8px}
+  .srcrow .nt{color:var(--dim);font-size:12.5px}
+  .jkgrid{display:grid;grid-template-columns:1fr 260px;gap:14px;align-items:start}
+  @media (max-width:760px){ .jkgrid{grid-template-columns:1fr} }
+  .summary{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+  .summary .big{font-size:30px;font-weight:800;font-family:'Archivo',sans-serif}
+  .summary .srow{display:flex;justify-content:space-between;border-top:1px solid var(--border);padding:5px 0;font-size:14px}
+  .seedbox{border:2px dashed var(--coral);border-radius:10px;padding:14px 16px;background:var(--surface);margin-bottom:14px}
   /* ---------- Bulletin document (stays a white document in both modes) ---------- */
   .doc{background:#fff;color:#1c2733;border-radius:6px;box-shadow:0 1px 4px rgba(15,36,64,.18),0 8px 24px rgba(15,36,64,.08);overflow:hidden;margin-bottom:22px}
   .doc a{color:#0f4c8c}
@@ -246,543 +304,1169 @@
     .wrap{max-width:none;padding:0}
     .doc{box-shadow:none;border-radius:0;page-break-after:always}
   }
+
+  /* ---------- Print: bulletin preview as two US Letter pages ---------- */
+  @page{ size: Letter; margin:0 }
+  @media print{
+    body{background:#fff}
+    .topbar,.regions,.views,.no-print,#panel-editor,#panel-jk,#panel-news,#screen-auth,#screen-config{display:none !important}
+    .wrap{max-width:none;padding:0}
+    #panel-preview{display:block !important}
+    .doc{box-shadow:none;border-radius:0;page-break-after:always;width:8.5in;min-height:11in;margin:0}
+  }
+  .previewstage{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .previewstage .doc{width:8.5in;max-width:100%;min-height:11in}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="snapnote" role="note">
-    <strong>Shareable snapshot · December 5, 2026</strong>
-    <span>View-only copy of the IV-Safety &amp; Security Space: the Southwest October 2026 bulletin, the Jamatkhana lists, and the News feed totals. Editing and live news refresh stay in the main Space.</span>
+<!-- ============ NOT CONFIGURED SCREEN ============ -->
+<div id="screen-config" hidden>
+  <div class="center-screen">
+    <h1 class="disp">Firebase not configured yet</h1>
+    <p>This editable copy of the IV-Safety &amp; Security bulletin needs a Firebase project before it can sign anyone in or save data.</p>
+    <p><strong>What to do:</strong> open the file <code>config.js</code> next to this page and paste in your Firebase web app config (the <code>apiKey</code>, <code>authDomain</code>, <code>projectId</code>, etc.), then reload this page.</p>
+    <p>Step-by-step instructions are in <strong>FIREBASE_SETUP.md</strong> in the same repository — it takes about 10 minutes and no coding.</p>
+  </div>
+</div>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="screen-auth" hidden>
+  <div class="center-screen">
+    <h1 class="disp">IV-Safety &amp; Security</h1>
+    <p>Sign in to view and edit the regional security bulletins. Everyone who signs in sees and edits the same shared data.</p>
+    <label class="fl" for="auth-email">Email</label>
+    <input type="email" id="auth-email" autocomplete="email" />
+    <label class="fl" for="auth-pass">Password</label>
+    <input type="password" id="auth-pass" autocomplete="current-password" />
+    <div class="rowflex" style="margin-top:14px">
+      <div><button type="button" class="btn primary" id="btn-signin" style="width:100%">Sign in</button></div>
+      <div><button type="button" class="btn" id="btn-signup" style="width:100%">Create account</button></div>
+    </div>
+    <button type="button" class="btn" id="btn-google" style="width:100%;margin-top:10px">Sign in with Google</button>
+    <p class="statusline err" id="auth-error"></p>
+    <p style="font-size:12.5px;color:var(--dim)">Access is limited to people with an account. Ask the bulletin owner to enable your email in Firebase Authentication if sign-up is turned off.</p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="wrap" hidden>
+  <div class="topbar">
+    <div><strong class="disp">IV-Safety &amp; Security</strong> <span style="color:var(--dim);font-size:13px">· shared editable bulletin</span></div>
+    <div class="who"><span id="who-email"></span> · <button type="button" class="btn small" id="btn-signout">Sign out</button></div>
   </div>
 
-  <div class="regions" role="group" aria-label="Region">
-    <button type="button" data-region="central" aria-pressed="false">Central</button>
-    <button type="button" data-region="midwest" aria-pressed="false">Midwest</button>
-    <button type="button" data-region="northeast" aria-pressed="false">Northeast</button>
-    <button type="button" data-region="southeast" aria-pressed="false">Southeast</button>
-    <button type="button" data-region="southwest" aria-pressed="true">Southwest</button>
-    <button type="button" data-region="west" aria-pressed="false">West</button>
-    <button type="button" data-region="florida" aria-pressed="false">Florida</button>
-  </div>
+  <div class="regions" role="group" aria-label="Region" id="region-pills"></div>
 
   <div class="views" role="tablist" aria-label="View">
-    <button type="button" role="tab" data-view="bulletin" aria-selected="true">Bulletin</button>
+    <button type="button" role="tab" data-view="editor" aria-selected="true">Editor</button>
+    <button type="button" role="tab" data-view="preview" aria-selected="false">Preview</button>
     <button type="button" role="tab" data-view="jk" aria-selected="false">JK List</button>
     <button type="button" role="tab" data-view="news" aria-selected="false">News</button>
   </div>
 
-  <!-- ================= BULLETIN ================= -->
-  <section class="panel" id="panel-bulletin">
-    <div id="bulletin-southwest">
-      <!-- Page 1 -->
-      <article class="doc" aria-label="Southwest bulletin page 1">
-        <header class="mast">
-          <div class="k">Southwest Region · Safety &amp; Security</div>
-          <h1 class="disp">Monthly Security Bulletin · October 2026</h1>
-          <p>Prepared for National &amp; Regional Leadership · Reporting period Oct 1–31, 2026 · Confidential – internal distribution only</p>
-        </header>
-        <div class="docbody">
-          <div class="glance">
-            <div class="lab">AT A GLANCE</div>
-            <p>No direct threats against our region's centers in October. Internal reports were driven by medical calls and concentrated at Austin Downtown and Clear Lake. Externally, the Round Top church standoff and the foiled Aurora, IL temple plot reinforce two priorities: after-hours security and online threat reporting.</p>
-          </div>
+  <div id="seed-slot"></div>
 
-          <div class="sechead"><span class="num">01</span><h2>Internal incident reports</h2><span class="rule"></span><span class="right">Source: regional incident portal</span></div>
-
-          <div class="kpis">
-            <div class="kpi"><span class="bar" style="background:#12283f"></span><div><div class="big">61</div><div class="lab">Total reports, 14 centers</div></div></div>
-            <div class="kpi"><span class="bar" style="background:#1da673"></span><div><div class="big">26 <small>· 43%</small></div><div class="lab">Medical – largest category</div></div></div>
-            <div class="kpi"><span class="bar" style="background:#3d7bc4"></span><div><div class="big">16</div><div class="lab">Suspicious activity, 4 centers</div></div></div>
-            <div class="kpi"><span class="bar" style="background:#12283f"></span><div><div class="big">16</div><div class="lab">Austin Downtown – most reports</div></div></div>
-            <div class="kpi"><span class="bar" style="background:#7c5cbf"></span><div><div class="big">2</div><div class="lab">Assaults (Sugar Land)</div></div></div>
-          </div>
-
-          <div class="chartpanel">
-            <div>
-              <h3>Reports by center and category</h3>
-              <div class="sub">Number of incident reports, October 2026</div>
-              <div class="legend">
-                <span><i style="background:#3d7bc4"></i>Suspicious activity</span>
-                <span><i style="background:#f2a41f"></i>Property</span>
-                <span><i style="background:#1da673"></i>Medical</span>
-                <span><i style="background:#e86a4a"></i>Theft / vandalism</span>
-                <span><i style="background:#7c5cbf"></i>Assault</span>
-              </div>
-              <div id="center-bars"></div>
-            </div>
-            <div>
-              <h3>What was reported</h3>
-              <div class="sub">Share of all 61 reports by category</div>
-              <div class="donutrow">
-                <svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="Category share donut chart: Medical 26, Suspicious activity 16, Property 10, Theft / vandalism 7, Assault 2" style="flex-shrink:0">
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#3d7bc4" stroke-width="19" stroke-dasharray="80.5 233.7" stroke-dashoffset="0" transform="rotate(-90 59 59)"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#f2a41f" stroke-width="19" stroke-dasharray="49.5 264.7" stroke-dashoffset="-82.5" transform="rotate(-90 59 59)"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#1da673" stroke-width="19" stroke-dasharray="131.9 182.3" stroke-dashoffset="-134" transform="rotate(-90 59 59)"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#e86a4a" stroke-width="19" stroke-dasharray="34.0 280.2" stroke-dashoffset="-267.9" transform="rotate(-90 59 59)"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#7c5cbf" stroke-width="19" stroke-dasharray="8.3 305.9" stroke-dashoffset="-303.9" transform="rotate(-90 59 59)"/>
-                  <text x="59" y="58" text-anchor="middle" font-size="24" font-weight="800" fill="#1c2733" font-family="Archivo, sans-serif">61</text>
-                  <text x="59" y="74" text-anchor="middle" font-size="8" letter-spacing="1.5" fill="#5b6b7c">REPORTS</text>
-                </svg>
-                <ul>
-                  <li><i style="background:#3d7bc4"></i><span class="nm">Suspicious activity</span><strong>16</strong><span class="pc">26%</span></li>
-                  <li><i style="background:#f2a41f"></i><span class="nm">Property</span><strong>10</strong><span class="pc">16%</span></li>
-                  <li><i style="background:#1da673"></i><span class="nm">Medical</span><strong>26</strong><span class="pc">43%</span></li>
-                  <li><i style="background:#e86a4a"></i><span class="nm">Theft / vandalism</span><strong>7</strong><span class="pc">11%</span></li>
-                  <li><i style="background:#7c5cbf"></i><span class="nm">Assault</span><strong>2</strong><span class="pc">3%</span></li>
-                </ul>
-              </div>
-              <div style="margin-top:12px">
-                <div style="font-size:11.5px;font-weight:700;color:#1c2733;margin-bottom:5px">Where: reports split almost evenly by metro</div>
-                <div class="metrobar">
-                  <div style="width:47.5%;background:#12283f">Austin 29</div>
-                  <div style="width:52.5%;background:#159a8c">Greater Houston 32</div>
-                </div>
-                <div class="metroleg"><span>Austin, Austin Downtown, Austin South · 48%</span><span>52%</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="insights">
-            <div class="insight" style="background:#e7f6ef"><div class="t"><span class="dot" style="background:#1da673"></span><strong>Medical drives volume</strong></div><p>26 of 61 reports. Austin Downtown alone logged 10. Check first-aid coverage, AED access and responder rosters at high-attendance times.</p></div>
-            <div class="insight" style="background:#fdf0e1"><div class="t"><span class="dot" style="background:#e8862e"></span><strong>Clear Lake property cluster</strong></div><p>7 theft/vandalism and 5 property reports – the only center with theft. Review parking-lot lighting, cameras and after-hours checks.</p></div>
-            <div class="insight" style="background:#e9f1fa"><div class="t"><span class="dot" style="background:#3d7bc4"></span><strong>Reporting is working</strong></div><p>16 suspicious-activity reports across Austin, Sugar Land, Austin Downtown and Spring. Volunteers are noticing and logging – keep reinforcing it.</p></div>
-            <div class="insight" style="background:#f0ebfa"><div class="t"><span class="dot" style="background:#7c5cbf"></span><strong>Assaults need follow-up</strong></div><p>2 assaults at Sugar Land, alongside 5 suspicious-activity reports there. Confirm each has a written report and a closure decision.</p></div>
-          </div>
-
-          <div style="margin-top:16px">
-            <div class="sechead"><span class="num">!</span><h2>Most critical reports this month</h2><span class="rule"></span></div>
-            <table class="crit">
-              <thead><tr><th>Source</th><th>Category</th><th>Center</th><th>Incident</th><th>Next step</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td><span class="pill int">Internal</span></td><td>Property damage</td><td><strong>Darkhana</strong></td><td>Sidewalk cracked near the LL1 door entrance – trip hazard at an entry point</td><td>Facilities to cone off and schedule repair</td><td><span class="pill open">○ Open</span></td></tr>
-                <tr><td><span class="pill ext">External</span></td><td>Vandalism</td><td><strong>Austin</strong></td><td>Front-door window damaged by a bystander</td><td>Secure glazing, file police report if not done</td><td><span class="pill open">○ Open</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>Southwest Region Security Bulletin · October 2026 · Page 1 of 2</span></footer>
-        </div>
-      </article>
-
-      <!-- Page 2 -->
-      <article class="doc" aria-label="Southwest bulletin page 2">
-        <header class="mast2">
-          <div class="t disp">Southwest Region Security Bulletin · October 2026</div>
-          <div class="s">Noteworthy U.S. incidents &amp; next steps</div>
-        </header>
-        <div class="docbody">
-          <div class="sechead"><span class="num">02</span><h2>Noteworthy U.S. incidents</h2><span class="rule"></span></div>
-          <div class="cols2">
-            <div>
-              <div class="story">
-                <div class="badge"><div class="mo">OCT</div><div class="dy">27</div></div>
-                <div>
-                  <h3>Round Top church standoff</h3><span class="risk high">▲ High Risk</span>
-                  <div class="tagrow"><span class="tagp fill">Regional</span><span class="tagp">House of worship</span></div>
-                  <p>A Houston man wanted for questioning in a homicide forced a rideshare driver at gunpoint to drive him to St. Martin's Catholic Church, a small historic church on SH 237. He died by suicide after a several-hour standoff with deputies, Texas Rangers and a tactical team.</p>
-                  <p><strong style="color:#12283f">Why it matters:</strong> An empty or lightly staffed building can become a refuge for an armed person. Applies to our centers outside program hours.</p>
-                </div>
-              </div>
-              <div class="story">
-                <div class="badge"><div class="mo">OCT</div><div class="dy">11</div></div>
-                <div>
-                  <h3>Foiled Hindu temple shooting – Aurora, IL</h3><span class="risk mon">◉ Monitor</span>
-                  <div class="tagrow"><span class="tagp">Active shooter</span><span class="tagp">Anti-South Asian</span></div>
-                  <p>A 19-year-old drove to a large Hindu temple on the first day of Navaratri armed with a rifle and body armor; police say the rifle jammed and he left. A co-worker who received his messages and an extremist manifesto targeting people of Indian descent alerted police. AP also reports online hostility toward the temple's Hanuman statue.</p>
-                  <p><strong style="color:#12283f">Why it matters:</strong> South Asian worshippers were the explicit target, during a festival crowd.</p>
-                </div>
-              </div>
-              <div class="story">
-                <div class="badge navy"><div class="mo">ONLINE</div><div class="dy">@</div></div>
-                <div>
-                  <h3>Online threats preceding plots</h3><span class="risk info">ⓘ Info</span>
-                  <div class="tagrow"><span class="tagp fill">National</span><span class="tagp">Online</span></div>
-                  <p>Ogden, UT: federal indictment this month of a man who allegedly posted threats to blow up a synagogue; pipe bombs and rifles were found in his home. Houston: the April plot to drive a vehicle into Congregation Beth Israel also began with online planning; the local Jewish community remains on alert.</p>
-                </div>
-              </div>
-              <div class="chips">
-                <div class="chip"><div class="h">No Kings rallies · Oct 17</div><p>Houston, Clear Lake, Spring Branch, Cypress, Beaumont, Austin – peaceful.</p></div>
-                <div class="chip"><div class="h">San Antonio ICE protest · Oct 3</div><p>March against proposed detention center; local congregations joined – peaceful.</p></div>
-                <div class="chip"><div class="h">Election Day · Nov 3</div><p>Faith groups trained poll chaplains and peacekeepers. Capture any issues at our polling-place centers.</p></div>
-              </div>
-            </div>
-            <div>
-              <div class="trendbox">
-                <h3>Trend watch: attacks on mosques</h3>
-                <div class="sub">CAIR-documented incidents targeting Islamic places of worship</div>
-                <div class="tbars">
-                  <div class="tcol"><div class="v">6</div><div class="b" style="height:26px;background:#8ea6c1"></div></div>
-                  <div class="tcol"><div class="v">17</div><div class="b" style="height:74px;background:#e4572e"></div></div>
-                  <div class="tchg"><div class="v">+183%</div><div class="c">same period</div></div>
-                </div>
-                <div class="tlabels"><div>May–Jul 2025</div><div>May–Jul 2026</div><div style="flex:0 0 74px"></div></div>
-                <div style="margin-top:10px">
-                  <div class="tstat"><strong>3</strong><span><strong style="font-size:11px;color:#33404e;min-width:0;font-family:inherit">killed</strong> at the Islamic Center of San Diego on May 18, including the mosque's security guard – investigated as a hate crime.</span></div>
-                  <div class="tstat"><strong>8,683</strong><span>anti-Muslim complaints to CAIR in 2025 – highest since tracking began in 1996.</span></div>
-                  <div class="tstat"><strong>+109%</strong><span>rise in online slurs targeting South Asians, 2023–2025 (Stop AAPI Hate).</span></div>
-                </div>
-              </div>
-              <div class="patterns">
-                <h3>Patterns this month</h3>
-                <ol>
-                  <li><span class="n">1</span><span><strong>Intent shows up online first</strong> – Aurora, Ogden and Houston plots were all disrupted by tips about posts or messages.</span></li>
-                  <li><span class="n">2</span><span><strong>Low-staff moments</strong> – empty buildings and parking lots, not services, were the exposure points.</span></li>
-                  <li><span class="n">3</span><span><strong>Festival crowds as targets</strong> – the Aurora suspect chose the first day of Navaratri, when thousands were present.</span></li>
-                </ol>
-              </div>
-            </div>
-          </div>
-
-          <div style="margin-top:18px">
-            <div class="sechead"><span class="num">03</span><h2>Recommended actions</h2><span class="rule"></span></div>
-            <div class="actions">
-              <div class="action"><div class="k">Action 1</div><div class="t">[ To be added ]</div><div class="m"><span>Owner: TBD</span><span>Due: TBD</span></div></div>
-              <div class="action"><div class="k">Action 2</div><div class="t">[ To be added ]</div><div class="m"><span>Owner: TBD</span><span>Due: TBD</span></div></div>
-              <div class="action"><div class="k">Action 3</div><div class="t">[ To be added ]</div><div class="m"><span>Owner: TBD</span><span>Due: TBD</span></div></div>
-            </div>
-          </div>
-
-          <div style="margin-top:18px">
-            <div class="sechead"><span class="num">04</span><h2>Next 30–90 days</h2><span class="rule"></span></div>
-            <div class="cal">
-              <div class="calcol"><div class="h" style="background:#12283f">November</div><div class="items">
-                <div class="it"><strong>Nov 10</strong><span>Election Day after-action</span></div>
-                <div class="it"><strong>Nov 15</strong><span>Lockdown owners named</span></div>
-                <div class="it"><strong>Nov 17</strong><span>Alarm call-out test</span></div>
-                <div class="it"><strong>Nov 30</strong><span>Add funerals to event security plan</span></div>
-              </div></div>
-              <div class="calcol"><div class="h" style="background:#0e8a7a">December</div><div class="items">
-                <div class="it"><strong>Dec</strong><span>Holiday appreciation – local PD &amp; sheriff</span></div>
-                <div class="it"><strong>Dec</strong><span>Holiday-season gathering security plan</span></div>
-              </div></div>
-              <div class="calcol"><div class="h" style="background:#7c5cbf">January 2027</div><div class="items">
-                <div class="it"><strong>Jan</strong><span>Q4 incident trend review</span></div>
-                <div class="it"><strong>Jan</strong><span>Set 2027 regional priorities</span></div>
-              </div></div>
-            </div>
-          </div>
-
-          <p class="srcs"><strong>Sources:</strong> regional incident portal (Oct 1–31, 2026); Fayette County Sheriff's Office via KBTX and News4SA; Palatine PD and AP via Gulf News and WBTV; KSL and Fox13 (Ogden); Houston Public Media (Beth Israel); CAIR press releases (Jul 28 and Mar 10, 2026); ABC News (San Diego); Stop AAPI Hate via AP.</p>
-          <footer class="docfoot"><span>Confidential – internal distribution only</span><span>Southwest Region Security Bulletin · October 2026 · Page 2 of 2</span></footer>
-        </div>
-      </article>
-    </div>
-    <div id="bulletin-empty" hidden>
-      <div class="emptybox">
-        <h2 id="empty-region-name">Region — October 2026</h2>
-        <p id="empty-region-text">No incident reports have been entered for this region yet, so its October 2026 bulletin is still a blank template in the main Space. The filled bulletin in this snapshot is Southwest's, above.</p>
+  <!-- ===== EDITOR ===== -->
+  <section class="panel" id="panel-editor">
+    <div class="card">
+      <h3>Bulletin month</h3>
+      <div class="rowflex">
+        <div><label class="fl" for="ed-month">Month</label><select id="ed-month"></select></div>
+        <div><label class="fl" for="ed-year">Year</label><select id="ed-year"></select></div>
+        <div><label class="fl" for="ed-period">Reporting period</label>
+          <select id="ed-period">
+            <option value="full">Full month</option>
+            <option value="first">First half (1st–15th)</option>
+            <option value="second">Second half (16th–end)</option>
+          </select></div>
+        <div><label class="fl" for="ed-archives">Archives — open a saved bulletin</label><select id="ed-archives"><option value="">—</option></select></div>
       </div>
+      <p class="statusline" id="ed-monthlabel"></p>
+      <div class="rowflex">
+        <div><button type="button" class="btn coral" id="btn-save">Save bulletin</button></div>
+        <div><button type="button" class="btn" id="btn-newmonth">Start a new month (blank counts)</button></div>
+        <div><button type="button" class="btn" id="btn-syncjk">Sync centers from JK List</button></div>
+      </div>
+      <p class="statusline" id="save-status"></p>
     </div>
+
+    <div class="card">
+      <h3>Incident counts — centers × categories</h3>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 8px">Center names and metros come from this region's JK List. Type the counts; totals, shares and the metro split update on their own.</p>
+      <div class="scrollx"><table class="grid" id="kpi-grid"></table></div>
+      <div id="kpi-summary" style="margin-top:10px;font-size:14px"></div>
+      <button type="button" class="btn small" id="btn-addrow" style="margin-top:8px">+ Add a center row (not in JK List)</button>
+    </div>
+
+    <div class="card"><h3>At a glance</h3><textarea id="ed-glance" rows="4"></textarea></div>
+    <div class="card"><h3>Insight cards</h3><div id="ed-insights"></div><button type="button" class="btn small" data-add="insights">+ Add insight</button></div>
+    <div class="card"><h3>Most critical reports</h3><div id="ed-critical"></div><button type="button" class="btn small" data-add="critical">+ Add critical report</button></div>
+    <div class="card"><h3>Noteworthy incidents (page 2 stories)</h3><div id="ed-stories"></div><button type="button" class="btn small" data-add="stories">+ Add story</button></div>
+    <div class="card"><h3>News chips (small items under the stories)</h3><div id="ed-chips"></div><button type="button" class="btn small" data-add="chips">+ Add chip</button></div>
+    <div class="card"><h3>Trend watch</h3>
+      <label class="fl">Title</label><input type="text" id="ed-trend-title" />
+      <label class="fl">Subtitle</label><input type="text" id="ed-trend-sub" />
+      <div class="rowflex">
+        <div><label class="fl">Earlier period label</label><input type="text" id="ed-trend-l1" /></div>
+        <div><label class="fl">Earlier value</label><input type="text" id="ed-trend-v1" /></div>
+        <div><label class="fl">Later period label</label><input type="text" id="ed-trend-l2" /></div>
+        <div><label class="fl">Later value</label><input type="text" id="ed-trend-v2" /></div>
+        <div><label class="fl">Change (e.g. +183%)</label><input type="text" id="ed-trend-chg" /></div>
+      </div>
+      <label class="fl">Stat lines (one per line, format: big number | text)</label><textarea id="ed-trend-stats" rows="4"></textarea>
+    </div>
+    <div class="card"><h3>Patterns this month (one per line)</h3><textarea id="ed-patterns" rows="4"></textarea></div>
+    <div class="card"><h3>Recommended actions</h3><div id="ed-actions"></div><button type="button" class="btn small" data-add="actions">+ Add action</button></div>
+    <div class="card"><h3>Next 30–90 days</h3><div id="ed-next"></div><button type="button" class="btn small" data-add="next">+ Add month group</button></div>
+    <div class="card"><h3>Sources line</h3><textarea id="ed-sources" rows="3"></textarea></div>
   </section>
 
-  <!-- ================= JK LIST ================= -->
+  <!-- ===== PREVIEW ===== -->
+  <section class="panel" id="panel-preview" hidden>
+    <p class="no-print statusline">Two-page US Letter preview of the bulletin in the editor. Use your browser's Print → Save as PDF to export it.</p>
+    <div class="previewstage" id="preview-stage"></div>
+  </section>
+
+  <!-- ===== JK LIST ===== -->
   <section class="panel" id="panel-jk" hidden>
-    <div class="jkhead">
-      <div class="k">Jamatkhanas</div>
-      <h2 class="disp">Jamatkhanas Across the Region</h2>
-      <div class="sub" id="jk-sub"></div>
-    </div>
     <div class="jkgrid">
-      <div class="jkcard" id="jk-list"></div>
-      <aside class="summary" id="jk-summary" aria-label="JK list summary"></aside>
+      <div class="card" style="margin-bottom:0">
+        <h3 id="jk-title">Jamatkhanas</h3>
+        <div id="jk-list"></div>
+      </div>
+      <aside class="summary" id="jk-summary"></aside>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 id="jk-form-title">Add a center</h3>
+      <div class="rowflex">
+        <div><label class="fl">Name</label><input type="text" id="jk-name" /></div>
+        <div><label class="fl">Metro</label><input type="text" id="jk-metro" placeholder="e.g. Austin" /></div>
+      </div>
+      <label class="fl">Address</label><input type="text" id="jk-address" />
+      <div class="rowflex">
+        <div><label class="fl">City</label><input type="text" id="jk-city" /></div>
+        <div><label class="fl">State</label><input type="text" id="jk-state" maxlength="2" /></div>
+        <div><label class="fl">ZIP</label><input type="text" id="jk-zip" /></div>
+      </div>
+      <div class="rowflex" style="margin-top:12px">
+        <div><button type="button" class="btn primary" id="jk-save">Save center</button></div>
+        <div><button type="button" class="btn" id="jk-cancel">Clear</button></div>
+      </div>
+      <p class="statusline err" id="jk-error"></p>
     </div>
   </section>
 
-  <!-- ================= NEWS ================= -->
+  <!-- ===== NEWS ===== -->
   <section class="panel" id="panel-news" hidden>
-    <h2 style="margin:0;font-size:19px" class="disp">News feed — Southwest</h2>
-    <p style="margin:6px 0 0;color:var(--dim);max-width:72ch">Every item lands in the News tab first, in four sections. Only items picked there move into a month's bulletin. This snapshot carries the feed as of December 5, 2026 — 2026 items only.</p>
-
-    <div class="newsctl">
-      <label for="news-month">News month</label>
-      <select id="news-month">
-        <option value="all">All months (63 pending)</option>
-        <option value="dec">December 2026 (47 pending)</option>
-      </select>
-      <span style="font-size:13px;color:var(--dim)">Also pending: November 2026 (2) · March 2026 (4) · February 2026 (1) · Undated (9). Lists news by the month the incident happened, or the story is dated.</span>
+    <h2 style="margin:0;font-size:19px" class="disp" id="news-title">News feed</h2>
+    <p style="margin:6px 0 0;color:var(--dim);max-width:72ch">Every item lands here first. Pick the ones that belong in a month's bulletin with the <strong>Move to:</strong> dropdown on each item. 2026 items only.</p>
+    <div class="rowflex" style="margin-top:12px;align-items:flex-end">
+      <div><label class="fl" for="news-month">News month</label><select id="news-month"></select></div>
+      <div><button type="button" class="btn primary" id="btn-refresh">Refresh feed</button></div>
     </div>
-
-    <p style="margin:10px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--dim)">Pending review — <span id="totals-scope">all months</span> · tap a category to filter</p>
-    <div class="totals" role="group" aria-label="Pending review totals">
-      <button type="button" data-cat="national" aria-pressed="false"><div class="n" data-total="national">19</div><div class="l">National News</div></button>
-      <button type="button" data-cat="local" aria-pressed="false"><div class="n" data-total="local">4</div><div class="l">Regional / Local News</div></button>
-      <button type="button" data-cat="weather" aria-pressed="false"><div class="n" data-total="weather">20</div><div class="l">Weather Alerts</div></button>
-      <button type="button" data-cat="agency" aria-pressed="false"><div class="n" data-total="agency">20</div><div class="l">Governmental Alerts</div></button>
+    <p class="statusline" id="refresh-status"></p>
+    <p style="margin:10px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--dim)">Pending review — tap a category to filter</p>
+    <div class="totals" role="group" aria-label="Pending review totals" id="news-totals"></div>
+    <p class="statusline" id="totals-line"></p>
+    <div id="news-sections"></div>
+    <div class="card">
+      <h3>Dismissed</h3>
+      <div id="news-dismissed"><p style="color:var(--dim);font-size:14px;margin:0">Nothing dismissed.</p></div>
     </div>
-    <p style="margin:4px 0 0;font-size:13.5px;color:var(--dim)" id="totals-line">63 items to review across all months.</p>
-
-    <div id="news-sections">
-      <section class="newssec" data-section="national">
-        <button type="button" class="hd" aria-expanded="true"><span class="chev">▾</span><h3>National News</h3><span class="cnt" data-cnt="national">19</span><span class="hint">Faith &amp; security news from across the U.S.</span></button>
-        <div class="secbody">
-          <p class="secnote">Pulled from national faith/security reporting and agency coverage. The three items below already moved into the October 2026 bulletin as noteworthy incidents:</p>
-          <div class="nitem"><div class="bdg"><div class="mo">OCT</div><div class="dy">27</div></div><div><h4>Round Top church standoff</h4><div class="meta">Fayette County Sheriff's Office via KBTX and News4SA · Regional · House of worship</div><p>A Houston man wanted for questioning in a homicide forced a rideshare driver at gunpoint to St. Martin's Catholic Church on SH 237, and died by suicide after a several-hour standoff.</p><span class="movedtag">✓ In the October 2026 bulletin</span></div></div>
-          <div class="nitem"><div class="bdg"><div class="mo">OCT</div><div class="dy">11</div></div><div><h4>Foiled Hindu temple shooting – Aurora, IL</h4><div class="meta">Palatine PD and AP via Gulf News and WBTV · Active shooter · Anti-South Asian</div><p>A 19-year-old drove to a large Hindu temple on the first day of Navaratri armed with a rifle and body armor; police say the rifle jammed and he left.</p><span class="movedtag">✓ In the October 2026 bulletin</span></div></div>
-          <div class="nitem"><div class="bdg navy"><div class="mo">ONLINE</div><div class="dy">@</div></div><div><h4>Online threats preceding plots</h4><div class="meta">KSL and Fox13 (Ogden) · Houston Public Media (Beth Israel) · National · Online</div><p>Ogden, UT indictment over threats to blow up a synagogue, and Houston's Beth Israel vehicle plot — both began with online planning.</p><span class="movedtag">✓ In the October 2026 bulletin</span></div></div>
-        </div>
-      </section>
-
-      <section class="newssec" data-section="local">
-        <button type="button" class="hd" aria-expanded="true"><span class="chev">▾</span><h3>Regional / Local News</h3><span class="cnt" data-cnt="local">4</span><span class="hint">Incidents and police activity near this region's centers — 20-mile radius around a center, 15 miles around its ZIP codes.</span></button>
-        <div class="secbody">
-          <p class="secnote">Local coverage for the Southwest centers (Greater Houston, Beaumont, College Station, Katy, Sugar Land, Houston, Spring, The Woodlands, Clear Lake, Austin, San Antonio, Corpus Christi), drawn from local outlets and the verified city channels in the source directory below. Items already moved into the October bulletin as news chips:</p>
-          <div class="nitem"><div class="bdg"><div class="mo">OCT</div><div class="dy">17</div></div><div><h4>No Kings rallies · Oct 17</h4><div class="meta">Houston, Clear Lake, Spring Branch, Cypress, Beaumont, Austin</div><p>Peaceful.</p><span class="movedtag">✓ In the October 2026 bulletin</span></div></div>
-          <div class="nitem"><div class="bdg"><div class="mo">OCT</div><div class="dy">3</div></div><div><h4>San Antonio ICE protest · Oct 3</h4><div class="meta">San Antonio</div><p>March against proposed detention center; local congregations joined – peaceful.</p><span class="movedtag">✓ In the October 2026 bulletin</span></div></div>
-        </div>
-      </section>
-
-      <section class="newssec" data-section="weather">
-        <button type="button" class="hd" aria-expanded="true"><span class="chev">▾</span><h3>Weather Emergency</h3><span class="cnt" data-cnt="weather">20</span><span class="hint">National Weather Service alerts for the states this region's centers are in.</span></button>
-        <div class="secbody">
-          <p class="secnote">Live NWS alerts for Texas — in this snapshot, December 2026 accounts for all 20 pending weather items. Weather is time-sensitive, so check the live feed in the main Space or <a href="https://api.weather.gov/alerts/active?area=TX" target="_blank" rel="noreferrer">api.weather.gov (Texas)</a> for current alerts.</p>
-        </div>
-      </section>
-
-      <section class="newssec" data-section="agency">
-        <button type="button" class="hd" aria-expanded="true"><span class="chev">▾</span><h3>Agency Alerts</h3><span class="cnt" data-cnt="agency">20</span><span class="hint">FBI (national + local field office), CISA, DHS NTAS, and government agency notices.</span></button>
-        <div class="secbody">
-          <p class="secnote">Fed by the FBI national press-release feed, the local FBI Houston and San Antonio field-office feeds, and CISA advisories listed in the source directory below. Note from the live Space: FBI's site sometimes blocks the server-side feed read — failed feeds are named in the refresh result there rather than failing silently.</p>
-        </div>
-      </section>
+    <div class="card">
+      <h3>Add a news item by hand</h3>
+      <div class="rowflex">
+        <div><label class="fl">Category</label><select id="ni-cat">
+          <option value="national">National News</option><option value="local">Regional / Local News</option>
+          <option value="weather">Weather Emergency</option><option value="agency">Agency Alerts</option></select></div>
+        <div><label class="fl">Date</label><input type="date" id="ni-date" /></div>
+        <div><label class="fl">Source</label><input type="text" id="ni-source" /></div>
+      </div>
+      <label class="fl">Headline</label><input type="text" id="ni-title" />
+      <label class="fl">Summary</label><textarea id="ni-summary" rows="2"></textarea>
+      <label class="fl">Link (optional)</label><input type="url" id="ni-url" />
+      <button type="button" class="btn primary" id="ni-add" style="margin-top:10px">Add item</button>
+      <p class="statusline err" id="ni-error"></p>
     </div>
-
-    <details style="margin-top:22px">
-      <summary style="font-weight:700;cursor:pointer;min-height:2.75rem;padding-top:10px">Dismissed</summary>
-      <p style="color:var(--dim);font-size:14px;margin:6px 0 0">Dismissed items collect in their own section in the main Space and can be restored to pending review with one tap. None are carried in this snapshot.</p>
-    </details>
-
-    <details class="srcdir">
-      <summary>Source directory <span>— RSS feeds, agency pages &amp; X channels, grouped by center / city. Tap to expand.</span></summary>
-      <div class="in" id="source-directory"></div>
+    <details class="srcdir" id="srcdir">
+      <summary>Source directory <span>— RSS feeds, agency pages &amp; X channels for this region. Tap to expand.</span></summary>
+      <div id="source-list" style="padding-bottom:10px"></div>
+      <h4 style="margin:12px 0 4px">Add a source</h4>
+      <div class="rowflex">
+        <div><label class="fl">Name</label><input type="text" id="ns-name" /></div>
+        <div><label class="fl">Type</label><select id="ns-kind"><option>RSS FEED</option><option>PAGE</option><option>X</option></select></div>
+        <div><label class="fl">Category</label><select id="ns-cat"><option value="agency">Agency Alerts</option><option value="national">National News</option><option value="local">Regional / Local News</option><option value="weather">Weather Emergency</option></select></div>
+      </div>
+      <label class="fl">URL</label><input type="url" id="ns-url" />
+      <label class="fl">Note (optional)</label><input type="text" id="ns-note" />
+      <button type="button" class="btn small primary" id="ns-add" style="margin-top:8px">Add source</button>
     </details>
   </section>
-
-  <p class="no-print" style="margin-top:26px;font-size:13px;color:var(--dim)">Snapshot taken December 5, 2026 from the IV-Safety &amp; Security Space. Counts, lists and totals are as saved at that time; the bulletin above prints as the original two-page October 2026 format.</p>
 </div>
 
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 (function(){
-  "use strict";
-  var CATS=["#3d7bc4","#f2a41f","#1da673","#e86a4a","#7c5cbf"];
-  // Southwest October 2026 center rows: [name, metro, suspicious, property, medical, theft, assault]
-  var CENTERS=[
-    ["Austin Downtown","Austin",3,3,10,0,0],
-    ["Clear Lake","Greater Houston",0,5,3,7,0],
-    ["Austin","Austin",5,2,1,0,0],
-    ["Sugar Land","Greater Houston",5,0,0,0,2],
-    ["Austin South","Austin",0,0,5,0,0],
-    ["Darkhana","Greater Houston",0,0,5,0,0],
-    ["Spring","Greater Houston",3,0,2,0,0],
-    ["Beaumont","Greater Houston",0,0,0,0,0],
-    ["College Station","Greater Houston",0,0,0,0,0],
-    ["Katy","Greater Houston",0,0,0,0,0],
-    ["Houston","Greater Houston",0,0,0,0,0],
-    ["The Woodlands","Greater Houston",0,0,0,0,0],
-    ["San Antonio","Austin",0,0,0,0,0],
-    ["Corpus Christi","Austin",0,0,0,0,0]
-  ];
-  var bars=document.getElementById("center-bars");
-  var max=16;
-  CENTERS.forEach(function(c){
-    var total=c[2]+c[3]+c[4]+c[5]+c[6];
-    var row=document.createElement("div"); row.className="crow";
-    var segs="";
-    for(var j=0;j<5;j++){ var n=c[2+j]; if(n>0){ segs+='<div class="seg" style="width:'+(n/max*100)+'%;background:'+CATS[j]+'">'+n+'</div>'; } }
-    row.innerHTML='<span class="nm"></span><div class="track">'+segs+'</div><span class="tot">'+total+'</span>';
-    row.querySelector(".nm").textContent=c[0];
-    bars.appendChild(row);
+"use strict";
+/* ================= Helpers & constants ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ var d=document.createElement("div"); d.textContent=s==null?"":String(s); return d.innerHTML; }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+var REGIONS=[
+  {slot:1,key:"central",label:"Central"},{slot:2,key:"midwest",label:"Midwest"},
+  {slot:3,key:"northeast",label:"Northeast"},{slot:4,key:"southeast",label:"Southeast"},
+  {slot:5,key:"southwest",label:"Southwest"},{slot:6,key:"west",label:"West"},
+  {slot:7,key:"florida",label:"Florida"}
+];
+var CATS=[
+  {label:"Suspicious activity",color:"#3d7bc4"},{label:"Property",color:"#f2a41f"},
+  {label:"Medical",color:"#1da673"},{label:"Theft / vandalism",color:"#e86a4a"},
+  {label:"Assault",color:"#7c5cbf"}
+];
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MSHORT=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var NEWS_CATS=[
+  {key:"national",label:"National News",hint:"Faith & security news from across the U.S."},
+  {key:"local",label:"Regional / Local News",hint:"Incidents and police activity near this region's centers — 20-mile radius around a center, 15 miles around its ZIP codes."},
+  {key:"weather",label:"Weather Emergency",hint:"National Weather Service alerts for the states this region's centers are in."},
+  {key:"agency",label:"Agency Alerts",hint:"FBI (national + local field office), CISA, DHS NTAS, and government agency notices."}
+];
+function regionBySlot(s){ for(var i=0;i<REGIONS.length;i++) if(REGIONS[i].slot===s) return REGIONS[i]; return REGIONS[4]; }
+function monthKey(y,m){ return y+"-"+(m<10?"0":"")+m; }
+function periodLabel(y,m,kind){
+  var last=new Date(y,m,0).getDate(), s=MSHORT[m-1];
+  if(kind==="first") return s+" 1–15, "+y;
+  if(kind==="second") return s+" 16–"+last+", "+y;
+  return s+" 1–"+last+", "+y;
+}
+function blankBulletin(slot,y,m){
+  return { slot:slot, monthKey:monthKey(y,m), year:y, month:m, periodKind:"full",
+    monthLabel:MONTHS[m-1]+" "+y, period:periodLabel(y,m,"full"),
+    rows:[], glance:"", insights:[], critical:[], stories:[], chips:[],
+    trend:{title:"",sub:"",l1:"",v1:"",l2:"",v2:"",chg:"",stats:[]},
+    patterns:[], actions:[], next:[], sources:"" };
+}
+
+/* ================= Seed data (from the December 5, 2026 snapshot) ================= */
+var SEED_SW_BULLETIN={ slot:5, monthKey:"2026-10", year:2026, month:10, periodKind:"full",
+  monthLabel:"October 2026", period:"Oct 1–31, 2026",
+  rows:[
+    {name:"Austin Downtown",metro:"Austin",counts:[3,3,10,0,0]},
+    {name:"Clear Lake",metro:"Greater Houston",counts:[0,5,3,7,0]},
+    {name:"Austin",metro:"Austin",counts:[5,2,1,0,0]},
+    {name:"Sugar Land",metro:"Greater Houston",counts:[5,0,0,0,2]},
+    {name:"Austin South",metro:"Austin",counts:[0,0,5,0,0]},
+    {name:"Darkhana",metro:"Greater Houston",counts:[0,0,5,0,0]},
+    {name:"Spring",metro:"Greater Houston",counts:[3,0,2,0,0]},
+    {name:"Beaumont",metro:"Greater Houston",counts:[0,0,0,0,0]},
+    {name:"College Station",metro:"Greater Houston",counts:[0,0,0,0,0]},
+    {name:"Katy",metro:"Greater Houston",counts:[0,0,0,0,0]},
+    {name:"Houston",metro:"Greater Houston",counts:[0,0,0,0,0]},
+    {name:"The Woodlands",metro:"Greater Houston",counts:[0,0,0,0,0]},
+    {name:"San Antonio",metro:"Austin",counts:[0,0,0,0,0]},
+    {name:"Corpus Christi",metro:"Austin",counts:[0,0,0,0,0]}
+  ],
+  glance:"No direct threats against our region's centers in October. Internal reports were driven by medical calls and concentrated at Austin Downtown and Clear Lake. Externally, the Round Top church standoff and the foiled Aurora, IL temple plot reinforce two priorities: after-hours security and online threat reporting.",
+  insights:[
+    {tone:"#1da673",bg:"#e7f6ef",title:"Medical drives volume",text:"26 of 61 reports. Austin Downtown alone logged 10. Check first-aid coverage, AED access and responder rosters at high-attendance times."},
+    {tone:"#e8862e",bg:"#fdf0e1",title:"Clear Lake property cluster",text:"7 theft/vandalism and 5 property reports – the only center with theft. Review parking-lot lighting, cameras and after-hours checks."},
+    {tone:"#3d7bc4",bg:"#e9f1fa",title:"Reporting is working",text:"16 suspicious-activity reports across Austin, Sugar Land, Austin Downtown and Spring. Volunteers are noticing and logging – keep reinforcing it."},
+    {tone:"#7c5cbf",bg:"#f0ebfa",title:"Assaults need follow-up",text:"2 assaults at Sugar Land, alongside 5 suspicious-activity reports there. Confirm each has a written report and a closure decision."}
+  ],
+  critical:[
+    {source:"Internal",category:"Property damage",center:"Darkhana",incident:"Sidewalk cracked near the LL1 door entrance – trip hazard at an entry point",next:"Facilities to cone off and schedule repair",status:"Open"},
+    {source:"External",category:"Vandalism",center:"Austin",incident:"Front-door window damaged by a bystander",next:"Secure glazing, file police report if not done",status:"Open"}
+  ],
+  stories:[
+    {mo:"OCT",dy:"27",navy:false,title:"Round Top church standoff",risk:"▲ High Risk",riskClass:"high",tags:["Regional","House of worship"],body:"A Houston man wanted for questioning in a homicide forced a rideshare driver at gunpoint to drive him to St. Martin's Catholic Church, a small historic church on SH 237. He died by suicide after a several-hour standoff with deputies, Texas Rangers and a tactical team.",why:"An empty or lightly staffed building can become a refuge for an armed person. Applies to our centers outside program hours."},
+    {mo:"OCT",dy:"11",navy:false,title:"Foiled Hindu temple shooting – Aurora, IL",risk:"◉ Monitor",riskClass:"mon",tags:["Active shooter","Anti-South Asian"],body:"A 19-year-old drove to a large Hindu temple on the first day of Navaratri armed with a rifle and body armor; police say the rifle jammed and he left. A co-worker who received his messages and an extremist manifesto targeting people of Indian descent alerted police. AP also reports online hostility toward the temple's Hanuman statue.",why:"South Asian worshippers were the explicit target, during a festival crowd."},
+    {mo:"ONLINE",dy:"@",navy:true,title:"Online threats preceding plots",risk:"ⓘ Info",riskClass:"info",tags:["National","Online"],body:"Ogden, UT: federal indictment this month of a man who allegedly posted threats to blow up a synagogue; pipe bombs and rifles were found in his home. Houston: the April plot to drive a vehicle into Congregation Beth Israel also began with online planning; the local Jewish community remains on alert.",why:""}
+  ],
+  chips:[
+    {h:"No Kings rallies · Oct 17",p:"Houston, Clear Lake, Spring Branch, Cypress, Beaumont, Austin – peaceful."},
+    {h:"San Antonio ICE protest · Oct 3",p:"March against proposed detention center; local congregations joined – peaceful."},
+    {h:"Election Day · Nov 3",p:"Faith groups trained poll chaplains and peacekeepers. Capture any issues at our polling-place centers."}
+  ],
+  trend:{title:"Trend watch: attacks on mosques",sub:"CAIR-documented incidents targeting Islamic places of worship",l1:"May–Jul 2025",v1:"6",l2:"May–Jul 2026",v2:"17",chg:"+183%",
+    stats:[
+      {big:"3",text:"killed at the Islamic Center of San Diego on May 18, including the mosque's security guard – investigated as a hate crime."},
+      {big:"8,683",text:"anti-Muslim complaints to CAIR in 2025 – highest since tracking began in 1996."},
+      {big:"+109%",text:"rise in online slurs targeting South Asians, 2023–2025 (Stop AAPI Hate)."}
+    ]},
+  patterns:[
+    "Intent shows up online first – Aurora, Ogden and Houston plots were all disrupted by tips about posts or messages.",
+    "Low-staff moments – empty buildings and parking lots, not services, were the exposure points.",
+    "Festival crowds as targets – the Aurora suspect chose the first day of Navaratri, when thousands were present."
+  ],
+  actions:[
+    {title:"[ To be added ]",owner:"TBD",due:"TBD"},
+    {title:"[ To be added ]",owner:"TBD",due:"TBD"},
+    {title:"[ To be added ]",owner:"TBD",due:"TBD"}
+  ],
+  next:[
+    {month:"November",items:[["Nov 10","Election Day after-action"],["Nov 15","Lockdown owners named"],["Nov 17","Alarm call-out test"],["Nov 30","Add funerals to event security plan"]]},
+    {month:"December",items:[["Dec","Holiday appreciation – local PD & sheriff"],["Dec","Holiday-season gathering security plan"]]},
+    {month:"January 2027",items:[["Jan","Q4 incident trend review"],["Jan","Set 2027 regional priorities"]]}
+  ],
+  sources:"regional incident portal (Oct 1–31, 2026); Fayette County Sheriff's Office via KBTX and News4SA; Palatine PD and AP via Gulf News and WBTV; KSL and Fox13 (Ogden); Houston Public Media (Beth Israel); CAIR press releases (Jul 28 and Mar 10, 2026); ABC News (San Diego); Stop AAPI Hate via AP."
+};
+/* JK seed: [name, address, city, state, zip, metro] */
+var SEED_JK={
+  central:[
+    ["Albuquerque","1905 Alvarado Dr","Albuquerque","NM","87110","District"],
+    ["Denver","8006 E Arapahoe Rd","Centennial","CO","80112",""],
+    ["Dallas HQ","2500 Dickerson Pkwy","Carrollton","TX","75006","Dallas Metro"],
+    ["Little Rock","12500 Kanis Rd","Little Rock","AR","72211",""],
+    ["Mid-Cities","700 E Harwood Rd","Euless","TX","76039",""],
+    ["Oklahoma","11901 N MacArthur Blvd, Suite A","Oklahoma City","OK","73162",""],
+    ["Plano","6704 Alma Dr","Plano","TX","75023",""],
+    ["Tri-Cities","6219 Colleyville Blvd","Colleyville","TX","76034",""],
+    ["Tyler","1903 Easy St","Tyler","TX","75703",""],
+    ["Waco","8810 Woodway Pkwy, Suite 408","Waco","TX","76712",""],
+    ["Lewisville","2560 FM 544","Lewisville","TX","75056",""]
+  ],
+  northeast:[
+    ["Lancaster Jamatkhana","908 Main Street","Akron","PA","17501",""],
+    ["Albany Jamatkhana","19 Aviation Road","Albany","NY","12205",""],
+    ["Philadelphia Jamatkhana","215 West Church Road, Suite 115","King of Prussia","PA","19426",""],
+    ["Richmond Jamatkhana","11529 Nuckols Rd","Glen Allen","VA","23059",""],
+    ["Albany Jamatkhana","92-68 Queens Blvd.","Rego Park","NY","11374",""],
+    ["Philadelphia Jamatkhana","6602 13th Ave","Brooklyn","NY","11219",""],
+    ["Lancaster Jamatkhana","160 E 35th St","New York","NY","10016",""],
+    ["Richmond Jamatkhana","8260 Willow Oaks Corporate Dr, Suite 200","Fairfax","VA","22031",""],
+    ["NYHQ Jamatkhana","1089 Commonwealth Ave","Boston","MA","02115",""],
+    ["Brooklyn Jamatkhana","280 Community Drive","Lake Success","NY","11020",""],
+    ["Manhattan Jamatkhana","1564 Route 9, Suite 106","Wappinger Falls","NY","12590",""],
+    ["Wash DC Jamatkhana","5 Lincoln Highway, Parsonage","Edison","NJ","08820",""],
+    ["Westport Jamatkhana","25 Sylvan Rd, South","Westport","CT","06880",""],
+    ["Rochester Jamatkhana","1169 Pittsford Victor Road, Suite 135","Pittsford","NY","14534",""]
+  ],
+  southeast:[
+    ["Atlanta Headquarters","685 DeKalb Industrial Way","Decatur","GA","30033",""],
+    ["Atlanta Duluth","4475 River Green Pkwy, Suite 300","Duluth","GA","30096",""],
+    ["Atlanta Northeast","4405-A International Blvd NW","Norcross","GA","30093",""],
+    ["Atlanta Northwest","120 Interstate North Pkwy E SE, Suite 168","Atlanta","GA","30339",""],
+    ["Atlanta South","122 Flat Creek Trail","Fayetteville","GA","30215",""],
+    ["Birmingham","131 Oxmoor Court","Birmingham","AL","35209",""],
+    ["Chattanooga","6005 Century Oaks Drive, Suite 303","Chattanooga","TN","37416",""],
+    ["Knoxville","10700 Virginia Pine Way, Suite 102","Knoxville","TN","37932",""],
+    ["Memphis","10660 Collierville Road","Collierville","TN","38017",""],
+    ["Nashville","7106 Crossroads Blvd, Suite 203","Brentwood","TN","37027",""],
+    ["Spartanburg","2182 Chesnee Highway","Spartanburg","SC","29303",""]
+  ],
+  florida:[
+    ["Miami HQ","12094 Miramar Pkwy","Miramar","FL","33025",""],
+    ["Fort Lauderdale","12458 W. Atlantic Blvd","Coral Springs","FL","33071",""],
+    ["Orlando","7362 Futures Dr, Unit 9","Orlando","FL","32819",""],
+    ["Tampa","14362 Carlson Circle","Tampa","FL","33626",""],
+    ["Ocala","3951 NW Blitchton Rd","Ocala","FL","34475",""]
+  ]
+};
+/* News sources seed: built per region from the snapshot's source directory */
+function fbiSrc(slug,city,handle,covers){ return [
+  {group:"FBI — "+city+" division",kind:"RSS FEED",category:"agency",name:"FBI "+city+" Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/"+slug+"/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves "+covers+"."},
+  {group:"FBI — "+city+" division",kind:"X",category:"agency",name:"FBI "+city+" Field Office on X",url:"https://x.com/"+handle,note:"@"+handle+" — official X account"}
+]; }
+function xSrc(group,name,handle){ return {group:group,kind:"X",category:"local",name:name+" on X",url:"https://x.com/"+handle,note:"@"+handle+" — official X account"}; }
+var NATIONAL_SOURCES=[
+  {group:"National",kind:"RSS FEED",category:"agency",name:"FBI — National Press Releases (RSS)",url:"https://www.fbi.gov/feeds/national-press-releases/rss.xml",note:"FBI national press releases — populates Agency Alerts on Refresh."},
+  {group:"National",kind:"RSS FEED",category:"agency",name:"CISA — All Advisories (RSS)",url:"https://www.cisa.gov/cybersecurity-advisories/all.xml",note:"CISA cybersecurity advisories — populates Agency Alerts on Refresh."},
+  {group:"National",kind:"PAGE",category:"agency",name:"DHS — National Terrorism Advisory System (NTAS)",url:"https://www.dhs.gov/topic/ntas",note:"Check for current NTAS bulletins/alerts."},
+  {group:"National",kind:"X",category:"agency",name:"FBI on X",url:"https://x.com/FBI",note:"@FBI — official X account"},
+  {group:"National",kind:"X",category:"agency",name:"CISA on X",url:"https://x.com/CISAgov",note:"@CISAgov — official X account"},
+  {group:"National",kind:"X",category:"weather",name:"National Weather Service on X",url:"https://x.com/NWS",note:"@NWS — official X account"},
+  {group:"National",kind:"X",category:"agency",name:"FEMA on X",url:"https://x.com/fema",note:"@fema — official X account"}
+];
+var SEED_SOURCES={
+  southwest: NATIONAL_SOURCES.concat(
+    fbiSrc("houston","Houston","FBIHouston","Greater Houston, Beaumont, College Station, Katy, Sugar Land, Spring, The Woodlands, Clear Lake and Corpus Christi centers"),
+    fbiSrc("sanantonio","San Antonio","fbisanantonio","the Austin and San Antonio centers"),
+    [ xSrc("Southwest — city channels","Houston Police Department","houstonpolice"),
+      xSrc("Southwest — city channels","Harris County Sheriff's Office","HCSOTexas"),
+      xSrc("Southwest — city channels","City of Houston","HoustonTX"),
+      xSrc("Southwest — city channels","NWS Houston","NWSHouston"),
+      xSrc("Southwest — city channels","Austin Police Department","Austin_Police"),
+      xSrc("Southwest — city channels","Travis County Sheriff's Office","TravisCoSheriff"),
+      xSrc("Southwest — city channels","City of Austin","austintexasgov"),
+      xSrc("Southwest — city channels","San Antonio Police Department","SATXPolice"),
+      xSrc("Southwest — city channels","City of San Antonio","COSAGOV") ]),
+  central: NATIONAL_SOURCES.concat(
+    fbiSrc("dallas","Dallas","fbidallas","Dallas HQ, Plano, Mid-Cities, Tri-Cities, Tyler, Lewisville and Carrollton centers"),
+    fbiSrc("albuquerque","Albuquerque","fbialbuquerque","the Albuquerque center (all of New Mexico)"),
+    fbiSrc("denver","Denver","fbidenver","the Denver center (Colorado)"),
+    fbiSrc("littlerock","Little Rock","FBILittleRock","the Little Rock center (all of Arkansas)"),
+    fbiSrc("oklahomacity","Oklahoma City","FBIOklahomaCity","the Oklahoma center (all of Oklahoma)"),
+    [ xSrc("Central — city channels","Dallas Police Department","DallasPD"),
+      xSrc("Central — city channels","City of Dallas","CityOfDallas"),
+      xSrc("Central — city channels","Plano Police Department","PlanoPoliceDept"),
+      xSrc("Central — city channels","Oklahoma City Police Department","OKCPD") ]),
+  southeast: NATIONAL_SOURCES.concat(
+    fbiSrc("atlanta","Atlanta","fbiatlanta","all five Georgia centers"),
+    fbiSrc("birmingham","Birmingham","fbibirmingham","the Birmingham center (northern Alabama)"),
+    fbiSrc("nashville","Nashville","fbi_nashville","all four Tennessee centers"),
+    fbiSrc("columbia","Columbia","fbicolumbia","the Spartanburg center (South Carolina)"),
+    [ xSrc("Southeast — city channels","Atlanta Police Department","Atlanta_Police"),
+      xSrc("Southeast — city channels","City of Atlanta","CityofAtlanta"),
+      xSrc("Southeast — city channels","Knoxville Police Department","Knoxville_PD"),
+      xSrc("Southeast — city channels","City of Knoxville","CityKnoxvilleTN") ]),
+  florida: NATIONAL_SOURCES.concat(
+    fbiSrc("miami","Miami","fbimiamifl","the Miami HQ (Miramar) and Fort Lauderdale (Coral Springs) centers"),
+    fbiSrc("tampa","Tampa","FBITampa","the Tampa and Orlando centers"),
+    fbiSrc("jacksonville","Jacksonville","fbijacksonville","the Ocala center (Marion County resident agency)"),
+    [ xSrc("Florida — city channels","Miami Police Department","MiamiPD"),
+      xSrc("Florida — city channels","City of Miami","CityofMiami"),
+      xSrc("Florida — city channels","Miramar Police Department","MiramarPD"),
+      xSrc("Florida — city channels","Orlando Police Department","OrlandoPolice"),
+      xSrc("Florida — city channels","City of Orlando","citybeautiful"),
+      xSrc("Florida — city channels","Tampa Police Department","TampaPD"),
+      xSrc("Florida — city channels","City of Tampa","CityofTampa"),
+      xSrc("Florida — city channels","NWS Tampa Bay","NWSTampaBay") ]),
+  central_extra:[], northeast: NATIONAL_SOURCES.slice(), midwest: NATIONAL_SOURCES.slice(), west: NATIONAL_SOURCES.slice()
+};
+var SEED_NEWS_SW=[
+  {category:"national",dateISO:"2026-10-27",source:"Fayette County Sheriff's Office via KBTX and News4SA",title:"Round Top church standoff",summary:"A Houston man wanted for questioning in a homicide forced a rideshare driver at gunpoint to St. Martin's Catholic Church on SH 237, and died by suicide after a several-hour standoff.",url:"",status:"used",usedMonth:"October 2026"},
+  {category:"national",dateISO:"2026-10-11",source:"Palatine PD and AP via Gulf News and WBTV",title:"Foiled Hindu temple shooting – Aurora, IL",summary:"A 19-year-old drove to a large Hindu temple on the first day of Navaratri armed with a rifle and body armor; police say the rifle jammed and he left.",url:"",status:"used",usedMonth:"October 2026"},
+  {category:"national",dateISO:"",source:"KSL and Fox13 (Ogden) · Houston Public Media (Beth Israel)",title:"Online threats preceding plots",summary:"Ogden, UT indictment over threats to blow up a synagogue, and Houston's Beth Israel vehicle plot — both began with online planning.",url:"",status:"used",usedMonth:"October 2026"},
+  {category:"local",dateISO:"2026-10-17",source:"Houston, Clear Lake, Spring Branch, Cypress, Beaumont, Austin",title:"No Kings rallies · Oct 17",summary:"Peaceful.",url:"",status:"used",usedMonth:"October 2026"},
+  {category:"local",dateISO:"2026-10-03",source:"San Antonio",title:"San Antonio ICE protest · Oct 3",summary:"March against proposed detention center; local congregations joined – peaceful.",url:"",status:"used",usedMonth:"October 2026"}
+];
+
+/* ================= Firebase setup ================= */
+var cfg = window.FIREBASE_CONFIG || null;
+function configIsPlaceholder(){
+  if(!cfg) return true;
+  var vals=[cfg.apiKey,cfg.authDomain,cfg.projectId];
+  for(var i=0;i<vals.length;i++){ if(!vals[i] || String(vals[i]).indexOf("YOUR_")===0 || String(vals[i]).indexOf("PASTE")===0) return true; }
+  return false;
+}
+if(configIsPlaceholder()){
+  $("screen-config").hidden=false;
+  return;
+}
+firebase.initializeApp(cfg);
+var auth=firebase.auth(), db=firebase.firestore();
+
+/* ================= State ================= */
+var state={
+  slot:5, view:"editor",
+  bulletins:{},        /* monthKey -> bulletin doc data */
+  jk:[],               /* jk centers for current slot */
+  news:[],             /* news items for current slot */
+  sources:[],          /* news sources for current slot */
+  cur:null,            /* bulletin currently in the editor */
+  jkEditId:null,
+  newsMonth:"all", newsFilter:null, collapsed:{}
+};
+var unsubs=[];
+function clearSubs(){ unsubs.forEach(function(u){ try{u();}catch(e){} }); unsubs=[]; }
+
+/* ================= Auth ================= */
+function showScreen(which){
+  $("screen-config").hidden = which!=="config";
+  $("screen-auth").hidden = which!=="auth";
+  $("app").hidden = which!=="app";
+}
+function authError(msg){ $("auth-error").textContent=msg||""; }
+$("btn-signin").addEventListener("click",function(){
+  authError("");
+  auth.signInWithEmailAndPassword($("auth-email").value.trim(),$("auth-pass").value)
+    .catch(function(e){ authError(e.message); });
+});
+$("btn-signup").addEventListener("click",function(){
+  authError("");
+  auth.createUserWithEmailAndPassword($("auth-email").value.trim(),$("auth-pass").value)
+    .catch(function(e){ authError(e.message); });
+});
+$("btn-google").addEventListener("click",function(){
+  authError("");
+  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+    .catch(function(e){ authError(e.message); });
+});
+$("btn-signout").addEventListener("click",function(){ auth.signOut(); });
+auth.onAuthStateChanged(function(user){
+  if(!user){ clearSubs(); showScreen("auth"); return; }
+  $("who-email").textContent=user.email||"";
+  showScreen("app");
+  subscribeAll();
+});
+
+/* ================= Firestore subscriptions (per region) ================= */
+function subscribeAll(){
+  clearSubs();
+  var slot=state.slot;
+  unsubs.push(db.collection("bulletins").where("slot","==",slot).onSnapshot(function(snap){
+    state.bulletins={};
+    snap.forEach(function(d){ var b=d.data(); state.bulletins[b.monthKey]=b; });
+    renderArchives(); maybeLoadEditor(); renderSeedBox(); if(state.view==="preview") renderPreview();
+  }, function(e){ console.error(e); }));
+  unsubs.push(db.collection("jkcenters").where("slot","==",slot).onSnapshot(function(snap){
+    state.jk=[];
+    snap.forEach(function(d){ var c=d.data(); c.id=d.id; state.jk.push(c); });
+    state.jk.sort(function(a,b){ return a.name.localeCompare(b.name); });
+    renderJK(); renderSeedBox();
+    if(state.cur && jkSignature()!==state.curJkSig){ syncEditorFromJK(false); }
+  }, function(e){ console.error(e); }));
+  unsubs.push(db.collection("newsitems").where("slot","==",slot).onSnapshot(function(snap){
+    state.news=[];
+    snap.forEach(function(d){ var n=d.data(); n.id=d.id; state.news.push(n); });
+    renderNews();
+  }, function(e){ console.error(e); }));
+  unsubs.push(db.collection("newssources").where("slot","==",slot).onSnapshot(function(snap){
+    state.sources=[];
+    snap.forEach(function(d){ var s=d.data(); s.id=d.id; state.sources.push(s); });
+    renderSources(); renderSeedBox();
+  }, function(e){ console.error(e); }));
+}
+function jkSignature(){ return state.jk.map(function(c){ return c.name+"|"+(c.metro||""); }).join(";"); }
+
+/* ================= Seeding ================= */
+function regionHasData(){
+  return Object.keys(state.bulletins).length>0 || state.jk.length>0 || state.sources.length>0;
+}
+function renderSeedBox(){
+  var host=$("seed-slot"), reg=regionBySlot(state.slot);
+  if(regionHasData()){ host.innerHTML=""; return; }
+  host.innerHTML='<div class="seedbox"><strong>First run — '+esc(reg.label)+' region is empty.</strong>'+
+    '<p style="margin:6px 0">Load the starting data (the bulletin, JK List and news sources from the December 5, 2026 snapshot) into the shared database. Everyone signed in will then see and edit the same data.</p>'+
+    '<button type="button" class="btn coral" id="btn-seed">Load starting data for '+esc(reg.label)+'</button>'+
+    '<p class="statusline" id="seed-status"></p></div>';
+  $("btn-seed").addEventListener("click",seedRegion);
+}
+function seedRegion(){
+  var reg=regionBySlot(state.slot), slot=state.slot, st=$("seed-status");
+  st.textContent="Loading…"; st.className="statusline";
+  var batch=db.batch(), n=0;
+  if(reg.key==="southwest"){
+    var b=clone(SEED_SW_BULLETIN);
+    batch.set(db.collection("bulletins").doc(slot+"_"+b.monthKey), b); n++;
+    SEED_NEWS_SW.forEach(function(it){ var d=db.collection("newsitems").doc(); var o=clone(it); o.slot=slot; batch.set(d,o); n++; });
+  }
+  (SEED_JK[reg.key]||[]).forEach(function(c){
+    var d=db.collection("jkcenters").doc();
+    batch.set(d,{slot:slot,name:c[0],address:c[1],city:c[2],state:c[3],zip:c[4],metro:c[5]||""}); n++;
   });
+  (SEED_SOURCES[reg.key]||NATIONAL_SOURCES).forEach(function(s){
+    var d=db.collection("newssources").doc(); var o=clone(s); o.slot=slot; batch.set(d,o); n++;
+  });
+  batch.commit().then(function(){ st.textContent="Loaded "+n+" records. "; st.className="statusline ok"; })
+    .catch(function(e){ st.textContent="Could not load: "+e.message; st.className="statusline err"; });
+}
 
-  // ---------------- JK Lists ----------------
-  var JK={
-    central:{label:"Central",centers:[
-      ["Albuquerque","1905 Alvarado Dr","Albuquerque","NM","87110"],
-      ["Denver","8006 E Arapahoe Rd","Centennial","CO","80112"],
-      ["Dallas HQ","2500 Dickerson Pkwy","Carrollton","TX","75006"],
-      ["Little Rock","12500 Kanis Rd","Little Rock","AR","72211"],
-      ["Mid-Cities","700 E Harwood Rd","Euless","TX","76039"],
-      ["Oklahoma","11901 N MacArthur Blvd, Suite A","Oklahoma City","OK","73162"],
-      ["Plano","6704 Alma Dr","Plano","TX","75023"],
-      ["Tri-Cities","6219 Colleyville Blvd","Colleyville","TX","76034"],
-      ["Tyler","1903 Easy St","Tyler","TX","75703"],
-      ["Waco","8810 Woodway Pkwy, Suite 408","Waco","TX","76712"],
-      ["Lewisville","2560 FM 544","Lewisville","TX","75056"]
-    ]},
-    midwest:{label:"Midwest",centers:[]},
-    northeast:{label:"Northeast",centers:[
-      ["Lancaster Jamatkhana","908 Main Street","Akron","PA","17501"],
-      ["Albany Jamatkhana","19 Aviation Road","Albany","NY","12205"],
-      ["Philadelphia Jamatkhana","215 West Church Road, Suite 115","King of Prussia","PA","19426"],
-      ["Richmond Jamatkhana","11529 Nuckols Rd","Glen Allen","VA","23059"],
-      ["Albany Jamatkhana","92-68 Queens Blvd.","Rego Park","NY","11374"],
-      ["Philadelphia Jamatkhana","6602 13th Ave","Brooklyn","NY","11219"],
-      ["Lancaster Jamatkhana","160 E 35th St","New York","NY","10016"],
-      ["Richmond Jamatkhana","8260 Willow Oaks Corporate Dr, Suite 200","Fairfax","VA","22031"],
-      ["NYHQ Jamatkhana","1089 Commonwealth Ave","Boston","MA","02115"],
-      ["Brooklyn Jamatkhana","280 Community Drive","Lake Success","NY","11020"],
-      ["Manhattan Jamatkhana","1564 Route 9, Suite 106","Wappinger Falls","NY","12590"],
-      ["Wash DC Jamatkhana","5 Lincoln Highway, Parsonage","Edison","NJ","08820"],
-      ["Westport Jamatkhana","25 Sylvan Rd, South","Westport","CT","06880"],
-      ["Rochester Jamatkhana","1169 Pittsford Victor Road, Suite 135","Pittsford","NY","14534"]
-    ]},
-    southeast:{label:"Southeast",centers:[
-      ["Atlanta Headquarters","685 DeKalb Industrial Way","Decatur","GA","30033"],
-      ["Atlanta Duluth","4475 River Green Pkwy, Suite 300","Duluth","GA","30096"],
-      ["Atlanta Northeast","4405-A International Blvd NW","Norcross","GA","30093"],
-      ["Atlanta Northwest","120 Interstate North Pkwy E SE, Suite 168","Atlanta","GA","30339"],
-      ["Atlanta South","122 Flat Creek Trail","Fayetteville","GA","30215"],
-      ["Birmingham","131 Oxmoor Court","Birmingham","AL","35209"],
-      ["Chattanooga","6005 Century Oaks Drive, Suite 303","Chattanooga","TN","37416"],
-      ["Knoxville","10700 Virginia Pine Way, Suite 102","Knoxville","TN","37932"],
-      ["Memphis","10660 Collierville Road","Collierville","TN","38017"],
-      ["Nashville","7106 Crossroads Blvd, Suite 203","Brentwood","TN","37027"],
-      ["Spartanburg","2182 Chesnee Highway","Spartanburg","SC","29303"]
-    ]},
-    southwest:{label:"Southwest",centers:[]},
-    west:{label:"West",centers:[]},
-    florida:{label:"Florida",centers:[
-      ["Miami HQ","12094 Miramar Pkwy","Miramar","FL","33025"],
-      ["Fort Lauderdale","12458 W. Atlantic Blvd","Coral Springs","FL","33071"],
-      ["Orlando","7362 Futures Dr, Unit 9","Orlando","FL","32819"],
-      ["Tampa","14362 Carlson Circle","Tampa","FL","33626"],
-      ["Ocala","3951 NW Blitchton Rd","Ocala","FL","34475"]
-    ]}
-  };
-  var STATE_NAMES={TX:"Texas",NM:"New Mexico",CO:"Colorado",AR:"Arkansas",OK:"Oklahoma",GA:"Georgia",AL:"Alabama",TN:"Tennessee",SC:"South Carolina",FL:"Florida",PA:"Pennsylvania",NY:"New York",VA:"Virginia",MA:"Massachusetts",NJ:"New Jersey",CT:"Connecticut"};
-  var region="southwest", view="bulletin";
+/* ================= Region & view switching ================= */
+var pills=$("region-pills");
+REGIONS.forEach(function(r){
+  var b=document.createElement("button");
+  b.type="button"; b.textContent=r.label; b.setAttribute("data-slot",r.slot);
+  b.setAttribute("aria-pressed", r.slot===state.slot?"true":"false");
+  b.addEventListener("click",function(){
+    state.slot=r.slot; state.cur=null;
+    pills.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-slot")==String(r.slot)?"true":"false"); });
+    subscribeAll();
+  });
+  pills.appendChild(b);
+});
+document.querySelectorAll("[data-view]").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.view=b.getAttribute("data-view");
+    document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x===b?"true":"false"); });
+    ["editor","preview","jk","news"].forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
+    if(state.view==="preview") renderPreview();
+    if(state.view==="news") renderNews();
+  });
+});
 
-  function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
-  function renderJK(){
-    var data=JK[region];
-    var sub=document.getElementById("jk-sub");
-    var list=document.getElementById("jk-list");
-    var sum=document.getElementById("jk-summary");
-    if(!data.centers.length){
-      sub.textContent=data.label+" Region";
-      list.innerHTML='<div style="padding:18px"><p style="margin:0;color:var(--dim)">No Jamatkhanas have been added for the '+esc(data.label)+' region yet. Add them in the JK List tab of the main Space and they will appear here in the next snapshot.</p></div>';
-      sum.innerHTML='<div class="big">0</div><div style="color:var(--dim);font-size:13px">Jamatkhanas</div>';
-      return;
-    }
-    var states={};
-    data.centers.forEach(function(c){ states[c[3]]=(states[c[3]]||0)+1; });
-    var nStates=Object.keys(states).length;
-    sub.textContent=data.centers.length+" Jamatkhanas · "+nStates+" state"+(nStates===1?"":"s")+" · "+data.label+" Region";
-    list.innerHTML=data.centers.map(function(c,i){
-      return '<div class="jkrow"><div class="no">'+(i+1)+'</div><div><div class="nm">'+esc(c[0])+'</div><div class="ad">'+esc(c[1])+'</div><div class="meta">'+esc(c[2])+', '+esc(c[3])+' '+esc(c[4])+'</div></div></div>';
+/* ================= Editor ================= */
+(function initMonthControls(){
+  var ms=$("ed-month"), ys=$("ed-year");
+  MONTHS.forEach(function(m,i){ var o=document.createElement("option"); o.value=i+1; o.textContent=m; ms.appendChild(o); });
+  [2025,2026,2027].forEach(function(y){ var o=document.createElement("option"); o.value=y; o.textContent=y; ys.appendChild(o); });
+  var now=new Date(); ms.value=now.getMonth()+1; ys.value=Math.min(2027,Math.max(2025,now.getFullYear()));
+  function changed(){
+    if(!state.cur) return;
+    var y=+$("ed-year").value, m=+$("ed-month").value, kind=$("ed-period").value;
+    state.cur.year=y; state.cur.month=m; state.cur.periodKind=kind;
+    state.cur.monthKey=monthKey(y,m); state.cur.monthLabel=MONTHS[m-1]+" "+y;
+    state.cur.period=periodLabel(y,m,kind);
+    $("ed-monthlabel").textContent="This bulletin will save as: "+state.cur.monthLabel+" · Reporting period "+state.cur.period;
+  }
+  ms.addEventListener("change",changed); ys.addEventListener("change",changed); $("ed-period").addEventListener("change",changed);
+})();
+function rowsFromJK(countsByName){
+  return state.jk.map(function(c){
+    var prev=countsByName[(c.name||"").toLowerCase()];
+    return { name:c.name, metro:c.metro||"Unassigned", counts: prev? prev.slice() : [0,0,0,0,0], fromJK:true };
+  });
+}
+function countsByName(rows){
+  var map={}; (rows||[]).forEach(function(r){ map[(r.name||"").toLowerCase()]=r.counts; }); return map;
+}
+function loadIntoEditor(b){
+  state.cur=clone(b); state.curJkSig=jkSignature();
+  $("ed-month").value=state.cur.month; $("ed-year").value=state.cur.year; $("ed-period").value=state.cur.periodKind||"full";
+  $("ed-monthlabel").textContent="Editing: "+state.cur.monthLabel+" · Reporting period "+state.cur.period;
+  $("ed-glance").value=state.cur.glance||"";
+  var t=state.cur.trend||{};
+  $("ed-trend-title").value=t.title||""; $("ed-trend-sub").value=t.sub||"";
+  $("ed-trend-l1").value=t.l1||""; $("ed-trend-v1").value=t.v1||""; $("ed-trend-l2").value=t.l2||""; $("ed-trend-v2").value=t.v2||""; $("ed-trend-chg").value=t.chg||"";
+  $("ed-trend-stats").value=(t.stats||[]).map(function(s){ return s.big+" | "+s.text; }).join("\n");
+  $("ed-patterns").value=(state.cur.patterns||[]).join("\n");
+  $("ed-sources").value=state.cur.sources||"";
+  renderKpiGrid(); renderRepeatables();
+}
+function maybeLoadEditor(){
+  if(state.cur) return;
+  var keys=Object.keys(state.bulletins).sort();
+  if(keys.length){ loadIntoEditor(state.bulletins[keys[keys.length-1]]); return; }
+  var now=new Date(), y=now.getFullYear(), m=now.getMonth()+1;
+  var b=blankBulletin(state.slot,y,m);
+  if(state.jk.length) b.rows=rowsFromJK({});
+  loadIntoEditor(b);
+}
+function renderArchives(){
+  var sel=$("ed-archives"), cur=sel.value;
+  var keys=Object.keys(state.bulletins).sort().reverse();
+  sel.innerHTML='<option value="">—</option>'+keys.map(function(k){
+    return '<option value="'+esc(k)+'">'+esc(state.bulletins[k].monthLabel||k)+'</option>';
+  }).join("");
+  if(keys.indexOf(cur)>=0) sel.value=cur;
+}
+$("ed-archives").addEventListener("change",function(){
+  var k=$("ed-archives").value;
+  if(k && state.bulletins[k]) loadIntoEditor(state.bulletins[k]);
+});
+$("btn-newmonth").addEventListener("click",function(){
+  var y=+$("ed-year").value, m=+$("ed-month").value;
+  var b=blankBulletin(state.slot,y,m);
+  b.periodKind=$("ed-period").value; b.period=periodLabel(y,m,b.periodKind);
+  if(state.jk.length) b.rows=rowsFromJK({});
+  else if(state.cur) b.rows=state.cur.rows.map(function(r){ return {name:r.name,metro:r.metro,counts:[0,0,0,0,0],fromJK:!!r.fromJK}; });
+  loadIntoEditor(b);
+  $("save-status").textContent="Blank "+b.monthLabel+" bulletin started — fill in the counts and Save.";
+  $("save-status").className="statusline";
+});
+function syncEditorFromJK(announce){
+  if(!state.cur) return;
+  if(!state.jk.length){ if(announce){ $("save-status").textContent="This region's JK List is empty — add centers in the JK List tab first."; $("save-status").className="statusline err"; } return; }
+  state.cur.rows=rowsFromJK(countsByName(state.cur.rows));
+  state.curJkSig=jkSignature();
+  renderKpiGrid();
+  if(announce){ $("save-status").textContent="Centers synced from the JK List ("+state.jk.length+" centers). Counts kept where the center name matched."; $("save-status").className="statusline ok"; }
+}
+$("btn-syncjk").addEventListener("click",function(){ syncEditorFromJK(true); });
+
+/* ----- KPI grid ----- */
+function rowTotal(r){ return r.counts.reduce(function(a,b){ return a+(+b||0); },0); }
+function renderKpiGrid(){
+  var t=$("kpi-grid"); if(!state.cur){ t.innerHTML=""; return; }
+  var head="<thead><tr><th>Center</th><th>Metro</th>"+CATS.map(function(c){ return "<th>"+esc(c.label)+"</th>"; }).join("")+"<th>Total</th><th></th></tr></thead>";
+  var body=state.cur.rows.map(function(r,i){
+    var cells=CATS.map(function(c,j){
+      return '<td><input type="number" min="0" value="'+(+r.counts[j]||0)+'" data-row="'+i+'" data-cat="'+j+'" /></td>';
     }).join("");
-    var rows=Object.keys(states).sort(function(a,b){return states[b]-states[a];}).map(function(st){
-      return '<div class="srow"><span>'+esc(STATE_NAMES[st]||st)+'</span><strong>'+states[st]+'</strong></div>';
-    }).join("");
-    sum.innerHTML='<div class="big">'+data.centers.length+'</div><div style="color:var(--dim);font-size:13px">Jamatkhanas in '+nStates+' state'+(nStates===1?"":"s")+'</div><h3>By state</h3>'+rows;
-  }
-
-  function renderBulletin(){
-    var sw=region==="southwest";
-    document.getElementById("bulletin-southwest").hidden=!sw;
-    document.getElementById("bulletin-empty").hidden=sw;
-    if(!sw){
-      document.getElementById("empty-region-name").textContent=JK[region].label+" Region — October 2026";
-      var n=JK[region].centers.length;
-      document.getElementById("empty-region-text").textContent="No incident reports have been entered for the "+JK[region].label+" region yet, so its October 2026 bulletin is still a blank template in the main Space."+(n?(" Its JK List ("+n+" center"+(n===1?"":"s")+") is under the JK List tab above."):"")+" The filled bulletin in this snapshot is Southwest's.";
-    }
-  }
-  function render(){
-    document.querySelectorAll("[data-region]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-region")===region?"true":"false"); });
-    document.querySelectorAll("[data-view]").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-view")===view?"true":"false"); });
-    ["bulletin","jk","news"].forEach(function(v){ document.getElementById("panel-"+v).hidden = v!==view; });
-    renderBulletin(); renderJK();
-  }
-  document.querySelectorAll("[data-region]").forEach(function(b){ b.addEventListener("click",function(){ region=b.getAttribute("data-region"); render(); }); });
-  document.querySelectorAll("[data-view]").forEach(function(b){ b.addEventListener("click",function(){ view=b.getAttribute("data-view"); render(); }); });
-
-  // ---------------- News ----------------
-  var TOTALS={ all:{national:19,local:4,weather:20,agency:20,total:63,scope:"all months",line:"63 items to review across all months."},
-               dec:{national:14,local:0,weather:20,agency:13,total:47,scope:"December 2026",line:"47 items to review in December 2026."} };
-  var catFilter=null;
-  function applyNews(){
-    var key=document.getElementById("news-month").value;
-    var t=TOTALS[key];
-    document.getElementById("totals-scope").textContent=t.scope;
-    document.getElementById("totals-line").textContent=t.line;
-    ["national","local","weather","agency"].forEach(function(k){
-      document.querySelector('[data-total="'+k+'"]').textContent=t[k];
-      document.querySelector('[data-cnt="'+k+'"]').textContent=t[k];
+    var nameCell = r.fromJK ? esc(r.name) : '<input type="text" value="'+esc(r.name)+'" data-name="'+i+'" style="width:130px" />';
+    var metroCell = r.fromJK ? esc(r.metro) : '<input type="text" value="'+esc(r.metro)+'" data-metro="'+i+'" style="width:110px" />';
+    return "<tr><td>"+nameCell+"</td><td>"+metroCell+"</td>"+cells+"<td><strong>"+rowTotal(r)+"</strong></td>"+
+      '<td><button type="button" class="btn small danger" data-delrow="'+i+'">✕</button></td></tr>';
+  }).join("");
+  var tot=[0,0,0,0,0]; state.cur.rows.forEach(function(r){ r.counts.forEach(function(v,j){ tot[j]+=+v||0; }); });
+  var grand=tot.reduce(function(a,b){ return a+b; },0);
+  var foot="<tfoot><tr><td colspan='2'><strong>Totals</strong></td>"+tot.map(function(v){ return "<td><strong>"+v+"</strong></td>"; }).join("")+"<td><strong>"+grand+"</strong></td><td></td></tr></tfoot>";
+  t.innerHTML=head+"<tbody>"+body+"</tbody>"+foot;
+  t.querySelectorAll("input[type=number]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      var r=state.cur.rows[+inp.getAttribute("data-row")];
+      r.counts[+inp.getAttribute("data-cat")]=Math.max(0,+inp.value||0);
+      renderKpiGridSoft();
     });
-    document.querySelectorAll("[data-cat]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-cat")===catFilter?"true":"false"); });
-    document.querySelectorAll("[data-section]").forEach(function(s){ s.style.display = (!catFilter || s.getAttribute("data-section")===catFilter) ? "" : "none"; });
-  }
-  document.getElementById("news-month").addEventListener("change",applyNews);
-  document.querySelectorAll("[data-cat]").forEach(function(b){ b.addEventListener("click",function(){
-    var k=b.getAttribute("data-cat"); catFilter = (catFilter===k? null : k); applyNews();
-    if(catFilter){ var s=document.querySelector('[data-section="'+catFilter+'"] .secbody'); if(s) s.style.display=""; var hd=document.querySelector('[data-section="'+catFilter+'"] .hd'); if(hd){ hd.setAttribute("aria-expanded","true"); hd.querySelector(".chev").textContent="▾"; } }
+  });
+  t.querySelectorAll("[data-name]").forEach(function(inp){ inp.addEventListener("input",function(){ state.cur.rows[+inp.getAttribute("data-name")].name=inp.value; }); });
+  t.querySelectorAll("[data-metro]").forEach(function(inp){ inp.addEventListener("input",function(){ state.cur.rows[+inp.getAttribute("data-metro")].metro=inp.value; }); });
+  t.querySelectorAll("[data-delrow]").forEach(function(b){ b.addEventListener("click",function(){
+    if(confirm("Remove this center row from the bulletin? (The JK List is not changed.)")){ state.cur.rows.splice(+b.getAttribute("data-delrow"),1); renderKpiGrid(); }
   }); });
-  document.querySelectorAll(".newssec .hd").forEach(function(hd){ hd.addEventListener("click",function(){
-    var body=hd.parentElement.querySelector(".secbody");
-    var open=hd.getAttribute("aria-expanded")==="true";
-    hd.setAttribute("aria-expanded", open?"false":"true");
-    hd.querySelector(".chev").textContent=open?"▸":"▾";
-    body.style.display=open?"none":"";
-  }); });
+  renderKpiSummary(tot,grand);
+}
+function renderKpiGridSoft(){
+  /* update totals without rebuilding inputs (keeps focus while typing) */
+  var t=$("kpi-grid"); if(!state.cur) return;
+  var tot=[0,0,0,0,0];
+  state.cur.rows.forEach(function(r,i){
+    r.counts.forEach(function(v,j){ tot[j]+=+v||0; });
+    var tr=t.querySelectorAll("tbody tr")[i];
+    if(tr) tr.children[7].innerHTML="<strong>"+rowTotal(r)+"</strong>";
+  });
+  var grand=tot.reduce(function(a,b){ return a+b; },0);
+  var ftr=t.querySelector("tfoot tr");
+  if(ftr){ tot.forEach(function(v,j){ ftr.children[1+j].innerHTML="<strong>"+v+"</strong>"; }); ftr.children[6].innerHTML="<strong>"+grand+"</strong>"; }
+  renderKpiSummary(tot,grand);
+}
+function renderKpiSummary(tot,grand){
+  var el=$("kpi-summary"); if(!el) return;
+  if(!grand){ el.innerHTML="<strong>0 total reports</strong>"; return; }
+  var shares=CATS.map(function(c,j){ return esc(c.label)+" "+tot[j]+" ("+Math.round(tot[j]/grand*100)+"%)"; }).join(" · ");
+  var metros={}; state.cur.rows.forEach(function(r){ var m=r.metro||"Unassigned"; metros[m]=(metros[m]||0)+rowTotal(r); });
+  var split=Object.keys(metros).map(function(m){ return esc(m)+" "+metros[m]; }).join(" · ");
+  el.innerHTML="<strong>"+grand+" total reports</strong> · "+shares+"<br><span style='color:var(--dim)'>Metro split: "+split+"</span>";
+}
+$("btn-addrow").addEventListener("click",function(){
+  if(!state.cur) return;
+  state.cur.rows.push({name:"New center",metro:"",counts:[0,0,0,0,0],fromJK:false});
+  renderKpiGrid();
+});
 
-  // ---------------- Source directory ----------------
-  function fbi(slug,city,handle,covers){ return [
-    {t:"RSS FEED",n:"FBI "+city+" Field Office — Press Releases (RSS)",u:"https://www.fbi.gov/contact-us/field-offices/"+slug+"/news/press-releases/rss.xml",nt:"Local FBI field office press releases. Serves "+covers+"."},
-    {t:"X",n:"FBI "+city+" Field Office on X",u:"https://x.com/"+handle,nt:"@"+handle+" — official X account"}
-  ]; }
-  function x(n,h,g){ return {t:"X",n:n+" on X",u:"https://x.com/"+h,nt:"@"+h+" — official X account",g:g}; }
-  var GROUPS=[
-    ["National",[
-      {t:"RSS FEED",n:"FBI — National Press Releases (RSS)",u:"https://www.fbi.gov/feeds/national-press-releases/rss.xml",nt:"FBI national press releases — populates Agency Alerts on Refresh."},
-      {t:"RSS FEED",n:"CISA — All Advisories (RSS)",u:"https://www.cisa.gov/cybersecurity-advisories/all.xml",nt:"CISA cybersecurity advisories — populates Agency Alerts on Refresh."},
-      {t:"PAGE",n:"DHS — National Terrorism Advisory System (NTAS)",u:"https://www.dhs.gov/topic/ntas",nt:"Check for current NTAS bulletins/alerts."},
-      x("FBI","FBI"), x("CISA","CISAgov"), x("CISA Cyber","CISACyber"), x("National Weather Service","NWS"), x("FEMA","fema")
-    ]],
-    ["FBI — Houston division (Southwest)", fbi("houston","Houston","FBIHouston","Greater Houston, Beaumont, College Station, Katy, Sugar Land, Spring, The Woodlands, Clear Lake and Corpus Christi centers")],
-    ["FBI — San Antonio division (Southwest)", fbi("sanantonio","San Antonio","fbisanantonio","the Austin and San Antonio centers")],
-    ["Southwest — city channels",[
-      x("Houston Police Department","houstonpolice"), x("Harris County Sheriff's Office","HCSOTexas"), x("City of Houston","HoustonTX"), x("NWS Houston","NWSHouston"),
-      x("Austin Police Department","Austin_Police"), x("Travis County Sheriff's Office","TravisCoSheriff"), x("City of Austin","austintexasgov"), x("Austin Homeland Security & Emergency Management","AustinHSEM"),
-      x("San Antonio Police Department","SATXPolice"), x("City of San Antonio","COSAGOV")
-    ]],
-    ["FBI — Dallas division (Central)", fbi("dallas","Dallas","fbidallas","Dallas HQ, Plano, Mid-Cities, Tri-Cities, Tyler, Lewisville and Carrollton centers")],
-    ["FBI — Albuquerque division (Central)", fbi("albuquerque","Albuquerque","fbialbuquerque","the Albuquerque center (all of New Mexico)")],
-    ["FBI — Denver division (Central)", fbi("denver","Denver","fbidenver","the Denver center (Colorado)")],
-    ["FBI — Little Rock division (Central)", fbi("littlerock","Little Rock","FBILittleRock","the Little Rock center (all of Arkansas)")],
-    ["FBI — Oklahoma City division (Central)", fbi("oklahomacity","Oklahoma City","FBIOklahomaCity","the Oklahoma center (all of Oklahoma)")],
-    ["Central — city channels",[
-      x("Dallas Police Department","DallasPD"), x("City of Dallas","CityOfDallas"), x("Dallas Office of Emergency Management","DallasOEM"), x("Denton County Sheriff's Office","DentonCoSheriff"),
-      x("Plano Police Department","PlanoPoliceDept"), x("Collin County Sheriff's Office","CollinCoSO"), x("City of Plano","cityofplanotx"), x("Plano Emergency Management","PlanoEM"),
-      x("Oklahoma City Police Department","OKCPD")
-    ]],
-    ["FBI — Atlanta division (Southeast)", fbi("atlanta","Atlanta","fbiatlanta","all five Georgia centers")],
-    ["FBI — Birmingham division (Southeast)", fbi("birmingham","Birmingham","fbibirmingham","the Birmingham center (northern Alabama)")],
-    ["FBI — Nashville division (Southeast)", fbi("nashville","Nashville","fbi_nashville","all four Tennessee centers — Chattanooga, Knoxville, Memphis and Nashville (one division for the whole state)")],
-    ["FBI — Columbia division (Southeast)", fbi("columbia","Columbia","fbicolumbia","the Spartanburg center (South Carolina)")],
-    ["Southeast — city channels",[
-      x("Atlanta Police Department","Atlanta_Police"), x("Fulton County Sheriff's Office","FultonSheriff"), x("City of Atlanta","CityofAtlanta"), x("Atlanta-Fulton County Emergency Management","AFCEMA"),
-      x("Knoxville Police Department","Knoxville_PD"), x("Knox County Sheriff's Office","knoxsheriff"), x("City of Knoxville","CityKnoxvilleTN")
-    ]],
-    ["FBI — Miami division (Florida)", fbi("miami","Miami","fbimiamifl","the Miami HQ (Miramar) and Fort Lauderdale (Coral Springs) centers — Miami-Dade and Broward")],
-    ["FBI — Tampa division (Florida)", fbi("tampa","Tampa","FBITampa","the Tampa and Orlando centers (Orlando is a resident agency)")],
-    ["FBI — Jacksonville division (Florida)", fbi("jacksonville","Jacksonville","fbijacksonville","the Ocala center (Marion County resident agency)")],
-    ["Florida — city channels",[
-      x("Miami Police Department","MiamiPD"), x("Miami-Dade Sheriff's Office","MiamiDade_SO"), x("City of Miami","CityofMiami"), x("Miramar Police Department","MiramarPD"), x("City of Miramar","CityofMiramar"), x("Broward Sheriff's Office","browardsheriff"), x("NWS Miami","NWSMiami"),
-      x("Fort Lauderdale Police Department","ftlauderdalepd"),
-      x("Orlando Police Department","OrlandoPolice"), x("Orange County Sheriff's Office","OrangeCoSheriff"), x("City of Orlando","citybeautiful"),
-      x("Tampa Police Department","TampaPD"), x("Hillsborough County Sheriff's Office","HCSOSheriff"), x("City of Tampa","CityofTampa"), x("Tampa Office of Emergency Management","AlertTampa"), x("NWS Tampa Bay","NWSTampaBay")
-    ]]
-  ];
-  var dir=document.getElementById("source-directory");
-  dir.innerHTML='<p style="font-size:14px;color:var(--dim)">The outlets, feeds and channels the regions pull from — national agencies (FBI, CISA, DHS, NWS), the local FBI field office for each center, and verified official X channels for each center\'s city. Only handles verified from the agencies\' own pages are listed.</p>'+
-    GROUPS.map(function(g){
-      return '<h4>'+esc(g[0])+'</h4>'+g[1].map(function(s){
-        return '<div class="srcrow"><span class="tp">'+esc(s.t)+'</span><span class="nm">'+esc(s.n)+'</span><br><a href="'+esc(s.u)+'" target="_blank" rel="noreferrer">'+esc(s.u)+'</a>'+(s.nt?'<div class="nt">'+esc(s.nt)+'</div>':'')+'</div>';
+/* ----- Repeatable sections ----- */
+var REPEAT={
+  insights:{ host:"ed-insights", fields:[["title","Title"],["text","Text (paragraph)"]], blank:function(){ return {title:"",text:"",tone:"#3d7bc4",bg:"#e9f1fa"}; } },
+  critical:{ host:"ed-critical", fields:[["source","Source (Internal/External)"],["category","Category"],["center","Center"],["incident","Incident"],["next","Next step"],["status","Status"]], blank:function(){ return {source:"Internal",category:"",center:"",incident:"",next:"",status:"Open"}; } },
+  stories:{ host:"ed-stories", fields:[["title","Headline"],["mo","Badge month (e.g. OCT)"],["dy","Badge day (e.g. 27)"],["risk","Risk label (e.g. ▲ High Risk)"],["tags","Tags (comma separated)"],["body","Story text"],["why","Why it matters"]], blank:function(){ return {mo:"",dy:"",navy:false,title:"",risk:"",riskClass:"info",tags:[],body:"",why:""}; } },
+  chips:{ host:"ed-chips", fields:[["h","Heading"],["p","Text"]], blank:function(){ return {h:"",p:""}; } },
+  actions:{ host:"ed-actions", fields:[["title","Action"],["owner","Owner"],["due","Due"]], blank:function(){ return {title:"",owner:"",due:""}; } },
+  next:{ host:"ed-next", fields:[["month","Month name (e.g. November)"],["itemsText","Items, one per line: date | text"]], blank:function(){ return {month:"",items:[]}; },
+    toForm:function(it){ return {month:it.month, itemsText:(it.items||[]).map(function(x){ return x[0]+" | "+x[1]; }).join("\n")}; },
+    fromForm:function(o){ return {month:o.month, items:o.itemsText.split("\n").filter(function(l){ return l.trim(); }).map(function(l){ var p=l.split("|"); return [(p[0]||"").trim(),(p.slice(1).join("|")||"").trim()]; })}; } }
+};
+function renderRepeatables(){
+  Object.keys(REPEAT).forEach(function(key){
+    var spec=REPEAT[key], host=$(spec.host); if(!host||!state.cur) return;
+    var arr=state.cur[key]||[];
+    host.innerHTML=arr.map(function(item,i){
+      var form = spec.toForm? spec.toForm(item) : item;
+      var fields=spec.fields.map(function(f){
+        var v=form[f[0]]; if(Array.isArray(v)) v=v.join(", ");
+        var long = (f[0]==="text"||f[0]==="body"||f[0]==="incident"||f[0]==="itemsText"||f[0]==="why");
+        var input = long ? '<textarea rows="2" data-rep="'+key+'" data-idx="'+i+'" data-field="'+f[0]+'">'+esc(v||"")+'</textarea>'
+                         : '<input type="text" value="'+esc(v||"")+'" data-rep="'+key+'" data-idx="'+i+'" data-field="'+f[0]+'" />';
+        return '<label class="fl">'+esc(f[1])+'</label>'+input;
       }).join("");
+      return '<div class="rep"><div class="rh"><strong>'+esc(key)+" #"+(i+1)+'</strong><button type="button" class="btn small danger" data-delrep="'+key+'" data-idx="'+i+'">Delete</button></div>'+fields+"</div>";
     }).join("");
+    host.querySelectorAll("[data-rep]").forEach(function(inp){
+      inp.addEventListener("input",function(){
+        var k=inp.getAttribute("data-rep"), idx=+inp.getAttribute("data-idx"), f=inp.getAttribute("data-field");
+        var spec2=REPEAT[k], item=state.cur[k][idx];
+        var form = spec2.toForm? spec2.toForm(item) : clone(item);
+        form[f]=inp.value;
+        state.cur[k][idx]= spec2.fromForm? spec2.fromForm(form) : form;
+        if(k==="stories" && f==="tags") state.cur[k][idx].tags=inp.value.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+      });
+    });
+    host.querySelectorAll("[data-delrep]").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(confirm("Delete this item?")){ state.cur[b.getAttribute("data-delrep")].splice(+b.getAttribute("data-idx"),1); renderRepeatables(); }
+      });
+    });
+  });
+}
+document.querySelectorAll("[data-add]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var k=b.getAttribute("data-add"); if(!state.cur) return;
+    state.cur[k]=state.cur[k]||[]; state.cur[k].push(REPEAT[k].blank()); renderRepeatables();
+  });
+});
 
-  render(); applyNews();
+/* ----- Collect & save ----- */
+function collectEditor(){
+  var c=state.cur; if(!c) return null;
+  c.glance=$("ed-glance").value;
+  c.trend={ title:$("ed-trend-title").value, sub:$("ed-trend-sub").value,
+    l1:$("ed-trend-l1").value, v1:$("ed-trend-v1").value, l2:$("ed-trend-l2").value, v2:$("ed-trend-v2").value, chg:$("ed-trend-chg").value,
+    stats:$("ed-trend-stats").value.split("\n").filter(function(l){ return l.trim(); }).map(function(l){ var p=l.split("|"); return {big:(p[0]||"").trim(), text:(p.slice(1).join("|")||"").trim()}; }) };
+  c.patterns=$("ed-patterns").value.split("\n").map(function(l){ return l.trim(); }).filter(Boolean);
+  c.sources=$("ed-sources").value;
+  return c;
+}
+$("btn-save").addEventListener("click",function(){
+  var c=collectEditor(); if(!c) return;
+  var st=$("save-status"); st.textContent="Saving…"; st.className="statusline";
+  var out=clone(c); delete out.curJkSig;
+  out.slot=state.slot; out.updatedAt=new Date().toISOString(); out.updatedBy=(auth.currentUser&&auth.currentUser.email)||"";
+  db.collection("bulletins").doc(state.slot+"_"+c.monthKey).set(out).then(function(){
+    st.textContent="Saved — "+c.monthLabel+" is in the Archives dropdown."; st.className="statusline ok";
+  }).catch(function(e){ st.textContent="Save failed: "+e.message; st.className="statusline err"; });
+});
+
+/* ================= Preview (two-page US Letter bulletin) ================= */
+function renderPreview(){
+  var c=collectEditor()||state.cur; var stage=$("preview-stage");
+  if(!c){ stage.innerHTML=""; return; }
+  var reg=regionBySlot(state.slot);
+  var rows=c.rows||[];
+  var tot=[0,0,0,0,0]; rows.forEach(function(r){ r.counts.forEach(function(v,j){ tot[j]+=+v||0; }); });
+  var grand=tot.reduce(function(a,b){ return a+b; },0);
+  var maxRow=Math.max(1, Math.max.apply(null, rows.map(rowTotal).concat([0])));
+  /* KPI cards */
+  var li=0; tot.forEach(function(v,j){ if(v>tot[li]) li=j; });
+  var suspCenters=rows.filter(function(r){ return r.counts[0]>0; }).length;
+  var topRow=rows.slice().sort(function(a,b){ return rowTotal(b)-rowTotal(a); })[0];
+  var assaultCenters=rows.filter(function(r){ return r.counts[4]>0; }).map(function(r){ return r.name; });
+  var kpis=
+    '<div class="kpi"><span class="bar" style="background:#12283f"></span><div><div class="big">'+grand+'</div><div class="lab">Total reports, '+rows.length+' centers</div></div></div>'+
+    '<div class="kpi"><span class="bar" style="background:#1da673"></span><div><div class="big">'+tot[li]+(grand?' <small>· '+Math.round(tot[li]/grand*100)+'%</small>':'')+'</div><div class="lab">'+esc(CATS[li].label)+' – largest category</div></div></div>'+
+    '<div class="kpi"><span class="bar" style="background:#3d7bc4"></span><div><div class="big">'+tot[0]+'</div><div class="lab">Suspicious activity, '+suspCenters+' centers</div></div></div>'+
+    '<div class="kpi"><span class="bar" style="background:#12283f"></span><div><div class="big">'+(topRow?rowTotal(topRow):0)+'</div><div class="lab">'+(topRow?esc(topRow.name):"—")+' – most reports</div></div></div>'+
+    '<div class="kpi"><span class="bar" style="background:#7c5cbf"></span><div><div class="big">'+tot[4]+'</div><div class="lab">Assaults'+(assaultCenters.length?' ('+esc(assaultCenters.join(", "))+')':'')+'</div></div></div>';
+  /* Center bars */
+  var bars=rows.map(function(r){
+    var segs=""; for(var j=0;j<5;j++){ var n=+r.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxRow*100)+'%;background:'+CATS[j].color+'">'+n+'</div>'; }
+    return '<div class="crow"><span class="nm">'+esc(r.name)+'</span><div class="track">'+segs+'</div><span class="tot">'+rowTotal(r)+'</span></div>';
+  }).join("");
+  /* Donut */
+  var C=314.159, off=0, circles="";
+  tot.forEach(function(v,j){
+    if(grand>0 && v>0){ var len=v/grand*C; circles+='<circle cx="59" cy="59" r="50" fill="none" stroke="'+CATS[j].color+'" stroke-width="19" stroke-dasharray="'+Math.max(len-1.5,0.5)+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 59 59)"/>'; off+=len; }
+  });
+  var donutList=CATS.map(function(cat,j){
+    return '<li><i style="background:'+cat.color+'"></i><span class="nm">'+esc(cat.label)+'</span><strong>'+tot[j]+'</strong><span class="pc">'+(grand?Math.round(tot[j]/grand*100):0)+'%</span></li>';
+  }).join("");
+  /* Metro split */
+  var metros={}, metroCenters={};
+  rows.forEach(function(r){ var m=r.metro||"Unassigned"; metros[m]=(metros[m]||0)+rowTotal(r); (metroCenters[m]=metroCenters[m]||[]).push(r.name); });
+  var metroKeys=Object.keys(metros).sort(function(a,b){ return metros[b]-metros[a]; });
+  var palette=["#12283f","#159a8c","#7c5cbf","#3d7bc4","#e8862e"];
+  var metroBar=metroKeys.map(function(m,i){ var pct=grand?metros[m]/grand*100:0; return '<div style="width:'+pct+'%;background:'+palette[i%palette.length]+'">'+esc(m)+' '+metros[m]+'</div>'; }).join("");
+  var metroLeg=metroKeys.map(function(m,i){ var pct=grand?Math.round(metros[m]/grand*100):0; return '<span>'+esc(metroCenters[m].join(", "))+' · '+pct+'%</span>'; }).join("");
+  var legend=CATS.map(function(cat){ return '<span><i style="background:'+cat.color+'"></i>'+esc(cat.label)+'</span>'; }).join("");
+  var insights=(c.insights||[]).map(function(ins){
+    return '<div class="insight" style="background:'+esc(ins.bg||"#e9f1fa")+'"><div class="t"><span class="dot" style="background:'+esc(ins.tone||"#3d7bc4")+'"></span><strong>'+esc(ins.title)+'</strong></div><p>'+esc(ins.text)+'</p></div>';
+  }).join("");
+  var crit=(c.critical||[]).map(function(r){
+    var src=(r.source||"").toLowerCase().indexOf("extern")===0?'<span class="pill ext">External</span>':'<span class="pill int">Internal</span>';
+    var stat=(r.status||"").toLowerCase().indexOf("open")>=0?'<span class="pill open">○ Open</span>':esc(r.status);
+    return '<tr><td>'+src+'</td><td>'+esc(r.category)+'</td><td><strong>'+esc(r.center)+'</strong></td><td>'+esc(r.incident)+'</td><td>'+esc(r.next)+'</td><td>'+stat+'</td></tr>';
+  }).join("");
+  var page1=
+  '<article class="doc" aria-label="Bulletin page 1"><header class="mast"><div class="k">'+esc(reg.label)+' Region · Safety &amp; Security</div>'+
+  '<h1 class="disp">Monthly Security Bulletin · '+esc(c.monthLabel)+'</h1>'+
+  '<p>Prepared for National &amp; Regional Leadership · Reporting period '+esc(c.period)+' · Confidential – internal distribution only</p></header>'+
+  '<div class="docbody"><div class="glance"><div class="lab">AT A GLANCE</div><p>'+esc(c.glance)+'</p></div>'+
+  '<div class="sechead"><span class="num">01</span><h2>Internal incident reports</h2><span class="rule"></span><span class="right">Source: regional incident portal</span></div>'+
+  '<div class="kpis">'+kpis+'</div>'+
+  '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(c.monthLabel)+'</div><div class="legend">'+legend+'</div>'+bars+'</div>'+
+  '<div><h3>What was reported</h3><div class="sub">Share of all '+grand+' reports by category</div><div class="donutrow">'+
+  '<svg width="118" height="118" viewBox="0 0 118 118" role="img" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
+  '<text x="59" y="58" text-anchor="middle" font-size="24" font-weight="800" fill="#1c2733" font-family="Archivo, sans-serif">'+grand+'</text><text x="59" y="74" text-anchor="middle" font-size="8" letter-spacing="1.5" fill="#5b6b7c">REPORTS</text></svg>'+
+  '<ul>'+donutList+'</ul></div>'+
+  '<div style="margin-top:12px"><div style="font-size:11.5px;font-weight:700;color:#1c2733;margin-bottom:5px">Where: reports split by metro</div><div class="metrobar">'+metroBar+'</div><div class="metroleg">'+metroLeg+'</div></div>'+
+  '</div></div>'+
+  '<div class="insights">'+insights+'</div>'+
+  '<div style="margin-top:16px"><div class="sechead"><span class="num">!</span><h2>Most critical reports this month</h2><span class="rule"></span></div>'+
+  '<table class="crit"><thead><tr><th>Source</th><th>Category</th><th>Center</th><th>Incident</th><th>Next step</th><th>Status</th></tr></thead><tbody>'+crit+'</tbody></table></div>'+
+  '<footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+' · Page 1 of 2</span></footer>'+
+  '</div></article>';
+  /* Page 2 */
+  var stories=(c.stories||[]).map(function(s){
+    var tags=(s.tags||[]).map(function(t,i){ return '<span class="tagp'+(i===0&&s.navy?' fill':'')+'">'+esc(t)+'</span>'; }).join("");
+    return '<div class="story"><div class="badge'+(s.navy?' navy':'')+'"><div class="mo">'+esc(s.mo||"")+'</div><div class="dy">'+esc(s.dy||"")+'</div></div><div>'+
+      '<h3>'+esc(s.title)+'</h3>'+(s.risk?'<span class="risk '+(esc(s.riskClass||"info"))+'">'+esc(s.risk)+'</span>':"")+
+      '<div class="tagrow">'+tags+'</div><p>'+esc(s.body)+'</p>'+
+      (s.why?'<p><strong style="color:#12283f">Why it matters:</strong> '+esc(s.why)+'</p>':"")+'</div></div>';
+  }).join("");
+  var chips=(c.chips||[]).map(function(ch){ return '<div class="chip"><div class="h">'+esc(ch.h)+'</div><p>'+esc(ch.p)+'</p></div>'; }).join("");
+  var t=c.trend||{};
+  var v1=parseFloat(t.v1)||0, v2=parseFloat(t.v2)||0, tmax=Math.max(v1,v2,1);
+  var trend='<div class="trendbox"><h3>'+esc(t.title||"Trend watch")+'</h3><div class="sub">'+esc(t.sub||"")+'</div><div class="tbars">'+
+    '<div class="tcol"><div class="v">'+esc(t.v1||"")+'</div><div class="b" style="height:'+Math.round(v1/tmax*74)+'px;background:#8ea6c1"></div></div>'+
+    '<div class="tcol"><div class="v">'+esc(t.v2||"")+'</div><div class="b" style="height:'+Math.round(v2/tmax*74)+'px;background:#e4572e"></div></div>'+
+    '<div class="tchg"><div class="v">'+esc(t.chg||"")+'</div><div class="c">same period</div></div></div>'+
+    '<div class="tlabels"><div>'+esc(t.l1||"")+'</div><div>'+esc(t.l2||"")+'</div><div style="flex:0 0 74px"></div></div>'+
+    '<div style="margin-top:10px">'+(t.stats||[]).map(function(s){ return '<div class="tstat"><strong>'+esc(s.big)+'</strong><span>'+esc(s.text)+'</span></div>'; }).join("")+'</div></div>';
+  var patterns='<div class="patterns"><h3>Patterns this month</h3><ol>'+(c.patterns||[]).map(function(p,i){
+    var parts=String(p).split(" – "); var lead=parts[0], rest=parts.slice(1).join(" – ");
+    return '<li><span class="n">'+(i+1)+'</span><span><strong>'+esc(lead)+'</strong>'+(rest?' – '+esc(rest):"")+'</span></li>';
+  }).join("")+'</ol></div>';
+  var actions=(c.actions||[]).map(function(a,i){
+    return '<div class="action"><div class="k">Action '+(i+1)+'</div><div class="t">'+esc(a.title)+'</div><div class="m"><span>Owner: '+esc(a.owner||"TBD")+'</span><span>Due: '+esc(a.due||"TBD")+'</span></div></div>';
+  }).join("");
+  var calColors=["#12283f","#0e8a7a","#7c5cbf"];
+  var cal=(c.next||[]).map(function(g,i){
+    return '<div class="calcol"><div class="h" style="background:'+calColors[i%3]+'">'+esc(g.month)+'</div><div class="items">'+
+      (g.items||[]).map(function(it){ return '<div class="it"><strong>'+esc(it[0])+'</strong><span>'+esc(it[1])+'</span></div>'; }).join("")+'</div></div>';
+  }).join("");
+  var page2=
+  '<article class="doc" aria-label="Bulletin page 2"><header class="mast2"><div class="t disp">'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</div><div class="s">Noteworthy U.S. incidents &amp; next steps</div></header>'+
+  '<div class="docbody"><div class="sechead"><span class="num">02</span><h2>Noteworthy U.S. incidents</h2><span class="rule"></span></div>'+
+  '<div class="cols2"><div>'+stories+'<div class="chips">'+chips+'</div></div><div>'+trend+patterns+'</div></div>'+
+  '<div style="margin-top:18px"><div class="sechead"><span class="num">03</span><h2>Recommended actions</h2><span class="rule"></span></div><div class="actions">'+actions+'</div></div>'+
+  '<div style="margin-top:18px"><div class="sechead"><span class="num">04</span><h2>Next 30–90 days</h2><span class="rule"></span></div><div class="cal">'+cal+'</div></div>'+
+  '<p class="srcs"><strong>Sources:</strong> '+esc(c.sources||"")+'</p>'+
+  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+' · Page 2 of 2</span></footer>'+
+  '</div></article>';
+  stage.innerHTML=page1+page2;
+}
+
+/* ================= JK List tab ================= */
+var STATE_NAMES={TX:"Texas",NM:"New Mexico",CO:"Colorado",AR:"Arkansas",OK:"Oklahoma",GA:"Georgia",AL:"Alabama",TN:"Tennessee",SC:"South Carolina",FL:"Florida",PA:"Pennsylvania",NY:"New York",VA:"Virginia",MA:"Massachusetts",NJ:"New Jersey",CT:"Connecticut"};
+function renderJK(){
+  var reg=regionBySlot(state.slot);
+  $("jk-title").textContent="Jamatkhanas — "+reg.label+" Region";
+  var list=$("jk-list"), sum=$("jk-summary");
+  if(!state.jk.length){
+    list.innerHTML='<p style="color:var(--dim);margin:0">No centers yet for this region. Add the first one with the form below — it will also appear in the Editor\'s KPI grid.</p>';
+    sum.innerHTML='<div class="big">0</div><div style="color:var(--dim);font-size:13px">Jamatkhanas</div>';
+    return;
+  }
+  var states={}; state.jk.forEach(function(c){ states[c.state]=(states[c.state]||0)+1; });
+  var nStates=Object.keys(states).length;
+  list.innerHTML='<div class="scrollx"><table class="grid"><thead><tr><th>Name</th><th>Address</th><th>City</th><th>State</th><th>ZIP</th><th>Metro</th><th></th></tr></thead><tbody>'+
+    state.jk.map(function(c){
+      return "<tr><td><strong>"+esc(c.name)+"</strong></td><td>"+esc(c.address)+"</td><td>"+esc(c.city)+"</td><td>"+esc(c.state)+"</td><td>"+esc(c.zip)+"</td><td>"+esc(c.metro||"—")+"</td>"+
+      '<td style="white-space:nowrap"><button type="button" class="btn small" data-jkedit="'+c.id+'">Edit</button> <button type="button" class="btn small danger" data-jkdel="'+c.id+'">✕</button></td></tr>';
+    }).join("")+"</tbody></table></div>";
+  list.querySelectorAll("[data-jkedit]").forEach(function(b){ b.addEventListener("click",function(){
+    var c=state.jk.filter(function(x){ return x.id===b.getAttribute("data-jkedit"); })[0]; if(!c) return;
+    state.jkEditId=c.id; $("jk-form-title").textContent="Edit center — "+c.name;
+    $("jk-name").value=c.name||""; $("jk-metro").value=c.metro||""; $("jk-address").value=c.address||"";
+    $("jk-city").value=c.city||""; $("jk-state").value=c.state||""; $("jk-zip").value=c.zip||"";
+  }); });
+  list.querySelectorAll("[data-jkdel]").forEach(function(b){ b.addEventListener("click",function(){
+    var c=state.jk.filter(function(x){ return x.id===b.getAttribute("data-jkdel"); })[0]; if(!c) return;
+    if(confirm("Delete "+c.name+"? This can't be undone.")){
+      db.collection("jkcenters").doc(c.id).delete().catch(function(e){ alert("Delete failed: "+e.message); });
+    }
+  }); });
+  var rows=Object.keys(states).sort(function(a,b){ return states[b]-states[a]; }).map(function(st){
+    return '<div class="srow"><span>'+esc(STATE_NAMES[st]||st)+'</span><strong>'+states[st]+'</strong></div>';
+  }).join("");
+  sum.innerHTML='<div class="big">'+state.jk.length+'</div><div style="color:var(--dim);font-size:13px">Jamatkhanas in '+nStates+' state'+(nStates===1?"":"s")+'</div><h3 style="margin:12px 0 4px">By state</h3>'+rows;
+}
+function clearJKForm(){
+  state.jkEditId=null; $("jk-form-title").textContent="Add a center"; $("jk-error").textContent="";
+  ["jk-name","jk-metro","jk-address","jk-city","jk-state","jk-zip"].forEach(function(id){ $(id).value=""; });
+}
+$("jk-cancel").addEventListener("click",clearJKForm);
+$("jk-save").addEventListener("click",function(){
+  var data={ slot:state.slot, name:$("jk-name").value.trim(), metro:$("jk-metro").value.trim(),
+    address:$("jk-address").value.trim(), city:$("jk-city").value.trim(),
+    state:$("jk-state").value.trim().toUpperCase(), zip:$("jk-zip").value.trim() };
+  if(!data.name || !data.address || !data.city || !data.state || !data.zip){
+    $("jk-error").textContent="Name, address, city, state and ZIP are all required."; return;
+  }
+  var p = state.jkEditId ? db.collection("jkcenters").doc(state.jkEditId).set(data)
+                         : db.collection("jkcenters").add(data);
+  p.then(clearJKForm).catch(function(e){ $("jk-error").textContent="Save failed: "+e.message; });
+});
+
+/* ================= News tab ================= */
+function itemMonthKey(n){
+  if(!n.dateISO) return "undated";
+  var d=new Date(n.dateISO+"T12:00:00"); if(isNaN(d)) return "undated";
+  return monthKey(d.getFullYear(), d.getMonth()+1);
+}
+function itemMonthLabel(k){
+  if(k==="undated") return "Undated";
+  var p=k.split("-"); return MONTHS[+p[1]-1]+" "+p[0];
+}
+function badgeFor(n){
+  if(!n.dateISO) return {mo:"—",dy:"•"};
+  var d=new Date(n.dateISO+"T12:00:00"); if(isNaN(d)) return {mo:"—",dy:"•"};
+  return { mo:MSHORT[d.getMonth()].toUpperCase(), dy:String(d.getDate()) };
+}
+function pendingItems(){
+  return state.news.filter(function(n){ return n.status==="pending"; });
+}
+function monthOptions(){
+  var seen={};
+  pendingItems().concat(state.news.filter(function(n){ return n.status==="dismissed"; })).forEach(function(n){ seen[itemMonthKey(n)]=true; });
+  return Object.keys(seen).filter(function(k){ return k==="undated" || k.indexOf("2026-")===0; })
+    .sort(function(a,b){ if(a==="undated") return 1; if(b==="undated") return -1; return b.localeCompare(a); });
+}
+function renderNews(){
+  var reg=regionBySlot(state.slot);
+  $("news-title").textContent="News feed — "+reg.label;
+  /* month dropdown */
+  var sel=$("news-month"), prev=state.newsMonth;
+  var opts=monthOptions();
+  sel.innerHTML='<option value="all">All months</option>'+opts.map(function(k){
+    var cnt=pendingItems().filter(function(n){ return itemMonthKey(n)===k; }).length;
+    return '<option value="'+k+'">'+itemMonthLabel(k)+' ('+cnt+' pending)</option>';
+  }).join("");
+  sel.value = (prev==="all" || opts.indexOf(prev)>=0)? prev : "all"; state.newsMonth=sel.value;
+  var inMonth=function(n){ return state.newsMonth==="all" || itemMonthKey(n)===state.newsMonth; };
+  var pend=pendingItems().filter(inMonth);
+  /* totals (pending review, act as filters) */
+  $("news-totals").innerHTML=NEWS_CATS.map(function(cat){
+    var cnt=pend.filter(function(n){ return n.category===cat.key; }).length;
+    return '<button type="button" data-catfilter="'+cat.key+'" aria-pressed="'+(state.newsFilter===cat.key)+'"><div class="n">'+cnt+'</div><div class="l">'+esc(cat.label)+'</div></button>';
+  }).join("");
+  $("news-totals").querySelectorAll("[data-catfilter]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-catfilter");
+      state.newsFilter = state.newsFilter===k? null : k;
+      if(state.newsFilter) state.collapsed[state.newsFilter]=false;
+      renderNews();
+    });
+  });
+  $("totals-line").textContent=pend.length+" item"+(pend.length===1?"":"s")+" to review"+(state.newsMonth==="all"?" across all months":" in "+itemMonthLabel(state.newsMonth))+".";
+  /* sections */
+  var archiveKeys=Object.keys(state.bulletins).sort().reverse();
+  $("news-sections").innerHTML=NEWS_CATS.map(function(cat){
+    if(state.newsFilter && state.newsFilter!==cat.key) return "";
+    var items=pend.filter(function(n){ return n.category===cat.key; });
+    var open=!state.collapsed[cat.key];
+    var body=items.length? items.map(function(n){ return newsItemHtml(n,archiveKeys); }).join("")
+      : '<p style="color:var(--dim);font-size:14px">No pending items in this section for the selected month. Press Refresh feed to pull the latest.</p>';
+    return '<section class="newssec"><button type="button" class="hd" data-collapse="'+cat.key+'" aria-expanded="'+open+'"><span>'+(open?"▾":"▸")+'</span><h3>'+esc(cat.label)+'</h3><span class="cnt">'+items.length+'</span><span class="hint">'+esc(cat.hint)+'</span></button>'+
+      (open? '<div class="secbody">'+body+'</div>' : "")+'</section>';
+  }).join("");
+  $("news-sections").querySelectorAll("[data-collapse]").forEach(function(b){
+    b.addEventListener("click",function(){ var k=b.getAttribute("data-collapse"); state.collapsed[k]=!state.collapsed[k]; renderNews(); });
+  });
+  wireNewsItems($("news-sections"));
+  /* dismissed */
+  var dis=state.news.filter(function(n){ return n.status==="dismissed"; }).filter(inMonth);
+  $("news-dismissed").innerHTML= dis.length? dis.map(function(n){ return newsItemHtml(n,archiveKeys,true); }).join("")
+    : '<p style="color:var(--dim);font-size:14px;margin:0">Nothing dismissed.</p>';
+  wireNewsItems($("news-dismissed"));
+  renderSources();
+}
+function newsItemHtml(n,archiveKeys,isDismissed){
+  var b=badgeFor(n);
+  var moveOpts=archiveKeys.map(function(k){ return '<option value="'+k+'">'+esc(state.bulletins[k].monthLabel||k)+'</option>'; }).join("");
+  var actions="";
+  if(isDismissed){
+    actions='<div class="moveto"><button type="button" class="btn small" data-restore="'+n.id+'">Restore to pending review</button></div>';
+  } else if(n.status==="used"){
+    actions='<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin</span></div>';
+  } else {
+    actions='<div class="moveto"><label for="mv-'+n.id+'">Move to:</label><select id="mv-'+n.id+'" data-move="'+n.id+'"><option value="">Choose month bulletin…</option>'+moveOpts+'</select>'+
+      '<button type="button" class="btn small danger" data-dismiss="'+n.id+'">Dismiss</button></div>';
+    if(!archiveKeys.length) actions+='<p style="font-size:12.5px;color:var(--dim);margin:4px 0 0">No saved bulletins yet for this region — save one in the Editor and it will appear in this dropdown.</p>';
+  }
+  return '<div class="nitem"><div class="bdg"><div class="mo">'+esc(b.mo)+'</div><div class="dy">'+esc(b.dy)+'</div></div><div style="flex:1">'+
+    '<h4>'+esc(n.title)+'</h4><div class="meta">'+esc(n.source||"")+(n.dateISO?' · '+esc(n.dateISO):"")+'</div>'+
+    '<p>'+esc(n.summary||"")+'</p>'+
+    (n.url? '<a href="'+esc(n.url)+'" target="_blank" rel="noreferrer">Read at source</a>' : "")+actions+'</div></div>';
+}
+function wireNewsItems(host){
+  if(!host) return;
+  host.querySelectorAll("[data-move]").forEach(function(sel){
+    sel.addEventListener("change",function(){ if(sel.value) moveNewsItem(sel.getAttribute("data-move"), sel.value); });
+  });
+  host.querySelectorAll("[data-dismiss]").forEach(function(b){
+    b.addEventListener("click",function(){
+      db.collection("newsitems").doc(b.getAttribute("data-dismiss")).update({status:"dismissed"}).catch(function(e){ alert(e.message); });
+    });
+  });
+  host.querySelectorAll("[data-restore]").forEach(function(b){
+    b.addEventListener("click",function(){
+      db.collection("newsitems").doc(b.getAttribute("data-restore")).update({status:"pending"}).catch(function(e){ alert(e.message); });
+    });
+  });
+}
+function moveNewsItem(itemId,mk){
+  var n=state.news.filter(function(x){ return x.id===itemId; })[0]; if(!n) return;
+  var b=state.bulletins[mk];
+  var p;
+  if(!b){
+    var parts=mk.split("-"); b=blankBulletin(state.slot,+parts[0],+parts[1]);
+    if(state.jk.length) b.rows=rowsFromJK({});
+    p=db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
+  } else { b=clone(b); p=Promise.resolve(); }
+  p.then(function(){
+    if(n.category==="national" || n.category==="local"){
+      var bd=badgeFor(n);
+      b.stories=b.stories||[];
+      if(!b.stories.some(function(s){ return s.title===n.title; }))
+        b.stories.push({mo:bd.mo,dy:bd.dy,navy:false,title:n.title,risk:"",riskClass:"info",tags:[n.source||""],body:n.summary||"",why:""});
+    } else {
+      b.chips=b.chips||[];
+      if(!b.chips.some(function(s){ return s.h===n.title; }))
+        b.chips.push({h:n.title,p:n.summary||""});
+    }
+    return db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
+  }).then(function(){
+    return db.collection("newsitems").doc(itemId).update({status:"used",usedMonth:b.monthLabel});
+  }).catch(function(e){ alert("Move failed: "+e.message); });
+}
+$("news-month").addEventListener("change",function(){ state.newsMonth=$("news-month").value; renderNews(); });
+$("ni-add").addEventListener("click",function(){
+  var d=$("ni-date").value, err=$("ni-error"); err.textContent="";
+  if(d && d.indexOf("2026-")!==0){ err.textContent="The News feed covers 2026 only — pick a 2026 date."; return; }
+  var title=$("ni-title").value.trim(); if(!title){ err.textContent="A headline is required."; return; }
+  db.collection("newsitems").add({ slot:state.slot, category:$("ni-cat").value, dateISO:d,
+    source:$("ni-source").value.trim(), title:title, summary:$("ni-summary").value.trim(),
+    url:$("ni-url").value.trim(), status:"pending", usedMonth:"" })
+    .then(function(){ $("ni-title").value=""; $("ni-summary").value=""; $("ni-url").value=""; $("ni-source").value=""; })
+    .catch(function(e){ err.textContent="Add failed: "+e.message; });
+});
+
+/* ----- Sources ----- */
+function renderSources(){
+  var host=$("source-list"); if(!host) return;
+  var groups={}; state.sources.forEach(function(s){ (groups[s.group||"Sources"]=groups[s.group||"Sources"]||[]).push(s); });
+  host.innerHTML=Object.keys(groups).sort().map(function(g){
+    return "<h4 style='margin:10px 0 2px'>"+esc(g)+"</h4>"+groups[g].map(function(s){
+      return '<div class="srcrow"><span class="tp">'+esc(s.kind)+'</span><span>'+esc(s.name)+'</span><br><a href="'+esc(s.url)+'" target="_blank" rel="noreferrer">'+esc(s.url)+'</a>'+(s.note?'<div class="nt">'+esc(s.note)+'</div>':"")+
+      ' <button type="button" class="btn small danger" data-srcdel="'+s.id+'">Remove</button></div>';
+    }).join("");
+  }).join("") || '<p style="color:var(--dim)">No sources yet for this region.</p>';
+  host.querySelectorAll("[data-srcdel]").forEach(function(b){
+    b.addEventListener("click",function(){ if(confirm("Remove this source?")) db.collection("newssources").doc(b.getAttribute("data-srcdel")).delete(); });
+  });
+}
+$("ns-add").addEventListener("click",function(){
+  var name=$("ns-name").value.trim(), url=$("ns-url").value.trim();
+  if(!name||!url){ alert("Source name and URL are required."); return; }
+  db.collection("newssources").add({ slot:state.slot, group:regionBySlot(state.slot).label+" — added sources",
+    kind:$("ns-kind").value, category:$("ns-cat").value, name:name, url:url, note:$("ns-note").value.trim() })
+    .then(function(){ $("ns-name").value=""; $("ns-url").value=""; $("ns-note").value=""; })
+    .catch(function(e){ alert("Add failed: "+e.message); });
+});
+
+/* ----- Refresh: best-effort browser feed fetch (CORS may block some) ----- */
+function stripTags(html){ var d=document.createElement("div"); d.innerHTML=html||""; return (d.textContent||"").replace(/\s+/g," ").trim(); }
+$("btn-refresh").addEventListener("click",function(){
+  var st=$("refresh-status"); st.className="statusline"; st.textContent="Refreshing…";
+  var failed=[], added=0, skipped=0;
+  var existing={}; state.news.forEach(function(n){ existing[(n.title||"").toLowerCase()]=true; });
+  var jobs=[];
+  function addItem(o){
+    if(existing[(o.title||"").toLowerCase()]){ skipped++; return; }
+    if(o.dateISO){ var y=+o.dateISO.slice(0,4); if(y!==2026){ skipped++; return; } }
+    existing[(o.title||"").toLowerCase()]=true; added++;
+    jobs.push(db.collection("newsitems").add(Object.assign({slot:state.slot,status:"pending",usedMonth:""},o)));
+  }
+  var rssSources=state.sources.filter(function(s){ return s.kind==="RSS FEED"; });
+  var feedJobs=rssSources.map(function(s){
+    return fetch(s.url).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
+      .then(function(txt){
+        var xml=new DOMParser().parseFromString(txt,"text/xml");
+        var items=xml.querySelectorAll("item");
+        if(!items.length) throw new Error("no items");
+        Array.prototype.slice.call(items,0,8).forEach(function(it){
+          var g=function(tag){ var el=it.querySelector(tag); return el? el.textContent.trim() : ""; };
+          var d=g("pubDate")||g("date"); var iso="";
+          if(d){ var pd=new Date(d); if(!isNaN(pd)) iso=pd.toISOString().slice(0,10); }
+          addItem({ category:s.category||"agency", dateISO:iso, source:s.name, title:g("title"),
+                    summary:stripTags(g("description")).slice(0,300), url:g("link") });
+        });
+      }).catch(function(){ failed.push(s.name); });
+  });
+  /* NWS weather alerts (api.weather.gov allows browser access) */
+  var states={}; state.jk.forEach(function(c){ if(c.state) states[c.state]=true; });
+  if(state.slot===5) states["TX"]=true;
+  var nwsJobs=Object.keys(states).map(function(stt){
+    return fetch("https://api.weather.gov/alerts/active?area="+stt).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(j){
+        (j.features||[]).slice(0,10).forEach(function(f){
+          var p=f.properties||{};
+          addItem({ category:"weather", dateISO:(p.sent||"").slice(0,10), source:"National Weather Service — "+stt,
+            title:p.headline||p.event||"Weather alert", summary:(p.description||"").replace(/\s+/g," ").slice(0,300), url:"https://api.weather.gov/alerts/active?area="+stt });
+        });
+      }).catch(function(){ failed.push("National Weather Service ("+stt+")"); });
+  });
+  Promise.all(feedJobs.concat(nwsJobs)).then(function(){
+    return Promise.all(jobs);
+  }).then(function(){
+    var msg="Refresh done: "+added+" new item"+(added===1?"":"s")+" added, "+skipped+" skipped (duplicates or not 2026).";
+    if(failed.length) msg+=" Could not read: "+failed.join("; ")+". Those feeds block direct browser access (CORS) — the items area stays as-is for them; add items by hand or open the source link.";
+    st.textContent=msg; st.className="statusline "+(failed.length?"err":"ok");
+  }).catch(function(e){ st.textContent="Refresh failed: "+e.message; st.className="statusline err"; });
+});
 })();
 </script>
 </body>
