@@ -294,14 +294,29 @@
     .doc{box-shadow:none;border-radius:0;page-break-after:always;min-height:1048px}
   }
 
-  /* ---------- Print: bulletin preview as two pages (matches the snapshot) ---------- */
+  /* ---------- Print: bulletin preview as two pages (matches the snapshot) ----------
+     Print isolation is structural, not a list of today's chrome: EVERYTHING in
+     the app except the Preview panel is display:none in print — topbar, region
+     pills, view tabs, the first-run/seed banner (#seed-slot, added after this
+     CSS was first written and the cause of a 4-page iOS printout), the Editor,
+     JK List and News panels, toolbars and buttons. Only the bulletin stage
+     prints, so printing from any tab yields just the bulletin pages. */
   @media print{
     @page{size:Letter;margin:0}
     body{background:#fff}
-    .topbar,.regions,.views,.no-print,#panel-editor,#panel-jk,#panel-news,#screen-auth,#screen-config{display:none !important}
+    body>*:not(#app){display:none !important}
+    #app>*:not(#panel-preview){display:none !important}
+    .topbar,.regions,.views,.no-print,#seed-slot,.seedbox,#panel-editor,#panel-jk,#panel-news,#screen-auth,#screen-config{display:none !important}
     .wrap{max-width:none;padding:0}
-    #panel-preview{display:block !important}
-    .doc{box-shadow:none;border-radius:0;page-break-after:always;min-height:1048px}
+    #panel-preview{display:block !important;margin:0;padding:0}
+    #panel-preview .btoolbar{display:none !important}
+    /* The template-PDF embed can't be printed by the page (an iframe's PDF is
+       not part of the document flow): hide it so a template bulletin adds no
+       blank pages — its Download button saves the PDF file itself. */
+    .pdfwrap,.pdfalt{display:none !important}
+    #preview-stage{margin:0;padding:0}
+    .doc{box-shadow:none;border-radius:0;margin:0 auto;page-break-after:always;break-after:page;min-height:1048px}
+    .doc:last-child{page-break-after:auto;break-after:auto}
   }
   .previewstage{display:block}
 </style>
@@ -413,7 +428,7 @@
   <!-- ===== PREVIEW ===== -->
   <section class="panel" id="panel-preview" hidden>
     <div class="btoolbar no-print">
-      <button type="button" class="bt" id="btn-download-print" onclick="window.print()">&#8681; Download PDF</button>
+      <button type="button" class="bt" id="btn-download-print">&#8681; Download PDF</button>
       <a class="bt" id="btn-download-pdf" href="#" download hidden>&#8681; Download PDF</a>
       <a class="bt mail" id="btn-email-bulletin" href="#">&#9993; Email</a>
       <span class="note" id="preview-note">Two-page US Letter preview. Download opens Print &rarr; Save as PDF; Email opens your mail app with a summary and the live link &mdash; attach the downloaded PDF before sending.</span>
@@ -828,7 +843,8 @@ var state={
   sources:[],          /* news sources for current slot */
   cur:null,            /* bulletin currently in the editor */
   jkEditId:null,
-  newsMonth:"all", newsFilter:null, collapsed:{}
+  newsMonth:"all", newsFilter:null, collapsed:{},
+  autoSeedingSlot:null /* slot an automatic first-run seed is writing for, if any */
 };
 var unsubs=[];
 function clearSubs(){ unsubs.forEach(function(u){ try{u();}catch(e){} }); unsubs=[]; }
@@ -864,13 +880,24 @@ auth.onAuthStateChanged(function(user){
 });
 
 /* ================= Firestore subscriptions (per region) ================= */
+/* seedCheck tracks the first snapshot of each collection for the region just
+   opened, so maybeAutoSeed() can judge "completely empty" only once every
+   collection has actually reported — never on a half-loaded region. */
+var seedCheck=null;
+function markSnap(key){
+  if(!seedCheck) return;
+  seedCheck.ready[key]=true;
+  maybeAutoSeed();
+}
 function subscribeAll(){
   clearSubs();
   var slot=state.slot;
+  seedCheck={ slot:slot, done:false, ready:{bulletins:false, jk:false, news:false, sources:false} };
   unsubs.push(db.collection("bulletins").where("slot","==",slot).onSnapshot(function(snap){
     state.bulletins={};
     snap.forEach(function(d){ var b=d.data(); state.bulletins[b.monthKey]=b; });
     renderArchives(); maybeLoadEditor(); renderSeedBox(); if(state.view==="preview") renderPreview();
+    markSnap("bulletins");
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("jkcenters").where("slot","==",slot).onSnapshot(function(snap){
     state.jk=[];
@@ -878,27 +905,110 @@ function subscribeAll(){
     state.jk.sort(function(a,b){ return a.name.localeCompare(b.name); });
     renderJK(); renderSeedBox();
     if(state.cur && jkSignature()!==state.curJkSig){ syncEditorFromJK(false); }
+    markSnap("jk");
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("newsitems").where("slot","==",slot).onSnapshot(function(snap){
     state.news=[];
     snap.forEach(function(d){ var n=d.data(); n.id=d.id; state.news.push(n); });
     renderNews();
+    markSnap("news");
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("newssources").where("slot","==",slot).onSnapshot(function(snap){
     state.sources=[];
     snap.forEach(function(d){ var s=d.data(); s.id=d.id; state.sources.push(s); });
     renderSources(); renderSeedBox();
+    markSnap("sources");
   }, function(e){ console.error(e); }));
 }
 function jkSignature(){ return state.jk.map(function(c){ return c.name+"|"+(c.metro||""); }).join(";"); }
 
-/* ================= Seeding ================= */
+/* ================= Seeding =================
+   Starting data loads itself: the first time a signed-in user opens a region
+   whose collections are all empty, the seed is written automatically (see
+   maybeAutoSeed). A flag document in the "regionmeta" collection records
+   that a region has been initialized, so if someone later deletes a region's
+   data on purpose the seed does not silently come back — the manual
+   "Load starting data" button below remains as the deliberate re-load. */
 function regionHasData(){
   return Object.keys(state.bulletins).length>0 || state.jk.length>0 || state.sources.length>0;
+}
+function regionIsEmpty(){
+  return Object.keys(state.bulletins).length===0 && state.jk.length===0 &&
+         state.news.length===0 && state.sources.length===0;
+}
+function metaRef(slot){ return db.collection("regionmeta").doc("slot_"+slot); }
+function metaData(slot, origin){
+  return { slot:slot, seeded:true, seededAt:new Date().toISOString(), origin:origin };
+}
+/* The seed writes for a region, shared by the automatic and manual paths. */
+function seedWrites(reg, slot){
+  var writes=[];
+  if(reg.key==="southwest"){
+    var b=clone(SEED_SW_BULLETIN);
+    writes.push({ref:db.collection("bulletins").doc(slot+"_"+b.monthKey), data:b});
+    SEED_NEWS_SW.forEach(function(it){ var o=clone(it); o.slot=slot; writes.push({ref:db.collection("newsitems").doc(), data:o}); });
+  }
+  (SEED_JK[reg.key]||[]).forEach(function(c){
+    writes.push({ref:db.collection("jkcenters").doc(), data:{slot:slot,name:c[0],address:c[1],city:c[2],state:c[3],zip:c[4],metro:c[5]||""}});
+  });
+  (SEED_SOURCES[reg.key]||NATIONAL_SOURCES).forEach(function(s){
+    var o=clone(s); o.slot=slot; writes.push({ref:db.collection("newssources").doc(), data:o});
+  });
+  return writes;
+}
+/* Runs once per region opening, after all four collections have reported. */
+function maybeAutoSeed(){
+  var sc=seedCheck;
+  if(!sc || sc.done || sc.slot!==state.slot) return;
+  var r=sc.ready;
+  if(!(r.bulletins && r.jk && r.news && r.sources)) return;
+  sc.done=true;
+  var slot=sc.slot, reg=regionBySlot(slot);
+  if(!regionIsEmpty()){
+    /* The region already holds real data: never overwrite or merge it.
+       Just record that the region is initialized, so a later deliberate
+       emptying is not "healed" by the seed coming back. */
+    metaRef(slot).set(metaData(slot,"existing-data"), {merge:true})
+      .catch(function(e){ console.error(e); });
+    return;
+  }
+  /* Completely empty — check the seeded flag before writing anything. */
+  metaRef(slot).get().then(function(doc){
+    if(doc.exists && doc.data() && doc.data().seeded) return; /* seeded once, then emptied on purpose: leave it empty */
+    autoSeedRegion(reg, slot);
+  }).catch(function(e){ console.error(e); });
+}
+function autoSeedRegion(reg, slot){
+  var writes=seedWrites(reg, slot);
+  state.autoSeedingSlot=slot; renderSeedBox();
+  /* The flag and the seed are written in one transaction that re-reads the
+     flag first: if two users open a fresh region at the same moment, the
+     loser's transaction retries, sees the flag, and writes nothing — so the
+     seed can never land twice. */
+  db.runTransaction(function(tx){
+    return tx.get(metaRef(slot)).then(function(doc){
+      if(doc.exists && doc.data() && doc.data().seeded) return false;
+      writes.forEach(function(w){ tx.set(w.ref, w.data); });
+      tx.set(metaRef(slot), metaData(slot,"auto"));
+      return true;
+    });
+  }).then(function(){
+    if(state.autoSeedingSlot===slot) state.autoSeedingSlot=null;
+    renderSeedBox();
+  }).catch(function(e){
+    console.error(e);
+    if(state.autoSeedingSlot===slot) state.autoSeedingSlot=null;
+    renderSeedBox();
+  });
 }
 function renderSeedBox(){
   var host=$("seed-slot"), reg=regionBySlot(state.slot);
   if(regionHasData()){ host.innerHTML=""; return; }
+  if(state.autoSeedingSlot===state.slot){
+    host.innerHTML='<div class="seedbox"><strong>Loading the starting data for '+esc(reg.label)+' automatically…</strong>'+
+      '<p class="statusline">One moment — the bulletin, JK List and news sources from the December 5, 2026 snapshot are being added.</p></div>';
+    return;
+  }
   host.innerHTML='<div class="seedbox"><strong>First run — '+esc(reg.label)+' region is empty.</strong>'+
     '<p style="margin:6px 0">Load the starting data (the bulletin, JK List and news sources from the December 5, 2026 snapshot) into the shared database. Everyone signed in will then see and edit the same data.</p>'+
     '<button type="button" class="btn coral" id="btn-seed">Load starting data for '+esc(reg.label)+'</button>'+
@@ -908,19 +1018,9 @@ function renderSeedBox(){
 function seedRegion(){
   var reg=regionBySlot(state.slot), slot=state.slot, st=$("seed-status");
   st.textContent="Loading…"; st.className="statusline";
-  var batch=db.batch(), n=0;
-  if(reg.key==="southwest"){
-    var b=clone(SEED_SW_BULLETIN);
-    batch.set(db.collection("bulletins").doc(slot+"_"+b.monthKey), b); n++;
-    SEED_NEWS_SW.forEach(function(it){ var d=db.collection("newsitems").doc(); var o=clone(it); o.slot=slot; batch.set(d,o); n++; });
-  }
-  (SEED_JK[reg.key]||[]).forEach(function(c){
-    var d=db.collection("jkcenters").doc();
-    batch.set(d,{slot:slot,name:c[0],address:c[1],city:c[2],state:c[3],zip:c[4],metro:c[5]||""}); n++;
-  });
-  (SEED_SOURCES[reg.key]||NATIONAL_SOURCES).forEach(function(s){
-    var d=db.collection("newssources").doc(); var o=clone(s); o.slot=slot; batch.set(d,o); n++;
-  });
+  var batch=db.batch(), writes=seedWrites(reg, slot), n=writes.length;
+  writes.forEach(function(w){ batch.set(w.ref, w.data); });
+  batch.set(metaRef(slot), metaData(slot,"manual"));
   batch.commit().then(function(){ st.textContent="Loaded "+n+" records. "; st.className="statusline ok"; })
     .catch(function(e){ st.textContent="Could not load: "+e.message; st.className="statusline err"; });
 }
@@ -1316,6 +1416,24 @@ function renderPreview(){
     eb.href="mailto:?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
   }
 }
+/* Download (print) for HTML bulletins: always print from the Preview view.
+   Switch to Preview first — the tab switch re-renders the bulletin from the
+   editor's current values — then print once the switch has had a moment to
+   lay out, so the formatted two-page bulletin is what prints regardless of
+   which tab the user was on. Template-PDF bulletins never print from the
+   page (their embed is hidden in print); for those, Download means the
+   direct PDF file, so trigger that anchor instead. */
+$("btn-download-print").addEventListener("click",function(){
+  var c=collectEditor()||state.cur;
+  if(c && c.templatePdf){ var a=$("btn-download-pdf"); if(a && !a.hidden){ a.click(); } return; }
+  if(state.view!=="preview"){
+    var tab=document.querySelector('[data-view="preview"]');
+    if(tab){ tab.click(); } else { renderPreview(); }
+  } else {
+    renderPreview();
+  }
+  setTimeout(function(){ window.print(); }, 350);
+});
 
 /* ================= JK List tab ================= */
 var STATE_NAMES={TX:"Texas",NM:"New Mexico",CO:"Colorado",AR:"Arkansas",OK:"Oklahoma",GA:"Georgia",AL:"Alabama",TN:"Tennessee",SC:"South Carolina",FL:"Florida",PA:"Pennsylvania",NY:"New York",VA:"Virginia",MA:"Massachusetts",NJ:"New Jersey",CT:"Connecticut",CA:"California",NV:"Nevada",AZ:"Arizona",OR:"Oregon",WA:"Washington"};
