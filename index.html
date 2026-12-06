@@ -1303,6 +1303,8 @@ function renderNews(){
   $("totals-line").textContent=pend.length+" item"+(pend.length===1?"":"s")+" to review"+(state.newsMonth==="all"?" across all months":" in "+itemMonthLabel(state.newsMonth))+".";
   /* sections */
   var archiveKeys=Object.keys(state.bulletins).sort().reverse();
+  /* The bulletin currently open in the Editor shows in Move to even before it is saved. */
+  if(state.cur && state.cur.monthKey && archiveKeys.indexOf(state.cur.monthKey)===-1) archiveKeys.unshift(state.cur.monthKey);
   $("news-sections").innerHTML=NEWS_CATS.map(function(cat){
     if(state.newsFilter && state.newsFilter!==cat.key) return "";
     var items=pend.filter(function(n){ return n.category===cat.key; });
@@ -1325,7 +1327,7 @@ function renderNews(){
 }
 function newsItemHtml(n,archiveKeys,isDismissed){
   var b=badgeFor(n);
-  var moveOpts=archiveKeys.map(function(k){ return '<option value="'+k+'">'+esc(state.bulletins[k].monthLabel||k)+'</option>'; }).join("");
+  var moveOpts=archiveKeys.map(function(k){ var lab=(state.bulletins[k]&&state.bulletins[k].monthLabel)||(state.cur&&k===state.cur.monthKey?state.cur.monthLabel:k); var sel=(state.cur&&k===state.cur.monthKey)?' selected':''; return '<option value="'+k+'"'+sel+'>'+esc(lab)+'</option>'; }).join("");
   var actions="";
   if(isDismissed){
     actions='<div class="moveto"><button type="button" class="btn small" data-restore="'+n.id+'">Restore to pending review</button></div>';
