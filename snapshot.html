@@ -285,8 +285,8 @@
   <section class="panel" id="panel-bulletin">
     <div class="btoolbar no-print">
       <a class="bt" href="samples/Southwest_Security_Bulletin_October_2026.pdf" download>&#8681; Download PDF</a>
-      <a class="bt mail" href="mailto:?subject=IV%20Safety%20%26%20Security%20Bulletin%20%E2%80%94%20October%202026%20(Southwest)&amp;body=The%20Southwest%20Region%20Security%20Bulletin%20for%20October%202026%20is%20ready.%0A%0A61%20incident%20reports%20across%207%20reporting%20centers%20%E2%80%94%20Medical%20was%20the%20largest%20category%20(26%20reports%2C%2043%25).%0A%0ARead%20it%20online%3A%20https%3A%2F%2Fjaps228.github.io%2FIV-S-S%2F%0A%0ATip%3A%20use%20Download%20PDF%20on%20the%20bulletin%20page%20and%20attach%20the%20PDF%20to%20this%20email%20before%20sending.">&#9993; Email</a>
-      <span class="note">The bulletin below is the original PDF document. Download saves that PDF file; Email opens your mail app with a summary and the link.</span>
+      <a class="bt mail" id="btn-email-snapshot" href="mailto:?subject=IV%20Safety%20%26%20Security%20Bulletin%20%E2%80%94%20October%202026%20(Southwest)&amp;body=The%20Southwest%20Region%20Security%20Bulletin%20for%20October%202026%20is%20ready.%0A%0A61%20incident%20reports%20across%207%20reporting%20centers%20%E2%80%94%20Medical%20was%20the%20largest%20category%20(26%20reports%2C%2043%25).%0A%0ARead%20it%20online%3A%20https%3A%2F%2Fjaps228.github.io%2FIV-S-S%2F%0A%0ATip%3A%20use%20Download%20PDF%20on%20the%20bulletin%20page%20and%20attach%20the%20PDF%20to%20this%20email%20before%20sending.">&#9993; Email</a>
+      <span class="note">The bulletin below is the original PDF document. Download saves that PDF file &mdash; just the bulletin. Email shares the PDF so it arrives attached (on a computer without file sharing, it opens your mail app instead &mdash; attach the downloaded PDF before sending).</span>
     </div>
     <div id="bulletin-southwest">
       <div class="pdfwrap">
@@ -597,6 +597,38 @@
     }).join("");
 
   render(); applyNews();
+})();
+</script>
+<script>
+/* Email: share the bulletin PDF itself (Web Share API with files) so it
+   reaches Mail as an attachment. Where file sharing is unavailable, the
+   button's mailto: link is the fallback and opens the mail app as before. */
+(function(){
+  var PDF_URL="samples/Southwest_Security_Bulletin_October_2026.pdf";
+  var PDF_NAME="Southwest_Bulletin_October_2026.pdf";
+  var btn=document.getElementById("btn-email-snapshot");
+  if(!btn) return;
+  btn.addEventListener("click",function(ev){
+    if(!navigator.canShare) return; /* no share API: the mailto: link proceeds */
+    ev.preventDefault();
+    fetch(PDF_URL).then(function(r){
+      if(!r.ok) throw new Error("PDF fetch failed ("+r.status+")");
+      return r.blob();
+    }).then(function(blob){
+      var file=new File([blob], PDF_NAME, {type:"application/pdf"});
+      if(navigator.canShare({files:[file]})){
+        return navigator.share({
+          files:[file],
+          title:"IV Safety & Security Bulletin \u2014 October 2026 (Southwest)",
+          text:"Southwest Region Security Bulletin \u2014 October 2026. The bulletin PDF is attached."
+        });
+      }
+      window.location.href=btn.href; /* sharing exists, but not for files: mailto fallback */
+    }).catch(function(err){
+      if(err && err.name==="AbortError") return; /* user closed the share sheet */
+      window.location.href=btn.href;
+    });
+  });
 })();
 </script>
 </body>
