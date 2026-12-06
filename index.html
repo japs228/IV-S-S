@@ -305,17 +305,15 @@
     .doc{box-shadow:none;border-radius:0;page-break-after:always}
   }
 
-  /* ---------- Print: bulletin preview as two US Letter pages ---------- */
-  @page{ size: Letter; margin:0 }
+  /* ---------- Print: bulletin preview as two pages (matches the snapshot) ---------- */
   @media print{
     body{background:#fff}
     .topbar,.regions,.views,.no-print,#panel-editor,#panel-jk,#panel-news,#screen-auth,#screen-config{display:none !important}
     .wrap{max-width:none;padding:0}
     #panel-preview{display:block !important}
-    .doc{box-shadow:none;border-radius:0;page-break-after:always;width:8.5in;min-height:11in;margin:0}
+    .doc{box-shadow:none;border-radius:0;page-break-after:always}
   }
-  .previewstage{display:flex;flex-direction:column;align-items:center;gap:18px}
-  .previewstage .doc{width:8.5in;max-width:100%;min-height:11in}
+  .previewstage{display:block}
 </style>
 </head>
 <body>
@@ -593,7 +591,7 @@ var SEED_SW_BULLETIN={ slot:5, monthKey:"2026-10", year:2026, month:10, periodKi
   ],
   trend:{title:"Trend watch: attacks on mosques",sub:"CAIR-documented incidents targeting Islamic places of worship",l1:"May–Jul 2025",v1:"6",l2:"May–Jul 2026",v2:"17",chg:"+183%",
     stats:[
-      {big:"3",text:"killed at the Islamic Center of San Diego on May 18, including the mosque's security guard – investigated as a hate crime."},
+      {big:"3",text:"**killed** at the Islamic Center of San Diego on May 18, including the mosque's security guard – investigated as a hate crime."},
       {big:"8,683",text:"anti-Muslim complaints to CAIR in 2025 – highest since tracking began in 1996."},
       {big:"+109%",text:"rise in online slurs targeting South Asians, 2023–2025 (Stop AAPI Hate)."}
     ]},
@@ -1117,18 +1115,19 @@ function renderPreview(){
   /* Donut */
   var C=314.159, off=0, circles="";
   tot.forEach(function(v,j){
-    if(grand>0 && v>0){ var len=v/grand*C; circles+='<circle cx="59" cy="59" r="50" fill="none" stroke="'+CATS[j].color+'" stroke-width="19" stroke-dasharray="'+Math.max(len-1.5,0.5)+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 59 59)"/>'; off+=len; }
+    if(grand>0 && v>0){ var len=Math.round(v/grand*C*10)/10; var dash=Math.max(len-2,0.5); circles+='<circle cx="59" cy="59" r="50" fill="none" stroke="'+CATS[j].color+'" stroke-width="19" stroke-dasharray="'+dash.toFixed(1)+' '+(C-dash).toFixed(1)+'" stroke-dashoffset="'+(off===0?"0":(-off).toFixed(1))+'" transform="rotate(-90 59 59)"/>'; off+=len; }
   });
   var donutList=CATS.map(function(cat,j){
     return '<li><i style="background:'+cat.color+'"></i><span class="nm">'+esc(cat.label)+'</span><strong>'+tot[j]+'</strong><span class="pc">'+(grand?Math.round(tot[j]/grand*100):0)+'%</span></li>';
   }).join("");
-  /* Metro split */
-  var metros={}, metroCenters={};
-  rows.forEach(function(r){ var m=r.metro||"Unassigned"; metros[m]=(metros[m]||0)+rowTotal(r); (metroCenters[m]=metroCenters[m]||[]).push(r.name); });
-  var metroKeys=Object.keys(metros).sort(function(a,b){ return metros[b]-metros[a]; });
+  var donutLabel="Category share donut chart: "+CATS.map(function(cat,j){ return {l:cat.label,v:tot[j]}; }).sort(function(a,b){ return b.v-a.v; }).map(function(o){ return o.l+" "+o.v; }).join(", ");
+  /* Metro split — order follows first appearance in the rows (as in the snapshot);
+     the legend lists the reporting centers for the first metro only, then shares. */
+  var metros={}, metroCenters={}, metroKeys=[];
+  rows.forEach(function(r){ var m=r.metro||"Unassigned"; if(!(m in metros)){ metros[m]=0; metroCenters[m]=[]; metroKeys.push(m); } metros[m]+=rowTotal(r); if(rowTotal(r)>0) metroCenters[m].push(r.name); });
   var palette=["#12283f","#159a8c","#7c5cbf","#3d7bc4","#e8862e"];
-  var metroBar=metroKeys.map(function(m,i){ var pct=grand?metros[m]/grand*100:0; return '<div style="width:'+pct+'%;background:'+palette[i%palette.length]+'">'+esc(m)+' '+metros[m]+'</div>'; }).join("");
-  var metroLeg=metroKeys.map(function(m,i){ var pct=grand?Math.round(metros[m]/grand*100):0; return '<span>'+esc(metroCenters[m].join(", "))+' · '+pct+'%</span>'; }).join("");
+  var metroBar=metroKeys.map(function(m,i){ var pct=grand?Math.round(metros[m]/grand*1000)/10:0; return '<div style="width:'+pct+'%;background:'+palette[i%palette.length]+'">'+esc(m)+' '+metros[m]+'</div>'; }).join("");
+  var metroLeg=metroKeys.map(function(m,i){ var pct=grand?Math.round(metros[m]/grand*100):0; if(i===0){ var cs=metroCenters[m].slice().sort(); return '<span>'+esc(cs.join(", "))+' · '+pct+'%</span>'; } return '<span>'+pct+'%</span>'; }).join("");
   var legend=CATS.map(function(cat){ return '<span><i style="background:'+cat.color+'"></i>'+esc(cat.label)+'</span>'; }).join("");
   var insights=(c.insights||[]).map(function(ins){
     return '<div class="insight" style="background:'+esc(ins.bg||"#e9f1fa")+'"><div class="t"><span class="dot" style="background:'+esc(ins.tone||"#3d7bc4")+'"></span><strong>'+esc(ins.title)+'</strong></div><p>'+esc(ins.text)+'</p></div>';
@@ -1139,18 +1138,18 @@ function renderPreview(){
     return '<tr><td>'+src+'</td><td>'+esc(r.category)+'</td><td><strong>'+esc(r.center)+'</strong></td><td>'+esc(r.incident)+'</td><td>'+esc(r.next)+'</td><td>'+stat+'</td></tr>';
   }).join("");
   var page1=
-  '<article class="doc" aria-label="Bulletin page 1"><header class="mast"><div class="k">'+esc(reg.label)+' Region · Safety &amp; Security</div>'+
+  '<article class="doc" aria-label="'+esc(reg.label)+' bulletin page 1"><header class="mast"><div class="k">'+esc(reg.label)+' Region · Safety &amp; Security</div>'+
   '<h1 class="disp">Monthly Security Bulletin · '+esc(c.monthLabel)+'</h1>'+
   '<p>Prepared for National &amp; Regional Leadership · Reporting period '+esc(c.period)+' · Confidential – internal distribution only</p></header>'+
   '<div class="docbody"><div class="glance"><div class="lab">AT A GLANCE</div><p>'+esc(c.glance)+'</p></div>'+
   '<div class="sechead"><span class="num">01</span><h2>Internal incident reports</h2><span class="rule"></span><span class="right">Source: regional incident portal</span></div>'+
   '<div class="kpis">'+kpis+'</div>'+
-  '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(c.monthLabel)+'</div><div class="legend">'+legend+'</div>'+bars+'</div>'+
+  '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(c.monthLabel)+'</div><div class="legend">'+legend+'</div><div id="center-bars">'+bars+'</div></div>'+
   '<div><h3>What was reported</h3><div class="sub">Share of all '+grand+' reports by category</div><div class="donutrow">'+
-  '<svg width="118" height="118" viewBox="0 0 118 118" role="img" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
+  '<svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="'+esc(donutLabel)+'" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
   '<text x="59" y="58" text-anchor="middle" font-size="24" font-weight="800" fill="#1c2733" font-family="Archivo, sans-serif">'+grand+'</text><text x="59" y="74" text-anchor="middle" font-size="8" letter-spacing="1.5" fill="#5b6b7c">REPORTS</text></svg>'+
   '<ul>'+donutList+'</ul></div>'+
-  '<div style="margin-top:12px"><div style="font-size:11.5px;font-weight:700;color:#1c2733;margin-bottom:5px">Where: reports split by metro</div><div class="metrobar">'+metroBar+'</div><div class="metroleg">'+metroLeg+'</div></div>'+
+  '<div style="margin-top:12px"><div style="font-size:11.5px;font-weight:700;color:#1c2733;margin-bottom:5px">Where: reports split almost evenly by metro</div><div class="metrobar">'+metroBar+'</div><div class="metroleg">'+metroLeg+'</div></div>'+
   '</div></div>'+
   '<div class="insights">'+insights+'</div>'+
   '<div style="margin-top:16px"><div class="sechead"><span class="num">!</span><h2>Most critical reports this month</h2><span class="rule"></span></div>'+
@@ -1159,7 +1158,7 @@ function renderPreview(){
   '</div></article>';
   /* Page 2 */
   var stories=(c.stories||[]).map(function(s){
-    var tags=(s.tags||[]).map(function(t,i){ return '<span class="tagp'+(i===0&&s.navy?' fill':'')+'">'+esc(t)+'</span>'; }).join("");
+    var tags=(s.tags||[]).map(function(t,i){ var scope={regional:1,national:1,local:1,state:1,international:1,global:1}; return '<span class="tagp'+(i===0&&scope[String(t).toLowerCase()]?' fill':'')+'">'+esc(t)+'</span>'; }).join("");
     return '<div class="story"><div class="badge'+(s.navy?' navy':'')+'"><div class="mo">'+esc(s.mo||"")+'</div><div class="dy">'+esc(s.dy||"")+'</div></div><div>'+
       '<h3>'+esc(s.title)+'</h3>'+(s.risk?'<span class="risk '+(esc(s.riskClass||"info"))+'">'+esc(s.risk)+'</span>':"")+
       '<div class="tagrow">'+tags+'</div><p>'+esc(s.body)+'</p>'+
@@ -1173,7 +1172,7 @@ function renderPreview(){
     '<div class="tcol"><div class="v">'+esc(t.v2||"")+'</div><div class="b" style="height:'+Math.round(v2/tmax*74)+'px;background:#e4572e"></div></div>'+
     '<div class="tchg"><div class="v">'+esc(t.chg||"")+'</div><div class="c">same period</div></div></div>'+
     '<div class="tlabels"><div>'+esc(t.l1||"")+'</div><div>'+esc(t.l2||"")+'</div><div style="flex:0 0 74px"></div></div>'+
-    '<div style="margin-top:10px">'+(t.stats||[]).map(function(s){ return '<div class="tstat"><strong>'+esc(s.big)+'</strong><span>'+esc(s.text)+'</span></div>'; }).join("")+'</div></div>';
+    '<div style="margin-top:10px">'+(t.stats||[]).map(function(s){ return '<div class="tstat"><strong>'+esc(s.big)+'</strong><span>'+esc(s.text).replace(/\*\*([^*]+)\*\*/g,'<strong style="font-size:11px;color:#33404e;min-width:0;font-family:inherit">$1</strong>')+'</span></div>'; }).join("")+'</div></div>';
   var patterns='<div class="patterns"><h3>Patterns this month</h3><ol>'+(c.patterns||[]).map(function(p,i){
     var parts=String(p).split(" – "); var lead=parts[0], rest=parts.slice(1).join(" – ");
     return '<li><span class="n">'+(i+1)+'</span><span><strong>'+esc(lead)+'</strong>'+(rest?' – '+esc(rest):"")+'</span></li>';
@@ -1187,7 +1186,7 @@ function renderPreview(){
       (g.items||[]).map(function(it){ return '<div class="it"><strong>'+esc(it[0])+'</strong><span>'+esc(it[1])+'</span></div>'; }).join("")+'</div></div>';
   }).join("");
   var page2=
-  '<article class="doc" aria-label="Bulletin page 2"><header class="mast2"><div class="t disp">'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</div><div class="s">Noteworthy U.S. incidents &amp; next steps</div></header>'+
+  '<article class="doc" aria-label="'+esc(reg.label)+' bulletin page 2"><header class="mast2"><div class="t disp">'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</div><div class="s">Noteworthy U.S. incidents &amp; next steps</div></header>'+
   '<div class="docbody"><div class="sechead"><span class="num">02</span><h2>Noteworthy U.S. incidents</h2><span class="rule"></span></div>'+
   '<div class="cols2"><div>'+stories+'<div class="chips">'+chips+'</div></div><div>'+trend+patterns+'</div></div>'+
   '<div style="margin-top:18px"><div class="sechead"><span class="num">03</span><h2>Recommended actions</h2><span class="rule"></span></div><div class="actions">'+actions+'</div></div>'+
