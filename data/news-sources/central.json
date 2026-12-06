@@ -1,0 +1,274 @@
+[
+  {
+    "groupLabel": "",
+    "id": 2,
+    "kind": "page",
+    "name": "FBI Press Releases (national)",
+    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
+    "url": "https://www.fbi.gov/news/press-releases/RSS"
+  },
+  {
+    "groupLabel": "",
+    "id": 11,
+    "kind": "page",
+    "name": "CISA – Protecting Houses of Worship",
+    "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
+    "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
+  },
+  {
+    "groupLabel": "",
+    "id": 18,
+    "kind": "page",
+    "name": "CISA Cybersecurity Advisories",
+    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "",
+    "id": 26,
+    "kind": "page",
+    "name": "DHS NTAS – National Terrorism Advisory System",
+    "note": "Homeland Security terrorism bulletins and alerts. National — flag any advisory naming this region, its states, or faith-based targets.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "",
+    "id": 31,
+    "kind": "page",
+    "name": "FB-ISAO – Faith-Based ISAO",
+    "note": "Faith-specific threat alerts, bulletins and Daily Awareness Posts (all-hazards). Full alerts are membership-based; daily posts are free. Best single source for incidents at houses of worship.",
+    "url": "https://faithbased-isao.org/membership/"
+  },
+  {
+    "groupLabel": "",
+    "id": 37,
+    "kind": "page",
+    "name": "NWS – National Weather Service Alerts API",
+    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
+    "url": "https://api.weather.gov/alerts/active?point="
+  },
+  {
+    "groupLabel": "",
+    "id": 48,
+    "kind": "page",
+    "name": "Google News – faith incidents by city/ZIP",
+    "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 50,
+    "kind": "feed-agency",
+    "name": "FBI — National Press Releases (RSS)",
+    "note": "FBI national press releases — populates Agency Alerts on Refresh.",
+    "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 51,
+    "kind": "feed-agency",
+    "name": "CISA — All Advisories (RSS)",
+    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 52,
+    "kind": "page",
+    "name": "DHS — National Terrorism Advisory System (NTAS)",
+    "note": "Check for current NTAS bulletins/alerts; advisories also appear under Agency Alerts when issued.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "National",
+    "id": 53,
+    "kind": "x",
+    "name": "FBI on X",
+    "note": "@FBI — official X account",
+    "url": "https://x.com/FBI"
+  },
+  {
+    "groupLabel": "National",
+    "id": 54,
+    "kind": "x",
+    "name": "CISA on X",
+    "note": "@CISAgov — official X account",
+    "url": "https://x.com/CISAgov"
+  },
+  {
+    "groupLabel": "National",
+    "id": 55,
+    "kind": "x",
+    "name": "CISA Cyber on X",
+    "note": "@CISACyber — official X account",
+    "url": "https://x.com/CISACyber"
+  },
+  {
+    "groupLabel": "National",
+    "id": 56,
+    "kind": "x",
+    "name": "National Weather Service on X",
+    "note": "@NWS — official X account",
+    "url": "https://x.com/NWS"
+  },
+  {
+    "groupLabel": "National",
+    "id": 57,
+    "kind": "x",
+    "name": "FEMA on X",
+    "note": "@fema — official X account",
+    "url": "https://x.com/fema"
+  },
+  {
+    "groupLabel": "FBI — Dallas division",
+    "id": 58,
+    "kind": "feed-agency",
+    "name": "FBI Dallas Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves Dallas HQ, Plano, Mid-Cities, Tri-Cities, Tyler, Lewisville and Carrollton centers.",
+    "url": "https://www.fbi.gov/contact-us/field-offices/dallas/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Dallas division",
+    "id": 59,
+    "kind": "x",
+    "name": "FBI Dallas Field Office on X",
+    "note": "@fbidallas — official X account",
+    "url": "https://x.com/fbidallas"
+  },
+  {
+    "groupLabel": "FBI — Albuquerque division",
+    "id": 60,
+    "kind": "feed-agency",
+    "name": "FBI Albuquerque Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Albuquerque center (all of New Mexico).",
+    "url": "https://www.fbi.gov/contact-us/field-offices/albuquerque/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Albuquerque division",
+    "id": 61,
+    "kind": "x",
+    "name": "FBI Albuquerque Field Office on X",
+    "note": "@fbialbuquerque — official X account",
+    "url": "https://x.com/fbialbuquerque"
+  },
+  {
+    "groupLabel": "FBI — Denver division",
+    "id": 62,
+    "kind": "feed-agency",
+    "name": "FBI Denver Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Denver center (Colorado).",
+    "url": "https://www.fbi.gov/contact-us/field-offices/denver/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Denver division",
+    "id": 63,
+    "kind": "x",
+    "name": "FBI Denver Field Office on X",
+    "note": "@fbidenver — official X account",
+    "url": "https://x.com/fbidenver"
+  },
+  {
+    "groupLabel": "FBI — Little Rock division",
+    "id": 64,
+    "kind": "feed-agency",
+    "name": "FBI Little Rock Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Little Rock center (all of Arkansas).",
+    "url": "https://www.fbi.gov/contact-us/field-offices/littlerock/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Little Rock division",
+    "id": 65,
+    "kind": "x",
+    "name": "FBI Little Rock Field Office on X",
+    "note": "@FBILittleRock — official X account",
+    "url": "https://x.com/FBILittleRock"
+  },
+  {
+    "groupLabel": "FBI — Oklahoma City division",
+    "id": 66,
+    "kind": "feed-agency",
+    "name": "FBI Oklahoma City Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Oklahoma center (all of Oklahoma).",
+    "url": "https://www.fbi.gov/contact-us/field-offices/oklahomacity/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Oklahoma City division",
+    "id": 67,
+    "kind": "x",
+    "name": "FBI Oklahoma City Field Office on X",
+    "note": "@FBIOklahomaCity — official X account",
+    "url": "https://x.com/FBIOklahomaCity"
+  },
+  {
+    "groupLabel": "Dallas HQ — Dallas, TX",
+    "id": 68,
+    "kind": "x",
+    "name": "Dallas Police Department on X",
+    "note": "@DallasPD — official X account",
+    "url": "https://x.com/DallasPD"
+  },
+  {
+    "groupLabel": "Dallas HQ — Dallas, TX",
+    "id": 69,
+    "kind": "x",
+    "name": "City of Dallas on X",
+    "note": "@CityOfDallas — official X account",
+    "url": "https://x.com/CityOfDallas"
+  },
+  {
+    "groupLabel": "Dallas HQ — Dallas, TX",
+    "id": 70,
+    "kind": "x",
+    "name": "Dallas Office of Emergency Management on X",
+    "note": "@DallasOEM — official X account",
+    "url": "https://x.com/DallasOEM"
+  },
+  {
+    "groupLabel": "Dallas HQ — Carrollton, TX",
+    "id": 71,
+    "kind": "x",
+    "name": "Denton County Sheriff's Office on X",
+    "note": "@DentonCoSheriff — official X account; serves Carrollton and Lewisville",
+    "url": "https://x.com/DentonCoSheriff"
+  },
+  {
+    "groupLabel": "Plano — Plano, TX",
+    "id": 72,
+    "kind": "x",
+    "name": "Plano Police Department on X",
+    "note": "@PlanoPoliceDept — official X account",
+    "url": "https://x.com/PlanoPoliceDept"
+  },
+  {
+    "groupLabel": "Plano — Plano, TX",
+    "id": 73,
+    "kind": "x",
+    "name": "Collin County Sheriff's Office on X",
+    "note": "@CollinCoSO — official X account",
+    "url": "https://x.com/CollinCoSO"
+  },
+  {
+    "groupLabel": "Plano — Plano, TX",
+    "id": 74,
+    "kind": "x",
+    "name": "City of Plano on X",
+    "note": "@cityofplanotx — official X account",
+    "url": "https://x.com/cityofplanotx"
+  },
+  {
+    "groupLabel": "Plano — Plano, TX",
+    "id": 75,
+    "kind": "x",
+    "name": "Plano Emergency Management on X",
+    "note": "@PlanoEM — official X account",
+    "url": "https://x.com/PlanoEM"
+  },
+  {
+    "groupLabel": "Oklahoma — Oklahoma City, OK",
+    "id": 76,
+    "kind": "x",
+    "name": "Oklahoma City Police Department on X",
+    "note": "@OKCPD — official X account",
+    "url": "https://x.com/OKCPD"
+  }
+]

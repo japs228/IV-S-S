@@ -1,0 +1,234 @@
+[
+  {
+    "groupLabel": "",
+    "id": 3,
+    "kind": "page",
+    "name": "FBI Press Releases (national)",
+    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
+    "url": "https://www.fbi.gov/news/press-releases/RSS"
+  },
+  {
+    "groupLabel": "",
+    "id": 8,
+    "kind": "page",
+    "name": "CISA – Protecting Houses of Worship",
+    "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
+    "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
+  },
+  {
+    "groupLabel": "",
+    "id": 19,
+    "kind": "page",
+    "name": "CISA Cybersecurity Advisories",
+    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "",
+    "id": 27,
+    "kind": "page",
+    "name": "DHS NTAS – National Terrorism Advisory System",
+    "note": "Homeland Security terrorism bulletins and alerts. National — flag any advisory naming this region, its states, or faith-based targets.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "",
+    "id": 30,
+    "kind": "page",
+    "name": "FB-ISAO – Faith-Based ISAO",
+    "note": "Faith-specific threat alerts, bulletins and Daily Awareness Posts (all-hazards). Full alerts are membership-based; daily posts are free. Best single source for incidents at houses of worship.",
+    "url": "https://faithbased-isao.org/membership/"
+  },
+  {
+    "groupLabel": "",
+    "id": 36,
+    "kind": "page",
+    "name": "NWS – National Weather Service Alerts API",
+    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
+    "url": "https://api.weather.gov/alerts/active?point="
+  },
+  {
+    "groupLabel": "",
+    "id": 44,
+    "kind": "page",
+    "name": "Google News – faith incidents by city/ZIP",
+    "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 116,
+    "kind": "feed-agency",
+    "name": "FBI — National Press Releases (RSS)",
+    "note": "FBI national press releases — populates Agency Alerts on Refresh.",
+    "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 117,
+    "kind": "feed-agency",
+    "name": "CISA — All Advisories (RSS)",
+    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 118,
+    "kind": "page",
+    "name": "DHS — National Terrorism Advisory System (NTAS)",
+    "note": "Check for current NTAS bulletins/alerts; advisories also appear under Agency Alerts when issued.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "National",
+    "id": 119,
+    "kind": "x",
+    "name": "FBI on X",
+    "note": "@FBI — official X account",
+    "url": "https://x.com/FBI"
+  },
+  {
+    "groupLabel": "National",
+    "id": 120,
+    "kind": "x",
+    "name": "CISA on X",
+    "note": "@CISAgov — official X account",
+    "url": "https://x.com/CISAgov"
+  },
+  {
+    "groupLabel": "National",
+    "id": 121,
+    "kind": "x",
+    "name": "CISA Cyber on X",
+    "note": "@CISACyber — official X account",
+    "url": "https://x.com/CISACyber"
+  },
+  {
+    "groupLabel": "National",
+    "id": 122,
+    "kind": "x",
+    "name": "National Weather Service on X",
+    "note": "@NWS — official X account",
+    "url": "https://x.com/NWS"
+  },
+  {
+    "groupLabel": "National",
+    "id": 123,
+    "kind": "x",
+    "name": "FEMA on X",
+    "note": "@fema — official X account",
+    "url": "https://x.com/fema"
+  },
+  {
+    "groupLabel": "FBI — Houston division",
+    "id": 124,
+    "kind": "feed-agency",
+    "name": "FBI Houston Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves Greater Houston, Beaumont, College Station, Katy, Sugar Land, Spring, The Woodlands, Clear Lake and Corpus Christi centers.",
+    "url": "https://www.fbi.gov/contact-us/field-offices/houston/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Houston division",
+    "id": 125,
+    "kind": "x",
+    "name": "FBI Houston Field Office on X",
+    "note": "@FBIHouston — official X account",
+    "url": "https://x.com/FBIHouston"
+  },
+  {
+    "groupLabel": "FBI — San Antonio division",
+    "id": 126,
+    "kind": "feed-agency",
+    "name": "FBI San Antonio Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Austin and San Antonio centers.",
+    "url": "https://www.fbi.gov/contact-us/field-offices/sanantonio/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — San Antonio division",
+    "id": 127,
+    "kind": "x",
+    "name": "FBI San Antonio Field Office on X",
+    "note": "@fbisanantonio — official X account",
+    "url": "https://x.com/fbisanantonio"
+  },
+  {
+    "groupLabel": "Greater Houston — Houston, TX",
+    "id": 128,
+    "kind": "x",
+    "name": "Houston Police Department on X",
+    "note": "@houstonpolice — official X account",
+    "url": "https://x.com/houstonpolice"
+  },
+  {
+    "groupLabel": "Greater Houston — Houston, TX",
+    "id": 129,
+    "kind": "x",
+    "name": "Harris County Sheriff's Office on X",
+    "note": "@HCSOTexas — official X account",
+    "url": "https://x.com/HCSOTexas"
+  },
+  {
+    "groupLabel": "Greater Houston — Houston, TX",
+    "id": 130,
+    "kind": "x",
+    "name": "City of Houston on X",
+    "note": "@HoustonTX — official X account",
+    "url": "https://x.com/HoustonTX"
+  },
+  {
+    "groupLabel": "Greater Houston — Houston, TX",
+    "id": 131,
+    "kind": "x",
+    "name": "NWS Houston on X",
+    "note": "@NWSHouston — official X account for the National Weather Service, Houston",
+    "url": "https://x.com/NWSHouston"
+  },
+  {
+    "groupLabel": "Austin — Austin, TX",
+    "id": 132,
+    "kind": "x",
+    "name": "Austin Police Department on X",
+    "note": "@Austin_Police — official X account",
+    "url": "https://x.com/Austin_Police"
+  },
+  {
+    "groupLabel": "Austin — Austin, TX",
+    "id": 133,
+    "kind": "x",
+    "name": "Travis County Sheriff's Office on X",
+    "note": "@TravisCoSheriff — official X account",
+    "url": "https://x.com/TravisCoSheriff"
+  },
+  {
+    "groupLabel": "Austin — Austin, TX",
+    "id": 134,
+    "kind": "x",
+    "name": "City of Austin on X",
+    "note": "@austintexasgov — official X account",
+    "url": "https://x.com/austintexasgov"
+  },
+  {
+    "groupLabel": "Austin — Austin, TX",
+    "id": 135,
+    "kind": "x",
+    "name": "Austin Homeland Security & Emergency Management on X",
+    "note": "@AustinHSEM — official X account",
+    "url": "https://x.com/AustinHSEM"
+  },
+  {
+    "groupLabel": "San Antonio — San Antonio, TX",
+    "id": 136,
+    "kind": "x",
+    "name": "San Antonio Police Department on X",
+    "note": "@SATXPolice — official X account",
+    "url": "https://x.com/SATXPolice"
+  },
+  {
+    "groupLabel": "San Antonio — San Antonio, TX",
+    "id": 137,
+    "kind": "x",
+    "name": "City of San Antonio on X",
+    "note": "@COSAGOV — official X account",
+    "url": "https://x.com/COSAGOV"
+  }
+]

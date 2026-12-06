@@ -1,0 +1,242 @@
+[
+  {
+    "groupLabel": "",
+    "id": 5,
+    "kind": "page",
+    "name": "FBI Press Releases (national)",
+    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
+    "url": "https://www.fbi.gov/news/press-releases/RSS"
+  },
+  {
+    "groupLabel": "",
+    "id": 10,
+    "kind": "page",
+    "name": "CISA – Protecting Houses of Worship",
+    "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
+    "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
+  },
+  {
+    "groupLabel": "",
+    "id": 15,
+    "kind": "page",
+    "name": "CISA Cybersecurity Advisories",
+    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "",
+    "id": 22,
+    "kind": "page",
+    "name": "DHS NTAS – National Terrorism Advisory System",
+    "note": "Homeland Security terrorism bulletins and alerts. National — flag any advisory naming this region, its states, or faith-based targets.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "",
+    "id": 29,
+    "kind": "page",
+    "name": "FB-ISAO – Faith-Based ISAO",
+    "note": "Faith-specific threat alerts, bulletins and Daily Awareness Posts (all-hazards). Full alerts are membership-based; daily posts are free. Best single source for incidents at houses of worship.",
+    "url": "https://faithbased-isao.org/membership/"
+  },
+  {
+    "groupLabel": "",
+    "id": 40,
+    "kind": "page",
+    "name": "NWS – National Weather Service Alerts API",
+    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
+    "url": "https://api.weather.gov/alerts/active?point="
+  },
+  {
+    "groupLabel": "",
+    "id": 43,
+    "kind": "page",
+    "name": "Google News – faith incidents by city/ZIP",
+    "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 93,
+    "kind": "feed-agency",
+    "name": "FBI — National Press Releases (RSS)",
+    "note": "FBI national press releases — populates Agency Alerts on Refresh.",
+    "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 94,
+    "kind": "feed-agency",
+    "name": "CISA — All Advisories (RSS)",
+    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 95,
+    "kind": "page",
+    "name": "DHS — National Terrorism Advisory System (NTAS)",
+    "note": "Check for current NTAS bulletins/alerts; advisories also appear under Agency Alerts when issued.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "National",
+    "id": 96,
+    "kind": "x",
+    "name": "FBI on X",
+    "note": "@FBI — official X account",
+    "url": "https://x.com/FBI"
+  },
+  {
+    "groupLabel": "National",
+    "id": 97,
+    "kind": "x",
+    "name": "CISA on X",
+    "note": "@CISAgov — official X account",
+    "url": "https://x.com/CISAgov"
+  },
+  {
+    "groupLabel": "National",
+    "id": 98,
+    "kind": "x",
+    "name": "CISA Cyber on X",
+    "note": "@CISACyber — official X account",
+    "url": "https://x.com/CISACyber"
+  },
+  {
+    "groupLabel": "National",
+    "id": 99,
+    "kind": "x",
+    "name": "National Weather Service on X",
+    "note": "@NWS — official X account",
+    "url": "https://x.com/NWS"
+  },
+  {
+    "groupLabel": "National",
+    "id": 100,
+    "kind": "x",
+    "name": "FEMA on X",
+    "note": "@fema — official X account",
+    "url": "https://x.com/fema"
+  },
+  {
+    "groupLabel": "FBI — Atlanta division",
+    "id": 101,
+    "kind": "feed-agency",
+    "name": "FBI Atlanta Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves all five Georgia centers.",
+    "url": "https://www.fbi.gov/contact-us/field-offices/atlanta/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Atlanta division",
+    "id": 102,
+    "kind": "x",
+    "name": "FBI Atlanta Field Office on X",
+    "note": "@fbiatlanta — official X account",
+    "url": "https://x.com/fbiatlanta"
+  },
+  {
+    "groupLabel": "FBI — Birmingham division",
+    "id": 103,
+    "kind": "feed-agency",
+    "name": "FBI Birmingham Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Birmingham center (northern Alabama).",
+    "url": "https://www.fbi.gov/contact-us/field-offices/birmingham/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Birmingham division",
+    "id": 104,
+    "kind": "x",
+    "name": "FBI Birmingham Field Office on X",
+    "note": "@fbibirmingham — official X account",
+    "url": "https://x.com/fbibirmingham"
+  },
+  {
+    "groupLabel": "FBI — Nashville division",
+    "id": 105,
+    "kind": "feed-agency",
+    "name": "FBI Nashville Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves all four Tennessee centers — Chattanooga, Knoxville, Memphis and Nashville (one division for the whole state).",
+    "url": "https://www.fbi.gov/contact-us/field-offices/nashville/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Nashville division",
+    "id": 106,
+    "kind": "x",
+    "name": "FBI Nashville Field Office on X",
+    "note": "@fbi_nashville — official X account",
+    "url": "https://x.com/fbi_nashville"
+  },
+  {
+    "groupLabel": "FBI — Columbia division",
+    "id": 107,
+    "kind": "feed-agency",
+    "name": "FBI Columbia Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Spartanburg center (South Carolina).",
+    "url": "https://www.fbi.gov/contact-us/field-offices/columbia/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Columbia division",
+    "id": 108,
+    "kind": "x",
+    "name": "FBI Columbia Field Office on X",
+    "note": "@fbicolumbia — official X account",
+    "url": "https://x.com/fbicolumbia"
+  },
+  {
+    "groupLabel": "Atlanta Headquarters — Atlanta, GA",
+    "id": 109,
+    "kind": "x",
+    "name": "Atlanta Police Department on X",
+    "note": "@Atlanta_Police — official X account",
+    "url": "https://x.com/Atlanta_Police"
+  },
+  {
+    "groupLabel": "Atlanta Headquarters — Atlanta, GA",
+    "id": 110,
+    "kind": "x",
+    "name": "Fulton County Sheriff's Office on X",
+    "note": "@FultonSheriff — official X account",
+    "url": "https://x.com/FultonSheriff"
+  },
+  {
+    "groupLabel": "Atlanta Headquarters — Atlanta, GA",
+    "id": 111,
+    "kind": "x",
+    "name": "City of Atlanta on X",
+    "note": "@CityofAtlanta — official X account",
+    "url": "https://x.com/CityofAtlanta"
+  },
+  {
+    "groupLabel": "Atlanta Headquarters — Atlanta, GA",
+    "id": 112,
+    "kind": "x",
+    "name": "Atlanta-Fulton County Emergency Management on X",
+    "note": "@AFCEMA — official X account",
+    "url": "https://x.com/AFCEMA"
+  },
+  {
+    "groupLabel": "Knoxville — Knoxville, TN",
+    "id": 113,
+    "kind": "x",
+    "name": "Knoxville Police Department on X",
+    "note": "@Knoxville_PD — official X account",
+    "url": "https://x.com/Knoxville_PD"
+  },
+  {
+    "groupLabel": "Knoxville — Knoxville, TN",
+    "id": 114,
+    "kind": "x",
+    "name": "Knox County Sheriff's Office on X",
+    "note": "@knoxsheriff — official X account",
+    "url": "https://x.com/knoxsheriff"
+  },
+  {
+    "groupLabel": "Knoxville — Knoxville, TN",
+    "id": 115,
+    "kind": "x",
+    "name": "City of Knoxville on X",
+    "note": "@CityKnoxvilleTN — official X account",
+    "url": "https://x.com/CityKnoxvilleTN"
+  }
+]

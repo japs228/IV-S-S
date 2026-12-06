@@ -1,0 +1,298 @@
+[
+  {
+    "groupLabel": "",
+    "id": 6,
+    "kind": "page",
+    "name": "FBI Press Releases (national)",
+    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
+    "url": "https://www.fbi.gov/news/press-releases/RSS"
+  },
+  {
+    "groupLabel": "",
+    "id": 13,
+    "kind": "page",
+    "name": "CISA – Protecting Houses of Worship",
+    "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
+    "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
+  },
+  {
+    "groupLabel": "",
+    "id": 17,
+    "kind": "page",
+    "name": "CISA Cybersecurity Advisories",
+    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "",
+    "id": 24,
+    "kind": "page",
+    "name": "DHS NTAS – National Terrorism Advisory System",
+    "note": "Homeland Security terrorism bulletins and alerts. National — flag any advisory naming this region, its states, or faith-based targets.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "",
+    "id": 33,
+    "kind": "page",
+    "name": "FB-ISAO – Faith-Based ISAO",
+    "note": "Faith-specific threat alerts, bulletins and Daily Awareness Posts (all-hazards). Full alerts are membership-based; daily posts are free. Best single source for incidents at houses of worship.",
+    "url": "https://faithbased-isao.org/membership/"
+  },
+  {
+    "groupLabel": "",
+    "id": 42,
+    "kind": "page",
+    "name": "NWS – National Weather Service Alerts API",
+    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
+    "url": "https://api.weather.gov/alerts/active?point="
+  },
+  {
+    "groupLabel": "",
+    "id": 45,
+    "kind": "page",
+    "name": "Google News – faith incidents by city/ZIP",
+    "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 146,
+    "kind": "feed-agency",
+    "name": "FBI — National Press Releases (RSS)",
+    "note": "FBI national press releases — populates Agency Alerts on Refresh.",
+    "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 147,
+    "kind": "feed-agency",
+    "name": "CISA — All Advisories (RSS)",
+    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 148,
+    "kind": "page",
+    "name": "DHS — National Terrorism Advisory System (NTAS)",
+    "note": "Check for current NTAS bulletins/alerts; advisories also appear under Agency Alerts when issued.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "National",
+    "id": 149,
+    "kind": "x",
+    "name": "FBI on X",
+    "note": "@FBI — official X account",
+    "url": "https://x.com/FBI"
+  },
+  {
+    "groupLabel": "National",
+    "id": 150,
+    "kind": "x",
+    "name": "CISA on X",
+    "note": "@CISAgov — official X account",
+    "url": "https://x.com/CISAgov"
+  },
+  {
+    "groupLabel": "National",
+    "id": 151,
+    "kind": "x",
+    "name": "CISA Cyber on X",
+    "note": "@CISACyber — official X account",
+    "url": "https://x.com/CISACyber"
+  },
+  {
+    "groupLabel": "National",
+    "id": 152,
+    "kind": "x",
+    "name": "National Weather Service on X",
+    "note": "@NWS — official X account",
+    "url": "https://x.com/NWS"
+  },
+  {
+    "groupLabel": "National",
+    "id": 153,
+    "kind": "x",
+    "name": "FEMA on X",
+    "note": "@fema — official X account",
+    "url": "https://x.com/fema"
+  },
+  {
+    "groupLabel": "FBI — Miami division",
+    "id": 154,
+    "kind": "feed-agency",
+    "name": "FBI Miami Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Miami HQ (Miramar) and Fort Lauderdale (Coral Springs) centers — Miami-Dade and Broward.",
+    "url": "https://www.fbi.gov/contact-us/field-offices/miami/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Miami division",
+    "id": 155,
+    "kind": "x",
+    "name": "FBI Miami Field Office on X",
+    "note": "@fbimiamifl — official X account",
+    "url": "https://x.com/fbimiamifl"
+  },
+  {
+    "groupLabel": "FBI — Tampa division",
+    "id": 156,
+    "kind": "feed-agency",
+    "name": "FBI Tampa Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Tampa and Orlando centers (Orlando is a resident agency).",
+    "url": "https://www.fbi.gov/contact-us/field-offices/tampa/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Tampa division",
+    "id": 157,
+    "kind": "x",
+    "name": "FBI Tampa Field Office on X",
+    "note": "@FBITampa — official X account",
+    "url": "https://x.com/FBITampa"
+  },
+  {
+    "groupLabel": "FBI — Jacksonville division",
+    "id": 158,
+    "kind": "feed-agency",
+    "name": "FBI Jacksonville Field Office — Press Releases (RSS)",
+    "note": "Local FBI field office press releases. Serves the Ocala center (Marion County resident agency).",
+    "url": "https://www.fbi.gov/contact-us/field-offices/jacksonville/news/press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "FBI — Jacksonville division",
+    "id": 159,
+    "kind": "x",
+    "name": "FBI Jacksonville Field Office on X",
+    "note": "@fbijacksonville — official X account",
+    "url": "https://x.com/fbijacksonville"
+  },
+  {
+    "groupLabel": "Miami HQ — Miami, FL",
+    "id": 160,
+    "kind": "x",
+    "name": "Miami Police Department on X",
+    "note": "@MiamiPD — official X account",
+    "url": "https://x.com/MiamiPD"
+  },
+  {
+    "groupLabel": "Miami HQ — Miami, FL",
+    "id": 161,
+    "kind": "x",
+    "name": "Miami-Dade Sheriff's Office on X",
+    "note": "@MiamiDade_SO — official X account",
+    "url": "https://x.com/MiamiDade_SO"
+  },
+  {
+    "groupLabel": "Miami HQ — Miami, FL",
+    "id": 162,
+    "kind": "x",
+    "name": "City of Miami on X",
+    "note": "@CityofMiami — official X account",
+    "url": "https://x.com/CityofMiami"
+  },
+  {
+    "groupLabel": "Miami HQ — Miramar, FL",
+    "id": 163,
+    "kind": "x",
+    "name": "Miramar Police Department on X",
+    "note": "@MiramarPD — official X account",
+    "url": "https://x.com/MiramarPD"
+  },
+  {
+    "groupLabel": "Miami HQ — Miramar, FL",
+    "id": 164,
+    "kind": "x",
+    "name": "City of Miramar on X",
+    "note": "@CityofMiramar — official X account",
+    "url": "https://x.com/CityofMiramar"
+  },
+  {
+    "groupLabel": "Miami HQ — Miramar, FL",
+    "id": 165,
+    "kind": "x",
+    "name": "Broward Sheriff's Office on X",
+    "note": "@browardsheriff — official X account",
+    "url": "https://x.com/browardsheriff"
+  },
+  {
+    "groupLabel": "Miami HQ — Miramar, FL",
+    "id": 166,
+    "kind": "x",
+    "name": "NWS Miami on X",
+    "note": "@NWSMiami — official X account for the National Weather Service, Miami",
+    "url": "https://x.com/NWSMiami"
+  },
+  {
+    "groupLabel": "Fort Lauderdale — Fort Lauderdale, FL",
+    "id": 167,
+    "kind": "x",
+    "name": "Fort Lauderdale Police Department on X",
+    "note": "@ftlauderdalepd — official X account",
+    "url": "https://x.com/ftlauderdalepd"
+  },
+  {
+    "groupLabel": "Orlando — Orlando, FL",
+    "id": 168,
+    "kind": "x",
+    "name": "Orlando Police Department on X",
+    "note": "@OrlandoPolice — official X account",
+    "url": "https://x.com/OrlandoPolice"
+  },
+  {
+    "groupLabel": "Orlando — Orlando, FL",
+    "id": 169,
+    "kind": "x",
+    "name": "Orange County Sheriff's Office on X",
+    "note": "@OrangeCoSheriff — official X account",
+    "url": "https://x.com/OrangeCoSheriff"
+  },
+  {
+    "groupLabel": "Orlando — Orlando, FL",
+    "id": 170,
+    "kind": "x",
+    "name": "City of Orlando on X",
+    "note": "@citybeautiful — official X account",
+    "url": "https://x.com/citybeautiful"
+  },
+  {
+    "groupLabel": "Tampa — Tampa, FL",
+    "id": 171,
+    "kind": "x",
+    "name": "Tampa Police Department on X",
+    "note": "@TampaPD — official X account",
+    "url": "https://x.com/TampaPD"
+  },
+  {
+    "groupLabel": "Tampa — Tampa, FL",
+    "id": 172,
+    "kind": "x",
+    "name": "Hillsborough County Sheriff's Office on X",
+    "note": "@HCSOSheriff — official X account",
+    "url": "https://x.com/HCSOSheriff"
+  },
+  {
+    "groupLabel": "Tampa — Tampa, FL",
+    "id": 173,
+    "kind": "x",
+    "name": "City of Tampa on X",
+    "note": "@CityofTampa — official X account",
+    "url": "https://x.com/CityofTampa"
+  },
+  {
+    "groupLabel": "Tampa — Tampa, FL",
+    "id": 174,
+    "kind": "x",
+    "name": "Tampa Office of Emergency Management on X",
+    "note": "@AlertTampa — official X account",
+    "url": "https://x.com/AlertTampa"
+  },
+  {
+    "groupLabel": "Tampa — Tampa, FL",
+    "id": 175,
+    "kind": "x",
+    "name": "NWS Tampa Bay on X",
+    "note": "@NWSTampaBay — official X account for the National Weather Service, Tampa Bay",
+    "url": "https://x.com/NWSTampaBay"
+  }
+]

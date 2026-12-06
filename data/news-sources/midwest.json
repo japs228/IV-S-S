@@ -1,0 +1,122 @@
+[
+  {
+    "groupLabel": "",
+    "id": 1,
+    "kind": "page",
+    "name": "FBI Press Releases (national)",
+    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
+    "url": "https://www.fbi.gov/news/press-releases/RSS"
+  },
+  {
+    "groupLabel": "",
+    "id": 12,
+    "kind": "page",
+    "name": "CISA – Protecting Houses of Worship",
+    "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
+    "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
+  },
+  {
+    "groupLabel": "",
+    "id": 16,
+    "kind": "page",
+    "name": "CISA Cybersecurity Advisories",
+    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "",
+    "id": 25,
+    "kind": "page",
+    "name": "DHS NTAS – National Terrorism Advisory System",
+    "note": "Homeland Security terrorism bulletins and alerts. National — flag any advisory naming this region, its states, or faith-based targets.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "",
+    "id": 34,
+    "kind": "page",
+    "name": "FB-ISAO – Faith-Based ISAO",
+    "note": "Faith-specific threat alerts, bulletins and Daily Awareness Posts (all-hazards). Full alerts are membership-based; daily posts are free. Best single source for incidents at houses of worship.",
+    "url": "https://faithbased-isao.org/membership/"
+  },
+  {
+    "groupLabel": "",
+    "id": 39,
+    "kind": "page",
+    "name": "NWS – National Weather Service Alerts API",
+    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
+    "url": "https://api.weather.gov/alerts/active?point="
+  },
+  {
+    "groupLabel": "",
+    "id": 47,
+    "kind": "page",
+    "name": "Google News – faith incidents by city/ZIP",
+    "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 77,
+    "kind": "feed-agency",
+    "name": "FBI — National Press Releases (RSS)",
+    "note": "FBI national press releases — populates Agency Alerts on Refresh.",
+    "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 78,
+    "kind": "feed-agency",
+    "name": "CISA — All Advisories (RSS)",
+    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "groupLabel": "National",
+    "id": 79,
+    "kind": "page",
+    "name": "DHS — National Terrorism Advisory System (NTAS)",
+    "note": "Check for current NTAS bulletins/alerts; advisories also appear under Agency Alerts when issued.",
+    "url": "https://www.dhs.gov/topic/ntas"
+  },
+  {
+    "groupLabel": "National",
+    "id": 80,
+    "kind": "x",
+    "name": "FBI on X",
+    "note": "@FBI — official X account",
+    "url": "https://x.com/FBI"
+  },
+  {
+    "groupLabel": "National",
+    "id": 81,
+    "kind": "x",
+    "name": "CISA on X",
+    "note": "@CISAgov — official X account",
+    "url": "https://x.com/CISAgov"
+  },
+  {
+    "groupLabel": "National",
+    "id": 82,
+    "kind": "x",
+    "name": "CISA Cyber on X",
+    "note": "@CISACyber — official X account",
+    "url": "https://x.com/CISACyber"
+  },
+  {
+    "groupLabel": "National",
+    "id": 83,
+    "kind": "x",
+    "name": "National Weather Service on X",
+    "note": "@NWS — official X account",
+    "url": "https://x.com/NWS"
+  },
+  {
+    "groupLabel": "National",
+    "id": 84,
+    "kind": "x",
+    "name": "FEMA on X",
+    "note": "@fema — official X account",
+    "url": "https://x.com/fema"
+  }
+]
