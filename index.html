@@ -612,118 +612,165 @@ var SEED_SW_BULLETIN={ slot:5, monthKey:"2026-10", year:2026, month:10, periodKi
   ],
   sources:"regional incident portal (Oct 1–31, 2026); Fayette County Sheriff's Office via KBTX and News4SA; Palatine PD and AP via Gulf News and WBTV; KSL and Fox13 (Ogden); Houston Public Media (Beth Israel); CAIR press releases (Jul 28 and Mar 10, 2026); ABC News (San Diego); Stop AAPI Hate via AP."
 };
-/* JK seed: [name, address, city, state, zip, metro] */
+/* JK seed: [name, address, city, state, zip, metro] — synced from the Space (JK List per region) */
 var SEED_JK={
   central:[
     ["Albuquerque","1905 Alvarado Dr","Albuquerque","NM","87110","District"],
-    ["Denver","8006 E Arapahoe Rd","Centennial","CO","80112",""],
     ["Dallas HQ","2500 Dickerson Pkwy","Carrollton","TX","75006","Dallas Metro"],
-    ["Little Rock","12500 Kanis Rd","Little Rock","AR","72211",""],
-    ["Mid-Cities","700 E Harwood Rd","Euless","TX","76039",""],
-    ["Oklahoma","11901 N MacArthur Blvd, Suite A","Oklahoma City","OK","73162",""],
-    ["Plano","6704 Alma Dr","Plano","TX","75023",""],
-    ["Tri-Cities","6219 Colleyville Blvd","Colleyville","TX","76034",""],
-    ["Tyler","1903 Easy St","Tyler","TX","75703",""],
-    ["Waco","8810 Woodway Pkwy, Suite 408","Waco","TX","76712",""],
-    ["Lewisville","2560 FM 544","Lewisville","TX","75056",""]
+    ["Denver","8006 E Arapahoe Rd","Centennial","CO","80112","District"],
+    ["Lewisville","2560 FM 544","Lewisville","TX","75056","District"],
+    ["Little Rock","12500 Kanis Rd","Little Rock","AR","72211","District"],
+    ["Mid-Cities","700 E Harwood Rd","Euless","TX","76039","Dallas Metro"],
+    ["Oklahoma","11901 N MacArthur Blvd, Suite A","Oklahoma City","OK","73162","District"],
+    ["Plano","6704 Alma Dr","Plano","TX","75023","Dallas Metro"],
+    ["Tri-Cities","6219 Colleyville Blvd","Colleyville","TX","76034","Dallas Metro"],
+    ["Tyler","1903 Easy St","Tyler","TX","75703","Dallas Metro"],
+    ["Waco","8810 Woodway Pkwy, Suite 408","Waco","TX","76712","District"]
   ],
+  midwest:[],
   northeast:[
-    ["Lancaster Jamatkhana","908 Main Street","Akron","PA","17501",""],
-    ["Albany Jamatkhana","19 Aviation Road","Albany","NY","12205",""],
-    ["Philadelphia Jamatkhana","215 West Church Road, Suite 115","King of Prussia","PA","19426",""],
-    ["Richmond Jamatkhana","11529 Nuckols Rd","Glen Allen","VA","23059",""],
-    ["Albany Jamatkhana","92-68 Queens Blvd.","Rego Park","NY","11374",""],
-    ["Philadelphia Jamatkhana","6602 13th Ave","Brooklyn","NY","11219",""],
-    ["Lancaster Jamatkhana","160 E 35th St","New York","NY","10016",""],
-    ["Richmond Jamatkhana","8260 Willow Oaks Corporate Dr, Suite 200","Fairfax","VA","22031",""],
-    ["NYHQ Jamatkhana","1089 Commonwealth Ave","Boston","MA","02115",""],
-    ["Brooklyn Jamatkhana","280 Community Drive","Lake Success","NY","11020",""],
-    ["Manhattan Jamatkhana","1564 Route 9, Suite 106","Wappinger Falls","NY","12590",""],
-    ["Wash DC Jamatkhana","5 Lincoln Highway, Parsonage","Edison","NJ","08820",""],
-    ["Westport Jamatkhana","25 Sylvan Rd, South","Westport","CT","06880",""],
-    ["Rochester Jamatkhana","1169 Pittsford Victor Road, Suite 135","Pittsford","NY","14534",""]
+    ["Albany Jamatkhana","19 Aviation Road","Albany","NY","12205","New York"],
+    ["Albany Jamatkhana","92-68 Queens Blvd.","Rego Park","NY","11374","New York"],
+    ["Brooklyn Jamatkhana","280 Community Drive","Lake Success","NY","11020","New York"],
+    ["Lancaster Jamatkhana","908 Main Street","Akron","PA","17501","District"],
+    ["Lancaster Jamatkhana","160 E 35th St","New York","NY","10016","New York"],
+    ["Manhattan Jamatkhana","1564 Route 9, Suite 106","Wappinger Falls","NY","12590","District"],
+    ["NYHQ Jamatkhana","1089 Commonwealth Ave","Boston","MA","02115","District"],
+    ["Philadelphia Jamatkhana","6602 13th Ave","Brooklyn","NY","11219","New York"],
+    ["Philadelphia Jamatkhana","215 West Church Road, Suite 115","King of Prussia","PA","19426","District"],
+    ["Richmond Jamatkhana","11529 Nuckols Rd","Glen Allen","VA","23059","District"],
+    ["Richmond Jamatkhana","8260 Willow Oaks Corporate Dr, Suite 200","Fairfax","VA","22031","District"],
+    ["Rochester Jamatkhana","1169 Pittsford Victor Road, Suite 135","Pittsford","NY","14534","New York"],
+    ["Wash DC Jamatkhana","5 Lincoln Highway, Parsonage","Edison","NJ","08820","District"],
+    ["Westport Jamatkhana","25 Sylvan Rd, South","Westport","CT","06880","District"]
   ],
   southeast:[
-    ["Atlanta Headquarters","685 DeKalb Industrial Way","Decatur","GA","30033",""],
-    ["Atlanta Duluth","4475 River Green Pkwy, Suite 300","Duluth","GA","30096",""],
-    ["Atlanta Northeast","4405-A International Blvd NW","Norcross","GA","30093",""],
-    ["Atlanta Northwest","120 Interstate North Pkwy E SE, Suite 168","Atlanta","GA","30339",""],
-    ["Atlanta South","122 Flat Creek Trail","Fayetteville","GA","30215",""],
-    ["Birmingham","131 Oxmoor Court","Birmingham","AL","35209",""],
-    ["Chattanooga","6005 Century Oaks Drive, Suite 303","Chattanooga","TN","37416",""],
-    ["Knoxville","10700 Virginia Pine Way, Suite 102","Knoxville","TN","37932",""],
-    ["Memphis","10660 Collierville Road","Collierville","TN","38017",""],
-    ["Nashville","7106 Crossroads Blvd, Suite 203","Brentwood","TN","37027",""],
-    ["Spartanburg","2182 Chesnee Highway","Spartanburg","SC","29303",""]
+    ["Atlanta Duluth","4475 River Green Pkwy, Suite 300","Duluth","GA","30096","Atlanta-Metro"],
+    ["Atlanta HQ","685 DeKalb Industrial Way","Decatur","GA","30033","Atlanta-Metro"],
+    ["Atlanta Northeast","4405-A International Blvd NW","Norcross","GA","30093","Atlanta-Metro"],
+    ["Atlanta Northwest","120 Interstate North Pkwy E SE, Suite 168","Atlanta","GA","30339","Atlanta-Metro"],
+    ["Atlanta South","122 Flat Creek Trail","Fayetteville","GA","30215","Atlanta-Metro"],
+    ["Birmingham","131 Oxmoor Court","Birmingham","AL","35209","District"],
+    ["Chattanooga","6005 Century Oaks Drive, Suite 303","Chattanooga","TN","37416","District"],
+    ["Knoxville","10700 Virginia Pine Way, Suite 102","Knoxville","TN","37932","District"],
+    ["Memphis","10660 Collierville Road","Collierville","TN","38017","District"],
+    ["Nashville","7106 Crossroads Blvd, Suite 203","Brentwood","TN","37027","District"],
+    ["Spartanburg","2182 Chesnee Highway","Spartanburg","SC","29303","District"]
   ],
+  southwest:[],
+  west:[],
   florida:[
-    ["Miami HQ","12094 Miramar Pkwy","Miramar","FL","33025",""],
-    ["Fort Lauderdale","12458 W. Atlantic Blvd","Coral Springs","FL","33071",""],
-    ["Orlando","7362 Futures Dr, Unit 9","Orlando","FL","32819",""],
-    ["Tampa","14362 Carlson Circle","Tampa","FL","33626",""],
-    ["Ocala","3951 NW Blitchton Rd","Ocala","FL","34475",""]
+    ["Fort Lauderdale","12458 W. Atlantic Blvd","Coral Springs","FL","33071","Florida"],
+    ["Miami HQ","12094 Miramar Pkwy","Miramar","FL","33025","Florida"],
+    ["Ocala","3951 NW Blitchton Rd","Ocala","FL","34475","Florida"],
+    ["Orlando","7362 Futures Dr, Unit 9","Orlando","FL","32819","Florida"],
+    ["Tampa","14362 Carlson Circle","Tampa","FL","33626","Florida"]
   ]
 };
-/* News sources seed: built per region from the snapshot's source directory */
-function fbiSrc(slug,city,handle,covers){ return [
-  {group:"FBI — "+city+" division",kind:"RSS FEED",category:"agency",name:"FBI "+city+" Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/"+slug+"/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves "+covers+"."},
-  {group:"FBI — "+city+" division",kind:"X",category:"agency",name:"FBI "+city+" Field Office on X",url:"https://x.com/"+handle,note:"@"+handle+" — official X account"}
-]; }
-function xSrc(group,name,handle){ return {group:group,kind:"X",category:"local",name:name+" on X",url:"https://x.com/"+handle,note:"@"+handle+" — official X account"}; }
+/* News sources seed: synced from the Space source directory per region.
+   GENERIC_SOURCES = the 7 ungrouped directory entries every region carries;
+   NATIONAL_SOURCES = the grouped National directory; per-region extras follow. */
+var GENERIC_SOURCES=[
+  {group:"",kind:"PAGE",category:"agency",name:"FBI Press Releases (national)",url:"https://www.fbi.gov/news/press-releases/RSS",note:"Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS"},
+  {group:"",kind:"PAGE",category:"agency",name:"CISA – Protecting Houses of Worship",url:"https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources",note:"DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers."},
+  {group:"",kind:"PAGE",category:"agency",name:"CISA Cybersecurity Advisories",url:"https://www.cisa.gov/cybersecurity-advisories/all.xml",note:"Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well."},
+  {group:"",kind:"PAGE",category:"agency",name:"DHS NTAS – National Terrorism Advisory System",url:"https://www.dhs.gov/topic/ntas",note:"Homeland Security terrorism bulletins and alerts. National — flag any advisory naming this region, its states, or faith-based targets."},
+  {group:"",kind:"PAGE",category:"agency",name:"FB-ISAO – Faith-Based ISAO",url:"https://faithbased-isao.org/membership/",note:"Faith-specific threat alerts, bulletins and Daily Awareness Posts (all-hazards). Full alerts are membership-based; daily posts are free. Best single source for incidents at houses of worship."},
+  {group:"",kind:"PAGE",category:"weather",name:"NWS – National Weather Service Alerts API",url:"https://api.weather.gov/alerts/active?point=",note:"Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region."},
+  {group:"",kind:"PAGE",category:"local",name:"Google News – faith incidents by city/ZIP",url:"https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en",note:"Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds."}
+];
 var NATIONAL_SOURCES=[
   {group:"National",kind:"RSS FEED",category:"agency",name:"FBI — National Press Releases (RSS)",url:"https://www.fbi.gov/feeds/national-press-releases/rss.xml",note:"FBI national press releases — populates Agency Alerts on Refresh."},
   {group:"National",kind:"RSS FEED",category:"agency",name:"CISA — All Advisories (RSS)",url:"https://www.cisa.gov/cybersecurity-advisories/all.xml",note:"CISA cybersecurity advisories — populates Agency Alerts on Refresh."},
-  {group:"National",kind:"PAGE",category:"agency",name:"DHS — National Terrorism Advisory System (NTAS)",url:"https://www.dhs.gov/topic/ntas",note:"Check for current NTAS bulletins/alerts."},
+  {group:"National",kind:"PAGE",category:"agency",name:"DHS — National Terrorism Advisory System (NTAS)",url:"https://www.dhs.gov/topic/ntas",note:"Check for current NTAS bulletins/alerts; advisories also appear under Agency Alerts when issued."},
   {group:"National",kind:"X",category:"agency",name:"FBI on X",url:"https://x.com/FBI",note:"@FBI — official X account"},
   {group:"National",kind:"X",category:"agency",name:"CISA on X",url:"https://x.com/CISAgov",note:"@CISAgov — official X account"},
+  {group:"National",kind:"X",category:"agency",name:"CISA Cyber on X",url:"https://x.com/CISACyber",note:"@CISACyber — official X account"},
   {group:"National",kind:"X",category:"weather",name:"National Weather Service on X",url:"https://x.com/NWS",note:"@NWS — official X account"},
   {group:"National",kind:"X",category:"agency",name:"FEMA on X",url:"https://x.com/fema",note:"@fema — official X account"}
 ];
 var SEED_SOURCES={
-  southwest: NATIONAL_SOURCES.concat(
-    fbiSrc("houston","Houston","FBIHouston","Greater Houston, Beaumont, College Station, Katy, Sugar Land, Spring, The Woodlands, Clear Lake and Corpus Christi centers"),
-    fbiSrc("sanantonio","San Antonio","fbisanantonio","the Austin and San Antonio centers"),
-    [ xSrc("Southwest — city channels","Houston Police Department","houstonpolice"),
-      xSrc("Southwest — city channels","Harris County Sheriff's Office","HCSOTexas"),
-      xSrc("Southwest — city channels","City of Houston","HoustonTX"),
-      xSrc("Southwest — city channels","NWS Houston","NWSHouston"),
-      xSrc("Southwest — city channels","Austin Police Department","Austin_Police"),
-      xSrc("Southwest — city channels","Travis County Sheriff's Office","TravisCoSheriff"),
-      xSrc("Southwest — city channels","City of Austin","austintexasgov"),
-      xSrc("Southwest — city channels","San Antonio Police Department","SATXPolice"),
-      xSrc("Southwest — city channels","City of San Antonio","COSAGOV") ]),
-  central: NATIONAL_SOURCES.concat(
-    fbiSrc("dallas","Dallas","fbidallas","Dallas HQ, Plano, Mid-Cities, Tri-Cities, Tyler, Lewisville and Carrollton centers"),
-    fbiSrc("albuquerque","Albuquerque","fbialbuquerque","the Albuquerque center (all of New Mexico)"),
-    fbiSrc("denver","Denver","fbidenver","the Denver center (Colorado)"),
-    fbiSrc("littlerock","Little Rock","FBILittleRock","the Little Rock center (all of Arkansas)"),
-    fbiSrc("oklahomacity","Oklahoma City","FBIOklahomaCity","the Oklahoma center (all of Oklahoma)"),
-    [ xSrc("Central — city channels","Dallas Police Department","DallasPD"),
-      xSrc("Central — city channels","City of Dallas","CityOfDallas"),
-      xSrc("Central — city channels","Plano Police Department","PlanoPoliceDept"),
-      xSrc("Central — city channels","Oklahoma City Police Department","OKCPD") ]),
-  southeast: NATIONAL_SOURCES.concat(
-    fbiSrc("atlanta","Atlanta","fbiatlanta","all five Georgia centers"),
-    fbiSrc("birmingham","Birmingham","fbibirmingham","the Birmingham center (northern Alabama)"),
-    fbiSrc("nashville","Nashville","fbi_nashville","all four Tennessee centers"),
-    fbiSrc("columbia","Columbia","fbicolumbia","the Spartanburg center (South Carolina)"),
-    [ xSrc("Southeast — city channels","Atlanta Police Department","Atlanta_Police"),
-      xSrc("Southeast — city channels","City of Atlanta","CityofAtlanta"),
-      xSrc("Southeast — city channels","Knoxville Police Department","Knoxville_PD"),
-      xSrc("Southeast — city channels","City of Knoxville","CityKnoxvilleTN") ]),
-  florida: NATIONAL_SOURCES.concat(
-    fbiSrc("miami","Miami","fbimiamifl","the Miami HQ (Miramar) and Fort Lauderdale (Coral Springs) centers"),
-    fbiSrc("tampa","Tampa","FBITampa","the Tampa and Orlando centers"),
-    fbiSrc("jacksonville","Jacksonville","fbijacksonville","the Ocala center (Marion County resident agency)"),
-    [ xSrc("Florida — city channels","Miami Police Department","MiamiPD"),
-      xSrc("Florida — city channels","City of Miami","CityofMiami"),
-      xSrc("Florida — city channels","Miramar Police Department","MiramarPD"),
-      xSrc("Florida — city channels","Orlando Police Department","OrlandoPolice"),
-      xSrc("Florida — city channels","City of Orlando","citybeautiful"),
-      xSrc("Florida — city channels","Tampa Police Department","TampaPD"),
-      xSrc("Florida — city channels","City of Tampa","CityofTampa"),
-      xSrc("Florida — city channels","NWS Tampa Bay","NWSTampaBay") ]),
-  central_extra:[], northeast: NATIONAL_SOURCES.slice(), midwest: NATIONAL_SOURCES.slice(), west: NATIONAL_SOURCES.slice()
+  central: GENERIC_SOURCES.concat(NATIONAL_SOURCES, [
+    {group:"FBI — Dallas division",kind:"RSS FEED",category:"agency",name:"FBI Dallas Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/dallas/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves Dallas HQ, Plano, Mid-Cities, Tri-Cities, Tyler, Lewisville and Carrollton centers."},
+    {group:"FBI — Dallas division",kind:"X",category:"agency",name:"FBI Dallas Field Office on X",url:"https://x.com/fbidallas",note:"@fbidallas — official X account"},
+    {group:"FBI — Albuquerque division",kind:"RSS FEED",category:"agency",name:"FBI Albuquerque Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/albuquerque/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Albuquerque center (all of New Mexico)."},
+    {group:"FBI — Albuquerque division",kind:"X",category:"agency",name:"FBI Albuquerque Field Office on X",url:"https://x.com/fbialbuquerque",note:"@fbialbuquerque — official X account"},
+    {group:"FBI — Denver division",kind:"RSS FEED",category:"agency",name:"FBI Denver Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/denver/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Denver center (Colorado)."},
+    {group:"FBI — Denver division",kind:"X",category:"agency",name:"FBI Denver Field Office on X",url:"https://x.com/fbidenver",note:"@fbidenver — official X account"},
+    {group:"FBI — Little Rock division",kind:"RSS FEED",category:"agency",name:"FBI Little Rock Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/littlerock/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Little Rock center (all of Arkansas)."},
+    {group:"FBI — Little Rock division",kind:"X",category:"agency",name:"FBI Little Rock Field Office on X",url:"https://x.com/FBILittleRock",note:"@FBILittleRock — official X account"},
+    {group:"FBI — Oklahoma City division",kind:"RSS FEED",category:"agency",name:"FBI Oklahoma City Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/oklahomacity/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Oklahoma center (all of Oklahoma)."},
+    {group:"FBI — Oklahoma City division",kind:"X",category:"agency",name:"FBI Oklahoma City Field Office on X",url:"https://x.com/FBIOklahomaCity",note:"@FBIOklahomaCity — official X account"},
+    {group:"Dallas HQ — Dallas, TX",kind:"X",category:"local",name:"Dallas Police Department on X",url:"https://x.com/DallasPD",note:"@DallasPD — official X account"},
+    {group:"Dallas HQ — Dallas, TX",kind:"X",category:"local",name:"City of Dallas on X",url:"https://x.com/CityOfDallas",note:"@CityOfDallas — official X account"},
+    {group:"Dallas HQ — Dallas, TX",kind:"X",category:"local",name:"Dallas Office of Emergency Management on X",url:"https://x.com/DallasOEM",note:"@DallasOEM — official X account"},
+    {group:"Dallas HQ — Carrollton, TX",kind:"X",category:"local",name:"Denton County Sheriff's Office on X",url:"https://x.com/DentonCoSheriff",note:"@DentonCoSheriff — official X account; serves Carrollton and Lewisville"},
+    {group:"Plano — Plano, TX",kind:"X",category:"local",name:"Plano Police Department on X",url:"https://x.com/PlanoPoliceDept",note:"@PlanoPoliceDept — official X account"},
+    {group:"Plano — Plano, TX",kind:"X",category:"local",name:"Collin County Sheriff's Office on X",url:"https://x.com/CollinCoSO",note:"@CollinCoSO — official X account"},
+    {group:"Plano — Plano, TX",kind:"X",category:"local",name:"City of Plano on X",url:"https://x.com/cityofplanotx",note:"@cityofplanotx — official X account"},
+    {group:"Plano — Plano, TX",kind:"X",category:"local",name:"Plano Emergency Management on X",url:"https://x.com/PlanoEM",note:"@PlanoEM — official X account"},
+    {group:"Oklahoma — Oklahoma City, OK",kind:"X",category:"local",name:"Oklahoma City Police Department on X",url:"https://x.com/OKCPD",note:"@OKCPD — official X account"}
+  ]),
+  midwest: GENERIC_SOURCES.concat(NATIONAL_SOURCES),
+  northeast: GENERIC_SOURCES.concat(NATIONAL_SOURCES),
+  southeast: GENERIC_SOURCES.concat(NATIONAL_SOURCES, [
+    {group:"FBI — Atlanta division",kind:"RSS FEED",category:"agency",name:"FBI Atlanta Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/atlanta/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves all five Georgia centers."},
+    {group:"FBI — Atlanta division",kind:"X",category:"agency",name:"FBI Atlanta Field Office on X",url:"https://x.com/fbiatlanta",note:"@fbiatlanta — official X account"},
+    {group:"FBI — Birmingham division",kind:"RSS FEED",category:"agency",name:"FBI Birmingham Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/birmingham/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Birmingham center (northern Alabama)."},
+    {group:"FBI — Birmingham division",kind:"X",category:"agency",name:"FBI Birmingham Field Office on X",url:"https://x.com/fbibirmingham",note:"@fbibirmingham — official X account"},
+    {group:"FBI — Nashville division",kind:"RSS FEED",category:"agency",name:"FBI Nashville Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/nashville/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves all four Tennessee centers — Chattanooga, Knoxville, Memphis and Nashville (one division for the whole state)."},
+    {group:"FBI — Nashville division",kind:"X",category:"agency",name:"FBI Nashville Field Office on X",url:"https://x.com/fbi_nashville",note:"@fbi_nashville — official X account"},
+    {group:"FBI — Columbia division",kind:"RSS FEED",category:"agency",name:"FBI Columbia Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/columbia/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Spartanburg center (South Carolina)."},
+    {group:"FBI — Columbia division",kind:"X",category:"agency",name:"FBI Columbia Field Office on X",url:"https://x.com/fbicolumbia",note:"@fbicolumbia — official X account"},
+    {group:"Atlanta Headquarters — Atlanta, GA",kind:"X",category:"local",name:"Atlanta Police Department on X",url:"https://x.com/Atlanta_Police",note:"@Atlanta_Police — official X account"},
+    {group:"Atlanta Headquarters — Atlanta, GA",kind:"X",category:"local",name:"Fulton County Sheriff's Office on X",url:"https://x.com/FultonSheriff",note:"@FultonSheriff — official X account"},
+    {group:"Atlanta Headquarters — Atlanta, GA",kind:"X",category:"local",name:"City of Atlanta on X",url:"https://x.com/CityofAtlanta",note:"@CityofAtlanta — official X account"},
+    {group:"Atlanta Headquarters — Atlanta, GA",kind:"X",category:"local",name:"Atlanta-Fulton County Emergency Management on X",url:"https://x.com/AFCEMA",note:"@AFCEMA — official X account"},
+    {group:"Knoxville — Knoxville, TN",kind:"X",category:"local",name:"Knoxville Police Department on X",url:"https://x.com/Knoxville_PD",note:"@Knoxville_PD — official X account"},
+    {group:"Knoxville — Knoxville, TN",kind:"X",category:"local",name:"Knox County Sheriff's Office on X",url:"https://x.com/knoxsheriff",note:"@knoxsheriff — official X account"},
+    {group:"Knoxville — Knoxville, TN",kind:"X",category:"local",name:"City of Knoxville on X",url:"https://x.com/CityKnoxvilleTN",note:"@CityKnoxvilleTN — official X account"}
+  ]),
+  southwest: GENERIC_SOURCES.concat(NATIONAL_SOURCES, [
+    {group:"FBI — Houston division",kind:"RSS FEED",category:"agency",name:"FBI Houston Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/houston/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves Greater Houston, Beaumont, College Station, Katy, Sugar Land, Spring, The Woodlands, Clear Lake and Corpus Christi centers."},
+    {group:"FBI — Houston division",kind:"X",category:"agency",name:"FBI Houston Field Office on X",url:"https://x.com/FBIHouston",note:"@FBIHouston — official X account"},
+    {group:"FBI — San Antonio division",kind:"RSS FEED",category:"agency",name:"FBI San Antonio Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/sanantonio/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Austin and San Antonio centers."},
+    {group:"FBI — San Antonio division",kind:"X",category:"agency",name:"FBI San Antonio Field Office on X",url:"https://x.com/fbisanantonio",note:"@fbisanantonio — official X account"},
+    {group:"Greater Houston — Houston, TX",kind:"X",category:"local",name:"Houston Police Department on X",url:"https://x.com/houstonpolice",note:"@houstonpolice — official X account"},
+    {group:"Greater Houston — Houston, TX",kind:"X",category:"local",name:"Harris County Sheriff's Office on X",url:"https://x.com/HCSOTexas",note:"@HCSOTexas — official X account"},
+    {group:"Greater Houston — Houston, TX",kind:"X",category:"local",name:"City of Houston on X",url:"https://x.com/HoustonTX",note:"@HoustonTX — official X account"},
+    {group:"Greater Houston — Houston, TX",kind:"X",category:"local",name:"NWS Houston on X",url:"https://x.com/NWSHouston",note:"@NWSHouston — official X account for the National Weather Service, Houston"},
+    {group:"Austin — Austin, TX",kind:"X",category:"local",name:"Austin Police Department on X",url:"https://x.com/Austin_Police",note:"@Austin_Police — official X account"},
+    {group:"Austin — Austin, TX",kind:"X",category:"local",name:"Travis County Sheriff's Office on X",url:"https://x.com/TravisCoSheriff",note:"@TravisCoSheriff — official X account"},
+    {group:"Austin — Austin, TX",kind:"X",category:"local",name:"City of Austin on X",url:"https://x.com/austintexasgov",note:"@austintexasgov — official X account"},
+    {group:"Austin — Austin, TX",kind:"X",category:"local",name:"Austin Homeland Security & Emergency Management on X",url:"https://x.com/AustinHSEM",note:"@AustinHSEM — official X account"},
+    {group:"San Antonio — San Antonio, TX",kind:"X",category:"local",name:"San Antonio Police Department on X",url:"https://x.com/SATXPolice",note:"@SATXPolice — official X account"},
+    {group:"San Antonio — San Antonio, TX",kind:"X",category:"local",name:"City of San Antonio on X",url:"https://x.com/COSAGOV",note:"@COSAGOV — official X account"}
+  ]),
+  west: GENERIC_SOURCES.concat(NATIONAL_SOURCES),
+  florida: GENERIC_SOURCES.concat(NATIONAL_SOURCES, [
+    {group:"FBI — Miami division",kind:"RSS FEED",category:"agency",name:"FBI Miami Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/miami/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Miami HQ (Miramar) and Fort Lauderdale (Coral Springs) centers — Miami-Dade and Broward."},
+    {group:"FBI — Miami division",kind:"X",category:"agency",name:"FBI Miami Field Office on X",url:"https://x.com/fbimiamifl",note:"@fbimiamifl — official X account"},
+    {group:"FBI — Tampa division",kind:"RSS FEED",category:"agency",name:"FBI Tampa Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/tampa/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Tampa and Orlando centers (Orlando is a resident agency)."},
+    {group:"FBI — Tampa division",kind:"X",category:"agency",name:"FBI Tampa Field Office on X",url:"https://x.com/FBITampa",note:"@FBITampa — official X account"},
+    {group:"FBI — Jacksonville division",kind:"RSS FEED",category:"agency",name:"FBI Jacksonville Field Office — Press Releases (RSS)",url:"https://www.fbi.gov/contact-us/field-offices/jacksonville/news/press-releases/rss.xml",note:"Local FBI field office press releases. Serves the Ocala center (Marion County resident agency)."},
+    {group:"FBI — Jacksonville division",kind:"X",category:"agency",name:"FBI Jacksonville Field Office on X",url:"https://x.com/fbijacksonville",note:"@fbijacksonville — official X account"},
+    {group:"Miami HQ — Miami, FL",kind:"X",category:"local",name:"Miami Police Department on X",url:"https://x.com/MiamiPD",note:"@MiamiPD — official X account"},
+    {group:"Miami HQ — Miami, FL",kind:"X",category:"local",name:"Miami-Dade Sheriff's Office on X",url:"https://x.com/MiamiDade_SO",note:"@MiamiDade_SO — official X account"},
+    {group:"Miami HQ — Miami, FL",kind:"X",category:"local",name:"City of Miami on X",url:"https://x.com/CityofMiami",note:"@CityofMiami — official X account"},
+    {group:"Miami HQ — Miramar, FL",kind:"X",category:"local",name:"Miramar Police Department on X",url:"https://x.com/MiramarPD",note:"@MiramarPD — official X account"},
+    {group:"Miami HQ — Miramar, FL",kind:"X",category:"local",name:"City of Miramar on X",url:"https://x.com/CityofMiramar",note:"@CityofMiramar — official X account"},
+    {group:"Miami HQ — Miramar, FL",kind:"X",category:"local",name:"Broward Sheriff's Office on X",url:"https://x.com/browardsheriff",note:"@browardsheriff — official X account"},
+    {group:"Miami HQ — Miramar, FL",kind:"X",category:"local",name:"NWS Miami on X",url:"https://x.com/NWSMiami",note:"@NWSMiami — official X account for the National Weather Service, Miami"},
+    {group:"Fort Lauderdale — Fort Lauderdale, FL",kind:"X",category:"local",name:"Fort Lauderdale Police Department on X",url:"https://x.com/ftlauderdalepd",note:"@ftlauderdalepd — official X account"},
+    {group:"Orlando — Orlando, FL",kind:"X",category:"local",name:"Orlando Police Department on X",url:"https://x.com/OrlandoPolice",note:"@OrlandoPolice — official X account"},
+    {group:"Orlando — Orlando, FL",kind:"X",category:"local",name:"Orange County Sheriff's Office on X",url:"https://x.com/OrangeCoSheriff",note:"@OrangeCoSheriff — official X account"},
+    {group:"Orlando — Orlando, FL",kind:"X",category:"local",name:"City of Orlando on X",url:"https://x.com/citybeautiful",note:"@citybeautiful — official X account"},
+    {group:"Tampa — Tampa, FL",kind:"X",category:"local",name:"Tampa Police Department on X",url:"https://x.com/TampaPD",note:"@TampaPD — official X account"},
+    {group:"Tampa — Tampa, FL",kind:"X",category:"local",name:"Hillsborough County Sheriff's Office on X",url:"https://x.com/HCSOSheriff",note:"@HCSOSheriff — official X account"},
+    {group:"Tampa — Tampa, FL",kind:"X",category:"local",name:"City of Tampa on X",url:"https://x.com/CityofTampa",note:"@CityofTampa — official X account"},
+    {group:"Tampa — Tampa, FL",kind:"X",category:"local",name:"Tampa Office of Emergency Management on X",url:"https://x.com/AlertTampa",note:"@AlertTampa — official X account"},
+    {group:"Tampa — Tampa, FL",kind:"X",category:"local",name:"NWS Tampa Bay on X",url:"https://x.com/NWSTampaBay",note:"@NWSTampaBay — official X account for the National Weather Service, Tampa Bay"}
+  ])
 };
 var SEED_NEWS_SW=[
   {category:"national",dateISO:"2026-10-27",source:"Fayette County Sheriff's Office via KBTX and News4SA",title:"Round Top church standoff",summary:"A Houston man wanted for questioning in a homicide forced a rideshare driver at gunpoint to St. Martin's Catholic Church on SH 237, and died by suicide after a several-hour standoff.",url:"",status:"used",usedMonth:"October 2026"},
