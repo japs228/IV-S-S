@@ -1705,6 +1705,7 @@ document.querySelectorAll("[data-view]").forEach(function(b){
   var now=new Date(); ms.value=now.getMonth()+1; ys.value=Math.min(2027,Math.max(2025,now.getFullYear()));
   function changed(){
     if(!state.cur) return;
+    state.curIsPlaceholder=false; /* the user has taken ownership of this bulletin */
     var y=+$("ed-year").value, m=+$("ed-month").value, kind=$("ed-period").value;
     /* A template PDF belongs to one specific month's document: retargeting this
        bulletin to a different month drops the link rather than carrying the
@@ -1734,7 +1735,7 @@ function countMaps(rows){
 }
 function countsByName(rows){ return countMaps(rows).byName; }
 function loadIntoEditor(b){
-  state.cur=clone(b); state.curJkSig=jkSignature();
+  state.cur=clone(b); state.curJkSig=jkSignature(); state.curIsPlaceholder=false;
   $("ed-month").value=state.cur.month; $("ed-year").value=state.cur.year; $("ed-period").value=state.cur.periodKind||"full";
   $("ed-monthlabel").textContent="Editing: "+state.cur.monthLabel+" · Reporting period "+state.cur.period;
   $("ed-glance").value=state.cur.glance||"";
@@ -1746,14 +1747,31 @@ function loadIntoEditor(b){
   $("ed-sources").value=state.cur.sources||"";
   renderKpiGrid(); renderRepeatables();
 }
+function placeholderUntouched(b){
+  return !!b && !b.glance && !b.sources && !(b.trend && b.trend.title) &&
+    !(b.patterns||[]).length &&
+    (b.rows||[]).every(function(r){ return rowTotal(r)===0; });
+}
 function maybeLoadEditor(){
-  if(state.cur) return;
   var keys=Object.keys(state.bulletins).sort();
-  if(keys.length){ loadIntoEditor(state.bulletins[keys[keys.length-1]]); return; }
+  if(keys.length){
+    /* The first snapshot for a freshly opened region is usually empty, so
+       the editor starts on an auto-created blank placeholder for the
+       current month. When a saved bulletin then arrives — e.g. the seeded
+       Southwest October 2026 bulletin a moment later — an untouched
+       placeholder gives way to the latest saved bulletin, so Preview and
+       Download open on the real bulletin, not the blank. A bulletin the
+       user has typed into, or started with New month, is never replaced. */
+    if(!state.cur || (state.curIsPlaceholder && placeholderUntouched(state.cur)))
+      loadIntoEditor(state.bulletins[keys[keys.length-1]]);
+    return;
+  }
+  if(state.cur) return;
   var now=new Date(), y=now.getFullYear(), m=now.getMonth()+1;
   var b=blankBulletin(state.slot,y,m);
   if(state.jk.length) b.rows=rowsFromJK({});
   loadIntoEditor(b);
+  state.curIsPlaceholder=true;
 }
 function renderArchives(){
   var sel=$("ed-archives"), cur=sel.value;
@@ -1910,6 +1928,7 @@ function collectEditor(){
 }
 $("btn-save").addEventListener("click",function(){
   var c=collectEditor(); if(!c) return;
+  state.curIsPlaceholder=false;
   var st=$("save-status"); st.textContent="Saving…"; st.className="statusline";
   var out=clone(c); delete out.curJkSig;
   out.slot=state.slot; out.updatedAt=new Date().toISOString(); out.updatedBy=(auth.currentUser&&auth.currentUser.email)||"";
@@ -2104,12 +2123,42 @@ function fetchTemplatePdf(path){
     return b.type==="application/pdf"?b:new Blob([b],{type:"application/pdf"});
   });
 }
+/* The bulletin is a fixed-geometry document (816x1056 per page). Capturing
+   the live .doc elements is wrong on a phone: there the Preview is fluid
+   (max-width:100%) and the <=760px media block restacks the KPI cards,
+   chart panel, columns and critical table, so the capture comes out as a
+   narrow phone layout stretched to Letter. Generation therefore clones
+   the two pages into an off-screen stage that is exactly 816px wide and
+   carries scoped overrides restoring the desktop values for every rule
+   the <=760px block changes inside the bulletin; html2canvas is also told
+   to lay out at a desktop window width. The visible page is untouched,
+   and the resulting PDF is identical whatever device generated it. */
+var PDF_STAGE_CSS=
+  ".pdfstage .doc{width:816px;max-width:none;margin:0;box-shadow:none}"+
+  ".pdfstage .sechead{flex-wrap:nowrap}"+
+  ".pdfstage .sechead h2{white-space:nowrap}"+
+  ".pdfstage .sechead .right{white-space:nowrap}"+
+  ".pdfstage .sechead .rule{display:block}"+
+  ".pdfstage .kpis{grid-template-columns:repeat(5,1fr)}"+
+  ".pdfstage .kpi:last-child{grid-column:auto}"+
+  ".pdfstage .chartpanel{grid-template-columns:1.51fr 1fr}"+
+  ".pdfstage .insights{grid-template-columns:repeat(4,1fr)}"+
+  ".pdfstage .cols2{grid-template-columns:1.55fr 1fr}"+
+  ".pdfstage .chips{grid-template-columns:repeat(3,1fr)}"+
+  ".pdfstage .actions{grid-template-columns:repeat(3,1fr)}"+
+  ".pdfstage .cal{grid-template-columns:repeat(3,1fr)}"+
+  ".pdfstage .glance{flex-direction:row;gap:12px}"+
+  ".pdfstage .crow .nm{width:96px;font-size:11px}"+
+  ".pdfstage table.crit thead{display:table-header-group}"+
+  ".pdfstage table.crit tr{display:table-row;padding:0;border-bottom:0}"+
+  ".pdfstage table.crit td{display:table-cell;padding:8px 6px;border:0;border-bottom:1px solid #e8edf3}";
 function generateBulletinPdf(c){
   if(!window.html2canvas || !(window.jspdf && window.jspdf.jsPDF))
     return Promise.reject(new Error("The PDF tools are unavailable."));
   /* html2canvas can only capture laid-out elements, so make sure the
      Preview — which holds the two .doc pages — is the visible view and
-     freshly rendered from the editor's current values, then capture. */
+     freshly rendered from the editor's current values, then capture
+     fixed-geometry clones of those pages (see PDF_STAGE_CSS above). */
   if(state.view!=="preview"){
     var tab=document.querySelector('[data-view="preview"]');
     if(tab) tab.click(); else renderPreview();
@@ -2117,19 +2166,36 @@ function generateBulletinPdf(c){
   return new Promise(function(res){ setTimeout(res,80); }).then(function(){
     var docs=document.querySelectorAll("#preview-stage .doc");
     if(!docs.length) throw new Error("The bulletin preview is not rendered.");
+    var stage=document.createElement("div");
+    stage.className="pdfstage";
+    stage.setAttribute("aria-hidden","true");
+    stage.style.cssText="position:fixed;left:-10000px;top:0;width:816px;background:#ffffff;";
+    var styleEl=document.createElement("style");
+    styleEl.textContent=PDF_STAGE_CSS;
+    stage.appendChild(styleEl);
+    var clones=[];
+    Array.prototype.forEach.call(docs,function(docEl){
+      var cl=docEl.cloneNode(true);
+      cl.removeAttribute("id");
+      stage.appendChild(cl); clones.push(cl);
+    });
+    document.body.appendChild(stage);
+    function cleanup(){ if(stage.parentNode) stage.parentNode.removeChild(stage); }
     var JsPDF=window.jspdf.jsPDF;
     var pdf=new JsPDF({unit:"pt", format:"letter", orientation:"portrait"});
     var chain=Promise.resolve();
-    Array.prototype.forEach.call(docs,function(docEl,idx){
+    clones.forEach(function(cl,idx){
       chain=chain.then(function(){
-        return html2canvas(docEl,{scale:2, backgroundColor:"#ffffff", logging:false}).then(function(canvas){
+        return html2canvas(cl,{scale:2, backgroundColor:"#ffffff", logging:false, windowWidth:1280}).then(function(canvas){
           var img=canvas.toDataURL("image/jpeg",0.92);
           if(idx>0) pdf.addPage("letter","portrait");
           pdf.addImage(img,"JPEG",0,0,612,792);
         });
       });
     });
-    return chain.then(function(){ return pdf.output("blob"); });
+    return chain.then(function(){ return pdf.output("blob"); }).then(function(blob){
+      cleanup(); return blob;
+    }, function(err){ cleanup(); throw err; });
   });
 }
 function saveBlobAs(blob, name){
