@@ -226,6 +226,17 @@
   .summary .big{font-family:'Inter',sans-serif;font-size:30px;font-weight:800;line-height:1}
   .summary h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin:14px 0 6px}
   .summary .srow{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
+  .jkmetros{margin-top:14px}
+  .jkmetros h3{margin:0;font-size:15px}
+  .jkmetros .metrointro{margin:4px 0 4px;color:var(--dim);font-size:13.5px}
+  .metrorow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--border)}
+  .metrorow:first-of-type{margin-top:6px}
+  .metroinfo{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;min-width:0}
+  .metroinfo strong{font-size:14.5px}
+  .metroinfo span,.metrostatic{color:var(--dim);font-size:13px}
+  .metoractions{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+  .jkmetros .statusline{margin-bottom:0}
+  @media (max-width:560px){ .metrorow{align-items:flex-start;flex-direction:column;gap:6px} }
 
   /* ---------- News ---------- */
   .totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
@@ -448,6 +459,7 @@
       <div class="jkcard" id="jk-list"></div>
       <aside class="summary" id="jk-summary" aria-label="JK list summary"></aside>
     </div>
+    <div class="card jkmetros" id="jk-metros" aria-label="Metros in this region"></div>
     <div class="card" style="margin-top:14px">
       <h3 id="jk-form-title">Add a center</h3>
       <label class="fl">Name</label><input type="text" id="jk-name" />
@@ -2303,18 +2315,76 @@ function renderJK(){
   sum.innerHTML='<div class="big">'+state.jk.length+'</div><div style="color:var(--dim);font-size:13px">Jamatkhanas in '+nStates+' state'+(nStates===1?"":"s")+'</div><h3>By state</h3>'+rows;
   renderMetros();
 }
-/* ----- Metro options for the JK form -----
-   As in the Space, a center's metro is set on the center itself (the form
-   field below); the field offers the region's existing metros, gathered
-   from its centers. There is no separate metro management — renaming a
-   metro means editing the centers that carry it, and the Editor's metro
-   list follows the centers. */
+/* ----- Metros on the JK List -----
+   A metro still lives only on each center's own record (the form field
+   below creates one by assigning it, and offers the region's existing
+   metros as suggestions). The Metros section gathers those assignments
+   into a list and edits them in bulk: renaming or deleting a metro
+   batch-updates every center that carries it, so the JK rows, the form
+   suggestions and the Editor's KPI grid (which follows the centers via
+   the subscription) all move together. Deleting a metro only clears the
+   assignment — the centers themselves are never deleted. */
+function metroGroups(){
+  var byKey={}, groups=[];
+  state.jk.forEach(function(c){
+    var m=(c.metro||"").trim(); if(!m) return;
+    var key=m.toLowerCase();
+    if(!byKey[key]){ byKey[key]={name:m, centers:[]}; groups.push(byKey[key]); }
+    byKey[key].centers.push(c);
+  });
+  groups.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  return groups;
+}
+function setMetroError(msg){
+  var e=$("jk-metro-error"); if(e) e.textContent=msg||"";
+}
+function batchSetMetro(centers, metro){
+  var batch=db.batch();
+  centers.forEach(function(c){
+    batch.set(db.collection("jkcenters").doc(c.id), {metro:metro}, {merge:true});
+  });
+  return batch.commit();
+}
+function renderMetroList(){
+  var host=$("jk-metros"); if(!host) return;
+  var groups=metroGroups();
+  var unassigned=state.jk.filter(function(c){ return !(c.metro||"").trim(); }).length;
+  var html='<h3>Metros</h3>';
+  if(!groups.length){
+    html+='<p class="metrointro">No metros yet. Metros appear here once a center is assigned one in the add/edit form below.</p>';
+  } else {
+    html+='<p class="metrointro">Every metro in this region, from the centers that carry it. Renaming or deleting one updates all of those centers at once.</p>';
+    html+=groups.map(function(g,i){
+      return '<div class="metrorow"><div class="metroinfo"><strong>'+esc(g.name)+'</strong><span>'+g.centers.length+' center'+(g.centers.length===1?"":"s")+'</span></div>'+
+        '<div class="metoractions"><button type="button" class="btn small" data-metrorename="'+i+'">Rename</button> '+
+        '<button type="button" class="btn small danger" data-metrodelete="'+i+'">Delete metro</button></div></div>';
+    }).join("");
+  }
+  html+='<div class="metrorow"><div class="metroinfo"><strong>Unassigned</strong><span>'+unassigned+' center'+(unassigned===1?"":"s")+' with no metro</span></div><span class="metrostatic">Not editable</span></div>';
+  html+='<p class="statusline err" id="jk-metro-error"></p>';
+  host.innerHTML=html;
+  host.querySelectorAll("[data-metrorename]").forEach(function(b){ b.addEventListener("click",function(){
+    var g=groups[+b.getAttribute("data-metrorename")]; if(!g) return;
+    var entered=prompt("Rename metro", g.name);
+    if(entered===null) return;
+    var name=entered.trim();
+    if(!name){ setMetroError("Metro name can't be blank."); alert("Metro name can't be blank."); return; }
+    if(name===g.name) return;
+    var clash=groups.some(function(x){ return x!==g && x.name.toLowerCase()===name.toLowerCase(); });
+    if(clash){ setMetroError("There is already a metro named \u201C"+name+"\u201D in this region."); alert("There is already a metro named \u201C"+name+"\u201D in this region."); return; }
+    batchSetMetro(g.centers, name).catch(function(e){ setMetroError("Rename failed: "+e.message); alert("Rename failed: "+e.message); });
+  }); });
+  host.querySelectorAll("[data-metrodelete]").forEach(function(b){ b.addEventListener("click",function(){
+    var g=groups[+b.getAttribute("data-metrodelete")]; if(!g) return;
+    if(!confirm("Delete metro \u201C"+g.name+"\u201D? Its "+g.centers.length+" center"+(g.centers.length===1?"":"s")+" will become Unassigned — the centers won't be deleted.")) return;
+    batchSetMetro(g.centers, "").catch(function(e){ setMetroError("Delete failed: "+e.message); alert("Delete failed: "+e.message); });
+  }); });
+}
 function renderMetros(){
-  var dl=$("jk-metrolist"); if(!dl) return;
-  var seen={}, names=[];
-  state.jk.forEach(function(c){ var m=(c.metro||"").trim(); if(m && !seen[m]){ seen[m]=1; names.push(m); } });
-  names.sort(function(a,b){ return a.localeCompare(b); });
-  dl.innerHTML=names.map(function(m){ return '<option value="'+esc(m)+'"></option>'; }).join("");
+  var groups=metroGroups();
+  var dl=$("jk-metrolist");
+  if(dl) dl.innerHTML=groups.map(function(g){ return '<option value="'+esc(g.name)+'"></option>'; }).join("");
+  renderMetroList();
 }
 function clearJKForm(){
   state.jkEditId=null; $("jk-form-title").textContent="Add a center"; $("jk-error").textContent="";
