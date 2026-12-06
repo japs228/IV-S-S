@@ -166,6 +166,9 @@
   .btoolbar .bt.mail{background:#fff;color:#12294a}
   .btoolbar .bt.mail:hover{background:#e8f0fc}
   .btoolbar .note{font-size:12px;color:#5b6a85}
+  .pdfwrap{width:816px;max-width:100%;margin:0 auto}
+  .pdfview{display:block;width:100%;aspect-ratio:8.5/11;height:auto;min-height:420px;border:1px solid var(--border);border-radius:4px;background:#fff;box-shadow:0 1px 4px rgba(16,30,50,.18)}
+  .pdfalt{font-size:13px;color:var(--dim);margin:8px 2px 0}
 
   /* ---------- JK List ---------- */
   .jkhead{margin-bottom:12px}
@@ -281,204 +284,15 @@
   <!-- ================= BULLETIN ================= -->
   <section class="panel" id="panel-bulletin">
     <div class="btoolbar no-print">
-      <button type="button" class="bt" onclick="window.print()">&#8681; Download PDF</button>
+      <a class="bt" href="samples/Southwest_Security_Bulletin_October_2026.pdf" download>&#8681; Download PDF</a>
       <a class="bt mail" href="mailto:?subject=IV%20Safety%20%26%20Security%20Bulletin%20%E2%80%94%20October%202026%20(Southwest)&amp;body=The%20Southwest%20Region%20Security%20Bulletin%20for%20October%202026%20is%20ready.%0A%0A61%20incident%20reports%20across%207%20reporting%20centers%20%E2%80%94%20Medical%20was%20the%20largest%20category%20(26%20reports%2C%2043%25).%0A%0ARead%20it%20online%3A%20https%3A%2F%2Fjaps228.github.io%2FIV-S-S%2F%0A%0ATip%3A%20use%20Download%20PDF%20on%20the%20bulletin%20page%20and%20attach%20the%20PDF%20to%20this%20email%20before%20sending.">&#9993; Email</a>
-      <span class="note">Download saves the two bulletin pages as a PDF; Email opens your mail app with a summary and the link.</span>
+      <span class="note">The bulletin below is the original PDF document. Download saves that PDF file; Email opens your mail app with a summary and the link.</span>
     </div>
     <div id="bulletin-southwest">
-      <!-- Page 1 -->
-      <article class="doc" aria-label="Southwest bulletin page 1">
-        <header class="mast">
-          <div class="k">Southwest Region · Safety &amp; Security</div>
-          <h1 class="disp">Monthly Security Bulletin <span class="part">· October 2026</span></h1>
-          <p>Prepared for National &amp; Regional Leadership · Reporting period Oct 1–31, 2026 · Confidential – internal distribution only</p>
-        </header>
-        <div class="docbody">
-          <div class="glance">
-            <div class="lab">AT A GLANCE</div>
-            <p>No direct threats against our region's centers in October. Internal reports were driven by medical calls and concentrated at Austin Downtown and Clear Lake. Externally, the Round Top church standoff and the foiled Aurora, IL temple plot reinforce two priorities: after-hours security and online threat reporting.</p>
-          </div>
-
-          <div class="sechead"><span class="num">01</span><h2>Internal incident reports</h2><span class="rule"></span><span class="right">Source: regional incident portal</span></div>
-
-          <div class="kpis">
-            <div class="kpi"><span class="bar" style="background:#12294a"></span><div><div class="big">61</div><div class="lab">Total reports, 7 centers</div></div></div>
-            <div class="kpi"><span class="bar" style="background:#1baf7a"></span><div><div class="big">26 <small>· 43%</small></div><div class="lab">Medical – largest category</div></div></div>
-            <div class="kpi"><span class="bar" style="background:#2a78d6"></span><div><div class="big">16</div><div class="lab">Suspicious activity, 4 centers</div></div></div>
-            <div class="kpi"><span class="bar" style="background:#12294a"></span><div><div class="big">16</div><div class="lab">Austin Downtown – most reports</div></div></div>
-            <div class="kpi"><span class="bar" style="background:#6250d6"></span><div><div class="big">2</div><div class="lab">Assaults (Sugar Land)</div></div></div>
-          </div>
-
-          <div class="chartpanel">
-            <div>
-              <h3>Reports by center and category</h3>
-              <div class="sub">Number of incident reports, October 2026</div>
-              <div class="legend">
-                <span><i style="background:#2a78d6"></i>Suspicious activity</span>
-                <span><i style="background:#eda100"></i>Property</span>
-                <span><i style="background:#1baf7a"></i>Medical</span>
-                <span><i style="background:#eb6834"></i>Theft / vandalism</span>
-                <span><i style="background:#6250d6"></i>Assault</span>
-              </div>
-              <div id="center-bars"></div>
-            </div>
-            <div>
-              <h3>What was reported</h3>
-              <div class="sub">Share of all 61 reports by category</div>
-              <div class="donutrow">
-                <svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="Category share donut chart: Medical 26, Suspicious activity 16, Property 10, Theft / vandalism 7, Assault 2" style="flex-shrink:0">
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#2a78d6" stroke-width="19" stroke-dasharray="80.5 233.7" stroke-dashoffset="0" transform="rotate(-90 59 59)"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#eda100" stroke-width="19" stroke-dasharray="49.5 264.7" stroke-dashoffset="-82.5" transform="rotate(-90 59 59)"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#1baf7a" stroke-width="19" stroke-dasharray="131.9 182.3" stroke-dashoffset="-134" transform="rotate(-90 59 59)"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#eb6834" stroke-width="19" stroke-dasharray="34.0 280.2" stroke-dashoffset="-267.9" transform="rotate(-90 59 59)"/>
-                  <circle cx="59" cy="59" r="50" fill="none" stroke="#6250d6" stroke-width="19" stroke-dasharray="8.3 305.9" stroke-dashoffset="-303.9" transform="rotate(-90 59 59)"/>
-                  <text x="59" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#1c2a44" font-family="Inter, sans-serif">61</text>
-                  <text x="59" y="74" text-anchor="middle" font-size="8" letter-spacing="1.5" fill="#8090a7">REPORTS</text>
-                </svg>
-                <ul>
-                  <li><i style="background:#2a78d6"></i><span class="nm">Suspicious activity</span><strong>16</strong><span class="pc">26%</span></li>
-                  <li><i style="background:#eda100"></i><span class="nm">Property</span><strong>10</strong><span class="pc">16%</span></li>
-                  <li><i style="background:#1baf7a"></i><span class="nm">Medical</span><strong>26</strong><span class="pc">43%</span></li>
-                  <li><i style="background:#eb6834"></i><span class="nm">Theft / vandalism</span><strong>7</strong><span class="pc">11%</span></li>
-                  <li><i style="background:#6250d6"></i><span class="nm">Assault</span><strong>2</strong><span class="pc">3%</span></li>
-                </ul>
-              </div>
-              <div style="margin-top:9px">
-                <div style="font-size:11px;font-weight:700;color:#12294a;margin-bottom:5px">Where: reports split almost evenly by metro</div>
-                <div class="metrobar">
-                  <div style="width:47.5%;background:#1d4f86">Austin 29</div>
-                  <div style="width:52.5%;background:#2f9e9a">Greater Houston 32</div>
-                </div>
-                <div class="metroleg"><span>Austin, Austin Downtown, Austin South · 48%</span><span>52%</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="insights">
-            <div class="insight" style="background:#e8f7f1"><div class="t"><span class="dot" style="background:#0f7a54"></span><strong style="color:#0f7a54">Medical drives volume</strong></div><p>26 of 61 reports. Austin Downtown alone logged 10. Check first-aid coverage, AED access and responder rosters at high-attendance times.</p></div>
-            <div class="insight" style="background:#fff0e8"><div class="t"><span class="dot" style="background:#b44d1c"></span><strong style="color:#b44d1c">Clear Lake property cluster</strong></div><p>7 theft/vandalism and 5 property reports – the only center with theft. Review parking-lot lighting, cameras and after-hours checks.</p></div>
-            <div class="insight" style="background:#e8f0fc"><div class="t"><span class="dot" style="background:#1c5aa8"></span><strong style="color:#1c5aa8">Reporting is working</strong></div><p>16 suspicious-activity reports across Austin, Sugar Land, Austin Downtown and Spring. Volunteers are noticing and logging – keep reinforcing it.</p></div>
-            <div class="insight" style="background:#efebfb"><div class="t"><span class="dot" style="background:#4b3aa8"></span><strong style="color:#4b3aa8">Assaults need follow-up</strong></div><p>2 assaults at Sugar Land, alongside 5 suspicious-activity reports there. Confirm each has a written report and a closure decision.</p></div>
-          </div>
-
-          <div style="margin-top:16px">
-            <div class="sechead"><span class="num">!</span><h2>Most critical reports this month</h2><span class="rule"></span></div>
-            <table class="crit">
-              <thead><tr><th>Source</th><th>Category</th><th>Center</th><th>Incident</th><th>Next step</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td><span class="pill int">Internal</span></td><td>Property damage</td><td><strong>Darkhana</strong></td><td>Sidewalk cracked near the LL1 door entrance – trip hazard at an entry point</td><td>Facilities to cone off and schedule repair</td><td><span class="pill open">○ Open</span></td></tr>
-                <tr><td><span class="pill ext">External</span></td><td>Vandalism</td><td><strong>Austin</strong></td><td>Front-door window damaged by a bystander</td><td>Secure glazing, file police report if not done</td><td><span class="pill open">○ Open</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>Southwest Region Security Bulletin · October 2026 · Page 1 of 2</span></footer>
-        </div>
-      </article>
-
-      <!-- Page 2 -->
-      <article class="doc" aria-label="Southwest bulletin page 2">
-        <header class="mast2">
-          <div class="t disp">Southwest Region Security Bulletin · October 2026</div>
-          <div class="s">Noteworthy U.S. incidents &amp; next steps</div>
-        </header>
-        <div class="docbody">
-          <div class="sechead"><span class="num">02</span><h2>Noteworthy U.S. incidents</h2><span class="rule"></span></div>
-          <div class="cols2">
-            <div>
-              <div class="story">
-                <div class="badge"><div class="mo">OCT</div><div class="dy">27</div></div>
-                <div>
-                  <h3>Round Top church standoff</h3><span class="risk high">▲ High Risk</span>
-                  <div class="tagrow"><span class="tagp fill">Regional</span><span class="tagp">House of worship</span></div>
-                  <p>A Houston man wanted for questioning in a homicide forced a rideshare driver at gunpoint to drive him to St. Martin's Catholic Church, a small historic church on SH 237. He died by suicide after a several-hour standoff with deputies, Texas Rangers and a tactical team.</p>
-                  <p><strong style="color:#12294a">Why it matters:</strong> An empty or lightly staffed building can become a refuge for an armed person. Applies to our centers outside program hours.</p>
-                </div>
-              </div>
-              <div class="story">
-                <div class="badge"><div class="mo">OCT</div><div class="dy">11</div></div>
-                <div>
-                  <h3>Foiled Hindu temple shooting – Aurora, IL</h3><span class="risk mon">◉ Monitor</span>
-                  <div class="tagrow"><span class="tagp">Active shooter</span><span class="tagp">Anti-South Asian</span></div>
-                  <p>A 19-year-old drove to a large Hindu temple on the first day of Navaratri armed with a rifle and body armor; police say the rifle jammed and he left. A co-worker who received his messages and an extremist manifesto targeting people of Indian descent alerted police.</p>
-                  <p><strong style="color:#12294a">Why it matters:</strong> South Asian worshippers were the explicit target, during a festival crowd. AP also reports online hostility toward the Sugar Land temple's Hanuman statue.</p>
-                </div>
-              </div>
-              <div class="story">
-                <div class="badge navy"><div class="mo">ONLINE</div><div class="dy">@</div></div>
-                <div>
-                  <h3>Online threats preceding plots</h3><span class="risk info">ⓘ Info</span>
-                  <div class="tagrow"><span class="tagp fill">National</span><span class="tagp">Online</span></div>
-                  <p>Ogden, UT: federal indictment this month of a man who allegedly posted threats to blow up a synagogue; pipe bombs and rifles were found in his home. Houston: the April plot to drive a vehicle into Congregation Beth Israel also began with online planning; the local Jewish community remains on alert.</p>
-                </div>
-              </div>
-              <div class="chips">
-                <div class="chip"><div class="h">No Kings rallies · Oct 17</div><p>Houston, Clear Lake, Spring Branch, Cypress, Beaumont, Austin – peaceful.</p></div>
-                <div class="chip"><div class="h">San Antonio ICE protest · Oct 3</div><p>March against proposed detention center; local congregations joined – peaceful.</p></div>
-                <div class="chip"><div class="h">Election Day · Nov 3</div><p>Faith groups trained poll chaplains and peacekeepers. Capture any issues at our polling-place centers.</p></div>
-              </div>
-            </div>
-            <div>
-              <div class="trendbox">
-                <h3>Trend watch: attacks on mosques</h3>
-                <div class="sub">CAIR-documented incidents targeting Islamic places of worship</div>
-                <div class="tbars">
-                  <div class="tcol"><div class="v">6</div><div class="b" style="height:11px;background:#9aa9c2"></div></div>
-                  <div class="tcol"><div class="v">17</div><div class="b" style="height:32px;background:#d9573b"></div></div>
-                  <div class="tchg"><div class="v">+183%</div><div class="c">same period</div></div>
-                </div>
-                <div class="tlabels"><div>May–Jul 2025</div><div>May–Jul 2026</div><div style="flex:0 0 74px"></div></div>
-                <div style="margin-top:6px">
-                  <div class="tstat"><strong>3</strong><span><strong style="font-size:10.5px;color:#1c2a44;min-width:0;font-family:inherit">killed</strong> at the Islamic Center of San Diego on May 18, including the mosque's security guard – investigated as a hate crime.</span></div>
-                  <div class="tstat"><strong>8,683</strong><span>anti-Muslim complaints to CAIR in 2025 – highest since tracking began in 1996.</span></div>
-                  <div class="tstat"><strong>+109%</strong><span>rise in online slurs targeting South Asians, 2023–2025 (Stop AAPI Hate).</span></div>
-                </div>
-              </div>
-              <div class="patterns">
-                <h3>Patterns this month</h3>
-                <ol>
-                  <li><span class="n">1</span><span><strong>Intent shows up online first</strong> – Aurora, Ogden and Houston plots were all disrupted by tips about posts or messages.</span></li>
-                  <li><span class="n">2</span><span><strong>Low-staff moments</strong> – empty buildings and parking lots, not services, were the exposure points.</span></li>
-                  <li><span class="n">3</span><span><strong>Festival crowds as targets</strong> – the Aurora suspect chose the first day of Navaratri, when thousands were present.</span></li>
-                </ol>
-              </div>
-            </div>
-          </div>
-
-          <div style="margin-top:18px">
-            <div class="sechead"><span class="num">03</span><h2>Recommended actions</h2><span class="rule"></span></div>
-            <div class="actions">
-              <div class="action"><div class="k">Action 1</div><div class="t">[ To be added ]</div><div class="m"><span>Owner: TBD</span><span>Due: TBD</span></div></div>
-              <div class="action"><div class="k">Action 2</div><div class="t">[ To be added ]</div><div class="m"><span>Owner: TBD</span><span>Due: TBD</span></div></div>
-              <div class="action"><div class="k">Action 3</div><div class="t">[ To be added ]</div><div class="m"><span>Owner: TBD</span><span>Due: TBD</span></div></div>
-            </div>
-          </div>
-
-          <div style="margin-top:18px">
-            <div class="sechead"><span class="num">04</span><h2>Next 30–90 days</h2><span class="rule"></span></div>
-            <div class="cal">
-              <div class="calcol"><div class="h" style="background:#1d4f86">November</div><div class="items">
-                <div class="it"><strong>Nov 10</strong><span>Election Day after-action</span></div>
-                <div class="it"><strong>Nov 15</strong><span>Lockdown owners named</span></div>
-                <div class="it"><strong>Nov 17</strong><span>Alarm call-out test</span></div>
-                <div class="it"><strong>Nov 30</strong><span>Add funerals to event security plan</span></div>
-              </div></div>
-              <div class="calcol"><div class="h" style="background:#2f9e9a">December</div><div class="items">
-                <div class="it"><strong>Dec</strong><span>Holiday appreciation – local PD &amp; sheriff</span></div>
-                <div class="it"><strong>Dec</strong><span>Holiday-season gathering security plan</span></div>
-              </div></div>
-              <div class="calcol"><div class="h" style="background:#8b7ee0">January 2027</div><div class="items">
-                <div class="it"><strong>Jan</strong><span>Q4 incident trend review</span></div>
-                <div class="it"><strong>Jan</strong><span>Set 2027 regional priorities</span></div>
-              </div></div>
-            </div>
-          </div>
-
-          <p class="srcs"><strong>Sources:</strong> regional incident portal (Oct 1–31, 2026); Fayette County Sheriff's Office via KBTX and News4SA; Palatine PD and AP via Gulf News and WBTV; KSL and Fox13 (Ogden); Houston Public Media (Beth Israel); CAIR press releases (Jul 28 and Mar 10, 2026); ABC News (San Diego); Stop AAPI Hate via AP.</p>
-          <footer class="docfoot"><span>Confidential – internal distribution only</span><span>Southwest Region Security Bulletin · October 2026 · Page 2 of 2</span></footer>
-        </div>
-      </article>
+      <div class="pdfwrap">
+        <iframe class="pdfview" src="samples/Southwest_Security_Bulletin_October_2026.pdf#view=FitH" title="Southwest Region Security Bulletin — October 2026 (original PDF)" loading="lazy"></iframe>
+        <p class="pdfalt">The bulletin above is the original PDF document. If it does not load in your browser, <a href="samples/Southwest_Security_Bulletin_October_2026.pdf">open the PDF directly</a>.</p>
+      </div>
     </div>
     <div id="bulletin-empty" hidden>
       <div class="emptybox">
@@ -576,37 +390,7 @@
 <script>
 (function(){
   "use strict";
-  var CATS=["#2a78d6","#eda100","#1baf7a","#eb6834","#6250d6"];
-  var SEGTXT=["#ffffff","#14213a","#14213a","#14213a","#ffffff"];
-  // Southwest October 2026 center rows: [name, metro, suspicious, property, medical, theft, assault]
-  var CENTERS=[
-    ["Austin Downtown","Austin",3,3,10,0,0],
-    ["Clear Lake","Greater Houston",0,5,3,7,0],
-    ["Austin","Austin",5,2,1,0,0],
-    ["Sugar Land","Greater Houston",5,0,0,0,2],
-    ["Austin South","Austin",0,0,5,0,0],
-    ["Darkhana","Greater Houston",0,0,5,0,0],
-    ["Spring","Greater Houston",3,0,2,0,0],
-    ["Beaumont","Greater Houston",0,0,0,0,0],
-    ["College Station","Greater Houston",0,0,0,0,0],
-    ["Katy","Greater Houston",0,0,0,0,0],
-    ["Houston","Greater Houston",0,0,0,0,0],
-    ["The Woodlands","Greater Houston",0,0,0,0,0],
-    ["San Antonio","Austin",0,0,0,0,0],
-    ["Corpus Christi","Austin",0,0,0,0,0]
-  ];
-  var bars=document.getElementById("center-bars");
-  var max=16;
-  CENTERS.forEach(function(c){
-    var total=c[2]+c[3]+c[4]+c[5]+c[6];
-    if(total===0) return;
-    var row=document.createElement("div"); row.className="crow";
-    var segs="";
-    for(var j=0;j<5;j++){ var n=c[2+j]; if(n>0){ segs+='<div class="seg" style="width:'+(n/max*100)+'%;background:'+CATS[j]+';color:'+SEGTXT[j]+'">'+n+'</div>'; } }
-    row.innerHTML='<span class="nm"></span><div class="track">'+segs+'</div><span class="tot">'+total+'</span>';
-    row.querySelector(".nm").textContent=c[0];
-    bars.appendChild(row);
-  });
+  // Bulletin document: the original PDF is embedded above (no HTML replica to populate).
 
   // ---------------- JK Lists ----------------
   var JK={

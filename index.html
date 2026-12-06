@@ -203,6 +203,10 @@
   .btoolbar .bt.mail{background:#fff;color:#12294a}
   .btoolbar .bt.mail:hover{background:#e8f0fc}
   .btoolbar .note{font-size:12px;color:#5b6a85}
+  .btoolbar .bt[hidden]{display:none}
+  .pdfwrap{width:816px;max-width:100%;margin:0 auto}
+  .pdfview{display:block;width:100%;aspect-ratio:8.5/11;height:auto;min-height:420px;border:1px solid var(--border);border-radius:4px;background:#fff;box-shadow:0 1px 4px rgba(16,30,50,.18)}
+  .pdfalt{font-size:13px;color:var(--dim);margin:8px 2px 0}
 
   /* ---------- JK List ---------- */
   .jkhead{margin-bottom:12px}
@@ -409,9 +413,10 @@
   <!-- ===== PREVIEW ===== -->
   <section class="panel" id="panel-preview" hidden>
     <div class="btoolbar no-print">
-      <button type="button" class="bt" onclick="window.print()">&#8681; Download PDF</button>
+      <button type="button" class="bt" id="btn-download-print" onclick="window.print()">&#8681; Download PDF</button>
+      <a class="bt" id="btn-download-pdf" href="#" download hidden>&#8681; Download PDF</a>
       <a class="bt mail" id="btn-email-bulletin" href="#">&#9993; Email</a>
-      <span class="note">Two-page US Letter preview. Download opens Print &rarr; Save as PDF; Email opens your mail app with a summary and the live link &mdash; attach the downloaded PDF before sending.</span>
+      <span class="note" id="preview-note">Two-page US Letter preview. Download opens Print &rarr; Save as PDF; Email opens your mail app with a summary and the live link &mdash; attach the downloaded PDF before sending.</span>
     </div>
     <div class="previewstage" id="preview-stage"></div>
   </section>
@@ -553,7 +558,7 @@ function blankBulletin(slot,y,m){
 
 /* ================= Seed data (from the December 5, 2026 snapshot) ================= */
 var SEED_SW_BULLETIN={ slot:5, monthKey:"2026-10", year:2026, month:10, periodKind:"full",
-  monthLabel:"October 2026", period:"Oct 1–31, 2026",
+  monthLabel:"October 2026", period:"Oct 1–31, 2026", templatePdf:"samples/Southwest_Security_Bulletin_October_2026.pdf",
   rows:[
     {name:"Austin Downtown",metro:"Austin",counts:[3,3,10,0,0]},
     {name:"Clear Lake",metro:"Greater Houston",counts:[0,5,3,7,0]},
@@ -952,6 +957,10 @@ document.querySelectorAll("[data-view]").forEach(function(b){
   function changed(){
     if(!state.cur) return;
     var y=+$("ed-year").value, m=+$("ed-month").value, kind=$("ed-period").value;
+    /* A template PDF belongs to one specific month's document: retargeting this
+       bulletin to a different month drops the link rather than carrying the
+       October PDF onto another month. */
+    if(state.cur.monthKey && state.cur.monthKey!==monthKey(y,m)) delete state.cur.templatePdf;
     state.cur.year=y; state.cur.month=m; state.cur.periodKind=kind;
     state.cur.monthKey=monthKey(y,m); state.cur.monthLabel=MONTHS[m-1]+" "+y;
     state.cur.period=periodLabel(y,m,kind);
@@ -1165,6 +1174,34 @@ function renderPreview(){
   var c=collectEditor()||state.cur; var stage=$("preview-stage");
   if(!c){ stage.innerHTML=""; return; }
   var reg=regionBySlot(state.slot);
+  /* Template-PDF bulletins (data-driven: the bulletin record carries templatePdf,
+     e.g. the seeded Southwest October 2026 sample) show the original PDF document
+     as the preview, with a direct-file Download. All other bulletins use the
+     HTML preview + print download below. */
+  var dlPrint=$("btn-download-print"), dlPdf=$("btn-download-pdf"), pNote=$("preview-note");
+  if(c.templatePdf){
+    stage.innerHTML='<div class="pdfwrap"><iframe class="pdfview" src="'+esc(c.templatePdf)+'#view=FitH" title="'+esc(reg.label)+' Region Security Bulletin — '+esc(c.monthLabel)+' (original PDF)"></iframe>'+
+      '<p class="pdfalt">This bulletin is shown as its original PDF template document. If it does not load here, <a href="'+esc(c.templatePdf)+'">open the PDF directly</a>.</p></div>';
+    if(dlPrint) dlPrint.hidden=true;
+    if(dlPdf){ dlPdf.hidden=false; dlPdf.href=c.templatePdf; }
+    if(pNote) pNote.textContent="Original PDF template document. Download saves the PDF file itself; Email opens your mail app with a summary and the live link \u2014 attach the downloaded PDF before sending.";
+    var rowsPdf=c.rows||[]; var totPdf=[0,0,0,0,0]; rowsPdf.forEach(function(r){ r.counts.forEach(function(v,j){ totPdf[j]+=+v||0; }); });
+    var grandPdf=totPdf.reduce(function(a,b){ return a+b; },0);
+    var repPdf=rowsPdf.filter(function(r){ return rowTotal(r)>0; }).length;
+    var ebPdf=$("btn-email-bulletin");
+    if(ebPdf){
+      var subjPdf="IV Safety & Security Bulletin \u2014 "+c.monthLabel+" ("+reg.label+")";
+      var bodyPdf="The "+reg.label+" Region Security Bulletin for "+c.monthLabel+" is ready.\n\n"+
+        grandPdf+" incident reports across "+repPdf+" reporting centers.\n\n"+
+        "Read it online: https://japs228.github.io/IV-S-S/\n\n"+
+        "Tip: use Download PDF on the bulletin Preview and attach the PDF to this email before sending.";
+      ebPdf.href="mailto:?subject="+encodeURIComponent(subjPdf)+"&body="+encodeURIComponent(bodyPdf);
+    }
+    return;
+  }
+  if(dlPrint) dlPrint.hidden=false;
+  if(dlPdf) dlPdf.hidden=true;
+  if(pNote) pNote.textContent="Two-page US Letter preview. Download opens Print \u2192 Save as PDF; Email opens your mail app with a summary and the live link \u2014 attach the downloaded PDF before sending.";
   var rows=c.rows||[];
   var tot=[0,0,0,0,0]; rows.forEach(function(r){ r.counts.forEach(function(v,j){ tot[j]+=+v||0; }); });
   var grand=tot.reduce(function(a,b){ return a+b; },0);
