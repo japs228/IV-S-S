@@ -1066,7 +1066,17 @@ var SEED_JK={
     ["Tyler","1903 Easy St","Tyler","TX","75703","Dallas Metro"],
     ["Waco","8810 Woodway Pkwy, Suite 408","Waco","TX","76712","District"]
   ],
-  midwest:[],
+  midwest:[
+    ["Chicago Headquarter","100 Shermer Road","Glenview","IL","60025",""],
+    ["Chicago Downtown","6259 N. Broadway","Chicago","IL","60660",""],
+    ["Cleveland","5579 Pearl Road Suite # 105","Parma","OH","44129",""],
+    ["Detroit","28336 Franklin Road","Southfield","MI","48034",""],
+    ["Kansas","7270 W. 162nd Street","Stilwell","KS","66085",""],
+    ["Lansing","1669 Hamilton Road, Suite 170","Okemos","MI","48864",""],
+    ["Milwaukee","3750 N 92nd Street","Milwaukee","WI","53222",""],
+    ["Minneapolis","5250 W. 73rd Street Unit D","Edina","MN","55439",""],
+    ["Naperville","1847 La Salle Avenue","Naperville","IL","60563",""]
+  ],
   northeast:[
     ["Albany Jamatkhana","19 Aviation Road","Albany","NY","12205","New York"],
     ["Albany Jamatkhana","92-68 Queens Blvd.","Rego Park","NY","11374","New York"],
@@ -2255,7 +2265,7 @@ $("btn-email-bulletin").addEventListener("click",function(ev){
 });
 
 /* ================= JK List tab ================= */
-var STATE_NAMES={TX:"Texas",NM:"New Mexico",CO:"Colorado",AR:"Arkansas",OK:"Oklahoma",GA:"Georgia",AL:"Alabama",TN:"Tennessee",SC:"South Carolina",FL:"Florida",PA:"Pennsylvania",NY:"New York",VA:"Virginia",MA:"Massachusetts",NJ:"New Jersey",CT:"Connecticut",CA:"California",NV:"Nevada",AZ:"Arizona",OR:"Oregon",WA:"Washington"};
+var STATE_NAMES={TX:"Texas",NM:"New Mexico",CO:"Colorado",AR:"Arkansas",OK:"Oklahoma",GA:"Georgia",AL:"Alabama",TN:"Tennessee",SC:"South Carolina",FL:"Florida",PA:"Pennsylvania",NY:"New York",VA:"Virginia",MA:"Massachusetts",NJ:"New Jersey",CT:"Connecticut",CA:"California",NV:"Nevada",AZ:"Arizona",OR:"Oregon",WA:"Washington",IL:"Illinois",OH:"Ohio",MI:"Michigan",KS:"Kansas",WI:"Wisconsin",MN:"Minnesota"};
 function renderJK(){
   var reg=regionBySlot(state.slot);
   var sub=$("jk-sub"), list=$("jk-list"), sum=$("jk-summary");
@@ -2493,7 +2503,7 @@ $("ns-add").addEventListener("click",function(){
     .catch(function(e){ alert("Add failed: "+e.message); });
 });
 
-/* ----- Refresh: best-effort browser feed fetch (CORS may block some) ----- */
+/* ----- Refresh: browser feed fetch; CORS-blocked feeds fall back to relays ----- */
 function stripTags(html){ var d=document.createElement("div"); d.innerHTML=html||""; return (d.textContent||"").replace(/\s+/g," ").trim(); }
 $("btn-refresh").addEventListener("click",function(){
   var st=$("refresh-status"); st.className="statusline"; st.textContent="Refreshing…";
@@ -2507,21 +2517,37 @@ $("btn-refresh").addEventListener("click",function(){
     jobs.push(db.collection("newsitems").add(Object.assign({slot:state.slot,status:"pending",usedMonth:""},o)));
   }
   var rssSources=state.sources.filter(function(s){ return s.kind==="RSS FEED"; });
-  var feedJobs=rssSources.map(function(s){
-    return fetch(s.url).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
-      .then(function(txt){
-        var xml=new DOMParser().parseFromString(txt,"text/xml");
-        var items=xml.querySelectorAll("item");
-        if(!items.length) throw new Error("no items");
-        Array.prototype.slice.call(items,0,8).forEach(function(it){
-          var g=function(tag){ var el=it.querySelector(tag); return el? el.textContent.trim() : ""; };
-          var d=g("pubDate")||g("date"); var iso="";
-          if(d){ var pd=new Date(d); if(!isNaN(pd)) iso=pd.toISOString().slice(0,10); }
-          addItem({ category:s.category||"agency", dateISO:iso, source:s.name, title:g("title"),
-                    summary:stripTags(g("description")).slice(0,300), url:g("link") });
-        });
-      }).catch(function(){ failed.push(s.name); });
-  });
+  function fetchText(url){
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); });
+  }
+  function parseFeedItems(txt,s){
+    var xml=new DOMParser().parseFromString(txt,"text/xml");
+    var items=xml.querySelectorAll("item");
+    if(!items.length) throw new Error("no items");
+    Array.prototype.slice.call(items,0,8).forEach(function(it){
+      var g=function(tag){ var el=it.querySelector(tag); return el? el.textContent.trim() : ""; };
+      var d=g("pubDate")||g("date"); var iso="";
+      if(d){ var pd=new Date(d); if(!isNaN(pd)) iso=pd.toISOString().slice(0,10); }
+      addItem({ category:s.category||"agency", dateISO:iso, source:s.name, title:g("title"),
+                summary:stripTags(g("description")).slice(0,300), url:g("link") });
+    });
+  }
+  /* Fetch one feed: direct first; if that fails (network/CORS error or an
+     unparseable response), retry through public CORS relays — allorigins
+     first, then corsproxy.io. The relays are sent only the feed URL (these
+     are public agency feeds; no user data leaves the browser). A feed is
+     reported as unreadable only when every route has failed. */
+  function fetchFeed(s){
+    var routes=[ s.url,
+      "https://api.allorigins.win/raw?url="+encodeURIComponent(s.url),
+      "https://corsproxy.io/?url="+encodeURIComponent(s.url) ];
+    var chain=Promise.reject(new Error("no route tried yet"));
+    routes.forEach(function(u){
+      chain=chain.catch(function(){ return fetchText(u).then(function(txt){ parseFeedItems(txt,s); }); });
+    });
+    return chain.catch(function(){ failed.push(s.name); });
+  }
+  var feedJobs=rssSources.map(fetchFeed);
   /* NWS weather alerts (api.weather.gov allows browser access) */
   var states={}; state.jk.forEach(function(c){ if(c.state) states[c.state]=true; });
   if(state.slot===5) states["TX"]=true;
@@ -2539,7 +2565,7 @@ $("btn-refresh").addEventListener("click",function(){
     return Promise.all(jobs);
   }).then(function(){
     var msg="Refresh done: "+added+" new item"+(added===1?"":"s")+" added, "+skipped+" skipped (duplicates or not 2026).";
-    if(failed.length) msg+=" Could not read: "+failed.join("; ")+". Those feeds block direct browser access (CORS) — the items area stays as-is for them; add items by hand or open the source link.";
+    if(failed.length) msg+=" Could not read: "+failed.join("; ")+". Those feeds could not be reached directly or through a relay — the items area stays as-is for them; add items by hand or open the source link.";
     st.textContent=msg; st.className="statusline "+(failed.length?"err":"ok");
   }).catch(function(e){ st.textContent="Refresh failed: "+e.message; st.className="statusline err"; });
 });
