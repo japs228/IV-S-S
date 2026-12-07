@@ -1590,7 +1590,7 @@ function maybeAutoSeed(){
       if(colIsEmpty(key)){ if(!seededCols[key]) toSeed.push(key); }
       else if(!seededCols[key]) toMark.push(key);
     });
-    if(toSeed.length){ autoSeedCollections(reg, slot, toSeed, toMark, data); topUpNewsItems(reg, slot); topUpBulletins(reg, slot); return; }
+    if(toSeed.length){ autoSeedCollections(reg, slot, toSeed, toMark, data); topUpNewsItems(reg, slot); topUpBulletins(reg, slot); syncJKMetrosFromSpace(reg, slot); return; }
     if(toMark.length){
       /* Nothing to write — just record the collections that already hold
          real data as initialized, so a later deliberate emptying of one
@@ -1602,6 +1602,7 @@ function maybeAutoSeed(){
     }
     topUpNewsItems(reg, slot);
     topUpBulletins(reg, slot);
+    syncJKMetrosFromSpace(reg, slot);
   }).catch(function(e){ console.error(e); });
 }
 function autoSeedCollections(reg, slot, cols, markCols, metaBefore){
@@ -1628,6 +1629,7 @@ function autoSeedCollections(reg, slot, cols, markCols, metaBefore){
          overwrite of the doc) must not wipe. */
       if(data && data.metros) md.metros=data.metros;
       if(data && data.toppedUpBulletins) md.toppedUpBulletins=data.toppedUpBulletins;
+      if(data && data.jkMetroSyncHash) md.jkMetroSyncHash=data.jkMetroSyncHash;
       tx.set(metaRef(slot), md);
       return stillNeeded.length>0;
     });
@@ -1717,6 +1719,82 @@ function topUpBulletins(reg, slot){
       return batch.commit();
     });
   }).catch(function(){ /* offline / no data file for this region: nothing to top up */ });
+}
+/* JK metros are mastered in the Space, so they sync the opposite way
+   from the collections above: data/jkcenters/<region>.json is a fresh
+   export of the Space's JK List for the region (name, city, metro, …),
+   and this sync copies each exported center's metro onto the matching
+   center here. A center is matched by name AND city (case-insensitive,
+   trimmed) — the Northeast list carries duplicate names in different
+   cities, so the city is part of the key; if name+city finds nothing,
+   a unique name-only match is used, and anything still ambiguous or
+   unmatched is skipped. The sync never creates or deletes a center and
+   never touches any field other than metro; the export's distinct
+   metros are also merged into the region's stored metro list, so the
+   Metros section and the form dropdown offer them.
+   The raw export text is hashed and the hash kept on the regionmeta
+   doc (jkMetroSyncHash): the sync applies only when the export has
+   actually changed since the last application. A re-export from the
+   Space therefore re-applies exactly once, while metro edits a user
+   makes inside this app between exports are not fought on every
+   opening. A failed fetch (offline, file missing) is silent. */
+function jkExportHash(text){
+  var h=5381;
+  for(var i=0;i<text.length;i++){ h=((h<<5)+h+text.charCodeAt(i))|0; }
+  return "jk"+(h>>>0).toString(16)+"_"+text.length;
+}
+function syncJKMetrosFromSpace(reg, slot){
+  fetch("data/jkcenters/"+reg.key+".json").then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.text();
+  }).then(function(text){
+    /* The region may have been switched while the fetch was in flight;
+       state.jk would then hold another region's centers. Skip — the
+       hash is not recorded, so the next opening of this region retries. */
+    if(slot!==state.slot) return;
+    var hash=jkExportHash(text);
+    return metaRef(slot).get().then(function(doc){
+      var data=doc.exists? doc.data() : null;
+      if(data && data.jkMetroSyncHash===hash) return; /* this export already applied */
+      var entries=null;
+      try{ entries=JSON.parse(text); }catch(e){ return; }
+      if(!Array.isArray(entries)) return;
+      function norm(s){ return (s==null?"":String(s)).trim().toLowerCase(); }
+      var byNameCity={}, byName={};
+      state.jk.forEach(function(c){
+        var nk=norm(c.name)+"|"+norm(c.city), nn=norm(c.name);
+        (byNameCity[nk]=byNameCity[nk]||[]).push(c);
+        (byName[nn]=byName[nn]||[]).push(c);
+      });
+      var batch=db.batch();
+      entries.forEach(function(e){
+        if(!e || !e.name) return;
+        var want=(e.metro==null?"":String(e.metro)).trim();
+        var cands=byNameCity[norm(e.name)+"|"+norm(e.city)]||[];
+        var target = cands.length===1 ? cands[0] : null;
+        if(!target && cands.length===0){
+          var nm=byName[norm(e.name)]||[];
+          if(nm.length===1) target=nm[0];
+        }
+        if(!target) return; /* not found or ambiguous: skip, never create */
+        if((target.metro||"").trim()!==want){
+          batch.set(db.collection("jkcenters").doc(target.id), {metro:want}, {merge:true});
+          target.metro=want; /* keep the local copy truthful for later entries */
+        }
+      });
+      /* Merge the export's distinct metros into the stored list. */
+      var stored=((data && data.metros)||[]).slice(), seen={};
+      stored.forEach(function(m){ seen[norm(m)]=true; });
+      entries.forEach(function(e){
+        var m=(e && e.metro!=null? String(e.metro) : "").trim();
+        if(m && !seen[norm(m)]){ seen[norm(m)]=true; stored.push(m); }
+      });
+      var md={ slot:slot, jkMetroSyncHash:hash };
+      if(stored.length) md.metros=stored;
+      batch.set(metaRef(slot), md, {merge:true});
+      return batch.commit();
+    });
+  }).catch(function(){ /* offline / no data file for this region: keep what the app has */ });
 }
 /* The Space's bulletin payload shape -> the shape this app stores.
    Field mapping: atAGlance->glance, centers->rows, insights' body->text
@@ -2136,6 +2214,10 @@ function renderPreview(){
     var segs=""; for(var j=0;j<5;j++){ var n=+r.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxRow*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
     return '<div class="crow"><span class="nm">'+esc(r.name)+'</span><div class="track">'+segs+'</div><span class="tot">'+rowTotal(r)+'</span></div>';
   }).join("");
+  /* Centers with no reports never appear in the bulletin view (the
+     Editor grid keeps every row); when no center reported at all, say
+     so instead of leaving an empty chart. */
+  if(!bars) bars='<div class="sub">No incident reports recorded this month.</div>';
   /* Donut */
   var C=314.159, off=0, circles="";
   tot.forEach(function(v,j){
@@ -2152,6 +2234,7 @@ function renderPreview(){
   var palette=["#1d4f86","#2f9e9a","#6250d6","#2a78d6","#e8862e"];
   var metroBar=metroKeys.map(function(m,i){ var pct=grand?Math.round(metros[m]/grand*1000)/10:0; return '<div style="width:'+pct+'%;background:'+palette[i%palette.length]+'">'+esc(m)+' '+metros[m]+'</div>'; }).join("");
   var metroLeg=metroKeys.map(function(m,i){ var pct=grand?Math.round(metros[m]/grand*100):0; if(i===0){ var cs=metroCenters[m].slice().sort(); return '<span>'+esc(cs.join(", "))+' · '+pct+'%</span>'; } return '<span>'+pct+'%</span>'; }).join("");
+  if(!grand){ metroBar=""; metroLeg=""; } /* nothing reported: no split to show */
   var legend=CATS.map(function(cat){ return '<span><i style="background:'+cat.color+'"></i>'+esc(cat.label)+'</span>'; }).join("");
   var insights=(c.insights||[]).map(function(ins){
     return '<div class="insight" style="background:'+esc(ins.bg||"#e8f0fc")+'"><div class="t"><span class="dot" style="background:'+esc(ins.tone||"#1c5aa8")+'"></span><strong style="color:'+esc(ins.tone||"#1c5aa8")+'">'+esc(ins.title)+'</strong></div><p>'+esc(ins.text)+'</p></div>';
@@ -2161,6 +2244,10 @@ function renderPreview(){
     var stat=(r.status||"").toLowerCase().indexOf("open")>=0?'<span class="pill open">○ Open</span>':esc(r.status);
     return '<tr><td>'+src+'</td><td>'+esc(r.category)+'</td><td><strong>'+esc(r.center)+'</strong></td><td>'+esc(r.incident)+'</td><td>'+esc(r.next)+'</td><td>'+stat+'</td></tr>';
   }).join("");
+  /* The critical reports sit directly under the KPI summary cards —
+     ahead of the charts and the insight cards — as in the Space. */
+  var critBlock='<div style="margin-top:16px"><div class="sechead"><span class="num">!</span><h2>Most critical reports this month</h2><span class="rule"></span></div>'+
+  '<table class="crit"><thead><tr><th>Source</th><th>Category</th><th>Center</th><th>Incident</th><th>Next step</th><th>Status</th></tr></thead><tbody>'+crit+'</tbody></table></div>';
   var page1=
   '<article class="doc" aria-label="'+esc(reg.label)+' bulletin page 1"><header class="mast"><div class="k">'+esc(reg.label)+' Region · Safety &amp; Security</div>'+
   '<h1 class="disp">Monthly Security Bulletin <span class="part">· '+esc(c.monthLabel)+'</span></h1>'+
@@ -2168,6 +2255,7 @@ function renderPreview(){
   '<div class="docbody"><div class="glance"><div class="lab">AT A GLANCE</div><p>'+rich(c.glance)+'</p></div>'+
   '<div class="sechead"><span class="num">01</span><h2>Internal incident reports</h2><span class="rule"></span><span class="right">Source: regional incident portal</span></div>'+
   '<div class="kpis">'+kpis+'</div>'+
+  critBlock+
   '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(c.monthLabel)+'</div><div class="legend">'+legend+'</div><div id="center-bars">'+bars+'</div></div>'+
   '<div><h3>What was reported</h3><div class="sub">Share of all '+grand+' reports by category</div><div class="donutrow">'+
   '<svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="'+esc(donutLabel)+'" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
@@ -2176,8 +2264,6 @@ function renderPreview(){
   '<div style="margin-top:9px"><div style="font-size:10px;font-weight:700;color:#1c2a44;margin-bottom:5px">Where: reports split almost evenly by metro</div><div class="metrobar">'+metroBar+'</div><div class="metroleg">'+metroLeg+'</div></div>'+
   '</div></div>'+
   '<div class="insights">'+insights+'</div>'+
-  '<div style="margin-top:16px"><div class="sechead"><span class="num">!</span><h2>Most critical reports this month</h2><span class="rule"></span></div>'+
-  '<table class="crit"><thead><tr><th>Source</th><th>Category</th><th>Center</th><th>Incident</th><th>Next step</th><th>Status</th></tr></thead><tbody>'+crit+'</tbody></table></div>'+
   '<footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+' · Page 1 of 2</span></footer>'+
   '</div></article>';
   /* Page 2 */
@@ -2802,13 +2888,13 @@ $("btn-refresh").addEventListener("click",function(){
   }
   /* Fetch one feed: direct first; if that fails (network/CORS error or an
      unparseable response), retry through public CORS relays — allorigins
-     first, then corsproxy.io. The relays are sent only the feed URL (these
+     first, then codetabs. The relays are sent only the feed URL (these
      are public agency feeds; no user data leaves the browser). A feed is
      reported as unreadable only when every route has failed. */
   function fetchFeed(s){
     var routes=[ s.url,
       "https://api.allorigins.win/raw?url="+encodeURIComponent(s.url),
-      "https://corsproxy.io/?url="+encodeURIComponent(s.url) ];
+      "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(s.url) ];
     var chain=Promise.reject(new Error("no route tried yet"));
     routes.forEach(function(u){
       chain=chain.catch(function(){ return fetchText(u).then(function(txt){ parseFeedItems(txt,s); }); });
