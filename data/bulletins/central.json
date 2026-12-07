@@ -20,7 +20,7 @@
      "text": "Review Mid-Cities parking-lot lighting and light-pole base protection"
     }
    ],
-   "atAGlance": "November brought 8 internal reports (9 incidents in total, including 1 external report). Medical calls drove the month — 5 of the 8 — at Dallas HQ, Lewisville and Plano. The most serious report was at Mid-Cities on Nov 5, when a driver struck a parked car and a light-pole base. Three reports were closed during the month. Two external-visitor reports at Waco fall outside the grid's five categories.",
+   "atAGlance": "November brought 9 internal reports (10 incidents in total, including 1 external report). Medical calls drove the month — 6 of the 9 — at Dallas HQ, Lewisville and Plano. The most serious report was at Mid-Cities on Nov 5, when a driver struck a parked car and a light-pole base. Three reports were closed during the month. Two external-visitor reports at Waco fall outside the grid's five categories.",
    "calendar": [
     {
      "items": [
@@ -67,7 +67,7 @@
      "counts": [
       0,
       0,
-      2,
+      3,
       0,
       0
      ],
@@ -186,6 +186,14 @@
    ],
    "critical": [
     {
+     "category": "Medical",
+     "center": "Dallas HQ",
+     "incident": "Nov 29 — Medical incident at Dallas HQ. Report 6ZL9W8 (Nov 29) remains open; a follow-up call on Nov 30 did not reach the Jamati member and follow-up is continuing.",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    },
+    {
      "category": "Property damage",
      "center": "Mid-Cities",
      "incident": "Nov 5 — Driver pressed the accelerator instead of the brake, struck a parked white Audi and drove into a light pole base (Report ID X52HC0)",
@@ -197,7 +205,7 @@
    "criticalNote": "Internal figures are preliminary, pending regional lead confirmation.",
    "insights": [
     {
-     "body": "Internal reports fell from 11 in October to 8 in November. Medical calls remain the steady driver — 5 of the 8 November reports.",
+     "body": "Internal reports fell from 11 in October to 9 in November. Medical calls remain the steady driver — 6 of the 9 November reports.",
      "color": "green",
      "title": "Volume eased"
     },
@@ -233,9 +241,9 @@
     }
    ],
    "patterns": [
-    "Medical calls recur at the same centers — Dallas HQ and Lewisville logged 2 each in November, after Plano led the region with 4 in October.",
+    "Medical calls recur at the same centers — Dallas HQ logged 3 in November and Lewisville 2, after Plano led the region with 4 in October.",
     "Vehicle and parking incidents appear in both months — lot layout, lighting and pole protection are the common thread.",
-    "2 of November's 8 reports carried External Visitor / Specialized tags that sit outside the standard categories — leads should confirm how those are being tracked to closure."
+    "2 of November's 9 reports carried External Visitor / Specialized tags that sit outside the standard categories — leads should confirm how those are being tracked to closure."
    ],
    "regionName": "Central",
    "reportingPeriod": "Nov 1–30, 2026",
@@ -245,12 +253,12 @@
     "labelB": "November 2026",
     "stats": [
      {
-      "big": "-27%",
-      "caption": "drop in internal reports from October (11) to November (8)."
+      "big": "-18%",
+      "caption": "drop in internal reports from October (11) to November (9)."
      },
      {
-      "big": "5 of 8",
-      "caption": "November reports were medical — Dallas HQ and Lewisville logged 2 each."
+      "big": "6 of 9",
+      "caption": "November reports were medical — Dallas HQ logged 3 and Lewisville 2."
      },
      {
       "big": "7 of 11",
@@ -259,7 +267,7 @@
     ],
     "title": "Internal incident reports — regional incident portal",
     "valueA": 11,
-    "valueB": 8
+    "valueB": 9
    }
   }
  }

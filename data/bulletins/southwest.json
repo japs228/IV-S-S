@@ -20,7 +20,7 @@
      "text": "Confirm AED placement and responder coverage at Houston HQ and San Antonio for holiday programs"
     }
    ],
-   "atAGlance": "November brought 15 internal reports by the portal's count (its latest list showed 16 rows), plus 1 REC report at Harvest Green. Medical calls led (10), concentrated at Houston Headquarters, which also logged two altercations. The most serious medical report was in San Antonio on Nov 29 — a suspected stroke during the Thanksgiving program; the man was taken to hospital by paramedics. Two external-visitor reports and one Sugar Land report with no type recorded fall outside the grid's five categories.",
+   "atAGlance": "November brought 14 internal reports by the portal's count, plus 1 REC report at Harvest Green. Medical calls led (9), concentrated at Houston Headquarters, which also logged two altercations. Two external-visitor reports and one Sugar Land report with no type recorded fall outside the grid's five categories.",
    "calendar": [
     {
      "items": [
@@ -59,6 +59,7 @@
       0,
       0
      ],
+     "jkId": 87,
      "metro": "Austin",
      "name": "Austin Downtown"
     },
@@ -70,19 +71,9 @@
       0,
       0
      ],
-     "metro": "Greater Houston",
-     "name": "Clear Lake"
-    },
-    {
-     "counts": [
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
+     "jkId": 86,
      "metro": "Austin",
-     "name": "Austin"
+     "name": "Austin Main (Cedar Park)"
     },
     {
      "counts": [
@@ -92,50 +83,19 @@
       0,
       0
      ],
-     "metro": "Greater Houston",
-     "name": "Sugar Land"
-    },
-    {
-     "counts": [
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
+     "jkId": 89,
      "metro": "Austin",
      "name": "Austin South"
     },
     {
      "counts": [
       0,
-      1,
-      2,
-      0,
-      0
-     ],
-     "metro": "Greater Houston",
-     "name": "Darkhana"
-    },
-    {
-     "counts": [
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "metro": "Greater Houston",
-     "name": "Spring"
-    },
-    {
-     "counts": [
-      0,
       0,
       1,
       0,
       0
      ],
+     "jkId": 85,
      "metro": "Greater Houston",
      "name": "Beaumont"
     },
@@ -143,10 +103,23 @@
      "counts": [
       0,
       0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 84,
+     "metro": "Greater Houston",
+     "name": "Clear Lake"
+    },
+    {
+     "counts": [
+      0,
+      0,
       1,
       0,
       0
      ],
+     "jkId": 90,
      "metro": "Greater Houston",
      "name": "College Station"
     },
@@ -158,8 +131,105 @@
       0,
       0
      ],
+     "jkId": 91,
+     "metro": "Austin",
+     "name": "Corpus Christi"
+    },
+    {
+     "counts": [
+      0,
+      1,
+      2,
+      0,
+      0
+     ],
+     "jkId": 82,
+     "metro": "Greater Houston",
+     "name": "Darkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "jkId": 77,
+     "metro": "Greater Houston",
+     "name": "Harvest Green"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 81,
+     "metro": "Greater Houston",
+     "name": "Houston Headquarters"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "jkId": 80,
+     "metro": "Greater Houston",
+     "name": "Houston South"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 83,
      "metro": "Greater Houston",
      "name": "Katy"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 88,
+     "metro": "Austin",
+     "name": "San Antonio"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 78,
+     "metro": "Greater Houston",
+     "name": "Spring"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 79,
+     "metro": "Greater Houston",
+     "name": "Sugar Land"
     },
     {
      "counts": [
@@ -176,67 +246,15 @@
      "counts": [
       0,
       0,
-      1,
-      0,
-      0
-     ],
-     "metro": "Greater Houston",
-     "name": "Houston South"
-    },
-    {
-     "counts": [
-      0,
-      0,
-      1,
-      0,
-      1
-     ],
-     "metro": "Greater Houston",
-     "name": "Harvest Green"
-    },
-    {
-     "counts": [
-      0,
-      0,
       0,
       0,
       0
      ],
      "metro": "Greater Houston",
      "name": "The Woodlands"
-    },
-    {
-     "counts": [
-      0,
-      0,
-      1,
-      0,
-      0
-     ],
-     "metro": "Austin",
-     "name": "San Antonio"
-    },
-    {
-     "counts": [
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "metro": "Austin",
-     "name": "Corpus Christi"
     }
    ],
    "critical": [
-    {
-     "category": "Medical",
-     "center": "San Antonio",
-     "incident": "Nov 29 — A 40-year-old male had a medical emergency with a suspected stroke (left side weakness, facial droop, speech difficulty) during the Thanksgiving program. He was transported by the paramedics to the hospital. (Report ID 6ZL9W8)",
-     "nextStep": "Regional lead to confirm follow-up",
-     "source": "Internal",
-     "status": "Open"
-    },
     {
      "category": "Physical altercation",
      "center": "Houston",
@@ -257,7 +275,7 @@
    "criticalNote": "Internal figures are preliminary, pending regional lead confirmation.",
    "insights": [
     {
-     "body": "Internal reports fell from 24 in October to 15 in November. Medical calls drive both months — 14 tagged in October, 10 of 14 grid-counted reports in November.",
+     "body": "Internal reports fell from 24 in October to 14 in November. Medical calls drive both months — 14 tagged in October, 9 of 13 grid-counted reports in November.",
      "color": "green",
      "title": "Volume down"
     },
@@ -265,11 +283,6 @@
      "body": "Three November reports were physical altercations — 2 at Houston HQ and 1 at Harvest Green. Event staffing and de-escalation coverage at both centers need a look.",
      "color": "orange",
      "title": "Altercations at Houston centers"
-    },
-    {
-     "body": "San Antonio went from 4 reports in October to 1 in November — a suspected stroke during the Thanksgiving program, handled by paramedics.",
-     "color": "blue",
-     "title": "San Antonio cooled"
     }
    ],
    "metroGroups": [
@@ -284,12 +297,12 @@
    ],
    "noteworthy": [
     {
-     "body": "A congregant was suspected of suffering a stroke during the Nov 29 Thanksgiving program at San Antonio and was transported by paramedics (Report 6ZL9W8).",
-     "dateBadge": "Nov 29",
+     "body": "",
+     "dateBadge": "",
      "risk": "Monitor",
-     "tags": "MEDICAL · RESPONSE",
-     "title": "Suspected stroke at San Antonio Thanksgiving program",
-     "why": "Large holiday programs concentrate medical risk — responder coverage and AED placement matter most at exactly these gatherings."
+     "tags": "",
+     "title": "",
+     "why": ""
     }
    ],
    "patterns": [
@@ -305,11 +318,11 @@
     "labelB": "November 2026",
     "stats": [
      {
-      "big": "-38%",
-      "caption": "drop in internal reports from October (24) to November (15)."
+      "big": "-42%",
+      "caption": "drop in internal reports from October (24) to November (14)."
      },
      {
-      "big": "10 of 14",
+      "big": "9 of 13",
       "caption": "grid-counted November reports were medical — the region's dominant category both months."
      },
      {
@@ -319,7 +332,7 @@
     ],
     "title": "Internal incident reports — regional incident portal",
     "valueA": 24,
-    "valueB": 15
+    "valueB": 14
    }
   }
  }
