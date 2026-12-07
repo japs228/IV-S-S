@@ -1,5 +1,77 @@
 [
   {
+    "category": "events",
+    "dateLabel": "",
+    "id": 149,
+    "locality": "",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisibletx24/event/1083419/",
+    "status": "new",
+    "summary": "A Honk & Wave Rally organized by Indivisible TX-24. No specific location, event date, crowd size, road closures, or police presence for this rally are stated in the result.",
+    "title": "Honk & Wave Rally · Indivisible TX-24",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "",
+    "id": 148,
+    "locality": "Kingwood, TX",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisibledallas/event/1083372/",
+    "status": "new",
+    "summary": "A weekly Defending Democracy protest in Kingwood, Texas, organized by Indivisible Dallas / Indivisible. No specific event date, crowd size, road closures, or police presence for this protest are stated in the result.",
+    "title": "Defending Democracy Weekly Protest Kingwood Texas",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "",
+    "id": 147,
+    "locality": "Pullman",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisibleinlandempire/event/885157/",
+    "status": "new",
+    "summary": "A local Indivisible rally has been held every Saturday since May 2025 from 12-2pm on the sidewalk in front of Neill Public Library in Pullman, at the intersection of N Grand and Olson NE across from Cougar Plaza. The organizer expects no problem at the small events, with colorful, creative signs, bubbles, and sidewalk chalk; no crowd size is stated.",
+    "title": "Every Saturday Pullman Rally for Sanity #Indivisible #NoKings #HandsOff #MoveOn #50501",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "Dec 13, 2026",
+    "id": 146,
+    "locality": "West Orange, NJ",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisible/event/910883/",
+    "status": "new",
+    "summary": "A weekly ICE Out/No Kings protest is held Sundays 11am-12pm on the sidewalk outside Richard J. Codey Arena at 560 Northfield Ave in West Orange, NJ, with the next listed event on Sunday, Dec 13, 2026, to peacefully protest ICE overreach and the current administration. No crowd size is stated, and the listing notes ample free parking in the arena parking garage.",
+    "title": "ICE Out/No Kings - West Orange",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 145,
+    "locality": "Minnesota",
+    "sourceName": "furqaanproject.org",
+    "sourceUrl": "https://furqaanproject.org/threats-against-muslim-children-mosque-arson-and-deadly-violence-a-timeline-of-islamophobia-in-november-2026",
+    "status": "new",
+    "summary": "A Somali American rideshare driver in Minnesota died following an assault that his family and Muslim civil rights advocates believe may have been motivated by bias, described as among the most serious developments in November 2026.",
+    "title": "Death of a Somali American rideshare driver in Minnesota",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "weather",
+    "dateLabel": "Dec 6, 2026",
+    "id": 144,
+    "locality": "Matagorda Islands; Brazoria Islands; Galveston Island; Bolivar Peninsula",
+    "sourceName": "National Weather Service",
+    "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbc7c6e304d5d77d5378a49c9ac4d46cd3ed32ef.001.1",
+    "status": "new",
+    "summary": "* WHAT...North winds 20 to 25 mph with gusts up to 35 mph expected. * WHERE...Bolivar Peninsula, Brazoria Islands, Galveston Island, and Matagorda Islands Counties. * WHEN...From 9 PM this evening to 9 AM CST Monday. * IMPACTS...Gusty winds will blow around unsecured objects including holiday decorations. Tree limbs could be blown down and a few power outages may result.",
+    "title": "Wind Advisory issued December 6 at 11:46AM CST until December 7 at 9:00AM CST by NWS Houston/Galveston TX",
+    "usedMonthLabel": ""
+  },
+  {
     "category": "agency",
     "dateLabel": "Mar 2, 2026",
     "id": 66,
@@ -18,7 +90,7 @@
     "locality": "Eastern District of Texas",
     "sourceName": "www.fbi.gov",
     "sourceUrl": "https://www.fbi.gov/contact-us/field-offices/houston/news/correctional-officer-sentenced-to-10-years-for-trafficking-meth-in-federal-prison",
-    "status": "new",
+    "status": "dismissed",
     "summary": "A correctional officer has been sentenced to 10 years in federal prison for trafficking methamphetamine in the Eastern District of Texas.",
     "title": "Correctional Officer Sentenced to 10 Years for Trafficking Methamphetamine in Federal Prison",
     "usedMonthLabel": ""
@@ -30,10 +102,10 @@
     "locality": "Houston",
     "sourceName": "abctodays.pages.dev",
     "sourceUrl": "https://abctodays.pages.dev/lakewood-church-shooting-joel-osteen-in-houston-today-active-shooter/14412142/",
-    "status": "new",
+    "status": "used",
     "summary": "Off-duty officers shot and killed a woman who began shooting inside Joel Osteen's Lakewood Church in Houston, Houston Police Chief Troy Finner said. A 5-year-old child was left in critical condition and a 57-year-old man was shot in the leg, and the suspect claimed to have a bomb but no explosives were found.",
     "title": "Child among 2 shot at Joel Osteen's Lakewood Church in Texas; armed female suspect dead: officials",
-    "usedMonthLabel": ""
+    "usedMonthLabel": "October 2026"
   },
   {
     "category": "local",
