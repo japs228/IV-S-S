@@ -1,6 +1,66 @@
 [
   {
     "category": "events",
+    "dateLabel": "December 14, 2026",
+    "id": 425,
+    "locality": "South Florida",
+    "sourceName": "www.browardmpo.org",
+    "sourceUrl": "https://www.browardmpo.org/news-media-primary/newsroom/128-mpo-news-announcements/866-fdot-to-close-70-miles-of-florida-turnpike-for-2026-g20-leaders-summit",
+    "status": "new",
+    "summary": "FDOT will close about 70 miles of Florida Turnpike for the 2026 G20 Leaders Summit, with the northbound Turnpike Mainline between State Road 836 and Southern Boulevard in Palm Beach County closing December 14 from approximately 3:00 p.m. to 7:00 p.m., and the southbound closure from 9:00 p.m. to 1:00 a.m. December 15. Delegation arrivals and departures are expected to impact traffic from December 11 through December 16, with the most significant disruptions expected Monday, December 14, and drivers are urged to plan alternate routes.",
+    "title": "FDOT to Close 70 Miles of Florida Turnpike for 2026 G20 Leaders Summit",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "",
+    "id": 424,
+    "locality": "Pullman",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/southerndelawareindivisible/event/885157/",
+    "status": "new",
+    "summary": "The 'Every Saturday Pullman Rally for Sanity' has been held every Saturday since May 2025 from 12 to 2 p.m. on the sidewalk in front of the Neill Public Library in Pullman, at N Grand and Olson NE. The organizer describes it as a small, nonviolent local rally with colorful signs, bubbles, and sidewalk chalk, and no specific date or crowd size is stated.",
+    "title": "Every Saturday Pullman Rally for Sanity #Indivisible #NoKings #HandsOff #MoveOn #50501",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "Dec 8, 2026",
+    "id": 423,
+    "locality": "Brunswick, Maine",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/nokingsalerts/event/872854/",
+    "status": "new",
+    "summary": "The recurring Brunswick Area Indivisible 'Overpass Protest: Stop Fascism Now!' is held Tuesdays and Saturdays at 5:30 p.m. on the overpass where Maine Street crosses Route 1 at 40 Maine St in Brunswick, Maine, with the next listed event on Dec 8, 2026. Participants display large banners and hand-held signs, and no crowd size is stated.",
+    "title": "Overpass Protest: Stop Fascism Now!",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 422,
+    "locality": "",
+    "sourceName": "ABNA",
+    "sourceUrl": "https://en.abna24.com/news/1898051/Anti-Muslim-Incidents-Targeting-US-Mosques-Rise-112-in-2026",
+    "status": "new",
+    "summary": "The Council on American-Islamic Relations documented 70 incidents targeting Islamic places of worship in 2026, a 112% increase over 2025, with November recording the highest monthly tally at 13 incidents. The incidents included 24 cases of intimidation, 16 involving property damage or physical injury, 12 of harassment, and 18 involving religious bias in zoning proceedings.",
+    "title": "Anti-Muslim Incidents Targeting US Mosques Rise 112% in 2026",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "Nov 25, 2026",
+    "id": 421,
+    "locality": "Boone, North Carolina",
+    "sourceName": "WYFF",
+    "sourceUrl": "https://safetysync-us.com/guardian-watch/archive",
+    "status": "new",
+    "summary": "Boone police responded around 2:28 a.m. Wednesday after a witness reported a woman spray-painting a building at Greenway Baptist Church in Boone, North Carolina. A 22-year-old woman was charged with one count of misdemeanor graffiti vandalism and held on a $1,000 bond.",
+    "title": "Neighbor's 2:30 a.m. call leads to arrest after woman spray-paints Boone church",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
     "dateLabel": "",
     "id": 372,
     "locality": "Florida",

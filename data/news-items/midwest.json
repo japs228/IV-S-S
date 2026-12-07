@@ -1,6 +1,42 @@
 [
   {
     "category": "events",
+    "dateLabel": "Dec 12, 2026",
+    "id": 404,
+    "locality": "Livonia, MI",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/nwsofaindivisible/event/979901/",
+    "status": "new",
+    "summary": "The “Show Up, Shout Out, for Democracy” protest will be held on Saturday, Dec 12, 1:00pm–2:00pm at the crossroads of Farmington and Five Mile, 33299 Five Mile Rd, Livonia, MI, where local residents protest the Trump administration. The group notes it is located near the police station and has unlimited parking.",
+    "title": "Show Up, Shout Out, for Democracy",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "Dec 2, 2026",
+    "id": 403,
+    "locality": "Chicago",
+    "sourceName": "marksman-titan.com",
+    "sourceUrl": "https://marksman-titan.com/chicago-demonstration-and-event-activity-december-1-to-december-15-2026/",
+    "status": "new",
+    "summary": "A group will gather at 8:00am at 230 S Dearborn (Federal Plaza) in Chicago for their cause “Reverse Court Support: Government on Trial.” No crowd size, road closures, or police presence is stated for this gathering in the result.",
+    "title": "Reverse Court Support: Government on Trial — Chicago Demonstration and Event Activity: December 1 to December 15, 2026",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "Nov 25, 2026",
+    "id": 402,
+    "locality": "Boone, North Carolina",
+    "sourceName": "WYFF",
+    "sourceUrl": "https://safetysync-us.com/guardian-watch/archive",
+    "status": "new",
+    "summary": "Boone police responded around 2:28 a.m. Wednesday after a witness reported a woman spray-painting a building at Greenway Baptist Church in Boone, North Carolina. A 22-year-old woman was charged with one count of misdemeanor graffiti vandalism and held on a $1,000 bond.",
+    "title": "Neighbor's 2:30 a.m. call leads to arrest after woman spray-paints Boone church",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
     "dateLabel": "",
     "id": 357,
     "locality": "Chicago",

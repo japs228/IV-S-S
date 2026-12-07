@@ -1,6 +1,54 @@
 [
   {
     "category": "events",
+    "dateLabel": "Dec 13, 2026",
+    "id": 414,
+    "locality": "",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisiblewestmetro/event/1083419/",
+    "status": "new",
+    "summary": "The Mobilize listing shows 'Justice for Michael Glunt' scheduled for Sun, Dec 13 at 4pm CST. No location, crowd size, road closures or police presence are stated in the result.",
+    "title": "Justice for Michael Glunt",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "",
+    "id": 413,
+    "locality": "Brunswick, Maine",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/nokingsalerts/event/872854/",
+    "status": "new",
+    "summary": "This recurring Brunswick Area Indivisible rally is held Tuesdays and Saturdays at 5:30 p.m. EST on the overpass where Maine Street crosses Route 1 in Brunswick, Maine, with large banners encouraged and lights provided for the first 20 people.",
+    "title": "Overpass Protest: Stop Fascism Now!",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "local",
+    "dateLabel": "",
+    "id": 412,
+    "locality": "Edinburg and Weslaco, TX",
+    "sourceName": "www.cnn.com",
+    "sourceUrl": "https://www.cnn.com/2026/12/02/us/texas-mosques-fire?cid=external-feeds_iluminar_meta",
+    "status": "new",
+    "summary": "Two Texas mosques — the Al Khair Islamic Society in Edinburg and the Rio Grande Valley Islamic Center in Weslaco, about 17 miles apart — were set on fire early Tuesday, sustaining significant to catastrophic damage, with no injuries reported. The FBI is leading the investigation and reviewing surveillance footage, while mosque leaders believe the fires were intentionally set.",
+    "title": "2 Texas mosques set on fire. Civil rights leaders blame anti-Muslim hate",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "Nov 25, 2026",
+    "id": 411,
+    "locality": "Boone",
+    "sourceName": "WYFF",
+    "sourceUrl": "https://safetysync-us.com/guardian-watch/archive",
+    "status": "new",
+    "summary": "Boone police responded around 2:28 a.m. Wednesday after a witness reported a woman spray-painting a building at Greenway Baptist Church. A 22-year-old woman was charged with one count of misdemeanor graffiti vandalism and held on a $1,000 bond.",
+    "title": "Neighbor's 2:30 a.m. call leads to arrest after woman spray-paints Boone church",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
     "dateLabel": "Dec 7, 2026",
     "id": 367,
     "locality": "Cedar Park, TX",

@@ -1,5 +1,77 @@
 [
   {
+    "category": "events",
+    "dateLabel": "Dec 12, 2026",
+    "id": 420,
+    "locality": "Littleton, CO",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisiblecsra/event/1046511/",
+    "status": "new",
+    "summary": "The Never Give Up, Never Give In-John Lewis protest is a local Indivisible protest held Saturdays 11am-1pm MST at S Broadway & Littleton Blvd in Littleton, CO, including Saturday, December 12, 2026, where participants bring signs; it has been held at this location since 2025.",
+    "title": "Never Give Up, Never Give In-John Lewis",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "Dec 8, 2026",
+    "id": 419,
+    "locality": "Arvada, CO",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/mobilize/event/987561/",
+    "status": "new",
+    "summary": "The Ramblin' Resisters Tuesday Protest is a regular non-violent Tuesday afternoon protest at Wadsworth and Ralston in Arvada, now meeting at the southeast corner of Wadsworth and 52nd Avenue, on Tuesday, December 8, 3:30-5pm MST, with music and no weapons allowed.",
+    "title": "Ramblin' Resisters Tuesday Protest",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "",
+    "id": 418,
+    "locality": "Pullman",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/southerndelawareindivisible/event/885157/",
+    "status": "new",
+    "summary": "A local Indivisible rally has been held every Saturday since May 2025 from 12 to 2pm on the sidewalk in front of the Neill Public Library in Pullman, at the intersection of N Grand and Olson NE across from Cougar Plaza. Organizers describe it as a small, nonviolent event with colorful, creative signs.",
+    "title": "Every Saturday Pullman Rally for Sanity #Indivisible #NoKings #HandsOff #MoveOn #50501",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "Dec 8, 2026",
+    "id": 417,
+    "locality": "Brunswick, Maine",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/nokingsalerts/event/872854/",
+    "status": "new",
+    "summary": "The recurring Brunswick Area Indivisible overpass protest is held every Tuesday and Saturday at 5:30pm EST at 40 Maine St in Brunswick, Maine, on the overpass where Maine Street crosses Route 1. The next listed event is on Dec 8, 2026, and participants are encouraged to bring large banners and hand-held signs.",
+    "title": "Overpass Protest: Stop Fascism Now!",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 416,
+    "locality": "",
+    "sourceName": "ABNA English",
+    "sourceUrl": "https://en.abna24.com/news/1898051/Anti-Muslim-Incidents-Targeting-US-Mosques-Rise-112-in-2026",
+    "status": "new",
+    "summary": "The Council on American-Islamic Relations reported that anti-Muslim incidents targeting US mosques rose 112% in 2026.",
+    "title": "Anti-Muslim Incidents Targeting US Mosques Rise 112% in 2026",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "Nov 25, 2026",
+    "id": 415,
+    "locality": "Boone, North Carolina",
+    "sourceName": "WYFF",
+    "sourceUrl": "https://safetysync-us.com/guardian-watch/archive",
+    "status": "new",
+    "summary": "Boone police responded around 2:28 a.m. Wednesday after a witness reported a woman spray-painting a building at Greenway Baptist Church in Boone. A 22-year-old woman was charged with one count of misdemeanor graffiti vandalism and held on a $1,000 bond.",
+    "title": "Neighbor's 2:30 a.m. call leads to arrest after woman spray-paints Boone church",
+    "usedMonthLabel": ""
+  },
+  {
     "category": "local",
     "dateLabel": "Nov 30, 2026",
     "id": 387,
