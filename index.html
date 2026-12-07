@@ -30,6 +30,73 @@
   #btn-sync-update.avail{background:var(--coral);border-color:var(--coral);color:#fff}
   #btn-sync-update.avail::before{content:"● ";font-size:9px;vertical-align:2px}
   .topbar .who{font-size:13px;color:var(--dim)}
+  /* Slide-in side menu (drawer): fixed panel that translates in from
+     the left over a dimmed backdrop. Lives inside #app, so it exists
+     only for signed-in users who hold a role. */
+  #btn-menu{font-size:16px;line-height:1;padding:3px 10px}
+  #drawer{position:fixed;top:0;left:0;height:100%;width:min(300px,86vw);background:var(--surface);border-right:1px solid var(--border);box-shadow:2px 0 18px rgba(10,15,25,.18);z-index:1200;transform:translateX(-106%);transition:transform .28s ease;display:flex;flex-direction:column;padding:16px 14px;box-sizing:border-box;overflow-y:auto}
+  #drawer.open{transform:translateX(0)}
+  #drawer-backdrop{position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:1100}
+  .drawer-head{border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:10px}
+  .drawer-region{font-weight:700;font-size:17px}
+  .drawer-who{font-size:13px;color:var(--dim);margin-top:2px;word-break:break-all}
+  .drawer-role{text-transform:capitalize;font-weight:700;color:var(--text)}
+  .drawer-item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;color:var(--text);font-weight:600;font-size:15px;padding:11px 8px;border-radius:8px;min-height:2.75rem}
+  .drawer-item:hover{background:var(--surface2)}
+  .drawer-item .syncstatus{font-weight:400;text-align:right}
+  .drawer-regionpick{padding:10px 14px 6px}
+  .drawer-regionpick label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--dim);margin-bottom:4px}
+  .drawer-regionpick select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14.5px;min-height:2.5rem}
+  .drawer-sub{color:var(--dim);font-size:12.5px;font-weight:400;margin-left:4px}
+  .statusword{float:right;font-size:11px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:2px 9px;background:#c0272d;color:#ffffff}
+  .statusword.inreview{background:#f7c948;color:#111111}
+  .statusword.approved{background:#0b7a5c;color:#ffffff}
+  @media (prefers-color-scheme: dark){ .statusword{background:#26303f;color:#aebdd2} .statusword.inreview{background:#3d2c12;color:#f0b269} .statusword.approved{background:#123528;color:#5fd3a5} }
+  .drawer-foot{margin-top:auto;border-top:1px solid var(--border);padding-top:10px}
+  .drawer-foot-name{font-size:13.5px;font-weight:700;color:var(--body);padding:2px 8px 6px;word-break:break-all}
+  .archrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--border)}
+  .archrow .archmonth{font-weight:700;font-size:15px}
+  .archrow .statusword{float:none;margin-left:auto}
+  /* IV-blue / white / black scheme for the navigation surfaces — the
+     drawer, the archives page and the JK List (the Space's JK page is
+     the reference). The bulletin pages keep the template scheme. */
+  #drawer{background:#ffffff;color:#111111}
+  #drawer .drawer-item{color:#111111}
+  #drawer .drawer-item:hover{background:#e9f1fa}
+  #drawer .drawer-regionpick label{color:#111111}
+  #drawer .drawer-regionpick select{border:1.5px solid #111111;background:#ffffff;color:#111111}
+  #drawer .drawer-sub{color:#666666}
+  #drawer .drawer-foot{border-top-color:#111111}
+  #drawer .drawer-foot-name{color:#111111}
+  #drawer-setup button{color:#111111}
+  #drawer-setup button:hover{background:#e9f1fa}
+  .drawer-brand{padding:2px 8px 12px;border-bottom:2px solid #1d4a7f;margin-bottom:10px}
+  .drawer-brand-k{font-size:10px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;color:#1d4a7f}
+  .drawer-brand-t{font-size:19px;font-weight:800;color:#111111;letter-spacing:-.2px;margin-top:3px}
+  .drawer-brand-s{font-size:11px;color:#666666;margin-top:2px}
+  #drawer .dic{width:17px;height:17px;vertical-align:-3px;margin-right:9px;color:#111111}
+  #drawer .dic-live{color:#1d4a7f}
+  /* Status pill color code on the new surfaces (drawer entries,
+     archives list): Draft = red, Review pending = yellow with black
+     text, Approved = green. IV blue stays the brand accent elsewhere. */
+  #drawer .statusword{background:#c0272d;color:#ffffff}
+  #drawer .statusword.inreview{background:#f7c948;color:#111111}
+  #drawer .statusword.approved{background:#0b7a5c;color:#ffffff}
+  #panel-archives .statusword{background:#c0272d;color:#ffffff}
+  #panel-archives .statusword.inreview{background:#f7c948;color:#111111}
+  #panel-archives .statusword.approved{background:#0b7a5c;color:#ffffff}
+  #panel-archives .card{background:#ffffff;color:#111111}
+  #panel-archives h3{color:#111111}
+  #panel-archives .archrow{border-bottom-color:#dddddd}
+  #panel-archives .archprev{background:#1d4a7f;border-color:#1d4a7f;color:#ffffff}
+  #panel-jk .card{background:#ffffff;color:#111111}
+  #panel-jk h3{color:#111111}
+  #panel-jk .btn.primary{background:#1d4a7f;border-color:#1d4a7f;color:#ffffff}
+  #drawer-archives,#drawer-setup{padding:2px 8px 8px}
+  #drawer-archives button,#drawer-setup button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--body);padding:8px;border-radius:6px;font-size:14px;min-height:2.25rem}
+  #drawer-archives button:hover,#drawer-setup button:hover{background:var(--surface2)}
+  #drawer-setup .syncstatus{font-weight:400}
+  @media print{ #drawer,#drawer-backdrop,#btn-menu{display:none !important} }
   .urow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line,#e3e6ea)}
   .urow .uinfo{flex:1;min-width:0;font-size:14px}
   .urow .uinfo span{color:var(--dim);font-size:13px}
@@ -283,6 +350,13 @@
   @media (prefers-color-scheme: dark){ .movedtag{background:#123528;color:#5fd3a5} }
   .otag{display:inline-block;background:#e8eef7;color:#274b73;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;vertical-align:1px}
   @media (prefers-color-scheme: dark){ .otag{background:#1d2f47;color:#9db9dd} }
+  .stepper{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;vertical-align:middle}
+  .stepper .step{padding:3px 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--dim);font-size:12.5px;font-weight:700;white-space:nowrap}
+  .stepper .step.done{background:#eef1f6;color:#45566f}
+  .stepper .step.current{background:var(--navy);border-color:var(--navy);color:#fff}
+  .stepper .step.current.st-approved{background:#0b7a5c;border-color:#0b7a5c}
+  .stepper .steparr{color:var(--dim);font-size:12.5px}
+  @media (prefers-color-scheme: dark){ .stepper .step.done{background:#26303f;color:#aebdd2} }
   .statuspill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:3px 11px;text-transform:uppercase;background:#eef1f6;color:#45566f}
   .statuspill.inreview{background:#fdf0e2;color:#9a5b12}
   .statuspill.approved{background:#e9f6ef;color:#0b7a5c}
@@ -353,6 +427,17 @@
     .doc{box-shadow:none;border-radius:0;margin:0 auto;page-break-after:always;break-after:page;min-height:1048px}
     .doc:last-child{page-break-after:auto;break-after:auto}
   }
+  /* Print while the compiled National view is active: isolate the
+     National panel instead of the regional Preview. The nat-active
+     rules carry one more class than the Preview rules above, so they
+     win exactly while National is on screen and nowhere else. */
+  @media print{
+    body.nat-active #app>*:not(#panel-national){display:none !important}
+    body.nat-active #app>#panel-preview{display:none !important}
+    body.nat-active #app>#panel-national{display:block !important;margin:0;padding:0}
+    body.nat-active #panel-national .btoolbar{display:none !important}
+    body.nat-active #national-stage{margin:0;padding:0}
+  }
   .previewstage{display:block}
 </style>
 </head>
@@ -402,19 +487,58 @@
 <!-- ============ APP ============ -->
 <div id="app" class="wrap" hidden>
   <div class="topbar">
-    <div><strong class="disp">IV-Safety &amp; Security</strong> <span style="color:var(--dim);font-size:13px">· shared editable bulletin</span></div>
+    <div><button type="button" class="btn small" id="btn-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">&#9776;</button> <strong class="disp">IV-Safety &amp; Security</strong> <span style="color:var(--dim);font-size:13px">· shared editable bulletin</span> <span id="hdr-region" style="color:var(--dim);font-size:13px"></span></div>
     <div class="syncctl"><span id="sync-status" class="syncstatus">Checking for updates…</span><button type="button" class="btn small" id="btn-sync-update">Update</button></div>
     <div class="who"><span id="who-email"></span> · <button type="button" class="btn small" id="btn-users" hidden>Users</button> <button type="button" class="btn small" id="btn-signout">Sign out</button></div>
   </div>
 
-  <div class="regions" role="group" aria-label="Region" id="region-pills"></div>
+  <!-- ===== SLIDE-IN SIDE MENU ===== -->
+  <div id="drawer-backdrop" hidden></div>
+  <nav id="drawer" aria-label="Main menu" aria-hidden="true">
+    <div class="drawer-brand">
+      <div class="drawer-brand-k">IV &middot; Safety &amp; Security</div>
+      <div class="drawer-brand-t">IV-Safety &amp; Security</div>
+      <div class="drawer-brand-s">Monthly Security Bulletin</div>
+    </div>
+    <div class="drawer-regionpick">
+      <label for="dr-region">Region</label>
+      <select id="dr-region" aria-label="Select region"></select>
+    </div>
+    <button type="button" class="drawer-item" id="dr-live"><svg class="dic dic-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.9 5.9a8.6 8.6 0 0 0 0 12.2"/><path d="M18.1 5.9a8.6 8.6 0 0 1 0 12.2"/></svg>Live Bulletin <span class="drawer-sub" id="dr-live-month"></span> <span class="statusword" id="dr-live-status" hidden></span></button>
+    <button type="button" class="drawer-item" id="dr-prev"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M7 14.5h6"/></svg>Previous Month Bulletin <span class="drawer-sub" id="dr-prev-month"></span> <span class="statusword" id="dr-prev-status" hidden></span></button>
+    <button type="button" class="drawer-item" id="dr-archives"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13.5h4"/></svg>Archived Bulletin</button>
+    <button type="button" class="drawer-item" id="dr-newsfeed"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5v13.5"/><path d="M18.5 18.5H6a2 2 0 0 1-2-2V6a1.5 1.5 0 0 1 1.5-1.5h13z"/><path d="M18.5 5h1.7a.3.3 0 0 1 .3.3V17a1.5 1.5 0 0 1-1.5 1.5h-.5"/><path d="M7.5 8.5h7M7.5 12h7M7.5 15.5h4.5"/></svg>News Feed</button>
+    <button type="button" class="drawer-item" id="dr-setup" aria-expanded="false"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8.8M17.2 7H20M4 12h3.3M11.7 12H20M4 17h10.8M19.2 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>Setup</button>
+    <div id="drawer-setup" hidden>
+      <button type="button" data-setup="jk">JK List</button>
+      <button type="button" data-setup="news">News</button>
+      <button type="button" id="dr-sync">GitHub Sync — Update <span class="syncstatus" id="drawer-sync-status"></span></button>
+    </div>
+    <button type="button" class="drawer-item" id="dr-users"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.6 5.9a3.2 3.2 0 0 1 0 5.9M17.9 15.3c1.5.7 2.4 2 2.7 4.2"/></svg>Roles &amp; Users</button>
+    <div class="drawer-foot">
+      <div class="drawer-foot-name" id="drawer-foot-name"></div>
+      <button type="button" class="drawer-item" id="dr-logout"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4H7A1.5 1.5 0 0 0 5.5 5.5v13A1.5 1.5 0 0 0 7 20h6.5"/><path d="M10.5 12H21"/><path d="M17.5 8L21 12l-3.5 4"/></svg>Logout</button>
+    </div>
+  </nav>
 
+  <!-- Region view tabs are exactly these three, role-gated in
+       applyRoleUI (readers: Preview + News Feed, no Editor). The JK
+       List is not a region tab — it lives under the drawer's Setup
+       entry and is reached through setView("jk"). -->
   <div class="views" role="tablist" aria-label="View">
     <button type="button" role="tab" data-view="editor" aria-selected="true">Editor</button>
     <button type="button" role="tab" data-view="preview" aria-selected="false">Preview</button>
-    <button type="button" role="tab" data-view="jk" aria-selected="false">JK List</button>
-    <button type="button" role="tab" data-view="news" aria-selected="false">News</button>
+    <button type="button" role="tab" data-view="news" aria-selected="false">News Feed</button>
   </div>
+
+  <!-- ===== NO REGION SELECTED (empty state) ===== -->
+  <section class="panel" id="panel-noregion" hidden>
+    <div class="card" style="text-align:center;padding:34px 20px">
+      <h3 style="margin-top:0">Select a region</h3>
+      <p style="color:var(--dim);font-size:14.5px;margin:0 auto 14px;max-width:46ch">Choose a region from the menu to load its bulletin, news feed and JK list. National is in the same list.</p>
+      <button type="button" class="btn primary" id="btn-pick-region">Open the menu</button>
+    </div>
+  </section>
 
   <!-- ===== USERS (admin only) ===== -->
   <div id="users-panel" class="card" hidden>
@@ -492,6 +616,27 @@
       <span class="note" id="preview-note">Two-page US Letter preview. Download saves a PDF file of just these two bulletin pages. Email shares that PDF &mdash; on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.</span>
     </div>
     <div class="previewstage" id="preview-stage"></div>
+  </section>
+
+  <!-- ===== ARCHIVES (older months for the region, newest first) ===== -->
+  <section class="panel" id="panel-archives" hidden>
+    <div class="card">
+      <h3>Archived bulletins — <span id="archives-region"></span></h3>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Older months for this region, newest first. Each row shows the month's status; Preview opens the bulletin in the Preview view, with Download and Email at the top. An approved month opens locked and read-only.</p>
+      <div id="archives-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== NATIONAL (compiled view — no data of its own) ===== -->
+  <section class="panel" id="panel-national" hidden>
+    <div class="btoolbar no-print">
+      <button type="button" class="bt" id="btn-download-national">&#8681; Download PDF</button>
+      <button type="button" class="bt" id="btn-print-national">&#128424; Print</button>
+      <a class="bt mail" id="btn-email-national" href="#">&#9993; Email</a>
+      <label style="display:inline-flex;align-items:center;gap:7px;font:600 13px 'Inter',sans-serif;color:#12294a">Month <select id="nat-month" style="width:auto;padding:6px 8px"></select></label>
+      <span class="note">Compiled live from the seven regional bulletins for the selected month — National stores nothing of its own, so it is read-only for every role.</span>
+    </div>
+    <div class="previewstage" id="national-stage"></div>
   </section>
 
   <!-- ===== JK LIST ===== -->
@@ -1458,7 +1603,7 @@ function stamp(data){ var o={}; for(var k in data){ o[k]=data[k]; } o.updatedAt=
 
 /* ================= State ================= */
 var state={
-  slot:5, view:"editor",
+  slot:null, view:"editor", /* no region selected until the user picks one in the drawer dropdown */
   bulletins:{},        /* monthKey -> bulletin doc data */
   jk:[],               /* jk centers for current slot */
   news:[],             /* news items for current slot */
@@ -1526,6 +1671,7 @@ function enterApp(){
   subscribeAll();
   checkSyncStatus();
   applyRoleUI();
+  applyRegionGate();
 }
 function resolveRole(user){
   currentUser=user;
@@ -1595,12 +1741,175 @@ function applyRoleUI(){
     if(pv) pv.click();
   }
   if(!isAdmin()){ var up=$("users-panel"); if(up) up.hidden=true; }
+  renderDrawer();
 }
 /* ================= Users panel (admin only) ================= */
 $("btn-users").addEventListener("click",function(){
   if(!isAdmin()) return;
   var p=$("users-panel"); p.hidden=!p.hidden;
   if(!p.hidden) loadUsersPanel();
+});
+
+/* ================= Slide-in side menu (drawer) =================
+   The hamburger in the header slides a navigation drawer in from the
+   left: the region dropdown on top, then the entries — Live
+   Bulletin / Previous Month Bulletin / Archived Bulletin / News
+   Feed / Setup / Roles & Users — and the signed-in identity with
+   Logout in the footer. It is an
+   addition, not a replacement — the region pills, view tabs, header
+   sync control and Users button all keep working, and the entries
+   route through those same surfaces. Role awareness mirrors the rest
+   of the app: Roles & Users is admin-only, the GitHub Sync entry
+   inside Setup is editor/admin only (readers cannot pull), and the
+   drawer lives inside #app, so a signed-in user with no role — the
+   waiting screen — never gets a hamburger at all. */
+function syncHeaderRegion(){
+  var el=$("hdr-region"); if(!el) return;
+  el.textContent= NAT.active? "· National" : state.slot? "· "+regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : "";
+}
+function renderDrawer(){
+  var rp=$("dr-region"); if(rp) rp.value= NAT.active? "national" : (state.slot? String(state.slot) : ""); /* the dropdown always opens on the current selection (placeholder before any pick) */
+  /* Live + Previous Month carry their month as a small sub-label and
+     their status as a pill; Archived Bulletin deliberately carries
+     neither — its months appear only on the archives page it opens. */
+  var lb=liveDraftBulletin();
+  var lm=$("dr-live-month"); if(lm) lm.textContent= lb? (lb.monthLabel||"") : "";
+  var ls=$("dr-live-status");
+  if(ls){ if(lb){ ls.textContent=statusWord(lb); ls.className="statusword "+bulletinStatus(lb); ls.hidden=false; } else ls.hidden=true; }
+  var pb=completedBulletin();
+  var pm=$("dr-prev-month"); if(pm) pm.textContent= pb? (pb.monthLabel||"") : "";
+  var ps=$("dr-prev-status");
+  if(ps){ if(pb){ ps.textContent=statusWord(pb); ps.className="statusword "+bulletinStatus(pb); ps.hidden=false; } else ps.hidden=true; }
+  /* Identity lives in the drawer footer: name + role, with Logout. */
+  var fn=$("drawer-foot-name");
+  if(fn){
+    var nm= currentUser? (currentUser.displayName || (currentUser.email||"").split("@")[0]) : "";
+    fn.textContent= nm + (myRole? " · "+myRole.charAt(0).toUpperCase()+myRole.slice(1) : "");
+  }
+  var uu=$("dr-users"); if(uu) uu.hidden=!isAdmin();
+  var sy=$("dr-sync"); if(sy) sy.hidden=!canWrite(); /* readers cannot pull: Setup's sync entry hides for them */
+  var ds=$("drawer-sync-status"), st=$("sync-status");
+  if(ds && st && !ds.textContent) ds.textContent=st.textContent;
+  syncHeaderRegion();
+}
+function openDrawer(){
+  renderDrawer();
+  var d=$("drawer"); if(!d) return;
+  d.classList.add("open"); d.setAttribute("aria-hidden","false");
+  $("drawer-backdrop").hidden=false;
+  $("btn-menu").setAttribute("aria-expanded","true");
+}
+function closeDrawer(){
+  var d=$("drawer"); if(!d) return;
+  d.classList.remove("open"); d.setAttribute("aria-hidden","true");
+  var bd=$("drawer-backdrop"); if(bd) bd.hidden=true;
+  var bm=$("btn-menu"); if(bm) bm.setAttribute("aria-expanded","false");
+  var ds2=$("drawer-setup"); if(ds2) ds2.hidden=true;
+  var su=$("dr-setup"); if(su) su.setAttribute("aria-expanded","false");
+}
+function drawerGo(view){
+  if(!state.slot && !NAT.active) return; /* region-dependent entries go nowhere before a region is picked */
+  if(NAT.active) setNational(false); /* drawer destinations are regional surfaces */
+  var tab=document.querySelector('[data-view="'+view+'"]');
+  if(tab) tab.click();
+  else setView(view); /* JK List has no region tab — it lives under Setup */
+}
+$("btn-menu").addEventListener("click",function(){
+  if($("drawer").classList.contains("open")) closeDrawer(); else openDrawer();
+});
+$("drawer-backdrop").addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDrawer(); });
+/* The two bulletin entries: the live draft is the in-progress month
+   (flagged liveDraft by the Space; the newest month on file when no
+   bulletin carries the flag), and the previous-month bulletin is the
+   most recent completed one — the publication month now in final
+   review. */
+function liveDraftBulletin(){
+  var keys=Object.keys(state.bulletins).sort();
+  var flagged=keys.filter(function(k){ return state.bulletins[k] && state.bulletins[k].liveDraft; });
+  if(flagged.length) return state.bulletins[flagged[flagged.length-1]];
+  return keys.length? state.bulletins[keys[keys.length-1]] : null;
+}
+function completedBulletin(){
+  var keys=Object.keys(state.bulletins).sort().reverse();
+  var i, b;
+  for(i=0;i<keys.length;i++){ b=state.bulletins[keys[i]]; if(b && !b.liveDraft) return b; }
+  var live=liveDraftBulletin();
+  for(i=0;i<keys.length;i++){ b=state.bulletins[keys[i]]; if(b && (!live || b.monthKey!==live.monthKey)) return b; }
+  return live; /* a single bulletin on file serves both entries */
+}
+function openDrawerBulletin(b){
+  if(!state.slot && !NAT.active) return; /* no region yet: the entry does not navigate */
+  closeDrawer();
+  if(b) loadIntoEditor(b);
+  else if(!state.cur) maybeLoadEditor();
+  drawerGo("preview");
+}
+$("dr-live").addEventListener("click",function(){ openDrawerBulletin(liveDraftBulletin()); });
+$("dr-prev").addEventListener("click",function(){ openDrawerBulletin(completedBulletin()); });
+/* The archives page: every month older than the previous-month
+   bulletin, newest first, one row per month with its status word and
+   a Preview button. Preview loads the bulletin into the Preview view
+   (Download + Email sit at the top of that view, as always); an
+   approved month opens locked, per the lifecycle rules. This page
+   replaces the old in-drawer month list for this entry point; the
+   Editor's own Archives dropdown keeps working as before. */
+function renderArchivesPage(){
+  if(!state.slot) return; /* no region picked yet */
+  var title=$("archives-region"); if(title) title.textContent=regionBySlot(state.slot).label+" Region";
+  var host=$("archives-list"); if(!host) return;
+  var prev=completedBulletin();
+  var keys=Object.keys(state.bulletins).sort().reverse()
+    .filter(function(k){ return !prev || k<prev.monthKey; });
+  if(!keys.length){
+    host.innerHTML='<p style="color:var(--dim);font-size:14px;margin:4px 0">No archived bulletins yet.</p>';
+    return;
+  }
+  host.innerHTML=keys.map(function(k){
+    var b=state.bulletins[k];
+    return '<div class="archrow"><span class="archmonth">'+esc(b.monthLabel||k)+'</span>'
+      +'<span class="statusword '+bulletinStatus(b)+'">'+statusWord(b)+'</span>'
+      +'<button type="button" class="btn small archprev" data-arch="'+esc(k)+'">Preview</button></div>';
+  }).join("");
+  host.querySelectorAll("[data-arch]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var b=state.bulletins[btn.getAttribute("data-arch")];
+      if(b) loadIntoEditor(b);
+      setView("preview");
+    });
+  });
+}
+function showArchives(){
+  if(!state.slot && !NAT.active) return; /* no region yet: the entry does not navigate */
+  if(NAT.active) setNational(false);
+  renderArchivesPage();
+  setView("archives");
+}
+$("dr-archives").addEventListener("click",function(){ closeDrawer(); showArchives(); });
+$("dr-newsfeed").addEventListener("click",function(){ closeDrawer(); drawerGo("news"); });
+$("dr-logout").addEventListener("click",function(){
+  closeDrawer();
+  $("btn-signout").click(); /* the header sign-out: Firebase signOut, back to the sign-in screen */
+});
+$("btn-pick-region").addEventListener("click",function(){ $("btn-menu").click(); });
+$("dr-setup").addEventListener("click",function(){
+  var host=$("drawer-setup");
+  var opening=host.hidden;
+  host.hidden=!opening;
+  $("dr-setup").setAttribute("aria-expanded", opening?"true":"false");
+});
+document.querySelectorAll("#drawer-setup [data-setup]").forEach(function(b){
+  b.addEventListener("click",function(){ closeDrawer(); drawerGo(b.getAttribute("data-setup")); });
+});
+$("dr-sync").addEventListener("click",function(){
+  if(!canWrite()) return; /* mirrors the header control's own guard */
+  closeDrawer();
+  $("btn-sync-update").click(); /* the header sync control: the same pull, guards and status */
+});
+$("dr-users").addEventListener("click",function(){
+  if(!isAdmin()) return;
+  closeDrawer();
+  $("btn-users").click(); /* the header Users button: the same panel toggle */
 });
 function loadUsersPanel(){
   if(!isAdmin()) return;
@@ -1732,6 +2041,7 @@ function renderSyncControl(){
   if(lastPullLocked>0) txt+=" · "+lastPullLocked+" approved (locked) skipped";
   else if(lastPullSkips===0 && hasUnsyncedChanges()) txt+=" · changes waiting to sync";
   st.textContent=txt;
+  var ds=$("drawer-sync-status"); if(ds) ds.textContent=txt; /* the drawer's Update entry shows the same status */
 }
 function fetchSyncStatus(){
   return fetch("data/sync-status.json?_="+Date.now()).then(function(r){
@@ -1810,6 +2120,7 @@ function markSnap(key){
 function subscribeAll(){
   clearSubs();
   var slot=state.slot;
+  if(!slot){ state.bulletins={}; state.jk=[]; state.news=[]; state.sources=[]; return; } /* no region picked yet: nothing to subscribe to */
   seedCheck={ slot:slot, done:false, ready:{bulletins:false, jk:false, news:false, sources:false} };
   unsubs.push(db.collection("bulletins").where("slot","==",slot).onSnapshot(function(snap){
     state.bulletins={};
@@ -2471,10 +2782,13 @@ function spaceBulletinToApp(slot, entry){
      live on the stored doc and no conversion ever strips them.) */
   var statusIn=p.status || entry.status;
   if(statusIn==="draft" || statusIn==="inreview" || statusIn==="approved") bulletinOut.status=statusIn;
+  if(p.liveDraft || entry.liveDraft) bulletinOut.liveDraft=true; /* the in-progress month's live-draft flag rides along */
   return bulletinOut;
 }
 function renderSeedBox(){
-  var host=$("seed-slot"), reg=regionBySlot(state.slot);
+  var host=$("seed-slot");
+  if(!state.slot){ if(host) host.innerHTML=""; return; } /* no region picked yet */
+  var reg=regionBySlot(state.slot);
   if(regionHasData()){ host.innerHTML=""; return; }
   if(state.autoSeedingSlot===state.slot){
     host.innerHTML='<div class="seedbox"><strong>Loading the starting data for '+esc(reg.label)+' automatically…</strong>'+
@@ -2503,27 +2817,77 @@ function seedRegion(){
     .catch(function(e){ st.textContent="Could not load: "+e.message; st.className="statusline err"; });
 }
 
-/* ================= Region & view switching ================= */
-var pills=$("region-pills");
-REGIONS.forEach(function(r){
-  var b=document.createElement("button");
-  b.type="button"; b.textContent=r.label; b.setAttribute("data-slot",r.slot);
-  b.setAttribute("aria-pressed", r.slot===state.slot?"true":"false");
-  b.addEventListener("click",function(){
-    state.slot=r.slot; state.cur=null;
-    pills.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-slot")==String(r.slot)?"true":"false"); });
-    subscribeAll();
+/* ================= Region & view switching =================
+   The region picker is the dropdown at the top of the drawer (the
+   header pills row is gone). switchRegion() is the one switching
+   path — identical state changes to the old pills — and National is
+   a dropdown value, not a region: no slot, no stored data, no
+   Editor / JK List / News of its own; setNational() swaps the four
+   regional panels for the compiled view and back. renderDrawer()
+   keeps the dropdown showing the current selection. */
+function switchRegion(slot){
+  if(NAT.active) setNational(false);
+  state.slot=slot; state.cur=null;
+  subscribeAll();
+  renderDrawer();
+  applyRegionGate();
+}
+/* The no-region gate: until a region is picked, the main page is a
+   simple empty state and the region surfaces (tabs, panels, seed
+   box) stay hidden. National bypasses the gate — it compiles across
+   regions. Called on sign-in, on every region switch, on National
+   toggles and at the end of setView so no path can unhide a region
+   surface early. */
+function applyRegionGate(){
+  var gated=!state.slot && !NAT.active;
+  var nr=$("panel-noregion"); if(nr) nr.hidden=!gated;
+  var vb=document.querySelector(".views");
+  var ss=$("seed-slot");
+  if(gated){
+    ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden=true; });
+    if(vb) vb.style.display="none";
+    if(ss) ss.style.display="none";
+  } else if(!NAT.active){
+    if(vb) vb.style.display="";
+    if(ss) ss.style.display="";
+    ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
+  }
+}
+(function initRegionPicker(){
+  var sel=$("dr-region"); if(!sel) return;
+  var ph=document.createElement("option");
+  ph.value=""; ph.textContent="Select a region";
+  sel.appendChild(ph);
+  REGIONS.forEach(function(r){
+    var o=document.createElement("option");
+    o.value=String(r.slot); o.textContent=r.label;
+    sel.appendChild(o);
   });
-  pills.appendChild(b);
-});
+  var no=document.createElement("option");
+  no.value="national"; no.textContent="National";
+  sel.appendChild(no);
+  sel.value="";
+  sel.addEventListener("change",function(){
+    var v=sel.value;
+    if(v==="") return; /* the placeholder is not a selection */
+    closeDrawer();
+    if(v==="national"){ setNational(true); return; }
+    switchRegion(+v);
+  });
+})();
+/* One view switch for tabs and drawer alike. The tab bar holds only
+   Editor / Preview / News Feed; "jk" has no tab (it is a Setup tool)
+   and is selected through here by the drawer's Setup entry. */
+function setView(view){
+  state.view=view;
+  document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x.getAttribute("data-view")===view? "true":"false"); });
+  ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden = v!==view; });
+  if(view==="preview") renderPreview();
+  if(view==="news") renderNews();
+  applyRegionGate();
+}
 document.querySelectorAll("[data-view]").forEach(function(b){
-  b.addEventListener("click",function(){
-    state.view=b.getAttribute("data-view");
-    document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x===b?"true":"false"); });
-    ["editor","preview","jk","news"].forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
-    if(state.view==="preview") renderPreview();
-    if(state.view==="news") renderNews();
-  });
+  b.addEventListener("click",function(){ setView(b.getAttribute("data-view")); });
 });
 
 /* ================= Editor ================= */
@@ -2727,11 +3091,40 @@ function statusPillHtml(c){
   var label= s==="approved"? "Approved" : s==="inreview"? "In review" : "Draft";
   return '<span class="statuspill '+s+'">'+label+'</span>';
 }
+/* The one-word status label used by the drawer entries and the
+   archives page: Draft / Review pending / Approved. (The Editor and
+   Preview status pill keeps its own wording; internal status values
+   are unchanged.) */
+function statusWord(c){
+  var s=bulletinStatus(c);
+  return s==="approved"? "Approved" : s==="inreview"? "Review pending" : "Draft";
+}
+/* The status stepper: Draft → Review → Approved as a three-step
+   progress indicator (draft = Draft, inreview = Review, approved =
+   Approved with the lock shown on the step). It is display only —
+   the transition controls stay in the Editor status bar — and it is
+   rendered by renderStatusBars(), the one place status is painted,
+   so it updates the moment a status changes. National has no
+   stepper: it shows per-region status instead. */
+function stepperHtml(c){
+  var s=bulletinStatus(c);
+  var idx= s==="approved"? 2 : s==="inreview"? 1 : 0;
+  var labels=["Draft","Review","Approved"];
+  var out='<span class="stepper" role="img" aria-label="Bulletin status: '+labels[idx]+(s==="approved"?" — approved and locked":"")+'">';
+  labels.forEach(function(label,i){
+    var cls= i<idx? "done" : i===idx? ("current st-"+s) : "todo";
+    var mark= i<idx? "✓ " : "";
+    var lock= (i===2 && s==="approved")? " 🔒" : "";
+    out+='<span class="step '+cls+'">'+mark+label+lock+'</span>';
+    if(i<2) out+='<span class="steparr" aria-hidden="true">→</span>';
+  });
+  return out+'</span>';
+}
 function renderStatusBars(){
   var host=$("ed-statusbar");
   if(host){
     var c=state.cur, s=c? bulletinStatus(c) : "draft";
-    var html=statusPillHtml(c||{});
+    var html=(c? stepperHtml(c)+" " : "")+statusPillHtml(c||{});
     if(c && s==="approved") html+='<span class="locknote">🔒 Approved — this bulletin is locked.</span>';
     if(canWrite() && c && !state.curIsPlaceholder){
       if(s==="draft") html+='<button type="button" class="btn small" data-status-to="inreview">Submit for review</button>';
@@ -2751,8 +3144,9 @@ function renderStatusBars(){
     if(ov) ov.addEventListener("change",function(){ overrideLock=ov.checked; renderStatusBars(); });
   }
   var pv=$("preview-status");
-  if(pv) pv.innerHTML= state.cur? statusPillHtml(state.cur)+(bulletinStatus(state.cur)==="approved"? ' <span class="locknote">🔒 Locked</span>':"") : "";
+  if(pv) pv.innerHTML= state.cur? stepperHtml(state.cur)+" "+statusPillHtml(state.cur)+(bulletinStatus(state.cur)==="approved"? ' <span class="locknote">🔒 Locked</span>':"") : "";
   applyLockState();
+  renderDrawer(); /* the drawer's Previous Month status label and the header region label ride the same paint */
 }
 function setBulletinStatus(to){
   if(!canWrite()) return;
@@ -3124,37 +3518,43 @@ function generateBulletinPdf(c){
   return new Promise(function(res){ setTimeout(res,80); }).then(function(){
     var docs=document.querySelectorAll("#preview-stage .doc");
     if(!docs.length) throw new Error("The bulletin preview is not rendered.");
-    var stage=document.createElement("div");
-    stage.className="pdfstage";
-    stage.setAttribute("aria-hidden","true");
-    stage.style.cssText="position:fixed;left:-10000px;top:0;width:816px;background:#ffffff;";
-    var styleEl=document.createElement("style");
-    styleEl.textContent=PDF_STAGE_CSS;
-    stage.appendChild(styleEl);
-    var clones=[];
-    Array.prototype.forEach.call(docs,function(docEl){
-      var cl=docEl.cloneNode(true);
-      cl.removeAttribute("id");
-      stage.appendChild(cl); clones.push(cl);
-    });
-    document.body.appendChild(stage);
-    function cleanup(){ if(stage.parentNode) stage.parentNode.removeChild(stage); }
-    var JsPDF=window.jspdf.jsPDF;
-    var pdf=new JsPDF({unit:"pt", format:"letter", orientation:"portrait"});
-    var chain=Promise.resolve();
-    clones.forEach(function(cl,idx){
-      chain=chain.then(function(){
-        return html2canvas(cl,{scale:2, backgroundColor:"#ffffff", logging:false, windowWidth:1280}).then(function(canvas){
-          var img=canvas.toDataURL("image/jpeg",0.92);
-          if(idx>0) pdf.addPage("letter","portrait");
-          pdf.addImage(img,"JPEG",0,0,612,792);
-        });
+    return captureDocs(docs);
+  });
+}
+/* Capture already-rendered .doc pages (from any stage) into a Letter
+   PDF blob, via fixed-geometry off-screen clones — shared by the
+   regional Preview and the compiled National view. */
+function captureDocs(docs){
+  var stage=document.createElement("div");
+  stage.className="pdfstage";
+  stage.setAttribute("aria-hidden","true");
+  stage.style.cssText="position:fixed;left:-10000px;top:0;width:816px;background:#ffffff;";
+  var styleEl=document.createElement("style");
+  styleEl.textContent=PDF_STAGE_CSS;
+  stage.appendChild(styleEl);
+  var clones=[];
+  Array.prototype.forEach.call(docs,function(docEl){
+    var cl=docEl.cloneNode(true);
+    cl.removeAttribute("id");
+    stage.appendChild(cl); clones.push(cl);
+  });
+  document.body.appendChild(stage);
+  function cleanup(){ if(stage.parentNode) stage.parentNode.removeChild(stage); }
+  var JsPDF=window.jspdf.jsPDF;
+  var pdf=new JsPDF({unit:"pt", format:"letter", orientation:"portrait"});
+  var chain=Promise.resolve();
+  clones.forEach(function(cl,idx){
+    chain=chain.then(function(){
+      return html2canvas(cl,{scale:2, backgroundColor:"#ffffff", logging:false, windowWidth:1280}).then(function(canvas){
+        var img=canvas.toDataURL("image/jpeg",0.92);
+        if(idx>0) pdf.addPage("letter","portrait");
+        pdf.addImage(img,"JPEG",0,0,612,792);
       });
     });
-    return chain.then(function(){ return pdf.output("blob"); }).then(function(blob){
-      cleanup(); return blob;
-    }, function(err){ cleanup(); throw err; });
   });
+  return chain.then(function(){ return pdf.output("blob"); }).then(function(blob){
+    cleanup(); return blob;
+  }, function(err){ cleanup(); throw err; });
 }
 function saveBlobAs(blob, name){
   var url=URL.createObjectURL(blob);
@@ -3214,6 +3614,336 @@ $("btn-email-bulletin").addEventListener("click",function(ev){
     if(c.templatePdf || state.view==="preview") getBulletinPdfBlob().catch(function(){});
   });
 });
+
+/* ================= National bulletin (compiled view) =================
+   National is not a region: it stores nothing, has no Editor, JK List
+   or News of its own, and is read-only for every role. Opening it
+   fetches every region's bulletins and compiles the selected month at
+   render time — national totals, the combined category donut, a
+   region-by-region table, top centers nationally, every region's
+   critical entries tagged by region, the like-for-like national trend
+   with a per-region breakdown, insight cards computed from
+   cross-region commonalities, and watch-outs grouping the issues
+   several regions share. A region with no bulletin that month shows
+   "No bulletin" and is excluded from every count; nothing is ever
+   estimated. Download / Print / Email reuse the same two-page
+   bulletin format and PDF capture as a regional Preview. */
+var NAT={ active:false, monthKey:null, docs:null, loading:false };
+function natMonthLabel(mk){
+  var p=String(mk||"").split("-"), y=+p[0], m=+p[1];
+  return (m>=1 && m<=12)? MONTHS[m-1]+" "+y : String(mk||"");
+}
+function natPrevKey(mk){
+  var p=String(mk||"").split("-"), y=+p[0], m=+p[1];
+  if(!y || !m) return "";
+  m--; if(m<1){ m=12; y--; }
+  return monthKey(y,m);
+}
+function natTotals(b){
+  var tot=[0,0,0,0,0];
+  (b.rows||[]).forEach(function(r){ (r.counts||[]).forEach(function(v,j){ if(j<5) tot[j]+=+v||0; }); });
+  return { tot:tot, grand:tot.reduce(function(a,x){ return a+x; },0) };
+}
+function setNational(on){
+  NAT.active=!!on;
+  document.body.classList.toggle("nat-active", NAT.active);
+  var vb=document.querySelector(".views");
+  if(NAT.active){
+    ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden=true; });
+    if(vb) vb.style.display="none";
+    $("panel-national").hidden=false;
+    loadNational();
+  } else {
+    $("panel-national").hidden=true;
+    if(vb) vb.style.display="";
+    ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
+    if(state.view==="preview") renderPreview();
+    if(state.view==="news") renderNews();
+  }
+  renderDrawer();
+  applyRegionGate();
+}
+function loadNational(){
+  if(NAT.loading) return;
+  NAT.loading=true;
+  $("national-stage").innerHTML='<p style="color:var(--dim);padding:8px 2px">Loading bulletins from all seven regions\u2026</p>';
+  db.collection("bulletins").get().then(function(snap){
+    NAT.loading=false; NAT.docs={};
+    snap.forEach(function(d){
+      var b=d.data();
+      if(!b || !b.monthKey || !b.slot) return;
+      (NAT.docs[b.monthKey]=NAT.docs[b.monthKey]||{})[b.slot]=b;
+    });
+    buildNatMonths();
+    renderNational();
+  }).catch(function(e){
+    NAT.loading=false;
+    $("national-stage").innerHTML='<p style="color:var(--dim);padding:8px 2px">Could not load the regional bulletins: '+esc(e.message)+'</p>';
+  });
+}
+function buildNatMonths(){
+  var keys=Object.keys(NAT.docs||{}).sort();
+  var sel=$("nat-month");
+  sel.innerHTML=keys.map(function(k){
+    var by=NAT.docs[k], first=by[Object.keys(by)[0]];
+    return '<option value="'+esc(k)+'">'+esc((first && first.monthLabel) || natMonthLabel(k))+'</option>';
+  }).join("");
+  if(!NAT.monthKey || keys.indexOf(NAT.monthKey)<0)
+    NAT.monthKey=(state.cur && keys.indexOf(state.cur.monthKey)>=0)? state.cur.monthKey : keys[keys.length-1];
+  if(NAT.monthKey) sel.value=NAT.monthKey;
+}
+$("nat-month").addEventListener("change",function(){ NAT.monthKey=this.value; renderNational(); });
+/* Issue signals for the national commonalities: a region "shows" an
+   issue when its category counts, its critical entries, or its own
+   pattern text evidence it. Watch-outs are the issues at least two
+   regions share. */
+var NAT_ISSUES=[
+  { label:"Medical incidents", pat:/medical|stroke|cardiac|seizure|hospital/i,
+    test:function(x){ return x.tot[2]>0 || x.critCats.some(function(s){ return /medical/i.test(s); }); } },
+  { label:"Altercations (physical / verbal)", pat:/altercation|fight|verbal abuse/i,
+    test:function(x){ return x.tot[4]>0 || x.critCats.some(function(s){ return /altercation/i.test(s); }); } },
+  { label:"Vehicle & parking incidents", pat:/vehicle|parking|car park|traffic/i,
+    test:function(x){ return x.critCats.some(function(s){ return /vehicle|parking|motor/i.test(s); }); } },
+  { label:"Suspicious activity", pat:/suspicious|trespass|unattended/i,
+    test:function(x){ return x.tot[0]>0 || x.critCats.some(function(s){ return /suspicious/i.test(s); }); } },
+  { label:"Property & facility issues", pat:/property|facility|damage|vandal/i,
+    test:function(x){ return x.tot[1]>0 || x.critCats.some(function(s){ return /property|facility|damage/i.test(s); }); } },
+  { label:"Theft & break-ins", pat:/theft|break-in|burglary|stolen/i,
+    test:function(x){ return x.tot[3]>0 || x.critCats.some(function(s){ return /theft|break|burgl/i.test(s); }); } },
+  { label:"Follow-up & closure backlog", pat:/follow-up|follow up|backlog|closure|closed/i,
+    test:function(x){ return x.openCrit>0; } }
+];
+function compileNational(mk){
+  var bySlot=(NAT.docs||{})[mk]||{};
+  var prevBy=(NAT.docs||{})[natPrevKey(mk)]||{};
+  var regions=REGIONS.map(function(r){
+    var b=bySlot[r.slot]||null, pb=prevBy[r.slot]||null;
+    var t=b? natTotals(b) : { tot:[0,0,0,0,0], grand:0 };
+    var crit=b? (b.critical||[]) : [];
+    return { reg:r, b:b, has:!!b, tot:t.tot, grand:t.grand,
+      prevGrand: pb? natTotals(pb).grand : null,
+      critCats: crit.map(function(cr){ return cr.category||""; }),
+      openCrit: crit.filter(function(cr){ return (cr.status||"").toLowerCase().indexOf("open")>=0; }).length };
+  });
+  var present=regions.filter(function(x){ return x.has; });
+  var tot=[0,0,0,0,0], grand=0;
+  present.forEach(function(x){ x.tot.forEach(function(v,j){ tot[j]+=v; }); grand+=x.grand; });
+  var critAll=[];
+  present.forEach(function(x){ (x.b.critical||[]).forEach(function(cr){
+    critAll.push({ region:x.reg.label, source:cr.source||"Internal", category:cr.category||"", center:cr.center||"", incident:cr.incident||"", next:cr.next||"", status:cr.status||"Open" });
+  }); });
+  var openCrit=critAll.filter(function(cr){ return (cr.status||"").toLowerCase().indexOf("open")>=0; }).length;
+  /* Top centers nationally, aggregated by center name. */
+  var cmap={}, centers=[];
+  present.forEach(function(x){ (x.b.rows||[]).forEach(function(r){
+    var n=rowTotal(r); if(n<=0) return;
+    var c=cmap[r.name];
+    if(!c){ c={ name:r.name, region:x.reg.label, n:0, counts:[0,0,0,0,0] }; cmap[r.name]=c; centers.push(c); }
+    c.n+=n; (r.counts||[]).forEach(function(v,j){ if(j<5) c.counts[j]+=+v||0; });
+  }); });
+  centers.sort(function(a,b){ return b.n-a.n; });
+  var issues=NAT_ISSUES.map(function(iss){
+    var regs=present.filter(function(x){
+      return iss.test(x) || (x.b.patterns||[]).some(function(p){ return iss.pat.test(p); });
+    }).map(function(x){ return x.reg.label; });
+    return { label:iss.label, regions:regs };
+  });
+  var both=regions.filter(function(x){ return x.has && x.prevGrand!=null; });
+  var trend={ both:both,
+    prevSum: both.reduce(function(a,x){ return a+x.prevGrand; },0),
+    curSum: both.reduce(function(a,x){ return a+x.grand; },0) };
+  return { regions:regions, present:present, tot:tot, grand:grand, critAll:critAll, openCrit:openCrit,
+    topCenters:centers.slice(0,8), centerMax:centers.length? centers[0].n : 1, issues:issues, trend:trend };
+}
+function renderNational(){
+  var stage=$("national-stage"); if(!stage) return;
+  var mk=NAT.monthKey, data=mk? compileNational(mk) : null;
+  var eb=$("btn-email-national");
+  if(!data || !data.present.length){
+    stage.innerHTML='<div class="card" id="nat-empty" style="max-width:816px;margin:0 auto"><h3>No national bulletin for '+esc(natMonthLabel(mk))+' yet</h3><p style="color:var(--dim);margin:0">No region has saved a bulletin for this month. The national bulletin compiles itself from the regional bulletins as soon as they exist — nothing is estimated in the meantime.</p></div>';
+    if(eb) eb.removeAttribute("href");
+    return;
+  }
+  var monthLabel=(data.present[0].b.monthLabel)||natMonthLabel(mk);
+  var period=data.present[0].b.period||"";
+  var grand=data.grand, tot=data.tot;
+  var li=0; tot.forEach(function(v,j){ if(v>tot[li]) li=j; });
+  var byGrand=data.present.slice().sort(function(a,b){ return b.grand-a.grand; });
+  var topRegion=byGrand[0];
+  var pct=function(n){ return grand? Math.round(n/grand*100) : 0; };
+  var glance=monthLabel+" brought "+grand+" incident reports across "+data.present.length+" reporting region"+(data.present.length===1?"":"s")+". "+
+    topRegion.reg.label+" recorded the most ("+topRegion.grand+", "+pct(topRegion.grand)+"% of the national total). "+
+    CATS[li].label+" was the largest category nationally with "+tot[li]+" reports ("+pct(tot[li])+"%). "+
+    data.openCrit+" of "+data.critAll.length+" critical entries remain open.";
+  var kpis=
+    '<div class="kpi dark"><span class="bar" style="background:#8fd3d0"></span><div><div class="big" id="nat-grand">'+grand+'</div><div class="lab">Total reports, '+data.present.length+' regions</div></div></div>'+
+    '<div class="kpi"><span class="bar" style="background:'+CATS[li].color+'"></span><div><div class="big">'+tot[li]+(grand?' <small>· '+pct(tot[li])+'%</small>':'')+'</div><div class="lab">'+esc(CATS[li].label)+' – largest category</div></div></div>'+
+    '<div class="kpi"><span class="bar" style="background:#d9573b"></span><div><div class="big">'+data.critAll.length+'</div><div class="lab">Critical reports, all regions</div></div></div>'+
+    '<div class="kpi"><span class="bar" style="background:#eda100"></span><div><div class="big">'+data.openCrit+'</div><div class="lab">Critical entries still open</div></div></div>'+
+    '<div class="kpi"><span class="bar" style="background:#12294a"></span><div><div class="big">'+topRegion.grand+'</div><div class="lab">'+esc(topRegion.reg.label)+' – most reports</div></div></div>';
+  /* Region-by-region table — replaces the metro bar at national level. */
+  var regRows=data.regions.map(function(x){
+    if(!x.has) return '<tr><td><strong>'+esc(x.reg.label)+'</strong></td><td class="nat-rtot" data-slot="'+x.reg.slot+'">—</td><td>—</td><td><span class="nat-nobul" data-slot="'+x.reg.slot+'">No bulletin</span></td></tr>';
+    return '<tr><td><strong>'+esc(x.reg.label)+'</strong></td><td class="nat-rtot" data-slot="'+x.reg.slot+'">'+x.grand+'</td><td>'+pct(x.grand)+'%</td><td>'+statusPillHtml(x.b)+'</td></tr>';
+  }).join("");
+  var regTable='<h3>Reports by region</h3><div class="sub">Each region\u2019s share of the national total; approval status is per region</div><table class="crit nat-regtable"><thead><tr><th>Region</th><th>Reports</th><th>% of national</th><th>Status</th></tr></thead><tbody>'+regRows+'</tbody></table>';
+  /* Top centers nationally, same stacked bars as the regional Preview. */
+  var maxC=Math.max(1, data.centerMax);
+  var bars=data.topCenters.map(function(c){
+    var segs=""; for(var j=0;j<5;j++){ var n=+c.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxC*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
+    return '<div class="crow"><span class="nm">'+esc(c.name)+' <span style="color:#5b6a85">· '+esc(c.region)+'</span></span><div class="track">'+segs+'</div><span class="tot">'+c.n+'</span></div>';
+  }).join("");
+  if(!bars) bars='<div class="sub">No incident reports recorded this month.</div>';
+  var legend=CATS.map(function(cat){ return '<span><i style="background:'+cat.color+'"></i>'+esc(cat.label)+'</span>'; }).join("");
+  /* Category donut — same construction as the regional Preview. */
+  var C=314.159, off=0, circles="";
+  tot.forEach(function(v,j){
+    if(grand>0 && v>0){ var len=Math.round(v/grand*C*10)/10; var dash=Math.max(len-2,0.5); circles+='<circle cx="59" cy="59" r="50" fill="none" stroke="'+CATS[j].color+'" stroke-width="19" stroke-dasharray="'+dash.toFixed(1)+' '+(C-dash).toFixed(1)+'" stroke-dashoffset="'+(off===0?"0":(-off).toFixed(1))+'" transform="rotate(-90 59 59)"/>'; off+=len; }
+  });
+  var donutList=CATS.map(function(cat,j){
+    return '<li data-cat="'+j+'"><i style="background:'+cat.color+'"></i><span class="nm">'+esc(cat.label)+'</span><strong>'+tot[j]+'</strong><span class="pc">'+pct(tot[j])+'%</span></li>';
+  }).join("");
+  var donutLabel="Category share donut chart: "+CATS.map(function(cat,j){ return {l:cat.label,v:tot[j]}; }).sort(function(a,b){ return b.v-a.v; }).map(function(o){ return o.l+" "+o.v; }).join(", ");
+  /* Critical entries from all regions, each tagged with its region. */
+  var crit=data.critAll.map(function(r){
+    var src=(r.source||"").toLowerCase().indexOf("extern")===0?'<span class="pill ext">External</span>':'<span class="pill int">Internal</span>';
+    var stat=(r.status||"").toLowerCase().indexOf("open")>=0?'<span class="pill open">○ Open</span>':esc(r.status);
+    return '<tr><td class="nat-cr">'+esc(r.region)+'</td><td>'+src+'</td><td>'+esc(r.category)+'</td><td><strong>'+esc(r.center)+'</strong></td><td>'+esc(r.incident)+'</td><td>'+esc(r.next)+'</td><td>'+stat+'</td></tr>';
+  }).join("");
+  var critBlock='<div style="margin-top:16px"><div class="sechead"><span class="num">!</span><h2>Most critical reports this month — all regions</h2><span class="rule"></span></div>'+
+    '<table class="crit"><thead><tr><th>Region</th><th>Source</th><th>Category</th><th>Center</th><th>Incident</th><th>Next step</th><th>Status</th></tr></thead><tbody>'+crit+'</tbody></table></div>';
+  /* Insight cards computed from cross-region commonalities. */
+  var leadCounts=CATS.map(function(cat,j){
+    return { j:j, n:data.present.filter(function(x){ var mx=Math.max.apply(null,x.tot); return mx>0 && x.tot[j]===mx; }).length };
+  }).sort(function(a,b){ return b.n-a.n; });
+  var lead=leadCounts[0];
+  var shared=data.issues.filter(function(i){ return i.regions.length>=2; });
+  var openByRegion=data.present.filter(function(x){ return x.openCrit>0; }).map(function(x){ return x.reg.label+" "+x.openCrit; }).join(", ");
+  var insCards=[
+    { tone:"#1baf7a", bg:"#e8f7f1", title:CATS[lead.j].label+" leads in "+lead.n+" of "+data.present.length+" regions",
+      text:CATS[lead.j].label+" is the largest category in "+lead.n+" reporting region"+(lead.n===1?"":"s")+" and accounts for "+tot[lead.j]+" of "+grand+" reports nationally ("+pct(tot[lead.j])+"%)." },
+    { tone:"#1c5aa8", bg:"#e8f0fc", title:shared.length+" issue"+(shared.length===1?"":"s")+" shared across regions",
+      text: shared.length? shared.map(function(i){ return i.label+" ("+i.regions.length+" regions)"; }).join("; ")+"." : "No issue appears in more than one region this month." },
+    { tone:"#d9573b", bg:"#fdeeea", title:data.openCrit+" of "+data.critAll.length+" critical entries remain open",
+      text: openByRegion? "Open critical entries by region: "+openByRegion+"." : "No critical entries remain open." },
+    { tone:"#6250d6", bg:"#efedfb", title:topRegion.reg.label+" carries "+pct(topRegion.grand)+"% of national volume",
+      text:topRegion.reg.label+" recorded "+topRegion.grand+" of "+grand+" reports."+(byGrand.length>1? " Next: "+byGrand.slice(1,3).map(function(x){ return x.reg.label+" "+x.grand; }).join(", ")+"." : "") }
+  ];
+  var insights=insCards.map(function(ins){
+    return '<div class="insight" style="background:'+ins.bg+'"><div class="t"><span class="dot" style="background:'+ins.tone+'"></span><strong style="color:'+ins.tone+'">'+esc(ins.title)+'</strong></div><p>'+esc(ins.text)+'</p></div>';
+  }).join("");
+  var page1=
+  '<article class="doc" aria-label="National bulletin page 1"><header class="mast"><div class="k">National · Safety &amp; Security</div>'+
+  '<h1 class="disp">Monthly Security Bulletin <span class="part">· '+esc(monthLabel)+'</span></h1>'+
+  '<p>Prepared for National &amp; Regional Leadership · Reporting period '+esc(period)+' · Confidential – internal distribution only</p></header>'+
+  '<div class="docbody"><div class="glance"><div class="lab">AT A GLANCE</div><p>'+rich(glance)+'</p></div>'+
+  '<div class="sechead"><span class="num">01</span><h2>Internal incident reports — all regions</h2><span class="rule"></span><span class="right">Compiled from the regional bulletins</span></div>'+
+  '<div class="kpis">'+kpis+'</div>'+
+  critBlock+
+  '<div class="chartpanel"><div>'+regTable+'<h3 style="margin-top:14px">Top centers nationally</h3><div class="sub">Centers with the most reports, '+esc(monthLabel)+'</div><div class="legend">'+legend+'</div><div id="nat-center-bars">'+bars+'</div></div>'+
+  '<div><h3>What was reported</h3><div class="sub">Share of all '+grand+' reports by category</div><div class="donutrow">'+
+  '<svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="'+esc(donutLabel)+'" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
+  '<text x="59" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#12294a" font-family="Inter, sans-serif">'+grand+'</text><text x="59" y="74" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.5" fill="#5b6a85">REPORTS</text></svg>'+
+  '<ul>'+donutList+'</ul></div>'+
+  '</div></div>'+
+  '<div class="insights">'+insights+'</div>'+
+  '<footer class="docfoot"><span>Compiled from the seven regional bulletins; regions without a bulletin this month are excluded.</span><span>National Security Bulletin · '+esc(monthLabel)+' · Page 1 of 2</span></footer>'+
+  '</div></article>';
+  /* Page 2 — combined trend with per-region breakdown, watch-outs
+     (shared issues first), region-specific patterns, story roll-up. */
+  var tr=data.trend, chgTxt="—";
+  if(tr.both.length && tr.prevSum>0){ var cp=Math.round((tr.curSum-tr.prevSum)/tr.prevSum*100); chgTxt=(cp>=0?"+":"")+cp+"%"; }
+  var tmax=Math.max(tr.prevSum, tr.curSum, 1);
+  var trendBox='<div class="trendbox"><h3>National trend</h3><div class="sub">'+(tr.both.length? "Like-for-like: the "+tr.both.length+" region"+(tr.both.length===1?"":"s")+" with a bulletin in both months" : "No region has a bulletin in both months yet")+'</div><div class="tbars">'+
+    '<div class="tcol"><div class="v" id="nat-tv1">'+(tr.both.length? tr.prevSum : "—")+'</div><div class="b" style="height:'+Math.round(tr.prevSum/tmax*32)+'px;background:#9aa9c2"></div></div>'+
+    '<div class="tcol"><div class="v" id="nat-tv2">'+(tr.both.length? tr.curSum : "—")+'</div><div class="b" style="height:'+Math.round(tr.curSum/tmax*32)+'px;background:#d9573b"></div></div>'+
+    '<div class="tchg"><div class="v">'+chgTxt+'</div><div class="c">same period</div></div></div>'+
+    '<div class="tlabels"><div>'+esc(natMonthLabel(natPrevKey(mk)))+'</div><div>'+esc(monthLabel)+'</div><div style="flex:0 0 74px"></div></div></div>';
+  var trendRows=data.regions.map(function(x){
+    var prev= x.prevGrand==null? '<span class="nat-nobul" data-slot="'+x.reg.slot+'">No bulletin</span>' : String(x.prevGrand);
+    var cur= x.has? String(x.grand) : '<span class="nat-nobul" data-slot="'+x.reg.slot+'">No bulletin</span>';
+    var chg="—";
+    if(x.has && x.prevGrand!=null && x.prevGrand>0){ var p2=Math.round((x.grand-x.prevGrand)/x.prevGrand*100); chg=(p2>=0?"+":"")+p2+"%"; }
+    else if(x.has && x.prevGrand===0) chg="new";
+    return '<tr><td><strong>'+esc(x.reg.label)+'</strong></td><td class="nat-tprev" data-slot="'+x.reg.slot+'">'+prev+'</td><td class="nat-tcur" data-slot="'+x.reg.slot+'">'+cur+'</td><td>'+chg+'</td></tr>';
+  }).join("");
+  var trendTable='<table class="crit nat-trendtable" style="margin-top:10px"><thead><tr><th>Region</th><th>'+esc(natMonthLabel(natPrevKey(mk)))+'</th><th>'+esc(monthLabel)+'</th><th>Change</th></tr></thead><tbody>'+trendRows+'</tbody></table>';
+  var watch=shared.map(function(i,idx){
+    return '<li><span class="n">'+(idx+1)+'</span><span><strong>'+esc(i.label)+'</strong> – seen in '+i.regions.length+' regions ('+esc(i.regions.join(", "))+')</span></li>';
+  }).join("");
+  var watchBlock='<div class="patterns"><h3>Watch-outs — shared across regions</h3>'+(watch? '<ol>'+watch+'</ol>' : '<p class="sub">No issue is shared by two or more regions this month.</p>')+'</div>';
+  var specHtml=data.present.map(function(x){
+    var pats=x.b.patterns||[];
+    if(!pats.length) return "";
+    return '<div style="margin-top:10px"><h3 style="font-size:12px;margin:0 0 4px">'+esc(x.reg.label)+'</h3><ol>'+pats.map(function(p,i){
+      var parts=String(p).split(" – "); var lead=parts[0], rest=parts.slice(1).join(" – ");
+      return '<li><span class="n">'+(i+1)+'</span><span><strong>'+esc(lead)+'</strong>'+(rest?' – '+esc(rest):"")+'</span></li>';
+    }).join("")+'</ol></div>';
+  }).join("");
+  var specBlock='<div class="patterns" style="margin-top:14px"><h3>Region-specific patterns</h3>'+(specHtml||'<p class="sub">No regional patterns recorded this month.</p>')+'</div>';
+  var storiesHtml="";
+  data.present.forEach(function(x){ (x.b.stories||[]).forEach(function(s){
+    var tags=(s.tags||[]).map(function(t){ return '<span class="tagp">'+esc(t)+'</span>'; }).join("");
+    var badgeCls=(s.navy||s.riskClass==="info")?' navy':(s.riskClass==="mon"?' purp':'');
+    storiesHtml+='<div class="story"><div class="badge'+badgeCls+'"><div class="mo">'+esc(s.mo||"")+'</div><div class="dy">'+esc(s.dy||"")+'</div></div><div>'+
+      '<h3>'+esc(s.title)+'</h3>'+(s.risk?'<span class="risk '+(esc(s.riskClass||"info"))+'">'+esc(s.risk)+'</span>':"")+
+      '<div class="tagrow"><span class="tagp">'+esc(x.reg.label)+'</span>'+(s.origin? '<span class="tagp originp">'+esc(s.origin)+'</span>':"")+tags+'</div><p>'+rich(s.body)+'</p>'+
+      (s.why?'<p><strong style="color:#12294a">Why it matters:</strong> '+esc(s.why)+'</p>':"")+'</div></div>';
+  }); });
+  var page2=
+  '<article class="doc" aria-label="National bulletin page 2"><header class="mast2"><div class="t disp">National Security Bulletin · '+esc(monthLabel)+'</div><div class="s">National trend, watch-outs &amp; noteworthy incidents</div></header>'+
+  '<div class="docbody"><div class="sechead"><span class="num">02</span><h2>National trend &amp; watch-outs</h2><span class="rule"></span></div>'+
+  '<div class="cols2"><div>'+watchBlock+specBlock+'</div><div>'+trendBox+trendTable+'</div></div>'+
+  (storiesHtml? '<div style="margin-top:18px"><div class="sechead"><span class="num">03</span><h2>Noteworthy across regions</h2><span class="rule"></span></div><div>'+storiesHtml+'</div></div>' : "")+
+  '<p class="srcs">Sources: the seven regional security bulletins for '+esc(monthLabel)+', compiled automatically. Regions without a bulletin are excluded from every figure.</p>'+
+  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>National Security Bulletin · '+esc(monthLabel)+' · Page 2 of 2</span></footer>'+
+  '</div></article>';
+  stage.innerHTML=page1+page2;
+  if(eb){
+    var subj="IV Safety & Security Bulletin \u2014 "+monthLabel+" (National)";
+    var body="The National Security Bulletin for "+monthLabel+" is ready.\n\n"+
+      grand+" incident reports across "+data.present.length+" reporting regions.\n\n"+
+      "Read it online: https://japs228.github.io/IV-S-S/\n\n"+
+      "Tip: use Download PDF on the National view and attach the PDF to this email before sending.";
+    eb.href="mailto:?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+  }
+}
+function natPdfName(){ return "National_Bulletin_"+natMonthLabel(NAT.monthKey).replace(/[^A-Za-z0-9]+/g,"_")+".pdf"; }
+function generateNationalPdf(){
+  if(!window.html2canvas || !(window.jspdf && window.jspdf.jsPDF))
+    return Promise.reject(new Error("The PDF tools are unavailable."));
+  var docs=document.querySelectorAll("#national-stage .doc");
+  if(!docs.length) return Promise.reject(new Error("The national bulletin is not rendered."));
+  return captureDocs(docs);
+}
+$("btn-download-national").addEventListener("click",function(){
+  var docs=document.querySelectorAll("#national-stage .doc");
+  if(!docs.length){ alert("There is no national bulletin to download for this month yet."); return; }
+  var btn=this; btn.disabled=true; var old=btn.innerHTML; btn.innerHTML="Preparing PDF\u2026";
+  generateNationalPdf().then(function(blob){ saveBlobAs(blob, natPdfName()); })
+    .catch(function(e){ console.error(e); window.print(); })
+    .then(function(){ btn.disabled=false; btn.innerHTML=old; });
+});
+$("btn-print-national").addEventListener("click",function(){ window.print(); });
+$("btn-email-national").addEventListener("click",function(ev){
+  /* Same contract as the regional Email button: share the PDF file
+     where the platform supports it, otherwise the mailto: fallback. */
+  if(!navigator.canShare) return;
+  var docs=document.querySelectorAll("#national-stage .doc");
+  if(!docs.length) return;
+  ev.preventDefault();
+  var anchor=this;
+  var subject="IV Safety & Security Bulletin \u2014 "+natMonthLabel(NAT.monthKey)+" (National)";
+  generateNationalPdf().then(function(blob){
+    var file=new File([blob], natPdfName(), {type:"application/pdf"});
+    if(navigator.canShare({files:[file]})) return navigator.share({files:[file], title:subject, text:subject});
+    window.location.href=anchor.href; /* sharing exists, but not for files: mailto fallback */
+  }).catch(function(err){
+    if(err && err.name==="AbortError") return; /* user closed the share sheet: stay put */
+    if(anchor.href && anchor.href.indexOf("mailto:")===0) window.location.href=anchor.href;
+  });
+});
+
 
 /* ================= JK List tab ================= */
 var STATE_NAMES={TX:"Texas",NM:"New Mexico",CO:"Colorado",AR:"Arkansas",OK:"Oklahoma",GA:"Georgia",AL:"Alabama",TN:"Tennessee",SC:"South Carolina",FL:"Florida",PA:"Pennsylvania",NY:"New York",VA:"Virginia",MA:"Massachusetts",NJ:"New Jersey",CT:"Connecticut",CA:"California",NV:"Nevada",AZ:"Arizona",OR:"Oregon",WA:"Washington",IL:"Illinois",OH:"Ohio",MI:"Michigan",KS:"Kansas",WI:"Wisconsin",MN:"Minnesota"};
