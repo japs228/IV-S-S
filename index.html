@@ -25,6 +25,10 @@
   .disp{font-family:'Inter',sans-serif}
   .wrap{max-width:1060px;margin:0 auto;padding:14px 14px 48px}
   .topbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+  .syncctl{display:flex;align-items:center;gap:8px}
+  .syncstatus{color:var(--dim);font-size:12.5px}
+  #btn-sync-update.avail{background:var(--coral);border-color:var(--coral);color:#fff}
+  #btn-sync-update.avail::before{content:"● ";font-size:9px;vertical-align:2px}
   .topbar .who{font-size:13px;color:var(--dim)}
   .btn{border:1px solid var(--border);background:var(--surface);color:var(--body);border-radius:8px;padding:6px 14px;font-weight:600;font-size:14px}
   .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -369,6 +373,7 @@
 <div id="app" class="wrap" hidden>
   <div class="topbar">
     <div><strong class="disp">IV-Safety &amp; Security</strong> <span style="color:var(--dim);font-size:13px">· shared editable bulletin</span></div>
+    <div class="syncctl"><span id="sync-status" class="syncstatus">Checking for updates…</span><button type="button" class="btn small" id="btn-sync-update">Update</button></div>
     <div class="who"><span id="who-email"></span> · <button type="button" class="btn small" id="btn-signout">Sign out</button></div>
   </div>
 
@@ -1401,6 +1406,16 @@ if(configIsPlaceholder()){
 firebase.initializeApp(cfg);
 var auth=firebase.auth(), db=firebase.firestore();
 
+/* ================= Write stamps (two-way sync, step 1) =================
+   Every Firestore write in the five data collections (bulletins,
+   jkcenters, newsitems, newssources, regionmeta) carries an updatedAt
+   set to the server timestamp, so a future sync job can tell which
+   records changed on the app side. stamp() shallow-copies the payload
+   — callers' objects are never mutated — and overwrites any updatedAt
+   the payload already carries (e.g. one cloned back off a stored doc). */
+function serverNow(){ return firebase.firestore.FieldValue.serverTimestamp(); }
+function stamp(data){ var o={}; for(var k in data){ o[k]=data[k]; } o.updatedAt=serverNow(); return o; }
+
 /* ================= State ================= */
 var state={
   slot:5, view:"editor",
@@ -1445,6 +1460,120 @@ auth.onAuthStateChanged(function(user){
   $("who-email").textContent=user.email||"";
   showScreen("app");
   subscribeAll();
+  checkSyncStatus();
+});
+
+/* ================= Space sync status (two-way sync, step 1) =================
+   data/sync-status.json is rewritten on the repo side whenever Space
+   data is exported/synced into this repo. On load the header control
+   fetches it (cache-busted) and compares its per-area stamps with the
+   stamps this browser last applied (localStorage "ivssSyncApplied",
+   same shape): any newer area lights the Update button. Update pulls
+   the current region in on the spot — the news and bulletin top-ups
+   re-run (both merges are idempotent by seedId/monthKey and never
+   overwrite an existing record; the bulletin top-up runs forced, so a
+   bulletin that is new in the export lands even if an earlier top-up
+   recorded its month) and the JK metro sync re-applies after its
+   stored hash is cleared. Every other region gets its stored JK hash
+   cleared too, so it re-pulls on its next open (its top-ups already
+   run on every open). The "changes waiting to sync" note is a
+   read-only comparison of the updatedAt stamps (see the write-stamp
+   helpers above) on the docs already loaded for this region against
+   the status file's updatedAt; docs without a stamp count as none. */
+var SYNC_AREAS=["bulletins","jkcenters","news"];
+var syncFile=null, syncChecked=false, syncLoadFailed=false;
+function tsMillis(v){
+  if(v==null) return 0;
+  if(typeof v==="number") return isFinite(v)? v : 0;
+  if(typeof v==="string"){ var t=Date.parse(v); return isNaN(t)? 0 : t; }
+  if(typeof v.toDate==="function"){ try{ return v.toDate().getTime(); }catch(e){ return 0; } }
+  if(typeof v.seconds==="number") return v.seconds*1000;
+  if(typeof v._seconds==="number") return v._seconds*1000;
+  return 0;
+}
+function loadAppliedStamps(){
+  try{ var o=JSON.parse(localStorage.getItem("ivssSyncApplied")||"null"); return (o && o.areas)? o : null; }
+  catch(e){ return null; }
+}
+function saveAppliedStamps(f){
+  try{ localStorage.setItem("ivssSyncApplied", JSON.stringify({ version:f.version||1, updatedAt:f.updatedAt||"", areas:f.areas||{} })); }catch(e){}
+}
+function syncUpdateAvailable(){
+  if(!syncFile || !syncFile.areas) return false;
+  var applied=loadAppliedStamps();
+  if(!applied) return true;
+  return SYNC_AREAS.some(function(a){ return tsMillis(syncFile.areas[a])>tsMillis(applied.areas[a]); });
+}
+function hasUnsyncedChanges(){
+  if(!syncFile) return false;
+  var fileT=tsMillis(syncFile.updatedAt); if(!fileT) return false;
+  function newer(d){ return tsMillis(d && d.updatedAt)>fileT; }
+  for(var k in state.bulletins){ if(newer(state.bulletins[k])) return true; }
+  return state.jk.some(newer) || state.news.some(newer);
+}
+function renderSyncControl(){
+  var st=$("sync-status"), btn=$("btn-sync-update");
+  if(!st || !btn) return;
+  var avail=syncUpdateAvailable();
+  btn.classList.toggle("avail", avail);
+  var txt;
+  if(!syncChecked) txt="Checking for updates…";
+  else if(!syncFile) txt="Couldn't check for updates";
+  else if(avail) txt="Update available";
+  else{
+    var applied=loadAppliedStamps(), t=applied? tsMillis(applied.updatedAt):0;
+    txt="Up to date"+(t? " · "+new Date(t).toLocaleString() : "");
+  }
+  if(hasUnsyncedChanges()) txt+=" · changes waiting to sync";
+  st.textContent=txt;
+}
+function fetchSyncStatus(){
+  return fetch("data/sync-status.json?_="+Date.now()).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  });
+}
+function checkSyncStatus(){
+  fetchSyncStatus().then(function(f){
+    syncFile=f; syncChecked=true; syncLoadFailed=false; renderSyncControl();
+  }, function(){
+    syncChecked=true; syncLoadFailed=true; renderSyncControl();
+  });
+}
+function refreshVisibleTab(){
+  renderArchives(); renderSeedBox(); renderMetros();
+  if(state.view==="preview") renderPreview();
+  else if(state.view==="news") renderNews();
+  else if(state.view==="jk") renderJK();
+}
+$("btn-sync-update").addEventListener("click",function(){
+  var btn=$("btn-sync-update"), st=$("sync-status");
+  btn.disabled=true; st.textContent="Checking…";
+  fetchSyncStatus().then(function(f){
+    syncFile=f; syncChecked=true; syncLoadFailed=false;
+    var slot=state.slot, reg=regionBySlot(slot);
+    /* Every other region: clear its stored JK metro hash so the sync
+       re-applies on its next open. This region: clear, then pull now. */
+    var jobs=REGIONS.filter(function(r){ return r.slot!==slot; }).map(function(r){
+      return metaRef(r.slot).set(stamp({ slot:r.slot, jkMetroSyncHash:null }), {merge:true}).catch(function(){});
+    });
+    jobs.push(metaRef(slot).set(stamp({ slot:slot, jkMetroSyncHash:null }), {merge:true}).catch(function(){})
+      .then(function(){
+        return Promise.all([ topUpNewsItems(reg, slot), topUpBulletins(reg, slot, true), syncJKMetrosFromSpace(reg, slot) ]);
+      }));
+    return Promise.all(jobs).then(function(){
+      saveAppliedStamps(f);
+      refreshVisibleTab();
+      renderSyncControl();
+      btn.disabled=false;
+    });
+  }, function(){
+    /* The status file itself could not be fetched: say so briefly and
+       leave every piece of sync state exactly as it was. */
+    st.textContent="Couldn't check for updates";
+    btn.disabled=false;
+    setTimeout(renderSyncControl, 3500);
+  });
 });
 
 /* ================= Firestore subscriptions (per region) ================= */
@@ -1465,20 +1594,21 @@ function subscribeAll(){
     state.bulletins={};
     snap.forEach(function(d){ var b=d.data(); state.bulletins[b.monthKey]=b; });
     renderArchives(); maybeLoadEditor(); renderSeedBox(); renderMetros(); if(state.view==="preview") renderPreview();
+    renderSyncControl();
     markSnap("bulletins");
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("jkcenters").where("slot","==",slot).onSnapshot(function(snap){
     state.jk=[];
     snap.forEach(function(d){ var c=d.data(); c.id=d.id; state.jk.push(c); });
     state.jk.sort(function(a,b){ return a.name.localeCompare(b.name); });
-    renderJK(); renderSeedBox();
+    renderJK(); renderSeedBox(); renderSyncControl();
     if(state.cur && jkSignature()!==state.curJkSig){ syncEditorFromJK(false); }
     markSnap("jk");
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("newsitems").where("slot","==",slot).onSnapshot(function(snap){
     state.news=[];
     snap.forEach(function(d){ var n=d.data(); n.id=d.id; state.news.push(n); });
-    renderNews();
+    renderNews(); renderSyncControl();
     markSnap("news");
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("newssources").where("slot","==",slot).onSnapshot(function(snap){
@@ -1523,7 +1653,7 @@ function colIsEmpty(key){
 }
 function metaRef(slot){ return db.collection("regionmeta").doc("slot_"+slot); }
 function metaData(slot, origin){
-  return { slot:slot, seeded:true, seededAt:new Date().toISOString(), origin:origin };
+  return { slot:slot, seeded:true, seededAt:new Date().toISOString(), origin:origin, updatedAt:serverNow() };
 }
 function allColsSeeded(){ return { bulletins:true, jk:true, news:true, sources:true }; }
 /* Which collections the meta doc says have been seeded/initialized.
@@ -1621,7 +1751,7 @@ function autoSeedCollections(reg, slot, cols, markCols, metaBefore){
       cols.forEach(function(k){ merged[k]=true; });
       (markCols||[]).forEach(function(k){ merged[k]=true; });
       if(stillNeeded.length){
-        seedWritesFor(reg, slot, stillNeeded).forEach(function(w){ tx.set(w.ref, w.data); });
+        seedWritesFor(reg, slot, stillNeeded).forEach(function(w){ tx.set(w.ref, stamp(w.data)); });
       }
       var md=metaData(slot, (data&&data.origin)||"auto"); md.seededCols=merged;
       /* The meta doc also carries app-managed data — the region's metro
@@ -1677,9 +1807,9 @@ function topUpNewsItems(reg, slot){
   var batch=db.batch();
   missing.forEach(function(it){
     var o=clone(it); o.slot=slot;
-    batch.set(db.collection("newsitems").doc("seed_"+it.seedId), o);
+    batch.set(db.collection("newsitems").doc("seed_"+it.seedId), stamp(o));
   });
-  batch.commit().catch(function(e){ console.error(e); });
+  return batch.commit().catch(function(e){ console.error(e); });
 }
 /* Bulletins get the same treatment as news items, from the repo's own
    data files: data/bulletins/<region>.json (exported from the Space)
@@ -1693,7 +1823,7 @@ function topUpNewsItems(reg, slot){
    to the shape this app stores (see spaceBulletinToApp) as it is
    written. A failed fetch (offline, file missing) is silent: the app
    simply keeps what it has. */
-function topUpBulletins(reg, slot){
+function topUpBulletins(reg, slot, force){
   fetch("data/bulletins/"+reg.key+".json").then(function(r){
     if(!r.ok) throw new Error("HTTP "+r.status);
     return r.json();
@@ -1705,17 +1835,17 @@ function topUpBulletins(reg, slot){
       var fresh=entries.filter(function(e){
         if(!e || !e.monthKey || !e.payload) return false;
         if(state.bulletins[e.monthKey]) return false;   /* already stored: never touch */
-        if(merged.indexOf(e.monthKey)>=0) return false; /* merged before, since deleted: stays deleted */
+        if(!force && merged.indexOf(e.monthKey)>=0) return false; /* merged before, since deleted: stays deleted (a forced pull — the sync Update button — re-adds it; existing records are still never overwritten) */
         return true;
       });
       if(!fresh.length) return;
       var batch=db.batch();
       fresh.forEach(function(e){
-        batch.set(db.collection("bulletins").doc(slot+"_"+e.monthKey), spaceBulletinToApp(slot, e));
+        batch.set(db.collection("bulletins").doc(slot+"_"+e.monthKey), stamp(spaceBulletinToApp(slot, e)));
       });
       var newMerged=merged.slice();
       fresh.forEach(function(e){ if(newMerged.indexOf(e.monthKey)<0) newMerged.push(e.monthKey); });
-      batch.set(metaRef(slot), { slot:slot, toppedUpBulletins:newMerged }, {merge:true});
+      batch.set(metaRef(slot), stamp({ slot:slot, toppedUpBulletins:newMerged }), {merge:true});
       return batch.commit();
     });
   }).catch(function(){ /* offline / no data file for this region: nothing to top up */ });
@@ -1778,7 +1908,7 @@ function syncJKMetrosFromSpace(reg, slot){
         }
         if(!target) return; /* not found or ambiguous: skip, never create */
         if((target.metro||"").trim()!==want){
-          batch.set(db.collection("jkcenters").doc(target.id), {metro:want}, {merge:true});
+          batch.set(db.collection("jkcenters").doc(target.id), {metro:want, updatedAt:serverNow()}, {merge:true});
           target.metro=want; /* keep the local copy truthful for later entries */
         }
       });
@@ -1791,7 +1921,7 @@ function syncJKMetrosFromSpace(reg, slot){
       });
       var md={ slot:slot, jkMetroSyncHash:hash };
       if(stored.length) md.metros=stored;
-      batch.set(metaRef(slot), md, {merge:true});
+      batch.set(metaRef(slot), stamp(md), {merge:true});
       return batch.commit();
     });
   }).catch(function(){ /* offline / no data file for this region: keep what the app has */ });
@@ -1887,7 +2017,7 @@ function seedRegion(){
   var reg=regionBySlot(state.slot), slot=state.slot, st=$("seed-status");
   st.textContent="Loading…"; st.className="statusline";
   var batch=db.batch(), writes=seedWrites(reg, slot), n=writes.length;
-  writes.forEach(function(w){ batch.set(w.ref, w.data); });
+  writes.forEach(function(w){ batch.set(w.ref, stamp(w.data)); });
   var mdManual=metaData(slot,"manual"); mdManual.seededCols=allColsSeeded();
   batch.set(metaRef(slot), mdManual, {merge:true});
   batch.commit().then(function(){ st.textContent="Loaded "+n+" records. "; st.className="statusline ok"; })
@@ -2151,7 +2281,7 @@ $("btn-save").addEventListener("click",function(){
   state.curIsPlaceholder=false;
   var st=$("save-status"); st.textContent="Saving…"; st.className="statusline";
   var out=clone(c); delete out.curJkSig;
-  out.slot=state.slot; out.updatedAt=new Date().toISOString(); out.updatedBy=(auth.currentUser&&auth.currentUser.email)||"";
+  out.slot=state.slot; out.updatedAt=serverNow(); out.updatedBy=(auth.currentUser&&auth.currentUser.email)||"";
   db.collection("bulletins").doc(state.slot+"_"+c.monthKey).set(out).then(function(){
     st.textContent="Saved — "+c.monthLabel+" is in the Archives dropdown."; st.className="statusline ok";
   }).catch(function(e){ st.textContent="Save failed: "+e.message; st.className="statusline err"; });
@@ -2574,7 +2704,7 @@ function regionMetroList(){
 function persistMetroList(list){
   state.regionMeta = state.regionMeta || {};
   state.regionMeta.metros = list.slice();
-  return metaRef(state.slot).set({ slot:state.slot, metros:list.slice() }, {merge:true});
+  return metaRef(state.slot).set(stamp({ slot:state.slot, metros:list.slice() }), {merge:true});
 }
 function setMetroError(msg){
   var e=$("jk-metro-error"); if(e) e.textContent=msg||"";
@@ -2582,7 +2712,7 @@ function setMetroError(msg){
 function batchSetMetro(centers, metro){
   var batch=db.batch();
   centers.forEach(function(c){
-    batch.set(db.collection("jkcenters").doc(c.id), {metro:metro}, {merge:true});
+    batch.set(db.collection("jkcenters").doc(c.id), {metro:metro, updatedAt:serverNow()}, {merge:true});
   });
   return batch.commit();
 }
@@ -2682,6 +2812,7 @@ $("jk-save").addEventListener("click",function(){
   if(!data.name || !data.address || !data.city || !data.state || !data.zip){
     $("jk-error").textContent="Name, address, city, state and ZIP are all required."; return;
   }
+  data.updatedAt=serverNow();
   var p = state.jkEditId ? db.collection("jkcenters").doc(state.jkEditId).set(data)
                          : db.collection("jkcenters").add(data);
   p.then(clearJKForm).catch(function(e){ $("jk-error").textContent="Save failed: "+e.message; });
@@ -2788,12 +2919,12 @@ function wireNewsItems(host){
   });
   host.querySelectorAll("[data-dismiss]").forEach(function(b){
     b.addEventListener("click",function(){
-      db.collection("newsitems").doc(b.getAttribute("data-dismiss")).update({status:"dismissed"}).catch(function(e){ alert(e.message); });
+      db.collection("newsitems").doc(b.getAttribute("data-dismiss")).update({status:"dismissed", updatedAt:serverNow()}).catch(function(e){ alert(e.message); });
     });
   });
   host.querySelectorAll("[data-restore]").forEach(function(b){
     b.addEventListener("click",function(){
-      db.collection("newsitems").doc(b.getAttribute("data-restore")).update({status:"pending"}).catch(function(e){ alert(e.message); });
+      db.collection("newsitems").doc(b.getAttribute("data-restore")).update({status:"pending", updatedAt:serverNow()}).catch(function(e){ alert(e.message); });
     });
   });
 }
@@ -2804,6 +2935,7 @@ function moveNewsItem(itemId,mk){
   if(!b){
     var parts=mk.split("-"); b=blankBulletin(state.slot,+parts[0],+parts[1]);
     if(state.jk.length) b.rows=rowsFromJK({});
+    b.updatedAt=serverNow();
     p=db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
   } else { b=clone(b); p=Promise.resolve(); }
   p.then(function(){
@@ -2817,9 +2949,10 @@ function moveNewsItem(itemId,mk){
       if(!b.chips.some(function(s){ return s.h===n.title; }))
         b.chips.push({h:n.title,p:n.summary||""});
     }
+    b.updatedAt=serverNow();
     return db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
   }).then(function(){
-    return db.collection("newsitems").doc(itemId).update({status:"used",usedMonth:b.monthLabel});
+    return db.collection("newsitems").doc(itemId).update({status:"used",usedMonth:b.monthLabel, updatedAt:serverNow()});
   }).catch(function(e){ alert("Move failed: "+e.message); });
 }
 $("news-month").addEventListener("change",function(){ state.newsMonth=$("news-month").value; renderNews(); });
@@ -2829,7 +2962,7 @@ $("ni-add").addEventListener("click",function(){
   var title=$("ni-title").value.trim(); if(!title){ err.textContent="A headline is required."; return; }
   db.collection("newsitems").add({ slot:state.slot, category:$("ni-cat").value, dateISO:d,
     source:$("ni-source").value.trim(), title:title, summary:$("ni-summary").value.trim(),
-    url:$("ni-url").value.trim(), status:"pending", usedMonth:"" })
+    url:$("ni-url").value.trim(), status:"pending", usedMonth:"", updatedAt:serverNow() })
     .then(function(){ $("ni-title").value=""; $("ni-summary").value=""; $("ni-url").value=""; $("ni-source").value=""; })
     .catch(function(e){ err.textContent="Add failed: "+e.message; });
 });
@@ -2852,7 +2985,7 @@ $("ns-add").addEventListener("click",function(){
   var name=$("ns-name").value.trim(), url=$("ns-url").value.trim();
   if(!name||!url){ alert("Source name and URL are required."); return; }
   db.collection("newssources").add({ slot:state.slot, group:regionBySlot(state.slot).label+" — added sources",
-    kind:$("ns-kind").value, category:$("ns-cat").value, name:name, url:url, note:$("ns-note").value.trim() })
+    kind:$("ns-kind").value, category:$("ns-cat").value, name:name, url:url, note:$("ns-note").value.trim(), updatedAt:serverNow() })
     .then(function(){ $("ns-name").value=""; $("ns-url").value=""; $("ns-note").value=""; })
     .catch(function(e){ alert("Add failed: "+e.message); });
 });
@@ -2868,7 +3001,7 @@ $("btn-refresh").addEventListener("click",function(){
     if(existing[(o.title||"").toLowerCase()]){ skipped++; return; }
     if(o.dateISO){ var y=+o.dateISO.slice(0,4); if(y!==2026){ skipped++; return; } }
     existing[(o.title||"").toLowerCase()]=true; added++;
-    jobs.push(db.collection("newsitems").add(Object.assign({slot:state.slot,status:"pending",usedMonth:""},o)));
+    jobs.push(db.collection("newsitems").add(Object.assign({slot:state.slot,status:"pending",usedMonth:"",updatedAt:serverNow()},o)));
   }
   var rssSources=state.sources.filter(function(s){ return s.kind==="RSS FEED"; });
   function fetchText(url){
