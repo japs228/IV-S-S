@@ -13,8 +13,13 @@ rules_version = '2';
 //
 // The model (mirrors the app):
 //   userroles/{uid}      {email, displayName, role} — role is one of
-//                        "admin" | "editor" | "reader". A signed-in
-//                        user with NO role doc has no access at all.
+//                        "superadmin" | "admin" | "editor" | "reader"
+//                        (Part E tiers: superadmin > admin > editor >
+//                        reader). A signed-in user with NO role doc
+//                        has no access at all. A Super Admin can
+//                        assign any role; an Admin can assign only
+//                        Reader/Editor and cannot modify or remove
+//                        an Admin's or a Super Admin's access.
 //   userdirectory/{uid}  {uid, email, displayName, lastSeen} — each
 //                        user upserts their own doc on sign-in so
 //                        admins can see who has ever signed in.
@@ -48,8 +53,14 @@ service cloud.firestore {
     function isAdmin() {
       return hasRole() && myRole() == 'admin';
     }
+    function isSuperAdmin() {
+      return hasRole() && myRole() == 'superadmin';
+    }
+    function isAdminTier() {
+      return isAdmin() || isSuperAdmin();
+    }
     function isWriter() {
-      return hasRole() && (myRole() == 'editor' || myRole() == 'admin');
+      return hasRole() && (myRole() == 'editor' || myRole() == 'admin' || myRole() == 'superadmin');
     }
     function bootstrapOpen() {
       return !exists(/databases/$(database)/documents/appmeta/bootstrap);
@@ -58,21 +69,46 @@ service cloud.firestore {
     // Directory: a user may create/update only their own entry;
     // admins (Users panel) and the entry's owner may read it.
     match /userdirectory/{uid} {
-      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow read: if isAdminTier() || (signedIn() && request.auth.uid == uid);
       allow create, update: if signedIn() && request.auth.uid == uid;
-      allow delete: if isAdmin();
+      allow delete: if isAdminTier();
     }
 
     // Roles: readable by admins and by the doc's owner (the app reads
     // its own role doc to resolve access). Writable by admins only —
     // plus the one-time bootstrap create described in the header.
     match /userroles/{uid} {
-      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
-      allow create: if isAdmin()
+      allow read: if isAdminTier() || (signedIn() && request.auth.uid == uid);
+      allow create: if isSuperAdmin()
+        // An Admin may create only Reader/Editor role docs.
+        || (isAdmin() && request.resource.data.role in ['reader', 'editor'])
+        // Fresh-directory bootstrap: the first claimant becomes
+        // Super Admin directly (the app writes "superadmin").
         || (signedIn() && request.auth.uid == uid
-            && request.resource.data.role == 'admin' && bootstrapOpen());
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+            && request.resource.data.role in ['admin', 'superadmin'] && bootstrapOpen())
+        // …or claiming a role an admin pre-assigned to this email
+        // (pendingroles): the new doc's role must match the pending
+        // record exactly, so a claim can never upgrade itself.
+        || (signedIn() && request.auth.uid == uid
+            && exists(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower()))
+            && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.role
+               == request.resource.data.role);
+      // Update: a Super Admin may change anything. An Admin may
+      // change only docs that are currently Reader/Editor (or
+      // role-less) and only to Reader/Editor — never an Admin's or
+      // a Super Admin's doc, never granting Admin/Super Admin. One
+      // migration exception: an Admin may promote their OWN doc to
+      // "superadmin" while no Super Admin exists, proven by the
+      // appmeta/superadmin sentinel not existing yet (the app
+      // writes that sentinel in the same batch as the promotion).
+      allow update: if isSuperAdmin()
+        || (isAdmin() && !(resource.data.role in ['admin', 'superadmin'])
+            && request.resource.data.role in ['reader', 'editor'])
+        || (isAdmin() && request.auth.uid == uid
+            && request.resource.data.role == 'superadmin'
+            && !exists(/databases/$(database)/documents/appmeta/superadmin));
+      allow delete: if isSuperAdmin()
+        || (isAdmin() && !(resource.data.role in ['admin', 'superadmin']));
     }
 
     // Bootstrap sentinel: readable by any signed-in user (the app
@@ -81,7 +117,34 @@ service cloud.firestore {
     match /appmeta/bootstrap {
       allow read: if signedIn();
       allow create: if signedIn() && bootstrapOpen();
-      allow update, delete: if isAdmin();
+      allow update, delete: if isAdminTier();
+    }
+
+    // Super Admin migration sentinel: written once, in the same
+    // batch as the first admin's self-promotion to superadmin.
+    match /appmeta/superadmin {
+      allow read: if signedIn();
+      allow create: if isAdmin()
+        && !exists(/databases/$(database)/documents/appmeta/superadmin);
+      allow update, delete: if isSuperAdmin();
+    }
+
+    // Pre-assigned roles by email: one doc per email (doc id = the
+    // lowercased email) written by admins from the Users page. It is
+    // not an account — Firebase Auth still owns sign-up. On first
+    // sign-in the app claims it: the user reads the doc whose id is
+    // their own email, creates their userroles doc from it, and the
+    // pending doc is deleted (by the new role holder or an admin).
+    match /pendingroles/{email} {
+      allow read: if isAdminTier()
+        || (signedIn() && request.auth.token.email.lower() == email);
+      // A Super Admin may pre-assign any role; an Admin only
+      // Reader/Editor (the same cap as the Users page).
+      allow create, update: if isSuperAdmin()
+        || (isAdmin() && request.resource.data.role in ['reader', 'editor']);
+      allow delete: if isSuperAdmin()
+        || (isAdmin() && !(resource.data.role in ['admin', 'superadmin']))
+        || (signedIn() && request.auth.token.email.lower() == email);
     }
 
     // Shared bulletin data: role doc required to read; editor or

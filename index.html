@@ -41,13 +41,20 @@
   .drawer-region{font-weight:700;font-size:17px}
   .drawer-who{font-size:13px;color:var(--dim);margin-top:2px;word-break:break-all}
   .drawer-role{text-transform:capitalize;font-weight:700;color:var(--text)}
-  .drawer-item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;color:var(--text);font-weight:600;font-size:15px;padding:11px 8px;border-radius:8px;min-height:2.75rem}
+  .drawer-item{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;color:var(--text);font-weight:600;font-size:15px;padding:11px 8px;border-radius:8px;min-height:2.75rem}
+  /* One uniform row for every drawer entry (Part D): icon at the
+     left, label immediately right of it; Live / Previous Month stack
+     the month muted UNDER the label (Part D-2), and the status pill
+     sits at the right edge, centered against the two lines. */
+  .drawer-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3;min-width:0}
+  .drawer-label{font-weight:600;font-size:15px}
+  #drawer .statusword{float:none;margin-left:auto;flex:none}
   .drawer-item:hover{background:var(--surface2)}
   .drawer-item .syncstatus{font-weight:400;text-align:right}
   .drawer-regionpick{padding:10px 14px 6px}
   .drawer-regionpick label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--dim);margin-bottom:4px}
   .drawer-regionpick select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14.5px;min-height:2.5rem}
-  .drawer-sub{color:var(--dim);font-size:12.5px;font-weight:400;margin-left:4px}
+  .drawer-sub{color:var(--dim);font-size:12.5px;font-weight:400;margin-left:0}
   .statusword{float:right;font-size:11px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:2px 9px;background:#c0272d;color:#ffffff}
   .statusword.inreview{background:#f7c948;color:#111111}
   .statusword.approved{background:#0b7a5c;color:#ffffff}
@@ -68,8 +75,6 @@
   #drawer .drawer-sub{color:#666666}
   #drawer .drawer-foot{border-top-color:#111111}
   #drawer .drawer-foot-name{color:#111111}
-  #drawer-setup button{color:#111111}
-  #drawer-setup button:hover{background:#e9f1fa}
   .drawer-brand{padding:2px 8px 12px;border-bottom:2px solid #1d4a7f;margin-bottom:10px}
   .drawer-brand-k{font-size:10px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;color:#1d4a7f}
   .drawer-brand-t{font-size:19px;font-weight:800;color:#111111;letter-spacing:-.2px;margin-top:3px}
@@ -92,10 +97,32 @@
   #panel-jk .card{background:#ffffff;color:#111111}
   #panel-jk h3{color:#111111}
   #panel-jk .btn.primary{background:#1d4a7f;border-color:#1d4a7f;color:#ffffff}
-  #drawer-archives,#drawer-setup{padding:2px 8px 8px}
-  #drawer-archives button,#drawer-setup button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--body);padding:8px;border-radius:6px;font-size:14px;min-height:2.25rem}
-  #drawer-archives button:hover,#drawer-setup button:hover{background:var(--surface2)}
-  #drawer-setup .syncstatus{font-weight:400}
+  /* Setup page (Part 1): three tabs — JK List / News Sources / System —
+     on the same white/black + IV-blue scheme as the other new surfaces. */
+  .setuptabs{display:flex;gap:0;border-bottom:2px solid #111111;margin-bottom:16px;flex-wrap:wrap}
+  .setuptabs button{border:0;background:none;color:#666666;font-weight:700;font-size:15px;padding:8px 16px;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:2.75rem}
+  .setuptabs button[aria-selected="true"]{color:#111111;border-bottom-color:#1d4a7f}
+  #panel-setup .card{background:#ffffff;color:#111111}
+  #panel-setup h3{color:#111111}
+  #panel-setup .btn.primary{background:#1d4a7f;border-color:#1d4a7f;color:#ffffff}
+  .sysrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid #e3e6ea;font-size:14.5px}
+  .sysrow strong{font-weight:700;text-align:right}
+  .sysnote{font-size:12.5px;color:#666666;margin:4px 0 0}
+  /* Users page (Part B): the admin directory as a page, same scheme. */
+  #panel-users .card{background:#ffffff;color:#111111}
+  #panel-users h3{color:#111111}
+  #panel-users .btn.primary{background:#1d4a7f;border-color:#1d4a7f;color:#ffffff}
+  .purow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #e3e6ea;font-size:14px}
+  .purow .puinfo{flex:1;min-width:0}
+  /* Bulletin top bar (Part C): view switch above, then this bar with
+     the stepper + approval actions, always at the top of the bulletin
+     page (Editor and Preview alike). */
+  #bulletin-topbar{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 14px;margin-bottom:14px}
+  #bulletin-topbar .rowflex{align-items:center}
+  /* Archives year/month jump selectors (Part 2). */
+  .archfilters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:0 0 6px}
+  .archfilters label{font-size:12.5px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
+  .archfilters select{width:auto;min-width:130px;margin-top:4px}
   @media print{ #drawer,#drawer-backdrop,#btn-menu{display:none !important} }
   .urow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line,#e3e6ea)}
   .urow .uinfo{flex:1;min-width:0;font-size:14px}
@@ -415,7 +442,7 @@
     body{background:#fff}
     body>*:not(#app){display:none !important}
     #app>*:not(#panel-preview){display:none !important}
-    .topbar,.regions,.views,.no-print,#seed-slot,.seedbox,#panel-editor,#panel-jk,#panel-news,#screen-auth,#screen-config{display:none !important}
+    .topbar,.regions,.views,.no-print,#seed-slot,.seedbox,#panel-editor,#panel-jk,#panel-news,#panel-setup,#panel-users,#bulletin-topbar,#screen-auth,#screen-config{display:none !important}
     .wrap{max-width:none;padding:0}
     #panel-preview{display:block !important;margin:0;padding:0}
     #panel-preview .btoolbar{display:none !important}
@@ -478,7 +505,7 @@
     <h1 class="disp">IV-Safety &amp; Security</h1>
     <p id="wait-msg">Checking your access…</p>
     <p>Signed in as <strong id="wait-email"></strong></p>
-    <button type="button" class="btn primary" id="btn-claim-admin" hidden>Claim admin access</button>
+    <button type="button" class="btn primary" id="btn-claim-admin" hidden>Claim Super Admin access</button>
     <p style="font-size:13px;color:var(--dim)" id="wait-note">Access is granted by role. If you expected to get in, ask an admin to assign your role from the Users panel.</p>
     <button type="button" class="btn" id="btn-signout-wait">Sign out</button>
   </div>
@@ -504,31 +531,37 @@
       <label for="dr-region">Region</label>
       <select id="dr-region" aria-label="Select region"></select>
     </div>
-    <button type="button" class="drawer-item" id="dr-live"><svg class="dic dic-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.9 5.9a8.6 8.6 0 0 0 0 12.2"/><path d="M18.1 5.9a8.6 8.6 0 0 1 0 12.2"/></svg>Live Bulletin <span class="drawer-sub" id="dr-live-month"></span> <span class="statusword" id="dr-live-status" hidden></span></button>
-    <button type="button" class="drawer-item" id="dr-prev"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M7 14.5h6"/></svg>Previous Month Bulletin <span class="drawer-sub" id="dr-prev-month"></span> <span class="statusword" id="dr-prev-status" hidden></span></button>
-    <button type="button" class="drawer-item" id="dr-archives"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13.5h4"/></svg>Archived Bulletin</button>
-    <button type="button" class="drawer-item" id="dr-newsfeed"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5v13.5"/><path d="M18.5 18.5H6a2 2 0 0 1-2-2V6a1.5 1.5 0 0 1 1.5-1.5h13z"/><path d="M18.5 5h1.7a.3.3 0 0 1 .3.3V17a1.5 1.5 0 0 1-1.5 1.5h-.5"/><path d="M7.5 8.5h7M7.5 12h7M7.5 15.5h4.5"/></svg>News Feed</button>
-    <button type="button" class="drawer-item" id="dr-setup" aria-expanded="false"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8.8M17.2 7H20M4 12h3.3M11.7 12H20M4 17h10.8M19.2 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>Setup</button>
-    <div id="drawer-setup" hidden>
-      <button type="button" data-setup="jk">JK List</button>
-      <button type="button" data-setup="news">News</button>
-      <button type="button" id="dr-sync">GitHub Sync — Update <span class="syncstatus" id="drawer-sync-status"></span></button>
-    </div>
-    <button type="button" class="drawer-item" id="dr-users"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.6 5.9a3.2 3.2 0 0 1 0 5.9M17.9 15.3c1.5.7 2.4 2 2.7 4.2"/></svg>Roles &amp; Users</button>
+    <button type="button" class="drawer-item" id="dr-live"><svg class="dic dic-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.9 5.9a8.6 8.6 0 0 0 0 12.2"/><path d="M18.1 5.9a8.6 8.6 0 0 1 0 12.2"/></svg><span class="drawer-txt"><span class="drawer-label">Live Bulletin</span><span class="drawer-sub" id="dr-live-month"></span></span><span class="statusword" id="dr-live-status" hidden></span></button>
+    <button type="button" class="drawer-item" id="dr-prev"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M7 14.5h6"/></svg><span class="drawer-txt"><span class="drawer-label">Previous Month Bulletin</span><span class="drawer-sub" id="dr-prev-month"></span></span><span class="statusword" id="dr-prev-status" hidden></span></button>
+    <button type="button" class="drawer-item" id="dr-archives"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13.5h4"/></svg><span class="drawer-txt"><span class="drawer-label">Archived Bulletin</span></span></button>
+    <button type="button" class="drawer-item" id="dr-newsfeed"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5v13.5"/><path d="M18.5 18.5H6a2 2 0 0 1-2-2V6a1.5 1.5 0 0 1 1.5-1.5h13z"/><path d="M18.5 5h1.7a.3.3 0 0 1 .3.3V17a1.5 1.5 0 0 1-1.5 1.5h-.5"/><path d="M7.5 8.5h7M7.5 12h7M7.5 15.5h4.5"/></svg><span class="drawer-txt"><span class="drawer-label">News Feed</span></span></button>
+    <button type="button" class="drawer-item" id="dr-setup"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8.8M17.2 7H20M4 12h3.3M11.7 12H20M4 17h10.8M19.2 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg><span class="drawer-txt"><span class="drawer-label">Setup</span></span></button>
+    <button type="button" class="drawer-item" id="dr-users"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.6 5.9a3.2 3.2 0 0 1 0 5.9M17.9 15.3c1.5.7 2.4 2 2.7 4.2"/></svg><span class="drawer-txt"><span class="drawer-label">Roles &amp; Users</span></span></button>
     <div class="drawer-foot">
       <div class="drawer-foot-name" id="drawer-foot-name"></div>
-      <button type="button" class="drawer-item" id="dr-logout"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4H7A1.5 1.5 0 0 0 5.5 5.5v13A1.5 1.5 0 0 0 7 20h6.5"/><path d="M10.5 12H21"/><path d="M17.5 8L21 12l-3.5 4"/></svg>Logout</button>
+      <button type="button" class="drawer-item" id="dr-logout"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4H7A1.5 1.5 0 0 0 5.5 5.5v13A1.5 1.5 0 0 0 7 20h6.5"/><path d="M10.5 12H21"/><path d="M17.5 8L21 12l-3.5 4"/></svg><span class="drawer-txt"><span class="drawer-label">Logout</span></span></button>
     </div>
   </nav>
 
   <!-- Region view tabs are exactly these three, role-gated in
        applyRoleUI (readers: Preview + News Feed, no Editor). The JK
-       List is not a region tab — it lives under the drawer's Setup
-       entry and is reached through setView("jk"). -->
+       List is not a region tab — it is the first tab of the Setup
+       page the drawer's Setup entry opens. -->
   <div class="views" role="tablist" aria-label="View">
     <button type="button" role="tab" data-view="editor" aria-selected="true">Editor</button>
     <button type="button" role="tab" data-view="preview" aria-selected="false">Preview</button>
     <button type="button" role="tab" data-view="news" aria-selected="false">News Feed</button>
+  </div>
+
+  <!-- ===== BULLETIN TOP BAR (Part C) =====
+       On the bulletin page everything access-related sits at the top:
+       the view switch above, then this bar with the Draft → Review →
+       Approved stepper and the approval actions (Submit for review /
+       Approve / admin override). It is visible on both the Editor and
+       the Preview, so approval never requires scrolling into the
+       editor form. renderStatusBars() paints it (id ed-statusbar). -->
+  <div id="bulletin-topbar" class="no-print" hidden>
+    <div class="rowflex" id="ed-statusbar" style="align-items:center;gap:10px"></div>
   </div>
 
   <!-- ===== NO REGION SELECTED (empty state) ===== -->
@@ -540,13 +573,73 @@
     </div>
   </section>
 
-  <!-- ===== USERS (admin only) ===== -->
-  <div id="users-panel" class="card" hidden>
-    <h3>Users &amp; roles</h3>
-    <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Everyone who has ever signed in. <strong>Reader</strong> can view, download, print and email. <strong>Editor</strong> can also edit. <strong>Admin</strong> can also manage this list. Setting a user to “No access” (or Remove) deletes their role — they land on the waiting screen next time they sign in.</p>
-    <div id="users-list"></div>
-    <p class="statusline" id="users-status"></p>
-  </div>
+  <!-- ===== USERS PAGE (admin only) ===== -->
+  <section class="panel" id="panel-users" hidden>
+    <div class="card" id="claim-super-card" hidden>
+      <h3>Claim Super Admin</h3>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 10px">No Super Admin exists yet. As an admin, you can promote your own account to <strong>Super Admin</strong> — the top tier, which can assign any role including Admin and Super Admin. This is a one-time action: once a Super Admin exists, it is never offered again.</p>
+      <button type="button" class="btn coral" id="btn-claim-super">Claim Super Admin</button>
+      <p class="statusline" id="claim-super-status"></p>
+    </div>
+    <div class="card">
+      <h3>Users &amp; roles</h3>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Everyone who has ever signed in, plus everyone holding a role. <strong>Reader</strong> can view, download, print and email. <strong>Editor</strong> can also edit. <strong>Admin</strong> can also manage Reader/Editor access. <strong>Super Admin</strong> can assign any role, including Admin and Super Admin. Users with no role yet are marked “No role — waiting”. Setting a user to “No access” (or Remove) deletes their role — they land on the waiting screen next time they sign in.</p>
+      <div id="users-list"></div>
+      <p class="statusline" id="users-status"></p>
+    </div>
+    <div class="card">
+      <h3>Give access by email</h3>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 6px">Assign a role to an email <em>before</em> the person has ever signed in. When they first sign in with that email, the role is theirs automatically. This does not create an account or a password — the person still signs up / signs in themselves; it only pre-assigns their role. If the email already belongs to someone in the list above, their role is changed directly instead.</p>
+      <div class="rowflex" style="align-items:end">
+        <div><label class="fl" for="pu-email">Email</label><input type="email" id="pu-email" autocomplete="off" /></div>
+        <div><label class="fl" for="pu-role">Role</label><select id="pu-role"><option value="reader">Reader</option><option value="editor">Editor</option><option value="admin">Admin</option></select></div>
+        <div><button type="button" class="btn primary" id="pu-add">Assign role</button></div>
+      </div>
+      <div id="pending-list" style="margin-top:8px"></div>
+      <p class="statusline" id="pending-status"></p>
+    </div>
+  </section>
+
+  <!-- ===== SETUP PAGE (editor/admin only) ===== -->
+  <section class="panel" id="panel-setup" hidden>
+    <div class="setuptabs" role="tablist" aria-label="Setup">
+      <button type="button" role="tab" data-setuptab="jk" aria-selected="true">JK List</button>
+      <button type="button" role="tab" data-setuptab="sources" aria-selected="false">News Sources</button>
+      <button type="button" role="tab" data-setuptab="system" aria-selected="false">System</button>
+    </div>
+    <div id="setup-tab-jk"></div>
+    <div id="setup-tab-sources" hidden>
+      <div class="card">
+        <h3>News sources — <span id="sources-region"></span></h3>
+        <p style="font-size:13px;color:var(--dim);margin:0 0 10px">The directory of feeds, pages and channels this region's News Feed pulls from. The Refresh feed button on the News Feed reads exactly this list.</p>
+        <div class="srcdir" id="srcdir">
+          <div id="source-list"></div>
+          <h4>Add a source</h4>
+          <div class="rowflex">
+            <div><label class="fl">Name</label><input type="text" id="ns-name" /></div>
+            <div><label class="fl">Type</label><select id="ns-kind"><option>RSS FEED</option><option>PAGE</option><option>X</option></select></div>
+            <div><label class="fl">Category</label><select id="ns-cat"><option value="agency">Agency Alerts</option><option value="national">National News</option><option value="local">Regional / Local News</option><option value="weather">Weather Emergency</option></select></div>
+          </div>
+          <label class="fl">URL</label><input type="url" id="ns-url" />
+          <label class="fl">Note (optional)</label><input type="text" id="ns-note" />
+          <button type="button" class="btn small primary" id="ns-add" style="margin-top:8px">Add source</button>
+        </div>
+      </div>
+    </div>
+    <div id="setup-tab-system" hidden>
+      <div class="card">
+        <h3>System</h3>
+        <div class="sysrow"><span>Last sync between the databases</span><strong id="sys-lastsync">—</strong></div>
+        <div id="sys-areas"></div>
+        <div class="sysrow"><span>Last JK List update</span><strong id="sys-lastjk">—</strong></div>
+        <p class="sysnote" id="sys-jk-note"></p>
+        <div class="rowflex" style="margin-top:14px">
+          <div><button type="button" class="btn primary" id="sys-sync-update">Update from GitHub</button></div>
+        </div>
+        <p class="statusline" id="sys-sync-status"></p>
+      </div>
+    </div>
+  </section>
 
   <div id="seed-slot"></div>
 
@@ -571,7 +664,6 @@
         <div><button type="button" class="btn" id="btn-newmonth">Start a new month (blank counts)</button></div>
         <div><button type="button" class="btn" id="btn-syncjk">Sync centers from JK List</button></div>
       </div>
-      <div class="rowflex" id="ed-statusbar" style="align-items:center;gap:10px;margin-top:10px"></div>
       <p class="statusline" id="save-status"></p>
     </div>
 
@@ -622,7 +714,11 @@
   <section class="panel" id="panel-archives" hidden>
     <div class="card">
       <h3>Archived bulletins — <span id="archives-region"></span></h3>
-      <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Older months for this region, newest first. Each row shows the month's status; Preview opens the bulletin in the Preview view, with Download and Email at the top. An approved month opens locked and read-only.</p>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Approved bulletins for this region, newest first. Only approved months are archived — drafts and months in review stay under Live / Previous Month. Preview opens the bulletin in the Preview view, with Download and Email at the top; an archived bulletin opens locked and read-only.</p>
+      <div class="archfilters no-print">
+        <label>Year <select id="arch-year" aria-label="Archive year"><option value="">All years</option></select></label>
+        <label>Month <select id="arch-month" aria-label="Archive month"><option value="">All months</option></select></label>
+      </div>
       <div id="archives-list"></div>
     </div>
   </section>
@@ -639,7 +735,11 @@
     <div class="previewstage" id="national-stage"></div>
   </section>
 
-  <!-- ===== JK LIST ===== -->
+  <!-- ===== JK LIST =====
+       This section is the Setup page's JK List tab content: placeJK()
+       moves the node into the Setup page while that tab is active and
+       back here (after #jk-home) at all other times. -->
+  <div id="jk-home" hidden></div>
   <section class="panel" id="panel-jk" hidden>
     <div class="jkhead">
       <div class="k">Jamatkhanas</div>
@@ -703,21 +803,7 @@
       <button type="button" class="btn primary" id="ni-add" style="margin-top:10px">Add item</button>
       <p class="statusline err" id="ni-error"></p>
     </div>
-    <details class="srcdir" id="srcdir">
-      <summary>Source directory <span>— RSS feeds, agency pages &amp; X channels, grouped by center / city. Tap to expand.</span></summary>
-      <div class="in">
-      <div id="source-list"></div>
-      <h4>Add a source</h4>
-      <div class="rowflex">
-        <div><label class="fl">Name</label><input type="text" id="ns-name" /></div>
-        <div><label class="fl">Type</label><select id="ns-kind"><option>RSS FEED</option><option>PAGE</option><option>X</option></select></div>
-        <div><label class="fl">Category</label><select id="ns-cat"><option value="agency">Agency Alerts</option><option value="national">National News</option><option value="local">Regional / Local News</option><option value="weather">Weather Emergency</option></select></div>
-      </div>
-      <label class="fl">URL</label><input type="url" id="ns-url" />
-      <label class="fl">Note (optional)</label><input type="text" id="ns-note" />
-      <button type="button" class="btn small primary" id="ns-add" style="margin-top:8px">Add source</button>
-      </div>
-    </details>
+    <p style="font-size:13px;color:var(--dim);margin:14px 0 0">The source directory now lives under <strong>Setup → News Sources</strong>.</p>
   </section>
 </div>
 
@@ -1659,8 +1745,16 @@ $("btn-signout-wait").addEventListener("click",function(){ auth.signOut(); });
    firestore.rules in this repo carries the same model for server-side
    enforcement once it is deployed in the Firebase Console. */
 var currentUser=null, myRole=null, roleUnsub=null;
-function canWrite(){ return myRole==="editor" || myRole==="admin"; }
-function isAdmin(){ return myRole==="admin"; }
+/* Role tiers (Part E): superadmin > admin > editor > reader.
+   isAdmin() is the admin TIER (admin or superadmin) — it gates the
+   Users page, bulletin approval and the lock override. The finer
+   user-management limits (an admin cannot grant Admin / Super
+   Admin, nor touch an Admin's or Super Admin's access) live in
+   renderUsersPanel / setUserRole. */
+function canWrite(){ return myRole==="editor" || myRole==="admin" || myRole==="superadmin"; }
+function isSuperAdmin(){ return myRole==="superadmin"; }
+function isAdmin(){ return myRole==="admin" || myRole==="superadmin"; }
+function roleLabel(r){ return r==="superadmin"? "Super Admin" : r? r.charAt(0).toUpperCase()+r.slice(1) : ""; }
 function requireWrite(){
   if(canWrite()) return true;
   alert("Your account has read-only access — ask an admin for the editor role to make changes.");
@@ -1683,6 +1777,10 @@ function resolveRole(user){
   db.collection("userdirectory").doc(user.uid).set({
     uid:user.uid, email:user.email||"", displayName:user.displayName||"", lastSeen:serverNow()
   }, {merge:true}).catch(function(){});
+  /* Pre-assigned role by email (Part B): if an admin assigned this
+     email a role before the first sign-in, claim it now — the role
+     doc write below fires the snapshot and enterApp() takes over. */
+  claimPendingRole(user);
   if(roleUnsub){ roleUnsub(); roleUnsub=null; }
   roleUnsub=db.collection("userroles").doc(user.uid).onSnapshot(function(snap){
     var d=snap.exists? snap.data() : null;
@@ -1710,8 +1808,13 @@ function refreshClaimVisibility(){
 $("btn-claim-admin").addEventListener("click",function(){
   if(!currentUser || myRole) return;
   var u=currentUser, batch=db.batch();
+  /* Fresh-directory bootstrap (Part E): the very first claimant
+     becomes Super Admin directly — there is no admin tier above
+     them to promote them later. (An EXISTING admin in a directory
+     that already has roles uses the one-time Claim Super Admin
+     action on the Users page instead.) */
   batch.set(db.collection("userroles").doc(u.uid),
-    { email:u.email||"", displayName:u.displayName||"", role:"admin", updatedAt:serverNow() });
+    { email:u.email||"", displayName:u.displayName||"", role:"superadmin", updatedAt:serverNow() });
   batch.set(db.collection("appmeta").doc("bootstrap"),
     { adminClaimed:true, by:u.email||"", at:serverNow() });
   batch.commit().catch(function(e){ alert("Claim failed: "+e.message); });
@@ -1726,6 +1829,7 @@ function applyRoleUI(){
   document.body.classList.toggle("role-reader", myRole==="reader");
   document.body.classList.toggle("role-editor", myRole==="editor");
   document.body.classList.toggle("role-admin", myRole==="admin");
+  document.body.classList.toggle("role-superadmin", myRole==="superadmin");
   function disp(id, show){ var el=$(id); if(el) el.style.display= show? "" : "none"; }
   disp("btn-sync-update", w);
   disp("btn-refresh", w);
@@ -1740,14 +1844,15 @@ function applyRoleUI(){
     var pv=document.querySelector('[data-view="preview"]');
     if(pv) pv.click();
   }
-  if(!isAdmin()){ var up=$("users-panel"); if(up) up.hidden=true; }
+  if(!isAdmin() && state.view==="users"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); }
+  if(isAdmin() && state.view==="users") loadUsersPanel(); /* role changed under the open page (e.g. the Super Admin claim): re-render with the new tier's controls */
+  if(!canWrite() && state.view==="setup"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); placeJK(); }
   renderDrawer();
 }
-/* ================= Users panel (admin only) ================= */
+/* ================= Users page (admin only) ================= */
 $("btn-users").addEventListener("click",function(){
   if(!isAdmin()) return;
-  var p=$("users-panel"); p.hidden=!p.hidden;
-  if(!p.hidden) loadUsersPanel();
+  setView("users"); /* a page now, not a toggle panel (Part B) */
 });
 
 /* ================= Slide-in side menu (drawer) =================
@@ -1759,9 +1864,10 @@ $("btn-users").addEventListener("click",function(){
    addition, not a replacement — the region pills, view tabs, header
    sync control and Users button all keep working, and the entries
    route through those same surfaces. Role awareness mirrors the rest
-   of the app: Roles & Users is admin-only, the GitHub Sync entry
-   inside Setup is editor/admin only (readers cannot pull), and the
-   drawer lives inside #app, so a signed-in user with no role — the
+   of the app: Roles & Users is admin-only, Setup is editor/admin
+   only (it opens a page with JK List / News Sources / System tabs;
+   the System tab carries the GitHub Sync control), and the drawer
+   lives inside #app, so a signed-in user with no role — the
    waiting screen — never gets a hamburger at all. */
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
@@ -1784,12 +1890,10 @@ function renderDrawer(){
   var fn=$("drawer-foot-name");
   if(fn){
     var nm= currentUser? (currentUser.displayName || (currentUser.email||"").split("@")[0]) : "";
-    fn.textContent= nm + (myRole? " · "+myRole.charAt(0).toUpperCase()+myRole.slice(1) : "");
+    fn.textContent= nm + (myRole? " · "+roleLabel(myRole) : "");
   }
   var uu=$("dr-users"); if(uu) uu.hidden=!isAdmin();
-  var sy=$("dr-sync"); if(sy) sy.hidden=!canWrite(); /* readers cannot pull: Setup's sync entry hides for them */
-  var ds=$("drawer-sync-status"), st=$("sync-status");
-  if(ds && st && !ds.textContent) ds.textContent=st.textContent;
+  var su=$("dr-setup"); if(su) su.hidden=!canWrite(); /* Setup is editor/admin only: readers never see the entry */
   syncHeaderRegion();
 }
 function openDrawer(){
@@ -1804,15 +1908,13 @@ function closeDrawer(){
   d.classList.remove("open"); d.setAttribute("aria-hidden","true");
   var bd=$("drawer-backdrop"); if(bd) bd.hidden=true;
   var bm=$("btn-menu"); if(bm) bm.setAttribute("aria-expanded","false");
-  var ds2=$("drawer-setup"); if(ds2) ds2.hidden=true;
-  var su=$("dr-setup"); if(su) su.setAttribute("aria-expanded","false");
 }
 function drawerGo(view){
   if(!state.slot && !NAT.active) return; /* region-dependent entries go nowhere before a region is picked */
   if(NAT.active) setNational(false); /* drawer destinations are regional surfaces */
   var tab=document.querySelector('[data-view="'+view+'"]');
   if(tab) tab.click();
-  else setView(view); /* JK List has no region tab — it lives under Setup */
+  else setView(view);
 }
 $("btn-menu").addEventListener("click",function(){
   if($("drawer").classList.contains("open")) closeDrawer(); else openDrawer();
@@ -1847,22 +1949,64 @@ function openDrawerBulletin(b){
 }
 $("dr-live").addEventListener("click",function(){ openDrawerBulletin(liveDraftBulletin()); });
 $("dr-prev").addEventListener("click",function(){ openDrawerBulletin(completedBulletin()); });
-/* The archives page: every month older than the previous-month
-   bulletin, newest first, one row per month with its status word and
-   a Preview button. Preview loads the bulletin into the Preview view
+/* The archives page: APPROVED bulletins only (Part F), newest
+   first, one row per month with its status word and a Preview
+   button. Preview loads the bulletin into the Preview view
    (Download + Email sit at the top of that view, as always); an
    approved month opens locked, per the lifecycle rules. This page
    replaces the old in-drawer month list for this entry point; the
    Editor's own Archives dropdown keeps working as before. */
+/* Year + Month jump selectors (Part 2): the dropdowns offer only
+   the years and months actually present in the archive. With both
+   chosen, the list narrows to that single period — or says plainly
+   there is no bulletin for it. One chosen filters by that alone;
+   neither chosen shows the full list. */
+var archFilter={ year:"", month:"" };
 function renderArchivesPage(){
   if(!state.slot) return; /* no region picked yet */
   var title=$("archives-region"); if(title) title.textContent=regionBySlot(state.slot).label+" Region";
   var host=$("archives-list"); if(!host) return;
-  var prev=completedBulletin();
-  var keys=Object.keys(state.bulletins).sort().reverse()
-    .filter(function(k){ return !prev || k<prev.monthKey; });
+  /* Archives hold APPROVED bulletins only (Part F): a Draft or
+     Review-pending bulletin never appears here — not as a row, not
+     in the selectors — it lives under Live / Previous Month until
+     it is approved. The live draft itself is excluded even in the
+     (admin-override) case where it carries an approved status. */
+  var live=liveDraftBulletin();
+  var allKeys=Object.keys(state.bulletins).sort().reverse()
+    .filter(function(k){
+      return bulletinStatus(state.bulletins[k])==="approved" && (!live || k!==live.monthKey);
+    });
+  /* Populate the selectors from the archived months on file, keeping
+     the current picks (a pick that no longer exists resets). */
+  var ySel=$("arch-year"), mSel=$("arch-month");
+  if(ySel && mSel){
+    var years=[], months=[];
+    allKeys.forEach(function(k){
+      var y=k.slice(0,4), m=k.slice(5,7);
+      if(years.indexOf(y)<0) years.push(y);
+      if(months.indexOf(m)<0) months.push(m);
+    });
+    years.sort().reverse(); months.sort();
+    if(archFilter.year && years.indexOf(archFilter.year)<0) archFilter.year="";
+    if(archFilter.month && months.indexOf(archFilter.month)<0) archFilter.month="";
+    ySel.innerHTML='<option value="">All years</option>'+years.map(function(y){
+      return '<option value="'+y+'"'+(archFilter.year===y?" selected":"")+'>'+y+'</option>';
+    }).join("");
+    mSel.innerHTML='<option value="">All months</option>'+months.map(function(m){
+      return '<option value="'+m+'"'+(archFilter.month===m?" selected":"")+'>'+MONTHS[+m-1]+'</option>';
+    }).join("");
+  }
+  if(!allKeys.length){
+    host.innerHTML='<p style="color:var(--dim);font-size:14px;margin:4px 0">No approved bulletins yet.</p>';
+    return;
+  }
+  var keys=allKeys.filter(function(k){
+    if(archFilter.year && k.slice(0,4)!==archFilter.year) return false;
+    if(archFilter.month && k.slice(5,7)!==archFilter.month) return false;
+    return true;
+  });
   if(!keys.length){
-    host.innerHTML='<p style="color:var(--dim);font-size:14px;margin:4px 0">No archived bulletins yet.</p>';
+    host.innerHTML='<p style="color:var(--dim);font-size:14px;margin:4px 0">No bulletin for that period.</p>';
     return;
   }
   host.innerHTML=keys.map(function(k){
@@ -1879,6 +2023,8 @@ function renderArchivesPage(){
     });
   });
 }
+$("arch-year").addEventListener("change",function(){ archFilter.year=this.value; renderArchivesPage(); });
+$("arch-month").addEventListener("change",function(){ archFilter.month=this.value; renderArchivesPage(); });
 function showArchives(){
   if(!state.slot && !NAT.active) return; /* no region yet: the entry does not navigate */
   if(NAT.active) setNational(false);
@@ -1893,61 +2039,207 @@ $("dr-logout").addEventListener("click",function(){
 });
 $("btn-pick-region").addEventListener("click",function(){ $("btn-menu").click(); });
 $("dr-setup").addEventListener("click",function(){
-  var host=$("drawer-setup");
-  var opening=host.hidden;
-  host.hidden=!opening;
-  $("dr-setup").setAttribute("aria-expanded", opening?"true":"false");
-});
-document.querySelectorAll("#drawer-setup [data-setup]").forEach(function(b){
-  b.addEventListener("click",function(){ closeDrawer(); drawerGo(b.getAttribute("data-setup")); });
-});
-$("dr-sync").addEventListener("click",function(){
-  if(!canWrite()) return; /* mirrors the header control's own guard */
+  if(!canWrite()) return; /* Setup is editor/admin only */
+  if(!state.slot && !NAT.active) return; /* region-dependent: no navigation before a region is picked */
   closeDrawer();
-  $("btn-sync-update").click(); /* the header sync control: the same pull, guards and status */
+  if(NAT.active) setNational(false);
+  setView("setup"); /* the Setup page, JK List tab first */
 });
 $("dr-users").addEventListener("click",function(){
   if(!isAdmin()) return;
   closeDrawer();
-  $("btn-users").click(); /* the header Users button: the same panel toggle */
+  setView("users"); /* the Roles & Users page (Part B) */
+});
+/* ================= Setup page (Part 1) =================
+   Setup opens as its own page with three tabs. Tab 1, JK List, hosts
+   the existing JK List surface: the #panel-jk node is moved into the
+   tab while it is active and back to its home position (after
+   #jk-home) at all other times, so every existing JK render path
+   keeps working untouched. Tab 2, News Sources, hosts the source
+   directory that used to sit at the bottom of the News Feed. Tab 3,
+   System, shows the last sync between the databases and the last
+   JK List update, and carries the GitHub Sync control. */
+var setupTab="jk";
+function placeJK(){
+  var jk=$("panel-jk"); if(!jk) return;
+  var inSetup= state.view==="setup" && setupTab==="jk";
+  if(inSetup){
+    var tab=$("setup-tab-jk");
+    if(tab && jk.parentNode!==tab) tab.appendChild(jk);
+    jk.hidden=false;
+  }else{
+    var home=$("jk-home");
+    if(home && home.parentNode && jk.parentNode!==home.parentNode) home.parentNode.insertBefore(jk, home.nextSibling);
+    else if(home && home.parentNode && jk.previousSibling!==home) home.parentNode.insertBefore(jk, home.nextSibling);
+    if(state.view!=="setup") jk.hidden= state.view!=="jk";
+    else jk.hidden=true; /* Setup is open on another tab */
+  }
+}
+function setSetupTab(tab){
+  setupTab=tab;
+  document.querySelectorAll("[data-setuptab]").forEach(function(b){
+    b.setAttribute("aria-selected", b.getAttribute("data-setuptab")===tab? "true":"false");
+  });
+  $("setup-tab-jk").hidden= tab!=="jk";
+  $("setup-tab-sources").hidden= tab!=="sources";
+  $("setup-tab-system").hidden= tab!=="system";
+  if(tab==="sources"){ var sr=$("sources-region"); if(sr && state.slot) sr.textContent=regionBySlot(state.slot).label+" Region"; renderSources(); }
+  if(tab==="system") renderSystemTab();
+  placeJK();
+}
+document.querySelectorAll("[data-setuptab]").forEach(function(b){
+  b.addEventListener("click",function(){ setSetupTab(b.getAttribute("data-setuptab")); });
+});
+function renderSetup(){ setSetupTab(setupTab||"jk"); }
+function fmtSyncTs(v){
+  var t=tsMillis(v);
+  return t? new Date(t).toLocaleString() : "—";
+}
+/* System tab timestamps. The last sync between the databases is the
+   sync-status file's top-level updatedAt (with its per-area stamps
+   listed under it). The last JK List update comes from the same
+   file's jkcenters area stamp when present; only when the file has
+   no jkcenters stamp does it fall back to the newest updatedAt among
+   this region's JK center docs — the note under the row says which
+   source was used. */
+function renderSystemTab(){
+  var host=$("sys-lastsync"); if(!host) return;
+  if(!syncChecked) checkSyncStatus();
+  var f=syncFile;
+  host.textContent= f? fmtSyncTs(f.updatedAt) : (syncChecked? "Couldn't check for updates" : "Checking…");
+  var areas=$("sys-areas");
+  if(areas){
+    areas.innerHTML= f && f.areas? SYNC_AREAS.map(function(a){
+      var label= a==="jkcenters"? "JK centers" : a.charAt(0).toUpperCase()+a.slice(1);
+      return '<div class="sysrow"><span style="color:var(--dim)">'+label+'</span><strong>'+fmtSyncTs(f.areas[a])+'</strong></div>';
+    }).join("") : "";
+  }
+  var jkEl=$("sys-lastjk"), note=$("sys-jk-note");
+  if(jkEl){
+    if(f && f.areas && f.areas.jkcenters){
+      jkEl.textContent=fmtSyncTs(f.areas.jkcenters);
+      if(note) note.textContent="From the sync status file (data/sync-status.json).";
+    }else{
+      var best=0;
+      (state.jk||[]).forEach(function(c){ var t=tsMillis(c && c.updatedAt); if(t>best) best=t; });
+      jkEl.textContent= best? new Date(best).toLocaleString() : "—";
+      if(note) note.textContent= best? "From the newest JK center record on file for this region (the sync status file carries no JK centers stamp)."
+                                     : "No JK update time available yet.";
+    }
+  }
+  var ss=$("sys-sync-status"), hs=$("sync-status");
+  if(ss && hs && !ss.textContent) ss.textContent=hs.textContent;
+}
+$("sys-sync-update").addEventListener("click",function(){
+  $("btn-sync-update").click(); /* the header sync control: the same pull, guards and status */
 });
 function loadUsersPanel(){
   if(!isAdmin()) return;
-  Promise.all([ db.collection("userdirectory").get(), db.collection("userroles").get() ])
+  Promise.all([ db.collection("userdirectory").get(), db.collection("userroles").get(), db.collection("pendingroles").get() ])
   .then(function(res){
     var roles={};
     res[1].forEach(function(d){ roles[d.id]=d.data()||{}; });
     var users=[];
     res[0].forEach(function(d){ users.push(Object.assign({ uid:d.id }, d.data()||{})); });
     users.sort(function(a,b){ return String(a.email||a.uid).localeCompare(String(b.email||b.uid)); });
+    var pending=[];
+    res[2].forEach(function(d){ pending.push(Object.assign({ email:d.id }, d.data()||{})); });
+    pending.sort(function(a,b){ return String(a.email).localeCompare(String(b.email)); });
+    /* The complete directory (Part E): everyone who has signed in
+       UNION everyone holding a role — a role holder who somehow has
+       no directory entry still appears, from their role doc. */
+    var seen={};
+    users.forEach(function(u){ seen[u.uid]=true; });
+    Object.keys(roles).forEach(function(uid){
+      if(!seen[uid]) users.push({ uid:uid, email:roles[uid].email||"", displayName:roles[uid].displayName||"" });
+    });
+    users.sort(function(a,b){ return String(a.email||a.uid).localeCompare(String(b.email||b.uid)); });
+    directoryUsers=users;
     renderUsersPanel(users, roles);
+    renderPendingList(pending);
+    refreshClaimSuper();
   }).catch(function(e){ $("users-status").textContent="Could not load users: "+e.message; });
 }
+/* One-time migration (Part E): while NO superadmin exists, an
+   existing admin sees Claim Super Admin on this page. The write
+   path re-checks, so the promotion can happen exactly once; the
+   appmeta/superadmin sentinel is written in the same batch (the
+   deployed rules key the exception on it). */
+function refreshClaimSuper(){
+  var card=$("claim-super-card"); if(!card) return;
+  card.hidden=true;
+  if(myRole!=="admin" || !currentUser) return; /* admins only, and never for a superadmin (they are one) */
+  db.collection("userroles").where("role","==","superadmin").get().then(function(q){
+    if(q.empty && myRole==="admin") card.hidden=false;
+  }).catch(function(){});
+}
+$("btn-claim-super").addEventListener("click",function(){
+  if(myRole!=="admin" || !currentUser) return;
+  var st=$("claim-super-status");
+  db.collection("userroles").where("role","==","superadmin").get().then(function(q){
+    if(!q.empty){ st.textContent="A Super Admin already exists."; $("claim-super-card").hidden=true; return; }
+    var u=currentUser, batch=db.batch();
+    batch.update(db.collection("userroles").doc(u.uid), { role:"superadmin", updatedAt:serverNow() });
+    batch.set(db.collection("appmeta").doc("superadmin"), { claimedBy:u.email||"", at:serverNow() });
+    return batch.commit().then(function(){
+      st.textContent="You are now Super Admin.";
+      $("claim-super-card").hidden=true;
+      loadUsersPanel();
+    });
+  }).catch(function(e){ st.textContent="Claim failed: "+e.message; });
+});
 function renderUsersPanel(users, roles){
   var host=$("users-list"); if(!host) return;
+  /* Role options depend on the viewer's tier (Part E): a Super Admin
+     can assign anything; an Admin's dropdowns cap at Editor — Admin
+     and Super Admin are not theirs to grant. */
+  var roleChoices= isSuperAdmin()
+    ? [["","No access"],["reader","Reader"],["editor","Editor"],["admin","Admin"],["superadmin","Super Admin"]]
+    : [["","No access"],["reader","Reader"],["editor","Editor"]];
   host.innerHTML= users.length? users.map(function(u){
     var role=(roles[u.uid] && roles[u.uid].role) || "";
     var isSelf=!!(currentUser && u.uid===currentUser.uid);
-    var opts=[["","No access"],["reader","Reader"],["editor","Editor"],["admin","Admin"]].map(function(o){
+    var opts=roleChoices.map(function(o){
       return '<option value="'+o[0]+'"'+(role===o[0]?" selected":"")+'>'+o[1]+'</option>';
     }).join("");
     /* Your own controls are disabled: an admin must never be able to
-       demote or remove themselves and lock everyone out. */
-    var dis=isSelf? " disabled" : "";
-    return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+'<br><span>'+esc(u.email||"")+'</span></div>'+
-      '<select data-role-for="'+esc(u.uid)+'" aria-label="Role for '+esc(u.email||u.uid)+'"'+dis+'>'+opts+'</select>'+
-      '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'"'+dis+'>Remove access</button></div>';
+       demote or remove themselves and lock everyone out. An Admin
+       likewise cannot modify or remove an Admin's or a Super
+       Admin's access — those rows are disabled for them. */
+    var locked= isSelf || (!isSuperAdmin() && (role==="admin" || role==="superadmin"));
+    var dis=locked? " disabled" : "";
+    var roleNote= role? ' <span style="color:var(--dim);font-size:12.5px">· '+esc(roleLabel(role))+'</span>'
+                      : ' <span style="color:var(--dim);font-size:12.5px">· No role — waiting</span>';
+    return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+roleNote+'<br><span>'+esc(u.email||"")+'</span></div>'+
+      '<select data-role-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'" aria-label="Role for '+esc(u.email||u.uid)+'"'+dis+'>'+opts+'</select>'+
+      '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'"'+dis+'>Remove access</button></div>';
   }).join("") : '<p style="color:var(--dim)">No one has signed in yet.</p>';
   host.querySelectorAll("[data-role-for]").forEach(function(sel){
-    sel.addEventListener("change",function(){ setUserRole(sel.getAttribute("data-role-for"), sel.value); });
+    sel.addEventListener("change",function(){ setUserRole(sel.getAttribute("data-role-for"), sel.value, sel.getAttribute("data-cur-role")||""); });
   });
   host.querySelectorAll("[data-remove-for]").forEach(function(b){
-    b.addEventListener("click",function(){ setUserRole(b.getAttribute("data-remove-for"), ""); });
+    b.addEventListener("click",function(){ setUserRole(b.getAttribute("data-remove-for"), "", b.getAttribute("data-cur-role")||""); });
   });
+  /* The by-email form's role list follows the same cap. */
+  var pu=$("pu-role");
+  if(pu){
+    var cur=pu.value;
+    pu.innerHTML= roleChoices.filter(function(o){ return o[0]; }).map(function(o){
+      return '<option value="'+o[0]+'">'+o[1]+'</option>';
+    }).join("");
+    if([...pu.options].some(function(o){ return o.value===cur; })) pu.value=cur;
+  }
 }
-function setUserRole(uid, role){
+function setUserRole(uid, role, prevRole){
   if(!isAdmin()) return;
   if(currentUser && uid===currentUser.uid) return; /* self-protection, enforced in code too */
+  if(!isSuperAdmin()){
+    /* Tier limits, enforced in code as well as in the UI (Part E):
+       an Admin cannot modify or remove an Admin's or a Super
+       Admin's access, and cannot grant Admin or Super Admin. */
+    if(prevRole==="admin" || prevRole==="superadmin") return;
+    if(role==="admin" || role==="superadmin") return;
+  }
   var ref=db.collection("userroles").doc(uid), p;
   if(!role){ p=ref.delete(); }
   else{
@@ -1958,6 +2250,67 @@ function setUserRole(uid, role){
   }
   p.then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
    .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
+}
+/* ----- Pre-assigned roles by email (Part B) -----
+   "pendingroles" holds one doc per email (doc id = the lowercased
+   email): {email, role, updatedAt, assignedBy}. It is NOT an account
+   and carries no password — Firebase Auth still owns sign-up. The
+   sign-in flow claims the record: a user whose email has a pending
+   role and who has no role doc yet gets the role written to
+   userroles/{uid} and the pending record deleted (see
+   claimPendingRole, called from resolveRole). */
+var directoryUsers=[];
+function renderPendingList(pending){
+  var host=$("pending-list"); if(!host) return;
+  host.innerHTML= pending.length? '<h4 style="margin:8px 0 4px">Waiting for first sign-in</h4>'+pending.map(function(p){
+    return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">Role on first sign-in: '+esc(p.role||"reader")+'</span></div>'+
+      '<button type="button" class="btn small danger" data-pending-remove="'+esc(p.email)+'">Remove</button></div>';
+  }).join("") : "";
+  host.querySelectorAll("[data-pending-remove]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(!isAdmin()) return;
+      db.collection("pendingroles").doc(b.getAttribute("data-pending-remove")).delete()
+        .then(function(){ $("pending-status").textContent="Removed."; loadUsersPanel(); })
+        .catch(function(e){ $("pending-status").textContent="Remove failed: "+e.message; });
+    });
+  });
+}
+$("pu-add").addEventListener("click",function(){
+  if(!isAdmin()) return;
+  var st=$("pending-status");
+  var email=($("pu-email").value||"").trim().toLowerCase(), role=$("pu-role").value;
+  if(!email || email.indexOf("@")<1){ st.textContent="Enter a valid email address."; return; }
+  if((role==="admin" || role==="superadmin") && !isSuperAdmin()){ st.textContent="Only a Super Admin can assign the "+roleLabel(role)+" role."; return; }
+  /* Already signed in before? Then they are in the directory and
+     their role changes directly — no pending record needed. */
+  var known=(directoryUsers||[]).filter(function(u){ return String(u.email||"").toLowerCase()===email; })[0];
+  if(known){
+    if(currentUser && known.uid===currentUser.uid){ st.textContent="That is your own email — your role cannot be changed here."; return; }
+    setUserRole(known.uid, role);
+    st.textContent=email+" is already in the directory — role set directly.";
+    $("pu-email").value="";
+    return;
+  }
+  db.collection("pendingroles").doc(email).set({ email:email, role:role, updatedAt:serverNow(), assignedBy:(currentUser && currentUser.email)||"" })
+    .then(function(){ st.textContent="Saved — "+email+" will get the "+role+" role on first sign-in."; $("pu-email").value=""; loadUsersPanel(); })
+    .catch(function(e){ st.textContent="Save failed: "+e.message; });
+});
+function claimPendingRole(user){
+  var email=String(user.email||"").toLowerCase();
+  if(!email) return;
+  db.collection("userroles").doc(user.uid).get().then(function(rs){
+    if(rs.exists) return; /* already has a role: a pending record never overrides it */
+    return db.collection("pendingroles").doc(email).get().then(function(ps){
+      if(!ps.exists) return;
+      var d=ps.data()||{};
+      if(!d.role) return;
+      return db.collection("userroles").doc(user.uid).set({
+        email:user.email||"", displayName:user.displayName||"", role:d.role, updatedAt:serverNow()
+      }).then(function(){
+        db.collection("pendingroles").doc(email).delete().catch(function(){});
+      });
+    });
+  }).catch(function(){});
 }
 auth.onAuthStateChanged(function(user){
   if(!user){
@@ -2041,7 +2394,8 @@ function renderSyncControl(){
   if(lastPullLocked>0) txt+=" · "+lastPullLocked+" approved (locked) skipped";
   else if(lastPullSkips===0 && hasUnsyncedChanges()) txt+=" · changes waiting to sync";
   st.textContent=txt;
-  var ds=$("drawer-sync-status"); if(ds) ds.textContent=txt; /* the drawer's Update entry shows the same status */
+  var ds=$("sys-sync-status"); if(ds) ds.textContent=txt; /* the Setup > System tab's sync control shows the same status */
+  if(state.view==="setup" && setupTab==="system") renderSystemTab();
 }
 function fetchSyncStatus(){
   return fetch("data/sync-status.json?_="+Date.now()).then(function(r){
@@ -2844,14 +3198,16 @@ function applyRegionGate(){
   var vb=document.querySelector(".views");
   var ss=$("seed-slot");
   if(gated){
-    ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden=true; });
+    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden=true; });
     if(vb) vb.style.display="none";
     if(ss) ss.style.display="none";
   } else if(!NAT.active){
     if(vb) vb.style.display="";
     if(ss) ss.style.display="";
-    ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
+    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
+    placeJK();
   }
+  syncTopbar();
 }
 (function initRegionPicker(){
   var sel=$("dr-region"); if(!sel) return;
@@ -2876,15 +3232,29 @@ function applyRegionGate(){
   });
 })();
 /* One view switch for tabs and drawer alike. The tab bar holds only
-   Editor / Preview / News Feed; "jk" has no tab (it is a Setup tool)
-   and is selected through here by the drawer's Setup entry. */
+   Editor / Preview / News Feed; the Setup page and the Users page
+   are views of their own, reached from the drawer. */
+var ALL_VIEWS=["editor","preview","jk","news","archives","setup","users"];
 function setView(view){
+  if(view==="setup" && !canWrite()) view="preview"; /* Setup is editor/admin only, enforced here as well as in the drawer */
+  if(view==="users" && !isAdmin()) view="preview"; /* Roles & Users is admin only, same rule */
   state.view=view;
   document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x.getAttribute("data-view")===view? "true":"false"); });
-  ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden = v!==view; });
+  ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!==view; });
   if(view==="preview") renderPreview();
   if(view==="news") renderNews();
+  if(view==="setup") renderSetup();
+  if(view==="users") loadUsersPanel();
+  placeJK();
   applyRegionGate();
+  syncTopbar();
+}
+/* Part C: the bulletin top bar (stepper + approval actions) rides
+   directly under the view switch and belongs to the bulletin page —
+   visible on the Editor and the Preview, nowhere else. */
+function syncTopbar(){
+  var bar=$("bulletin-topbar"); if(!bar) return;
+  bar.hidden= !(state.slot && !NAT.active && (state.view==="editor" || state.view==="preview"));
 }
 document.querySelectorAll("[data-view]").forEach(function(b){
   b.addEventListener("click",function(){ setView(b.getAttribute("data-view")); });
@@ -3102,10 +3472,11 @@ function statusWord(c){
 /* The status stepper: Draft → Review → Approved as a three-step
    progress indicator (draft = Draft, inreview = Review, approved =
    Approved with the lock shown on the step). It is display only —
-   the transition controls stay in the Editor status bar — and it is
-   rendered by renderStatusBars(), the one place status is painted,
-   so it updates the moment a status changes. National has no
-   stepper: it shows per-region status instead. */
+   the transition controls sit beside it in the bulletin top bar
+   (Part C) — and it is rendered by renderStatusBars(), the one
+   place status is painted, so it updates the moment a status
+   changes. National has no stepper: it shows per-region status
+   instead. */
 function stepperHtml(c){
   var s=bulletinStatus(c);
   var idx= s==="approved"? 2 : s==="inreview"? 1 : 0;
@@ -3649,14 +4020,15 @@ function setNational(on){
   document.body.classList.toggle("nat-active", NAT.active);
   var vb=document.querySelector(".views");
   if(NAT.active){
-    ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden=true; });
+    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden=true; });
     if(vb) vb.style.display="none";
     $("panel-national").hidden=false;
     loadNational();
   } else {
     $("panel-national").hidden=true;
     if(vb) vb.style.display="";
-    ["editor","preview","jk","news","archives"].forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
+    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
+    placeJK();
     if(state.view==="preview") renderPreview();
     if(state.view==="news") renderNews();
   }
