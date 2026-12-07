@@ -1,5 +1,77 @@
 [
   {
+    "category": "events",
+    "dateLabel": "",
+    "id": 320,
+    "locality": "Pullman",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisibleinlandempire/event/885157/",
+    "status": "new",
+    "summary": "A rally is held every Saturday from 12 to 2pm on the sidewalk in front of the Neill Public Library in Pullman, at the intersection of N Grand and Olson NE, and has been held since May 2025.",
+    "title": "Every Saturday Pullman Rally for Sanity #Indivisible #NoKings #HandsOff #MoveOn #50501",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "weather",
+    "dateLabel": "Dec 7, 2026",
+    "id": 319,
+    "locality": "Lake Havasu and Fort Mohave; Lake Mohave - AZ side; San Bernardino County-Upper Colorado River Valley; Lake Mohave - NV side",
+    "sourceName": "National Weather Service",
+    "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26dd4a93a091a796e1a07506de353d6cf6f29410.001.1",
+    "status": "new",
+    "summary": "* WHAT...North winds 20 to 30 mph with gusts up to 45 mph expected. Wave heights of 2 to 4 feet will be possible on Lake Mohave with Lake Havasu seeing wave heights of 1 to 2 feet. * WHERE...Lake Mohave, and Lower Colorado River Valley / Lake Havasu. * WHEN...From 9 AM PST /10 AM MST/ Monday to 9 PM PST /10 PM MST/ Tuesday. * IMPACTS...Strong winds and rough waves on area lakes will create hazardous conditions for small craft.",
+    "title": "Lake Wind Advisory issued December 6 at 10:40PM PST until December 8 at 9:00PM PST by NWS Las Vegas NV",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "weather",
+    "dateLabel": "Dec 7, 2026",
+    "id": 318,
+    "locality": "Western Chelan County",
+    "sourceName": "National Weather Service",
+    "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.649611fa861d95a3099889e004e0362319c9657e.001.2",
+    "status": "new",
+    "summary": "* WHAT...Snow expected. Total snow accumulations up to 6 inches. * WHERE...Stevens Pass. * WHEN...From 4 PM Tuesday to 10 AM PST Wednesday. * IMPACTS...Travel could be difficult. * ADDITIONAL DETAILS...Precipitation will initially fall as rain during the day Tuesday before transitioning to snow Tuesday night.",
+    "title": "Winter Weather Advisory issued December 6 at 9:48PM PST until December 9 at 10:00AM PST by NWS Spokane WA",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "agency",
+    "dateLabel": "December 2, 2026",
+    "id": 309,
+    "locality": "Detroit",
+    "sourceName": "FBI",
+    "sourceUrl": "https://www.fbi.gov/contact-us/field-offices/detroit/news/fbi-detroit-seeks-additional-victims-in-decadeslong-dyer-grossman-investigation-brother-charged-with-false-statements",
+    "status": "new",
+    "summary": "On December 2, the FBI Detroit Field Office announced the arrest and federal charges against William Leffingwell Grossman for making false statements to FBI agents during an investigation into his fugitive brother, Dyer Grossman, who has been confirmed to be deceased. The FBI is renewing its appeal for victims and witnesses to come forward as investigators continue to examine the full scope of Dyer Grossman's alleged crimes.",
+    "title": "FBI Detroit Seeks Additional Victims in Decadeslong Dyer Grossman Investigation; Brother Charged with False Statements",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "Dec 13, 2026",
+    "id": 308,
+    "locality": "West Orange, NJ",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisible/event/910883/",
+    "status": "new",
+    "summary": "ICE Out/No Kings - West Orange is a weekly Sunday protest from 11:00am to 12:00pm EST on the sidewalk outside Richard J. Codey Arena at 560 Northfield Ave in West Orange, NJ, with the next listed date on Dec 13, 2026. Participants protest ICE's overreach and the current administration, with free parking available in the Arena parking garage.",
+    "title": "ICE Out/No Kings - West Orange",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 307,
+    "locality": "Minnesota",
+    "sourceName": "furqaanproject.org",
+    "sourceUrl": "https://furqaanproject.org/threats-against-muslim-children-mosque-arson-and-deadly-violence-a-timeline-of-islamophobia-in-november-2026",
+    "status": "new",
+    "summary": "A Somali American rideshare driver in Minnesota died following an assault that his family and Muslim civil rights advocates believe may have been motivated by bias.",
+    "title": "Somali American rideshare driver dies in Minnesota after assault",
+    "usedMonthLabel": ""
+  },
+  {
     "category": "agency",
     "dateLabel": "November 12, 2026",
     "id": 143,
