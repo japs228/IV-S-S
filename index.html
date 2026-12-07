@@ -30,6 +30,10 @@
   #btn-sync-update.avail{background:var(--coral);border-color:var(--coral);color:#fff}
   #btn-sync-update.avail::before{content:"● ";font-size:9px;vertical-align:2px}
   .topbar .who{font-size:13px;color:var(--dim)}
+  .urow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line,#e3e6ea)}
+  .urow .uinfo{flex:1;min-width:0;font-size:14px}
+  .urow .uinfo span{color:var(--dim);font-size:13px}
+  .urow select{max-width:150px}
   .btn{border:1px solid var(--border);background:var(--surface);color:var(--body);border-radius:8px;padding:6px 14px;font-weight:600;font-size:14px}
   .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
   .btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
@@ -126,6 +130,11 @@
   .metrobar{display:flex;height:24px;border-radius:5px;overflow:hidden;font-size:10px;font-weight:700;color:#fff}
   .metrobar div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
   .metroleg{display:flex;justify-content:space-between;font-size:10px;color:#45566f;margin-top:5px}
+  .metrolabels{margin-bottom:5px}
+  .metrolabels.two{display:flex;justify-content:space-between;gap:12px}
+  .metrolabels.grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}
+  .metrolab{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:#1c2a44;white-space:nowrap}
+  .metrolab i{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block}
   .insights{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
   .insight{border-radius:8px;padding:11px 12px}
   .insight .t{display:flex;gap:7px;align-items:center;margin-bottom:5px}
@@ -369,12 +378,24 @@
   </div>
 </div>
 
+<!-- ============ WAITING FOR ACCESS SCREEN ============ -->
+<div id="screen-waiting" hidden>
+  <div class="center-screen">
+    <h1 class="disp">IV-Safety &amp; Security</h1>
+    <p id="wait-msg">Checking your access…</p>
+    <p>Signed in as <strong id="wait-email"></strong></p>
+    <button type="button" class="btn primary" id="btn-claim-admin" hidden>Claim admin access</button>
+    <p style="font-size:13px;color:var(--dim)" id="wait-note">Access is granted by role. If you expected to get in, ask an admin to assign your role from the Users panel.</p>
+    <button type="button" class="btn" id="btn-signout-wait">Sign out</button>
+  </div>
+</div>
+
 <!-- ============ APP ============ -->
 <div id="app" class="wrap" hidden>
   <div class="topbar">
     <div><strong class="disp">IV-Safety &amp; Security</strong> <span style="color:var(--dim);font-size:13px">· shared editable bulletin</span></div>
     <div class="syncctl"><span id="sync-status" class="syncstatus">Checking for updates…</span><button type="button" class="btn small" id="btn-sync-update">Update</button></div>
-    <div class="who"><span id="who-email"></span> · <button type="button" class="btn small" id="btn-signout">Sign out</button></div>
+    <div class="who"><span id="who-email"></span> · <button type="button" class="btn small" id="btn-users" hidden>Users</button> <button type="button" class="btn small" id="btn-signout">Sign out</button></div>
   </div>
 
   <div class="regions" role="group" aria-label="Region" id="region-pills"></div>
@@ -384,6 +405,14 @@
     <button type="button" role="tab" data-view="preview" aria-selected="false">Preview</button>
     <button type="button" role="tab" data-view="jk" aria-selected="false">JK List</button>
     <button type="button" role="tab" data-view="news" aria-selected="false">News</button>
+  </div>
+
+  <!-- ===== USERS (admin only) ===== -->
+  <div id="users-panel" class="card" hidden>
+    <h3>Users &amp; roles</h3>
+    <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Everyone who has ever signed in. <strong>Reader</strong> can view, download, print and email. <strong>Editor</strong> can also edit. <strong>Admin</strong> can also manage this list. Setting a user to “No access” (or Remove) deletes their role — they land on the waiting screen next time they sign in.</p>
+    <div id="users-list"></div>
+    <p class="statusline" id="users-status"></p>
   </div>
 
   <div id="seed-slot"></div>
@@ -466,7 +495,7 @@
       <div class="jkcard" id="jk-list"></div>
       <aside class="summary" id="jk-summary" aria-label="JK list summary"></aside>
     </div>
-    <div class="card" style="margin-top:14px">
+    <div class="card" style="margin-top:14px" id="jk-form-card">
       <h3 id="jk-form-title">Add a center</h3>
       <label class="fl">Name</label><input type="text" id="jk-name" />
       <label class="fl">Address</label><input type="text" id="jk-address" />
@@ -503,7 +532,7 @@
       <summary style="font-weight:700;cursor:pointer;min-height:2.75rem;padding-top:10px">Dismissed</summary>
       <div id="news-dismissed" style="padding-bottom:6px"><p style="color:var(--dim);font-size:14px;margin:6px 0 0">Nothing dismissed.</p></div>
     </details>
-    <div class="card">
+    <div class="card" id="ni-card">
       <h3>Add a news item by hand</h3>
       <div class="rowflex">
         <div><label class="fl">Category</label><select id="ni-cat">
@@ -1425,7 +1454,7 @@ var state={
   sources:[],          /* news sources for current slot */
   cur:null,            /* bulletin currently in the editor */
   jkEditId:null,
-  newsMonth:"all", newsFilter:null, collapsed:{},
+  newsMonth:"all", newsMonthTouched:false, newsFilter:null, collapsed:{},
   regionMeta:{},       /* the region's regionmeta doc (seed flags, metro list, bulletin top-up record) */
   autoSeedingSlot:null /* slot an automatic first-run seed is writing for, if any */
 };
@@ -1436,6 +1465,7 @@ function clearSubs(){ unsubs.forEach(function(u){ try{u();}catch(e){} }); unsubs
 function showScreen(which){
   $("screen-config").hidden = which!=="config";
   $("screen-auth").hidden = which!=="auth";
+  $("screen-waiting").hidden = which!=="waiting";
   $("app").hidden = which!=="app";
 }
 function authError(msg){ $("auth-error").textContent=msg||""; }
@@ -1455,12 +1485,170 @@ $("btn-google").addEventListener("click",function(){
     .catch(function(e){ authError(e.message); });
 });
 $("btn-signout").addEventListener("click",function(){ auth.signOut(); });
-auth.onAuthStateChanged(function(user){
-  if(!user){ clearSubs(); showScreen("auth"); return; }
-  $("who-email").textContent=user.email||"";
+$("btn-signout-wait").addEventListener("click",function(){ auth.signOut(); });
+
+/* ================= Roles & access =================
+   Access is role-based. Firestore collection "userroles" holds one
+   doc per user uid: {email, displayName, role} with role "admin",
+   "editor" or "reader". A signed-in user with NO role doc gets
+   nothing but the waiting screen (their email and a sign-out button).
+   Every sign-in also upserts a "userdirectory" doc
+   {uid, email, displayName, lastSeen} so admins can see everyone who
+   has ever signed in and assign roles from the Users panel.
+   Bootstrap: while no admin exists (no "appmeta/bootstrap" sentinel
+   and an empty userroles collection), the waiting screen offers a
+   one-time "Claim admin access" button; once any admin exists it
+   never appears again.
+   Roles gate the UI here AND the write paths below (requireWrite);
+   firestore.rules in this repo carries the same model for server-side
+   enforcement once it is deployed in the Firebase Console. */
+var currentUser=null, myRole=null, roleUnsub=null;
+function canWrite(){ return myRole==="editor" || myRole==="admin"; }
+function isAdmin(){ return myRole==="admin"; }
+function requireWrite(){
+  if(canWrite()) return true;
+  alert("Your account has read-only access — ask an admin for the editor role to make changes.");
+  return false;
+}
+function enterApp(){
   showScreen("app");
   subscribeAll();
   checkSyncStatus();
+  applyRoleUI();
+}
+function resolveRole(user){
+  currentUser=user;
+  showScreen("waiting");
+  $("wait-email").textContent=user.email||"";
+  $("wait-msg").textContent="Checking your access…";
+  $("btn-claim-admin").hidden=true;
+  /* Directory upsert: how admins learn this user exists. */
+  db.collection("userdirectory").doc(user.uid).set({
+    uid:user.uid, email:user.email||"", displayName:user.displayName||"", lastSeen:serverNow()
+  }, {merge:true}).catch(function(){});
+  if(roleUnsub){ roleUnsub(); roleUnsub=null; }
+  roleUnsub=db.collection("userroles").doc(user.uid).onSnapshot(function(snap){
+    var d=snap.exists? snap.data() : null;
+    myRole=(d && d.role)? d.role : null;
+    if(myRole) enterApp();
+    else { showScreen("waiting"); $("wait-msg").textContent="Your account does not have access yet."; refreshClaimVisibility(); }
+    applyRoleUI();
+  }, function(){
+    myRole=null; showScreen("waiting");
+    $("wait-msg").textContent="Your account does not have access yet.";
+    refreshClaimVisibility();
+  });
+}
+function refreshClaimVisibility(){
+  var btn=$("btn-claim-admin"); if(!btn) return;
+  btn.hidden=true;
+  if(!currentUser || myRole) return;
+  db.collection("appmeta").doc("bootstrap").get().then(function(s){
+    if(s.exists) return; /* an admin has been claimed: never offer again */
+    return db.collection("userroles").get().then(function(q){
+      if(q.empty && currentUser && !myRole) btn.hidden=false;
+    });
+  }).catch(function(){});
+}
+$("btn-claim-admin").addEventListener("click",function(){
+  if(!currentUser || myRole) return;
+  var u=currentUser, batch=db.batch();
+  batch.set(db.collection("userroles").doc(u.uid),
+    { email:u.email||"", displayName:u.displayName||"", role:"admin", updatedAt:serverNow() });
+  batch.set(db.collection("appmeta").doc("bootstrap"),
+    { adminClaimed:true, by:u.email||"", at:serverNow() });
+  batch.commit().catch(function(e){ alert("Claim failed: "+e.message); });
+  /* The role-doc snapshot fires and enterApp() takes it from there. */
+});
+/* Role-driven UI: readers keep Preview / News / JK viewing plus
+   Download, Print and Email; every editing surface is hidden, and
+   the handlers behind those surfaces refuse writes as well
+   (requireWrite), so hiding alone is never the only barrier. */
+function applyRoleUI(){
+  var w=canWrite();
+  document.body.classList.toggle("role-reader", myRole==="reader");
+  document.body.classList.toggle("role-editor", myRole==="editor");
+  document.body.classList.toggle("role-admin", myRole==="admin");
+  function disp(id, show){ var el=$(id); if(el) el.style.display= show? "" : "none"; }
+  disp("btn-sync-update", w);
+  disp("btn-refresh", w);
+  disp("jk-metros", w);
+  disp("jk-form-card", w);
+  disp("ni-card", w);
+  disp("ns-add", w);
+  var edTab=document.querySelector('[data-view="editor"]');
+  if(edTab) edTab.style.display= w? "" : "none";
+  var ub=$("btn-users"); if(ub) ub.hidden=!isAdmin();
+  if(!w && state.view==="editor"){
+    var pv=document.querySelector('[data-view="preview"]');
+    if(pv) pv.click();
+  }
+  if(!isAdmin()){ var up=$("users-panel"); if(up) up.hidden=true; }
+}
+/* ================= Users panel (admin only) ================= */
+$("btn-users").addEventListener("click",function(){
+  if(!isAdmin()) return;
+  var p=$("users-panel"); p.hidden=!p.hidden;
+  if(!p.hidden) loadUsersPanel();
+});
+function loadUsersPanel(){
+  if(!isAdmin()) return;
+  Promise.all([ db.collection("userdirectory").get(), db.collection("userroles").get() ])
+  .then(function(res){
+    var roles={};
+    res[1].forEach(function(d){ roles[d.id]=d.data()||{}; });
+    var users=[];
+    res[0].forEach(function(d){ users.push(Object.assign({ uid:d.id }, d.data()||{})); });
+    users.sort(function(a,b){ return String(a.email||a.uid).localeCompare(String(b.email||b.uid)); });
+    renderUsersPanel(users, roles);
+  }).catch(function(e){ $("users-status").textContent="Could not load users: "+e.message; });
+}
+function renderUsersPanel(users, roles){
+  var host=$("users-list"); if(!host) return;
+  host.innerHTML= users.length? users.map(function(u){
+    var role=(roles[u.uid] && roles[u.uid].role) || "";
+    var isSelf=!!(currentUser && u.uid===currentUser.uid);
+    var opts=[["","No access"],["reader","Reader"],["editor","Editor"],["admin","Admin"]].map(function(o){
+      return '<option value="'+o[0]+'"'+(role===o[0]?" selected":"")+'>'+o[1]+'</option>';
+    }).join("");
+    /* Your own controls are disabled: an admin must never be able to
+       demote or remove themselves and lock everyone out. */
+    var dis=isSelf? " disabled" : "";
+    return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+'<br><span>'+esc(u.email||"")+'</span></div>'+
+      '<select data-role-for="'+esc(u.uid)+'" aria-label="Role for '+esc(u.email||u.uid)+'"'+dis+'>'+opts+'</select>'+
+      '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'"'+dis+'>Remove access</button></div>';
+  }).join("") : '<p style="color:var(--dim)">No one has signed in yet.</p>';
+  host.querySelectorAll("[data-role-for]").forEach(function(sel){
+    sel.addEventListener("change",function(){ setUserRole(sel.getAttribute("data-role-for"), sel.value); });
+  });
+  host.querySelectorAll("[data-remove-for]").forEach(function(b){
+    b.addEventListener("click",function(){ setUserRole(b.getAttribute("data-remove-for"), ""); });
+  });
+}
+function setUserRole(uid, role){
+  if(!isAdmin()) return;
+  if(currentUser && uid===currentUser.uid) return; /* self-protection, enforced in code too */
+  var ref=db.collection("userroles").doc(uid), p;
+  if(!role){ p=ref.delete(); }
+  else{
+    p=db.collection("userdirectory").doc(uid).get().then(function(s){
+      var d=s.exists? (s.data()||{}) : {};
+      return ref.set({ email:d.email||"", displayName:d.displayName||"", role:role, updatedAt:serverNow() });
+    });
+  }
+  p.then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
+   .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
+}
+auth.onAuthStateChanged(function(user){
+  if(!user){
+    clearSubs();
+    if(roleUnsub){ roleUnsub(); roleUnsub=null; }
+    currentUser=null; myRole=null;
+    showScreen("auth");
+    return;
+  }
+  $("who-email").textContent=user.email||"";
+  resolveRole(user);
 });
 
 /* ================= Space sync status (two-way sync, step 1) =================
@@ -1473,10 +1661,15 @@ auth.onAuthStateChanged(function(user){
    re-run (both merges are idempotent by seedId/monthKey and never
    overwrite an existing record; the bulletin top-up runs forced, so a
    bulletin that is new in the export lands even if an earlier top-up
-   recorded its month) and the JK metro sync re-applies after its
-   stored hash is cleared. Every other region gets its stored JK hash
-   cleared too, so it re-pulls on its next open (its top-ups already
-   run on every open). The "changes waiting to sync" note is a
+   recorded its month) and the JK sync re-applies after its stored
+   hash is cleared. The click also runs the one pass the top-ups
+   cannot do: bulletins already stored here are compared with the
+   export and replaced where the Space version differs — unless the
+   stored copy was edited in this app after the last export, in which
+   case it is skipped and the skip is reported in the status text.
+   Every other region gets its stored JK hash cleared and a
+   forced-bulletin mark (localStorage "ivssForceBulletin"), so both
+   pulls run for it when it is next opened. The "changes waiting to sync" note is a
    read-only comparison of the updatedAt stamps (see the write-stamp
    helpers above) on the docs already loaded for this region against
    the status file's updatedAt; docs without a stamp count as none. */
@@ -1524,7 +1717,8 @@ function renderSyncControl(){
     var applied=loadAppliedStamps(), t=applied? tsMillis(applied.updatedAt):0;
     txt="Up to date"+(t? " · "+new Date(t).toLocaleString() : "");
   }
-  if(hasUnsyncedChanges()) txt+=" · changes waiting to sync";
+  if(lastPullSkips>0) txt+=" · kept "+lastPullSkips+" app edit"+(lastPullSkips===1?"":"s")+" (not overwritten)";
+  else if(hasUnsyncedChanges()) txt+=" · changes waiting to sync";
   st.textContent=txt;
 }
 function fetchSyncStatus(){
@@ -1547,19 +1741,33 @@ function refreshVisibleTab(){
   else if(state.view==="jk") renderJK();
 }
 $("btn-sync-update").addEventListener("click",function(){
+  if(!requireWrite()) return;
   var btn=$("btn-sync-update"), st=$("sync-status");
   btn.disabled=true; st.textContent="Checking…";
   fetchSyncStatus().then(function(f){
-    syncFile=f; syncChecked=true; syncLoadFailed=false;
+    syncFile=f; syncChecked=true; syncLoadFailed=false; lastPullSkips=0;
     var slot=state.slot, reg=regionBySlot(slot);
-    /* Every other region: clear its stored JK metro hash so the sync
-       re-applies on its next open. This region: clear, then pull now. */
+    /* Every other region: clear its stored JK metro hash so the JK
+       sync re-applies on its next open, and mark it for the bulletin
+       overwrite pass, which likewise runs once when it is next opened
+       (an explicit click pulls only the region on screen). This
+       region: clear, then pull now. */
     var jobs=REGIONS.filter(function(r){ return r.slot!==slot; }).map(function(r){
+      markForceBulletin(r.slot);
       return metaRef(r.slot).set(stamp({ slot:r.slot, jkMetroSyncHash:null }), {merge:true}).catch(function(){});
     });
     jobs.push(metaRef(slot).set(stamp({ slot:slot, jkMetroSyncHash:null }), {merge:true}).catch(function(){})
       .then(function(){
         return Promise.all([ topUpNewsItems(reg, slot), topUpBulletins(reg, slot, true), syncJKMetrosFromSpace(reg, slot) ]);
+      })
+      .then(function(){
+        /* Add-only top-ups cannot deliver Space-side edits to a
+           bulletin already stored here; the overwrite-with-guard pass
+           can, and an explicit Update click is what authorizes it. */
+        return syncBulletinsFromSpace(reg, slot, f);
+      })
+      .then(function(res){
+        if(res) lastPullSkips+=res.skipped||0; /* the JK sync adds its own guard skips to the same count */
       }));
     return Promise.all(jobs).then(function(){
       saveAppliedStamps(f);
@@ -1703,6 +1911,7 @@ function seedWrites(reg, slot){ return seedWritesFor(reg, slot, null); }
 function maybeAutoSeed(){
   var sc=seedCheck;
   if(!sc || sc.done || sc.slot!==state.slot) return;
+  if(!canWrite()){ sc.done=true; return; } /* readers never write: no seeding, top-ups or sync pulls run for them */
   var r=sc.ready;
   if(!(r.bulletins && r.jk && r.news && r.sources)) return;
   sc.done=true;
@@ -1720,7 +1929,7 @@ function maybeAutoSeed(){
       if(colIsEmpty(key)){ if(!seededCols[key]) toSeed.push(key); }
       else if(!seededCols[key]) toMark.push(key);
     });
-    if(toSeed.length){ autoSeedCollections(reg, slot, toSeed, toMark, data); topUpNewsItems(reg, slot); topUpBulletins(reg, slot); syncJKMetrosFromSpace(reg, slot); return; }
+    if(toSeed.length){ autoSeedCollections(reg, slot, toSeed, toMark, data); topUpNewsItems(reg, slot); topUpBulletins(reg, slot); maybeForceBulletinSync(reg, slot); syncJKMetrosFromSpace(reg, slot); return; }
     if(toMark.length){
       /* Nothing to write — just record the collections that already hold
          real data as initialized, so a later deliberate emptying of one
@@ -1732,6 +1941,7 @@ function maybeAutoSeed(){
     }
     topUpNewsItems(reg, slot);
     topUpBulletins(reg, slot);
+    maybeForceBulletinSync(reg, slot);
     syncJKMetrosFromSpace(reg, slot);
   }).catch(function(e){ console.error(e); });
 }
@@ -1786,6 +1996,7 @@ function autoSeedCollections(reg, slot, cols, markCols, metaBefore){
    "seed_<seedId>", so simultaneous top-ups by two users converge on
    the same documents instead of duplicating them. */
 function topUpNewsItems(reg, slot){
+  if(!canWrite()) return;
   var seed=SEED_NEWS[reg.key]||[];
   if(!seed.length) return;
   var presentIds={}, legacyTitles={};
@@ -1824,7 +2035,8 @@ function topUpNewsItems(reg, slot){
    written. A failed fetch (offline, file missing) is silent: the app
    simply keeps what it has. */
 function topUpBulletins(reg, slot, force){
-  fetch("data/bulletins/"+reg.key+".json").then(function(r){
+  if(!canWrite()) return Promise.resolve();
+  return fetch("data/bulletins/"+reg.key+".json").then(function(r){
     if(!r.ok) throw new Error("HTTP "+r.status);
     return r.json();
   }).then(function(entries){
@@ -1846,35 +2058,214 @@ function topUpBulletins(reg, slot, force){
       var newMerged=merged.slice();
       fresh.forEach(function(e){ if(newMerged.indexOf(e.monthKey)<0) newMerged.push(e.monthKey); });
       batch.set(metaRef(slot), stamp({ slot:slot, toppedUpBulletins:newMerged }), {merge:true});
-      return batch.commit();
+      return batch.commit().then(function(){
+        /* Fingerprint what the pull created, so a later pull can tell
+           these records apart from in-app edits (see ivssPulledHashes). */
+        fresh.forEach(function(e){ recordPulledHash("bulletins", slot+"_"+e.monthKey, spaceBulletinToApp(slot, e)); });
+      });
     });
   }).catch(function(){ /* offline / no data file for this region: nothing to top up */ });
 }
-/* JK metros are mastered in the Space, so they sync the opposite way
+/* The add-only top-up above can never deliver Space-side EDITS to a
+   bulletin the app already holds (a new analysis section, a corrected
+   count). This pass closes that gap, but only on an explicit pull: it
+   runs when the user clicks the header Update button, and — for the
+   regions that click marked — once when such a region is next opened
+   (see ivssForceBulletin below). A plain region opening never runs it.
+   Each exported bulletin is converted with spaceBulletinToApp and
+   compared field-by-field with the stored copy, updatedAt aside (key
+   order is canonicalized first, so a mere reordering is not a
+   difference). Where the content differs, the stored doc is replaced
+   with the export version, stamped — with one guard, the per-record
+   fingerprint rule (see ivssPulledHashes above): the replacement
+   happens only when the stored copy still hashes to the fingerprint
+   of the version the last pull applied (untouched since that pull).
+   A copy that differs from BOTH the fingerprint and the export was
+   edited inside this app, so it may hold work the Space has never
+   seen; it is NOT overwritten, only counted, and the header control
+   reports the count after the pull ("kept N app edits"). A record
+   with no fingerprint yet falls back to the older timestamp test —
+   a stored updatedAt NEWER than the sync-status file's updatedAt
+   counts as app-edited (skip); anything else, including a doc with
+   no updatedAt, may be overwritten and gains a fingerprint.
+   Bulletins missing from the store are left to the add-only top-up,
+   and news items are never touched here — a pull must not clobber
+   app-side dismiss/used states. The promise resolves to a result
+   object ({updated, skipped}) when the comparison cycle ran, and to
+   null when the export could not be read at all. */
+var lastPullSkips=0;
+function canonVal(v){
+  if(Array.isArray(v)) return v.map(canonVal);
+  if(v && typeof v==="object"){
+    if(typeof v.toDate==="function"){ try{ return v.toDate().getTime(); }catch(e){ return 0; } }
+    if(typeof v.seconds==="number") return v.seconds*1000;
+    var o={}; Object.keys(v).sort().forEach(function(k){ o[k]=canonVal(v[k]); });
+    return o;
+  }
+  return v;
+}
+function bulletinContentEqual(a, b){
+  var ca=canonVal(a||{}), cb=canonVal(b||{});
+  delete ca.updatedAt; delete cb.updatedAt;
+  return JSON.stringify(ca)===JSON.stringify(cb);
+}
+/* Per-record fingerprints (three-way pull guard). localStorage
+   "ivssPulledHashes" maps "<collection>:<docId>" to the content hash
+   of the version last APPLIED FROM THE EXPORT for bulletins and
+   jkcenters. The hash is the djb2-style jkExportHash over the
+   canonicalized record (key order normalized, updatedAt and the
+   app-side id excluded). An entry is written only when a pull, top-up
+   or sync applies an export record — a bulletin overwrite, a bulletin
+   creation, a JK center creation, a JK metro application — and never
+   on a local in-app save, so the fingerprint keeps pointing at the
+   last pulled version while the record itself moves on. A later pull
+   may overwrite a record only when its current hash still equals the
+   stored fingerprint (untouched since the pull) or it already equals
+   the export; a record that differs from BOTH was edited in the app
+   and is kept, never overwritten. Records with no fingerprint yet
+   (written before this rule existed) fall back to the older timestamp
+   test, and gain a fingerprint the first time a pull applies them. */
+function recordContentHash(o){
+  var c=canonVal(o||{});
+  delete c.updatedAt; delete c.id;
+  return jkExportHash(JSON.stringify(c));
+}
+function loadPulledHashes(){
+  try{ var m=JSON.parse(localStorage.getItem("ivssPulledHashes")||"{}");
+    return (m && typeof m==="object" && !Array.isArray(m))? m : {};
+  }catch(e){ return {}; }
+}
+function pulledHash(col, id){
+  var m=loadPulledHashes(), v=m[col+":"+id];
+  return (typeof v==="string" && v)? v : null;
+}
+function recordPulledHash(col, id, obj){
+  try{ var m=loadPulledHashes(); m[col+":"+id]=recordContentHash(obj);
+    localStorage.setItem("ivssPulledHashes", JSON.stringify(m));
+  }catch(e){}
+}
+/* May a pull write to this record? With a fingerprint on record, only
+   when the record is still exactly the version the last pull applied.
+   Without one (the record predates the fingerprint rule), the older
+   timestamp test decides against the sync-status file: a record
+   stamped after the last export may hold in-app work. */
+function pulledRecordMayApply(col, id, curObj){
+  var stored=pulledHash(col, id);
+  if(stored) return recordContentHash(curObj)===stored;
+  return tsMillis(curObj && curObj.updatedAt)<=tsMillis(syncFile && syncFile.updatedAt);
+}
+function syncBulletinsFromSpace(reg, slot, statusFile){
+  if(!canWrite()) return Promise.resolve(null);
+  return fetch("data/bulletins/"+reg.key+".json").then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(entries){
+    if(!Array.isArray(entries)) return null;
+    if(slot!==state.slot) return null; /* region switched mid-pull: not this region's pass */
+    var fileT=tsMillis(statusFile && statusFile.updatedAt);
+    var batch=db.batch(), updated=0, skipped=0, applied=[];
+    entries.forEach(function(e){
+      if(!e || !e.monthKey || !e.payload) return;
+      var cur=state.bulletins[e.monthKey];
+      if(!cur) return; /* missing here: the add-only top-up's business */
+      var docId=slot+"_"+e.monthKey;
+      var converted=spaceBulletinToApp(slot, e);
+      /* The original-PDF pointer is an app-side property the Space
+         export never carries; keep it out of the comparison and
+         preserve it across a replacement. */
+      if(cur.templatePdf && !converted.templatePdf) converted.templatePdf=cur.templatePdf;
+      if(bulletinContentEqual(converted, cur)) return; /* already the export version: no-op */
+      var storedH=pulledHash("bulletins", docId);
+      if(storedH){
+        /* Three-way rule: overwrite only a copy still identical to
+           the version the last pull applied. A copy that moved on
+           was edited in this app — keep it, count it, and leave its
+           fingerprint exactly as it was. */
+        if(recordContentHash(cur)!==storedH){ skipped++; return; }
+      } else if(tsMillis(cur.updatedAt)>fileT){ skipped++; return; } /* no fingerprint yet: the older timestamp guard */
+      batch.set(db.collection("bulletins").doc(docId), stamp(converted));
+      updated++;
+      applied.push({ id:docId, obj:converted });
+    });
+    var done={ updated:updated, skipped:skipped };
+    if(!updated) return done;
+    return batch.commit().then(function(){
+      applied.forEach(function(a){ recordPulledHash("bulletins", a.id, a.obj); });
+      return done;
+    });
+  }).catch(function(){ return null; /* offline / no data file: nothing pulled */ });
+}
+/* Regions an Update click could not pull on the spot (it pulls only
+   the region on screen) are remembered in localStorage; when one of
+   them is next opened, the same overwrite-with-guard pass runs once
+   for its bulletins and the slot comes off the list. A pass whose
+   export could not be read leaves the slot on the list, so a later
+   opening retries instead of losing the pull. */
+function loadForceBulletinSlots(){
+  try{ var a=JSON.parse(localStorage.getItem("ivssForceBulletin")||"[]");
+    return Array.isArray(a)? a.filter(function(x){ return typeof x==="number"; }) : [];
+  }catch(e){ return []; }
+}
+function saveForceBulletinSlots(a){
+  try{ localStorage.setItem("ivssForceBulletin", JSON.stringify(a)); }catch(e){}
+}
+function markForceBulletin(slot){
+  var a=loadForceBulletinSlots();
+  if(a.indexOf(slot)<0){ a.push(slot); saveForceBulletinSlots(a); }
+}
+function clearForceBulletin(slot){
+  saveForceBulletinSlots(loadForceBulletinSlots().filter(function(x){ return x!==slot; }));
+}
+function maybeForceBulletinSync(reg, slot){
+  if(loadForceBulletinSlots().indexOf(slot)<0) return;
+  syncBulletinsFromSpace(reg, slot, syncFile).then(function(res){
+    if(!res) return; /* export unreadable: keep the flag, retry on a later opening */
+    clearForceBulletin(slot);
+    lastPullSkips+=res.skipped||0;
+    renderSyncControl();
+  });
+}
+/* JK centers are mastered in the Space, so they sync the opposite way
    from the collections above: data/jkcenters/<region>.json is a fresh
    export of the Space's JK List for the region (name, city, metro, …),
-   and this sync copies each exported center's metro onto the matching
-   center here. A center is matched by name AND city (case-insensitive,
-   trimmed) — the Northeast list carries duplicate names in different
-   cities, so the city is part of the key; if name+city finds nothing,
-   a unique name-only match is used, and anything still ambiguous or
-   unmatched is skipped. The sync never creates or deletes a center and
-   never touches any field other than metro; the export's distinct
-   metros are also merged into the region's stored metro list, so the
-   Metros section and the form dropdown offer them.
+   and this sync tops the region's centers up from it. A center is
+   matched by name AND city (case-insensitive, trimmed) — the Northeast
+   list carries duplicate names in different cities, so the city is
+   part of the key; if name+city finds nothing, a unique name-only
+   match is used. A matched center only ever gets its metro copied
+   over — no other field is touched. An exported center with no match
+   is CREATED (the Space is the master list: a region whose centers
+   were added in the Space must gain them here even if this app never
+   held them), under the deterministic doc id "space-<export id>" with
+   set-with-merge, so re-running the sync can never duplicate it. The
+   create is guarded by a direct read of that doc id first: if the doc
+   already exists with the same name+city it is treated as the match
+   (metro update only); if it exists with different name+city the id
+   belongs to other data and the entry is skipped, the doc untouched.
+   Ambiguous matches (several centers with the same name+city) are
+   skipped, and the sync never deletes a center. A metro copy is also
+   subject to the fingerprint guard (see ivssPulledHashes): a center
+   edited in this app since the last pull keeps its app metro, and
+   the skip is counted into the header control's "kept N app edits"
+   note. The export's distinct metros are also merged into the region's
+   stored metro list, so the Metros section and the form dropdown
+   offer them.
    The raw export text is hashed and the hash kept on the regionmeta
    doc (jkMetroSyncHash): the sync applies only when the export has
    actually changed since the last application. A re-export from the
    Space therefore re-applies exactly once, while metro edits a user
    makes inside this app between exports are not fought on every
-   opening. A failed fetch (offline, file missing) is silent. */
+   opening. The Update button clears the hash to force a re-apply.
+   A failed fetch (offline, file missing) is silent. The promise is
+   returned so callers (the Update button) can wait for completion. */
 function jkExportHash(text){
   var h=5381;
   for(var i=0;i<text.length;i++){ h=((h<<5)+h+text.charCodeAt(i))|0; }
   return "jk"+(h>>>0).toString(16)+"_"+text.length;
 }
 function syncJKMetrosFromSpace(reg, slot){
-  fetch("data/jkcenters/"+reg.key+".json").then(function(r){
+  if(!canWrite()) return Promise.resolve();
+  return fetch("data/jkcenters/"+reg.key+".json").then(function(r){
     if(!r.ok) throw new Error("HTTP "+r.status);
     return r.text();
   }).then(function(text){
@@ -1896,7 +2287,7 @@ function syncJKMetrosFromSpace(reg, slot){
         (byNameCity[nk]=byNameCity[nk]||[]).push(c);
         (byName[nn]=byName[nn]||[]).push(c);
       });
-      var batch=db.batch();
+      var batch=db.batch(), creates=[], createSeen={}, jkSkips=0, appliedJK=[];
       entries.forEach(function(e){
         if(!e || !e.name) return;
         var want=(e.metro==null?"":String(e.metro)).trim();
@@ -1906,23 +2297,80 @@ function syncJKMetrosFromSpace(reg, slot){
           var nm=byName[norm(e.name)]||[];
           if(nm.length===1) target=nm[0];
         }
-        if(!target) return; /* not found or ambiguous: skip, never create */
-        if((target.metro||"").trim()!==want){
-          batch.set(db.collection("jkcenters").doc(target.id), {metro:want, updatedAt:serverNow()}, {merge:true});
-          target.metro=want; /* keep the local copy truthful for later entries */
+        if(target){
+          if((target.metro||"").trim()!==want){
+            /* The fingerprint rule guards the metro copy just as it
+               guards bulletin overwrites: a center edited in this app
+               since the last pull keeps its app metro. */
+            if(!pulledRecordMayApply("jkcenters", target.id, target)){ jkSkips++; return; }
+            batch.set(db.collection("jkcenters").doc(target.id), {metro:want, updatedAt:serverNow()}, {merge:true});
+            target.metro=want; /* keep the local copy truthful for later entries */
+            appliedJK.push({ id:target.id, obj:target });
+          }
+          return;
         }
+        /* No match: a creation candidate, but only when the match was
+           not merely ambiguous (several centers share the name+city)
+           and the entry carries the Space id the deterministic doc id
+           is derived from. */
+        if(cands.length>1) return;
+        if(e.id==null || e.id==="") return;
+        var docId="space-"+e.id;
+        if(createSeen[docId]) return;
+        createSeen[docId]=true;
+        creates.push({ entry:e, want:want, docId:docId });
       });
-      /* Merge the export's distinct metros into the stored list. */
-      var stored=((data && data.metros)||[]).slice(), seen={};
-      stored.forEach(function(m){ seen[norm(m)]=true; });
-      entries.forEach(function(e){
-        var m=(e && e.metro!=null? String(e.metro) : "").trim();
-        if(m && !seen[norm(m)]){ seen[norm(m)]=true; stored.push(m); }
+      /* Resolve the creation candidates against Firestore itself (the
+         local list may lag a doc this sync created in an earlier pass
+         whose snapshot has not landed yet), then commit everything —
+         metro updates, creations and the hash record — as one batch.
+         Committing fires the jkcenters snapshot, which re-renders the
+         JK list and the Editor's center source with the new centers. */
+      var checks=creates.map(function(c){
+        var ref=db.collection("jkcenters").doc(c.docId);
+        return ref.get().then(function(snap){
+          if(snap.exists){
+            var d=snap.data()||{};
+            if(norm(d.name)===norm(c.entry.name) && norm(d.city)===norm(c.entry.city)){
+              /* Our own earlier creation: treat as the match. */
+              if((d.metro||"").trim()!==c.want){
+                if(!pulledRecordMayApply("jkcenters", c.docId, d)){ jkSkips++; return; }
+                batch.set(ref, {metro:c.want, updatedAt:serverNow()}, {merge:true});
+                var post=clone(d); post.metro=c.want;
+                appliedJK.push({ id:c.docId, obj:post });
+              }
+            }
+            /* Different name+city under this id: other data — skip,
+               leave the doc exactly as it is. */
+            return;
+          }
+          var fresh={ name:c.entry.name||"", address:c.entry.address||"", city:c.entry.city||"",
+            state:c.entry.state||"", zip:c.entry.zip||"", metro:c.want, slot:slot };
+          batch.set(ref, stamp(fresh));
+          appliedJK.push({ id:c.docId, obj:fresh });
+          fresh.id=c.docId;
+          state.jk.push(fresh); /* visible to the rest of this pass */
+        }).catch(function(){ /* unreadable doc: skip this creation */ });
       });
-      var md={ slot:slot, jkMetroSyncHash:hash };
-      if(stored.length) md.metros=stored;
-      batch.set(metaRef(slot), stamp(md), {merge:true});
-      return batch.commit();
+      return Promise.all(checks).then(function(){
+        /* Merge the export's distinct metros into the stored list. */
+        var stored=((data && data.metros)||[]).slice(), seen={};
+        stored.forEach(function(m){ seen[norm(m)]=true; });
+        entries.forEach(function(e){
+          var m=(e && e.metro!=null? String(e.metro) : "").trim();
+          if(m && !seen[norm(m)]){ seen[norm(m)]=true; stored.push(m); }
+        });
+        var md={ slot:slot, jkMetroSyncHash:hash };
+        if(stored.length) md.metros=stored;
+        batch.set(metaRef(slot), stamp(md), {merge:true});
+        return batch.commit().then(function(){
+          /* Fingerprint every record this pass applied from the
+             export; report any centers the guard kept (app edits) in
+             the header sync control, like bulletin skips. */
+          appliedJK.forEach(function(a){ recordPulledHash("jkcenters", a.id, a.obj); });
+          if(jkSkips>0){ lastPullSkips+=jkSkips; renderSyncControl(); }
+        });
+      });
     });
   }).catch(function(){ /* offline / no data file for this region: keep what the app has */ });
 }
@@ -2007,6 +2455,10 @@ function renderSeedBox(){
       '<p class="statusline">One moment — the bulletin, JK List and news sources from the December 5, 2026 snapshot are being added.</p></div>';
     return;
   }
+  if(!canWrite()){
+    host.innerHTML='<div class="seedbox"><strong>'+esc(reg.label)+' region is empty.</strong><p style="margin:6px 0">The starting data has not been loaded yet — an editor or admin can load it.</p></div>';
+    return;
+  }
   host.innerHTML='<div class="seedbox"><strong>First run — '+esc(reg.label)+' region is empty.</strong>'+
     '<p style="margin:6px 0">Load the starting data (the bulletin, JK List and news sources from the December 5, 2026 snapshot) into the shared database. Everyone signed in will then see and edit the same data.</p>'+
     '<button type="button" class="btn coral" id="btn-seed">Load starting data for '+esc(reg.label)+'</button>'+
@@ -2014,6 +2466,7 @@ function renderSeedBox(){
   $("btn-seed").addEventListener("click",seedRegion);
 }
 function seedRegion(){
+  if(!requireWrite()) return;
   var reg=regionBySlot(state.slot), slot=state.slot, st=$("seed-status");
   st.textContent="Loading…"; st.className="statusline";
   var batch=db.batch(), writes=seedWrites(reg, slot), n=writes.length;
@@ -2277,6 +2730,7 @@ function collectEditor(){
   return c;
 }
 $("btn-save").addEventListener("click",function(){
+  if(!requireWrite()) return;
   var c=collectEditor(); if(!c) return;
   state.curIsPlaceholder=false;
   var st=$("save-status"); st.textContent="Saving…"; st.className="statusline";
@@ -2357,14 +2811,37 @@ function renderPreview(){
     return '<li><i style="background:'+cat.color+'"></i><span class="nm">'+esc(cat.label)+'</span><strong>'+tot[j]+'</strong><span class="pc">'+(grand?Math.round(tot[j]/grand*100):0)+'%</span></li>';
   }).join("");
   var donutLabel="Category share donut chart: "+CATS.map(function(cat,j){ return {l:cat.label,v:tot[j]}; }).sort(function(a,b){ return b.v-a.v; }).map(function(o){ return o.l+" "+o.v; }).join(", ");
-  /* Metro split — order follows first appearance in the rows (as in the snapshot);
-     the legend lists the reporting centers for the first metro only, then shares. */
-  var metros={}, metroCenters={}, metroKeys=[];
-  rows.forEach(function(r){ var m=r.metro||"Unassigned"; if(!(m in metros)){ metros[m]=0; metroCenters[m]=[]; metroKeys.push(m); } metros[m]+=rowTotal(r); if(rowTotal(r)>0) metroCenters[m].push(r.name); });
+  /* Metro split — one stacked bar, but every label sits ABOVE the bar:
+     in-bar labels clipped on narrow segments and misread. Only metros
+     with at least one report appear, in first-appearance order; each
+     label is a color dot matching its segment, the metro name, and
+     "N incident(s) · X% of total". Two metros share one label row
+     (first left, second right-aligned); three or more use a two-column
+     grid. The "Where:" headline is generated from the actual shares —
+     a metro at 75%+ is a concentration, two within ~10 points are a
+     split between the pair, anything else splits across the metros —
+     and the whole block is omitted when nothing was reported (the
+     center chart already carries the no-reports note then). */
+  var metros={}, metroKeys=[];
+  rows.forEach(function(r){ var m=r.metro||"Unassigned"; if(!(m in metros)){ metros[m]=0; metroKeys.push(m); } metros[m]+=rowTotal(r); });
   var palette=["#1d4f86","#2f9e9a","#6250d6","#2a78d6","#e8862e"];
-  var metroBar=metroKeys.map(function(m,i){ var pct=grand?Math.round(metros[m]/grand*1000)/10:0; return '<div style="width:'+pct+'%;background:'+palette[i%palette.length]+'">'+esc(m)+' '+metros[m]+'</div>'; }).join("");
-  var metroLeg=metroKeys.map(function(m,i){ var pct=grand?Math.round(metros[m]/grand*100):0; if(i===0){ var cs=metroCenters[m].slice().sort(); return '<span>'+esc(cs.join(", "))+' · '+pct+'%</span>'; } return '<span>'+pct+'%</span>'; }).join("");
-  if(!grand){ metroBar=""; metroLeg=""; } /* nothing reported: no split to show */
+  var visMetros=metroKeys.filter(function(m){ return metros[m]>0; });
+  var metroBlock="";
+  if(grand && visMetros.length){
+    var mShares=visMetros.map(function(m,i){ return { name:m, n:metros[m], color:palette[i%palette.length], pct:Math.round(metros[m]/grand*100) }; });
+    var byShare=mShares.slice().sort(function(a,b){ return b.n-a.n; });
+    var headline;
+    if(byShare[0].pct>=75) headline="reports concentrated in "+byShare[0].name;
+    else if(byShare.length>1 && Math.abs(byShare[0].pct-byShare[1].pct)<=10) headline="reports split between "+byShare[0].name+" and "+byShare[1].name;
+    else headline="reports split across "+visMetros.length+" metros";
+    var mLabels=mShares.map(function(s){
+      return '<span class="metrolab"><i style="background:'+s.color+'"></i>'+esc(s.name)+' · '+s.n+(s.n===1?" incident":" incidents")+' · '+s.pct+'% of total</span>';
+    }).join("");
+    var mLabelCls = visMetros.length===2? "metrolabels two" : (visMetros.length>2? "metrolabels grid" : "metrolabels");
+    var mSegs=mShares.map(function(s){ return '<div style="width:'+(Math.round(s.n/grand*1000)/10)+'%;background:'+s.color+'"></div>'; }).join("");
+    metroBlock='<div style="margin-top:9px"><div style="font-size:10px;font-weight:700;color:#1c2a44;margin-bottom:5px">Where: '+esc(headline)+'</div>'+
+      '<div class="'+mLabelCls+'">'+mLabels+'</div><div class="metrobar">'+mSegs+'</div></div>';
+  }
   var legend=CATS.map(function(cat){ return '<span><i style="background:'+cat.color+'"></i>'+esc(cat.label)+'</span>'; }).join("");
   var insights=(c.insights||[]).map(function(ins){
     return '<div class="insight" style="background:'+esc(ins.bg||"#e8f0fc")+'"><div class="t"><span class="dot" style="background:'+esc(ins.tone||"#1c5aa8")+'"></span><strong style="color:'+esc(ins.tone||"#1c5aa8")+'">'+esc(ins.title)+'</strong></div><p>'+esc(ins.text)+'</p></div>';
@@ -2391,7 +2868,7 @@ function renderPreview(){
   '<svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="'+esc(donutLabel)+'" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
   '<text x="59" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#12294a" font-family="Inter, sans-serif">'+grand+'</text><text x="59" y="74" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.5" fill="#5b6a85">REPORTS</text></svg>'+
   '<ul>'+donutList+'</ul></div>'+
-  '<div style="margin-top:9px"><div style="font-size:10px;font-weight:700;color:#1c2a44;margin-bottom:5px">Where: reports split almost evenly by metro</div><div class="metrobar">'+metroBar+'</div><div class="metroleg">'+metroLeg+'</div></div>'+
+  metroBlock+
   '</div></div>'+
   '<div class="insights">'+insights+'</div>'+
   '<footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+' · Page 1 of 2</span></footer>'+
@@ -2637,7 +3114,7 @@ function renderJK(){
   list.innerHTML=state.jk.map(function(c,i){
     return '<div class="jkrow"><div class="no">'+(i+1)+'</div><div><div class="nm">'+esc(c.name)+'</div><div class="ad">'+esc(c.address)+'</div>'+
       '<div class="meta">'+esc(c.city)+", "+esc(c.state)+" "+esc(c.zip)+' · <span class="mtr">'+esc(c.metro||"Unassigned")+'</span></div></div>'+
-      '<div class="acts"><button type="button" class="btn small" data-jkedit="'+c.id+'">Edit</button> <button type="button" class="btn small danger" data-jkdel="'+c.id+'" aria-label="Delete '+esc(c.name)+'">✕</button></div></div>';
+      (canWrite()? '<div class="acts"><button type="button" class="btn small" data-jkedit="'+c.id+'">Edit</button> <button type="button" class="btn small danger" data-jkdel="'+c.id+'" aria-label="Delete '+esc(c.name)+'">✕</button></div>' : '')+'</div>';
   }).join("");
   list.querySelectorAll("[data-jkedit]").forEach(function(b){ b.addEventListener("click",function(){
     var c=state.jk.filter(function(x){ return x.id===b.getAttribute("data-jkedit"); })[0]; if(!c) return;
@@ -2648,6 +3125,7 @@ function renderJK(){
   }); });
   list.querySelectorAll("[data-jkdel]").forEach(function(b){ b.addEventListener("click",function(){
     var c=state.jk.filter(function(x){ return x.id===b.getAttribute("data-jkdel"); })[0]; if(!c) return;
+    if(!requireWrite()) return;
     if(confirm("Delete "+c.name+"? This can't be undone.")){
       db.collection("jkcenters").doc(c.id).delete().catch(function(e){ alert("Delete failed: "+e.message); });
     }
@@ -2702,6 +3180,7 @@ function regionMetroList(){
   return list;
 }
 function persistMetroList(list){
+  if(!canWrite()) return Promise.reject(new Error("Read-only access."));
   state.regionMeta = state.regionMeta || {};
   state.regionMeta.metros = list.slice();
   return metaRef(state.slot).set(stamp({ slot:state.slot, metros:list.slice() }), {merge:true});
@@ -2710,6 +3189,7 @@ function setMetroError(msg){
   var e=$("jk-metro-error"); if(e) e.textContent=msg||"";
 }
 function batchSetMetro(centers, metro){
+  if(!canWrite()) return Promise.reject(new Error("Read-only access."));
   var batch=db.batch();
   centers.forEach(function(c){
     batch.set(db.collection("jkcenters").doc(c.id), {metro:metro, updatedAt:serverNow()}, {merge:true});
@@ -2806,6 +3286,7 @@ function clearJKForm(){
 }
 $("jk-cancel").addEventListener("click",clearJKForm);
 $("jk-save").addEventListener("click",function(){
+  if(!requireWrite()) return;
   var data={ slot:state.slot, name:$("jk-name").value.trim(), metro:$("jk-metro").value.trim(),
     address:$("jk-address").value.trim(), city:$("jk-city").value.trim(),
     state:$("jk-state").value.trim().toUpperCase(), zip:$("jk-zip").value.trim() };
@@ -2848,6 +3329,15 @@ function renderNews(){
   /* month dropdown */
   var sel=$("news-month"), prev=state.newsMonth;
   var opts=monthOptions();
+  /* Until the user picks a month themselves, the list defaults to the
+     reporting month of the bulletin in context (a December bulletin
+     reports November, so November's items are what they are triaging
+     for it). The dropdown itself is untouched — choosing a month sets
+     newsMonthTouched and the choice sticks from then on. */
+  if(!state.newsMonthTouched){
+    var rkDefault=reportingMonthKey();
+    if(rkDefault && opts.indexOf(rkDefault)>=0){ state.newsMonth=rkDefault; prev=rkDefault; }
+  }
   sel.innerHTML='<option value="all">All months</option>'+opts.map(function(k){
     var cnt=pendingItems().filter(function(n){ return itemMonthKey(n)===k; }).length;
     return '<option value="'+k+'">'+itemMonthLabel(k)+' ('+cnt+' pending)</option>';
@@ -2898,7 +3388,11 @@ function newsItemHtml(n,archiveKeys,isDismissed){
   var b=badgeFor(n);
   var moveOpts=archiveKeys.map(function(k){ var lab=(state.bulletins[k]&&state.bulletins[k].monthLabel)||(state.cur&&k===state.cur.monthKey?state.cur.monthLabel:k); var sel=(state.cur&&k===state.cur.monthKey)?' selected':''; return '<option value="'+k+'"'+sel+'>'+esc(lab)+'</option>'; }).join("");
   var actions="";
-  if(isDismissed){
+  if(!canWrite()){
+    /* Readers see the item and, for used items, where it went — no
+       move / dismiss / restore controls. */
+    actions = n.status==="used"? '<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin</span></div>' : "";
+  } else if(isDismissed){
     actions='<div class="moveto"><button type="button" class="btn small" data-restore="'+n.id+'">Restore to pending review</button></div>';
   } else if(n.status==="used"){
     actions='<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin</span></div>';
@@ -2919,16 +3413,19 @@ function wireNewsItems(host){
   });
   host.querySelectorAll("[data-dismiss]").forEach(function(b){
     b.addEventListener("click",function(){
+      if(!requireWrite()) return;
       db.collection("newsitems").doc(b.getAttribute("data-dismiss")).update({status:"dismissed", updatedAt:serverNow()}).catch(function(e){ alert(e.message); });
     });
   });
   host.querySelectorAll("[data-restore]").forEach(function(b){
     b.addEventListener("click",function(){
+      if(!requireWrite()) return;
       db.collection("newsitems").doc(b.getAttribute("data-restore")).update({status:"pending", updatedAt:serverNow()}).catch(function(e){ alert(e.message); });
     });
   });
 }
 function moveNewsItem(itemId,mk){
+  if(!canWrite()) return;
   var n=state.news.filter(function(x){ return x.id===itemId; })[0]; if(!n) return;
   var b=state.bulletins[mk];
   var p;
@@ -2955,8 +3452,9 @@ function moveNewsItem(itemId,mk){
     return db.collection("newsitems").doc(itemId).update({status:"used",usedMonth:b.monthLabel, updatedAt:serverNow()});
   }).catch(function(e){ alert("Move failed: "+e.message); });
 }
-$("news-month").addEventListener("change",function(){ state.newsMonth=$("news-month").value; renderNews(); });
+$("news-month").addEventListener("change",function(){ state.newsMonthTouched=true; state.newsMonth=$("news-month").value; renderNews(); });
 $("ni-add").addEventListener("click",function(){
+  if(!requireWrite()) return;
   var d=$("ni-date").value, err=$("ni-error"); err.textContent="";
   if(d && d.indexOf("2026-")!==0){ err.textContent="The News feed covers 2026 only — pick a 2026 date."; return; }
   var title=$("ni-title").value.trim(); if(!title){ err.textContent="A headline is required."; return; }
@@ -2974,14 +3472,15 @@ function renderSources(){
   host.innerHTML=Object.keys(groups).sort().map(function(g){
     return "<h4>"+esc(g)+"</h4>"+groups[g].map(function(s){
       return '<div class="srcrow"><span class="tp">'+esc(s.kind)+'</span><span class="nm">'+esc(s.name)+'</span><br><a href="'+esc(s.url)+'" target="_blank" rel="noreferrer">'+esc(s.url)+'</a>'+(s.note?'<div class="nt">'+esc(s.note)+'</div>':"")+
-      ' <button type="button" class="btn small danger" data-srcdel="'+s.id+'">Remove</button></div>';
+      (canWrite()? ' <button type="button" class="btn small danger" data-srcdel="'+s.id+'">Remove</button>' : '')+'</div>';
     }).join("");
   }).join("") || '<p style="color:var(--dim)">No sources yet for this region.</p>';
   host.querySelectorAll("[data-srcdel]").forEach(function(b){
-    b.addEventListener("click",function(){ if(confirm("Remove this source?")) db.collection("newssources").doc(b.getAttribute("data-srcdel")).delete(); });
+    b.addEventListener("click",function(){ if(!requireWrite()) return; if(confirm("Remove this source?")) db.collection("newssources").doc(b.getAttribute("data-srcdel")).delete(); });
   });
 }
 $("ns-add").addEventListener("click",function(){
+  if(!requireWrite()) return;
   var name=$("ns-name").value.trim(), url=$("ns-url").value.trim();
   if(!name||!url){ alert("Source name and URL are required."); return; }
   db.collection("newssources").add({ slot:state.slot, group:regionBySlot(state.slot).label+" — added sources",
@@ -2992,14 +3491,46 @@ $("ns-add").addEventListener("click",function(){
 
 /* ----- Refresh: browser feed fetch; CORS-blocked feeds fall back to relays ----- */
 function stripTags(html){ var d=document.createElement("div"); d.innerHTML=html||""; return (d.textContent||"").replace(/\s+/g," ").trim(); }
+/* Which dates a Refresh may file, split by category. A bulletin
+   reports the PREVIOUS month (the December bulletin covers November),
+   so National and Local items — and past Events — must be dated in
+   that reporting month: they are the critical news of the month the
+   bulletin is about. Agency and Weather alerts stay relevant longer,
+   so they use a rolling window from the start of the reporting month
+   through now: still-relevant late-last-month alerts plus current
+   ones. Items always keep their real dates. On top of the windows,
+   the standing rules hold: the feed covers 2026 only, except Events
+   dated in the future (the upcoming-events exception). With no
+   bulletin in context there is no reporting month, and only the 2026
+   rule bites. An undated item cannot be placed in any window and is
+   kept, as before. */
+function reportingMonthKey(){
+  var c=state.cur;
+  if(!c || !c.year || !c.month) return null;
+  var y=c.year, m=c.month-1;
+  if(m<1){ m=12; y--; }
+  return monthKey(y, m);
+}
+function newsDateAllowed(o){
+  var d=o.dateISO||"";
+  if(!d) return true;
+  var cat=o.category||"";
+  if(cat==="events" && d>new Date().toISOString().slice(0,10)) return true; /* upcoming events: the standing exception */
+  if(+d.slice(0,4)!==2026) return false; /* the feed covers 2026 only */
+  var rk=reportingMonthKey();
+  if(!rk) return true;
+  if(cat==="agency" || cat==="weather") return d>=rk+"-01"; /* rolling window: reporting-month start through now */
+  return d.slice(0,7)===rk; /* National / Local / past Events: the reporting month itself */
+}
 $("btn-refresh").addEventListener("click",function(){
+  if(!requireWrite()) return;
   var st=$("refresh-status"); st.className="statusline"; st.textContent="Refreshing…";
   var failed=[], added=0, skipped=0;
   var existing={}; state.news.forEach(function(n){ existing[(n.title||"").toLowerCase()]=true; });
   var jobs=[];
   function addItem(o){
     if(existing[(o.title||"").toLowerCase()]){ skipped++; return; }
-    if(o.dateISO){ var y=+o.dateISO.slice(0,4); if(y!==2026){ skipped++; return; } }
+    if(!newsDateAllowed(o)){ skipped++; return; }
     existing[(o.title||"").toLowerCase()]=true; added++;
     jobs.push(db.collection("newsitems").add(Object.assign({slot:state.slot,status:"pending",usedMonth:"",updatedAt:serverNow()},o)));
   }
@@ -3051,7 +3582,7 @@ $("btn-refresh").addEventListener("click",function(){
   Promise.all(feedJobs.concat(nwsJobs)).then(function(){
     return Promise.all(jobs);
   }).then(function(){
-    var msg="Refresh done: "+added+" new item"+(added===1?"":"s")+" added, "+skipped+" skipped (duplicates or not 2026).";
+    var msg="Refresh done: "+added+" new item"+(added===1?"":"s")+" added, "+skipped+" skipped (duplicates or outside the news window).";
     if(failed.length) msg+=" Could not read: "+failed.join("; ")+". Those feeds could not be reached directly or through a relay — the items area stays as-is for them; add items by hand or open the source link.";
     st.textContent=msg; st.className="statusline "+(failed.length?"err":"ok");
   }).catch(function(e){ st.textContent="Refresh failed: "+e.message; st.className="statusline err"; });

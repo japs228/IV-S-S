@@ -1,0 +1,115 @@
+rules_version = '2';
+
+// ============================================================================
+// IV-Safety & Security — Firestore security rules
+//
+// IMPORTANT: this file does nothing sitting in the repo. It must be
+// deployed to take effect: Firebase Console → Firestore Database →
+// Rules → Edit rules → paste this file → Publish (project iv-ss-992e5).
+// The role gating inside the app (index.html) is only a user-interface
+// convenience — these rules are the actual server-side enforcement.
+// Until they are deployed, any signed-in account could write through
+// the Firestore API directly, whatever the app shows them.
+//
+// The model (mirrors the app):
+//   userroles/{uid}      {email, displayName, role} — role is one of
+//                        "admin" | "editor" | "reader". A signed-in
+//                        user with NO role doc has no access at all.
+//   userdirectory/{uid}  {uid, email, displayName, lastSeen} — each
+//                        user upserts their own doc on sign-in so
+//                        admins can see who has ever signed in.
+//   bulletins, jkcenters, newsitems, newssources, regionmeta —
+//                        readable by any signed-in user WITH a role
+//                        doc; writable by editors and admins only.
+//   userroles — managed by admins only, plus one bootstrap exception:
+//                        while the appmeta/bootstrap sentinel does not
+//                        exist (no admin has ever been claimed), a
+//                        signed-in user may create their OWN role doc
+//                        with role "admin". The app's claim button
+//                        writes that sentinel in the same batch, so
+//                        the exception closes the moment it is used.
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function rolePath() {
+      return /databases/$(database)/documents/userroles/$(request.auth.uid);
+    }
+    function hasRole() {
+      return signedIn() && exists(rolePath());
+    }
+    function myRole() {
+      return get(rolePath()).data.role;
+    }
+    function isAdmin() {
+      return hasRole() && myRole() == 'admin';
+    }
+    function isWriter() {
+      return hasRole() && (myRole() == 'editor' || myRole() == 'admin');
+    }
+    function bootstrapOpen() {
+      return !exists(/databases/$(database)/documents/appmeta/bootstrap);
+    }
+
+    // Directory: a user may create/update only their own entry;
+    // admins (Users panel) and the entry's owner may read it.
+    match /userdirectory/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid;
+      allow delete: if isAdmin();
+    }
+
+    // Roles: readable by admins and by the doc's owner (the app reads
+    // its own role doc to resolve access). Writable by admins only —
+    // plus the one-time bootstrap create described in the header.
+    match /userroles/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.role == 'admin' && bootstrapOpen());
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Bootstrap sentinel: readable by any signed-in user (the app
+    // checks it to decide whether to offer "Claim admin access"),
+    // creatable only while the bootstrap is still open.
+    match /appmeta/bootstrap {
+      allow read: if signedIn();
+      allow create: if signedIn() && bootstrapOpen();
+      allow update, delete: if isAdmin();
+    }
+
+    // Shared bulletin data: role doc required to read; editor or
+    // admin required to write.
+    match /bulletins/{doc} {
+      allow read: if hasRole();
+      allow write: if isWriter();
+    }
+    match /jkcenters/{doc} {
+      allow read: if hasRole();
+      allow write: if isWriter();
+    }
+    match /newsitems/{doc} {
+      allow read: if hasRole();
+      allow write: if isWriter();
+    }
+    match /newssources/{doc} {
+      allow read: if hasRole();
+      allow write: if isWriter();
+    }
+    match /regionmeta/{doc} {
+      allow read: if hasRole();
+      allow write: if isWriter();
+    }
+
+    // Everything else is denied (Firestore's default, stated plainly).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
