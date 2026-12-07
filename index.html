@@ -166,6 +166,7 @@
   .risk.info{background:#e8f0fc;color:#1d4f86}
   .tagrow{display:inline}
   .tagp{display:inline-block;font-size:8.8px;font-weight:700;line-height:1.25;letter-spacing:.8px;text-transform:uppercase;background:#eef1f6;color:#45566f;padding:2px 6px;border-radius:5px;margin:2px 3px 0 0;vertical-align:2px}
+  .tagp.originp{background:#e8eef7;color:#274b73}
   .story p{margin:5px 0 0;font-size:10.5px;line-height:1.36;letter-spacing:-.08px;color:#2b3a54}
   .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
   .chip{background:#eef7f3;border-radius:8px;padding:7px 4px}
@@ -280,6 +281,14 @@
   .nitem p{margin:6px 0 0;font-size:14px;color:var(--body)}
   .movedtag{display:inline-block;background:#e9f6ef;color:#0b7a5c;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-top:8px}
   @media (prefers-color-scheme: dark){ .movedtag{background:#123528;color:#5fd3a5} }
+  .otag{display:inline-block;background:#e8eef7;color:#274b73;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;vertical-align:1px}
+  @media (prefers-color-scheme: dark){ .otag{background:#1d2f47;color:#9db9dd} }
+  .statuspill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:3px 11px;text-transform:uppercase;background:#eef1f6;color:#45566f}
+  .statuspill.inreview{background:#fdf0e2;color:#9a5b12}
+  .statuspill.approved{background:#e9f6ef;color:#0b7a5c}
+  @media (prefers-color-scheme: dark){ .statuspill{background:#26303f;color:#aebdd2} .statuspill.inreview{background:#3d2c12;color:#f0b269} .statuspill.approved{background:#123528;color:#5fd3a5} }
+  .locknote{font-size:12.5px;color:var(--dim);font-weight:600}
+  .ovr{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
   .secnote{font-size:14px;color:var(--dim);margin-top:8px}
   details.srcdir{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-top:22px}
   details.srcdir > summary{cursor:pointer;padding:13px 16px;font-weight:700;min-height:3rem}
@@ -438,6 +447,7 @@
         <div><button type="button" class="btn" id="btn-newmonth">Start a new month (blank counts)</button></div>
         <div><button type="button" class="btn" id="btn-syncjk">Sync centers from JK List</button></div>
       </div>
+      <div class="rowflex" id="ed-statusbar" style="align-items:center;gap:10px;margin-top:10px"></div>
       <p class="statusline" id="save-status"></p>
     </div>
 
@@ -478,6 +488,7 @@
       <button type="button" class="bt" id="btn-download-print">&#8681; Download PDF</button>
       <a class="bt" id="btn-download-pdf" href="#" download hidden>&#8681; Download PDF</a>
       <a class="bt mail" id="btn-email-bulletin" href="#">&#9993; Email</a>
+      <span id="preview-status"></span>
       <span class="note" id="preview-note">Two-page US Letter preview. Download saves a PDF file of just these two bulletin pages. Email shares that PDF &mdash; on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.</span>
     </div>
     <div class="previewstage" id="preview-stage"></div>
@@ -1718,7 +1729,8 @@ function renderSyncControl(){
     txt="Up to date"+(t? " · "+new Date(t).toLocaleString() : "");
   }
   if(lastPullSkips>0) txt+=" · kept "+lastPullSkips+" app edit"+(lastPullSkips===1?"":"s")+" (not overwritten)";
-  else if(hasUnsyncedChanges()) txt+=" · changes waiting to sync";
+  if(lastPullLocked>0) txt+=" · "+lastPullLocked+" approved (locked) skipped";
+  else if(lastPullSkips===0 && hasUnsyncedChanges()) txt+=" · changes waiting to sync";
   st.textContent=txt;
 }
 function fetchSyncStatus(){
@@ -1745,7 +1757,7 @@ $("btn-sync-update").addEventListener("click",function(){
   var btn=$("btn-sync-update"), st=$("sync-status");
   btn.disabled=true; st.textContent="Checking…";
   fetchSyncStatus().then(function(f){
-    syncFile=f; syncChecked=true; syncLoadFailed=false; lastPullSkips=0;
+    syncFile=f; syncChecked=true; syncLoadFailed=false; lastPullSkips=0; lastPullLocked=0;
     var slot=state.slot, reg=regionBySlot(slot);
     /* Every other region: clear its stored JK metro hash so the JK
        sync re-applies on its next open, and mark it for the bulletin
@@ -1768,6 +1780,7 @@ $("btn-sync-update").addEventListener("click",function(){
       })
       .then(function(res){
         if(res) lastPullSkips+=res.skipped||0; /* the JK sync adds its own guard skips to the same count */
+        if(res) lastPullLocked+=res.locked||0; /* approved bulletins the pull skipped: counted apart, never as kept edits */
       }));
     return Promise.all(jobs).then(function(){
       saveAppliedStamps(f);
@@ -2094,6 +2107,7 @@ function topUpBulletins(reg, slot, force){
    object ({updated, skipped}) when the comparison cycle ran, and to
    null when the export could not be read at all. */
 var lastPullSkips=0;
+var lastPullLocked=0;
 function canonVal(v){
   if(Array.isArray(v)) return v.map(canonVal);
   if(v && typeof v==="object"){
@@ -2163,11 +2177,12 @@ function syncBulletinsFromSpace(reg, slot, statusFile){
     if(!Array.isArray(entries)) return null;
     if(slot!==state.slot) return null; /* region switched mid-pull: not this region's pass */
     var fileT=tsMillis(statusFile && statusFile.updatedAt);
-    var batch=db.batch(), updated=0, skipped=0, applied=[];
+    var batch=db.batch(), updated=0, skipped=0, locked=0, applied=[];
     entries.forEach(function(e){
       if(!e || !e.monthKey || !e.payload) return;
       var cur=state.bulletins[e.monthKey];
       if(!cur) return; /* missing here: the add-only top-up's business */
+      if(bulletinStatus(cur)==="approved"){ locked++; return; } /* approved = locked: a pull never touches it, and it is NOT counted as a kept app edit */
       var docId=slot+"_"+e.monthKey;
       var converted=spaceBulletinToApp(slot, e);
       /* The original-PDF pointer is an app-side property the Space
@@ -2187,7 +2202,7 @@ function syncBulletinsFromSpace(reg, slot, statusFile){
       updated++;
       applied.push({ id:docId, obj:converted });
     });
-    var done={ updated:updated, skipped:skipped };
+    var done={ updated:updated, skipped:skipped, locked:locked };
     if(!updated) return done;
     return batch.commit().then(function(){
       applied.forEach(function(a){ recordPulledHash("bulletins", a.id, a.obj); });
@@ -2222,6 +2237,7 @@ function maybeForceBulletinSync(reg, slot){
     if(!res) return; /* export unreadable: keep the flag, retry on a later opening */
     clearForceBulletin(slot);
     lastPullSkips+=res.skipped||0;
+    lastPullLocked+=res.locked||0;
     renderSyncControl();
   });
 }
@@ -2416,7 +2432,9 @@ function spaceBulletinToApp(slot, entry){
     var tags=String(x.tags||"").split("·").map(function(s){ return s.trim(); }).filter(Boolean).map(function(s){
       return (s===s.toUpperCase() && s.length>3)? s.charAt(0)+s.slice(1).toLowerCase() : s;
     });
-    return { mo:mo, dy:dy, navy:navy, title:x.title||"", risk:risk, riskClass:riskClass, tags:tags, body:x.body||"", why:x.why||"" };
+    var storyOut={ mo:mo, dy:dy, navy:navy, title:x.title||"", risk:risk, riskClass:riskClass, tags:tags, body:x.body||"", why:x.why||"" };
+    if(x.origin) storyOut.origin=x.origin; /* the origin scope stored on the Space entry carries through untouched */
+    return storyOut;
   });
   var chips=(p.newsChips||[]).filter(function(s){ return (s||"").trim(); }).map(function(s){
     var i=s.indexOf(" — ");
@@ -2439,13 +2457,21 @@ function spaceBulletinToApp(slot, entry){
     var mon=String(g.month||"");
     return { month: mon? mon.charAt(0).toUpperCase()+mon.slice(1).toLowerCase() : "", items:items };
   }).filter(function(g){ return g.items.length; });
-  return { slot:slot, monthKey:entry.monthKey, year:y, month:m, periodKind:"full",
+  var bulletinOut={ slot:slot, monthKey:entry.monthKey, year:y, month:m, periodKind:"full",
     monthLabel:entry.monthLabel || p.monthLabel || (MONTHS[m-1]+" "+y),
     period:p.reportingPeriod || periodLabel(y,m,"full"),
     rows:rows, glance:p.atAGlance||"", insights:insights, critical:critical, stories:stories, chips:chips,
     trend:trend, patterns:(p.patterns||[]).filter(function(s){ return (s||"").trim(); }),
     actions:(p.actions||[]).map(function(a){ return { title:a.text||"", owner:a.owner||"", due:a.due||"" }; }),
     next:next, sources:p.sources||"" };
+  /* Lifecycle status rides the payload (or the entry) through the
+     conversion untouched; absent stays absent, which every reader
+     treats as "draft". (Space newsChips are plain strings, so a chip
+     origin cannot originate on the Space side; app-side chip origins
+     live on the stored doc and no conversion ever strips them.) */
+  var statusIn=p.status || entry.status;
+  if(statusIn==="draft" || statusIn==="inreview" || statusIn==="approved") bulletinOut.status=statusIn;
+  return bulletinOut;
 }
 function renderSeedBox(){
   var host=$("seed-slot"), reg=regionBySlot(state.slot);
@@ -2508,6 +2534,7 @@ document.querySelectorAll("[data-view]").forEach(function(b){
   var now=new Date(); ms.value=now.getMonth()+1; ys.value=Math.min(2027,Math.max(2025,now.getFullYear()));
   function changed(){
     if(!state.cur) return;
+    if(bulletinLocked(state.cur)) return; /* a locked bulletin is never retargeted; the selects still serve "Start a new month" */
     state.curIsPlaceholder=false; /* the user has taken ownership of this bulletin */
     var y=+$("ed-year").value, m=+$("ed-month").value, kind=$("ed-period").value;
     /* A template PDF belongs to one specific month's document: retargeting this
@@ -2549,6 +2576,8 @@ function loadIntoEditor(b){
   $("ed-patterns").value=(state.cur.patterns||[]).join("\n");
   $("ed-sources").value=state.cur.sources||"";
   renderKpiGrid(); renderRepeatables();
+  overrideLock=false; /* the override never carries across bulletins */
+  renderStatusBars();
 }
 function placeholderUntouched(b){
   return !!b && !b.glance && !b.sources && !(b.trend && b.trend.title) &&
@@ -2600,6 +2629,10 @@ $("btn-newmonth").addEventListener("click",function(){
 });
 function syncEditorFromJK(announce){
   if(!state.cur) return;
+  if(bulletinLocked(state.cur)){
+    if(announce){ $("save-status").textContent="This bulletin is approved and locked — centers were not synced."; $("save-status").className="statusline err"; }
+    return;
+  }
   if(!state.jk.length){ if(announce){ $("save-status").textContent="This region's JK List is empty — add centers in the JK List tab first."; $("save-status").className="statusline err"; } return; }
   state.cur.rows=rowsFromJK(countMaps(state.cur.rows));
   state.curJkSig=jkSignature();
@@ -2668,6 +2701,86 @@ $("btn-addrow").addEventListener("click",function(){
   renderKpiGrid();
 });
 
+/* ----- Bulletin lifecycle: draft / in review / approved -----
+   Every bulletin carries a status: "draft" | "inreview" | "approved".
+   A missing status (every bulletin saved before this feature) reads
+   as "draft". Editors and admins move draft -> inreview and back;
+   ONLY an admin approves. An approved bulletin is locked for everyone:
+   no field edits, no save, no news move-ins, no JK-driven row sync,
+   and sync pulls skip it entirely. An admin may flip the per-session
+   "Override lock" toggle to edit an approved bulletin anyway; the
+   toggle is UI state only, is never stored, and resets whenever a
+   bulletin is loaded — while it is on, saves keep status "approved".
+   The write paths enforce the lock themselves (save handler, move,
+   JK sync), not just the disabled inputs. */
+var overrideLock=false;
+function bulletinStatus(c){
+  var s=c && c.status;
+  return (s==="inreview" || s==="approved")? s : "draft";
+}
+function bulletinLocked(c){
+  if(bulletinStatus(c)!=="approved") return false;
+  return !(isAdmin() && overrideLock);
+}
+function statusPillHtml(c){
+  var s=bulletinStatus(c);
+  var label= s==="approved"? "Approved" : s==="inreview"? "In review" : "Draft";
+  return '<span class="statuspill '+s+'">'+label+'</span>';
+}
+function renderStatusBars(){
+  var host=$("ed-statusbar");
+  if(host){
+    var c=state.cur, s=c? bulletinStatus(c) : "draft";
+    var html=statusPillHtml(c||{});
+    if(c && s==="approved") html+='<span class="locknote">🔒 Approved — this bulletin is locked.</span>';
+    if(canWrite() && c && !state.curIsPlaceholder){
+      if(s==="draft") html+='<button type="button" class="btn small" data-status-to="inreview">Submit for review</button>';
+      if(s==="inreview"){
+        html+='<button type="button" class="btn small" data-status-to="draft">Back to draft</button>';
+        if(isAdmin()) html+='<button type="button" class="btn small coral" data-status-to="approved">Approve bulletin</button>';
+        else html+='<span class="locknote">Only an admin can approve.</span>';
+      }
+    }
+    if(isAdmin() && c && s==="approved")
+      html+='<label class="ovr"><input type="checkbox" id="override-lock" '+(overrideLock?"checked":"")+' /> Override lock (admin) — edit while approved</label>';
+    host.innerHTML=html;
+    host.querySelectorAll("[data-status-to]").forEach(function(b){
+      b.addEventListener("click",function(){ setBulletinStatus(b.getAttribute("data-status-to")); });
+    });
+    var ov=$("override-lock");
+    if(ov) ov.addEventListener("change",function(){ overrideLock=ov.checked; renderStatusBars(); });
+  }
+  var pv=$("preview-status");
+  if(pv) pv.innerHTML= state.cur? statusPillHtml(state.cur)+(bulletinStatus(state.cur)==="approved"? ' <span class="locknote">🔒 Locked</span>':"") : "";
+  applyLockState();
+}
+function setBulletinStatus(to){
+  if(!canWrite()) return;
+  var c=state.cur; if(!c || state.curIsPlaceholder) return;
+  var from=bulletinStatus(c);
+  var allowed=(from==="draft" && to==="inreview") || (from==="inreview" && to==="draft") || (from==="inreview" && to==="approved");
+  if(!allowed) return;
+  if(to==="approved" && !isAdmin()) return; /* approve is admin-only, enforced here as well as in the UI */
+  c.status=to;
+  if(to!=="approved") overrideLock=false;
+  db.collection("bulletins").doc(state.slot+"_"+c.monthKey).update({status:to, updatedAt:serverNow()})
+    .then(function(){ renderStatusBars(); if(state.view==="preview") renderPreview(); })
+    .catch(function(e){ alert("Status change failed: "+e.message); });
+  renderStatusBars();
+}
+function applyLockState(){
+  if(!canWrite()) return; /* readers never reach the editor; nothing to toggle */
+  var panel=$("panel-editor"); if(!panel) return;
+  var locked=state.cur? bulletinLocked(state.cur) : false;
+  panel.querySelectorAll("input, textarea, select, button").forEach(function(el){
+    if(el.closest("#ed-statusbar")) return;
+    /* Navigation and starting a different month stay live; the locked
+       bulletin itself is what is frozen. */
+    if(el.id==="ed-archives" || el.id==="ed-month" || el.id==="ed-year" || el.id==="ed-period" || el.id==="btn-newmonth") return;
+    el.disabled=locked;
+  });
+}
+
 /* ----- Repeatable sections ----- */
 var REPEAT={
   insights:{ host:"ed-insights", fields:[["title","Title"],["text","Text (paragraph)"]], blank:function(){ return {title:"",text:"",tone:"#2a78d6",bg:"#e9f1fa"}; } },
@@ -2692,7 +2805,7 @@ function renderRepeatables(){
                          : '<input type="text" value="'+esc(v||"")+'" data-rep="'+key+'" data-idx="'+i+'" data-field="'+f[0]+'" />';
         return '<label class="fl">'+esc(f[1])+'</label>'+input;
       }).join("");
-      return '<div class="rep"><div class="rh"><strong>'+esc(key)+" #"+(i+1)+'</strong><button type="button" class="btn small danger" data-delrep="'+key+'" data-idx="'+i+'">Delete</button></div>'+fields+"</div>";
+      return '<div class="rep"><div class="rh"><strong>'+esc(key)+" #"+(i+1)+'</strong>'+(((key==="stories"||key==="chips") && item.origin)? ' <span class="otag">'+esc(item.origin)+'</span>':"")+'<button type="button" class="btn small danger" data-delrep="'+key+'" data-idx="'+i+'">Delete</button></div>'+fields+"</div>";
     }).join("");
     host.querySelectorAll("[data-rep]").forEach(function(inp){
       inp.addEventListener("input",function(){
@@ -2731,6 +2844,12 @@ function collectEditor(){
 }
 $("btn-save").addEventListener("click",function(){
   if(!requireWrite()) return;
+  if(state.cur && bulletinLocked(state.cur)){
+    var lst=$("save-status");
+    lst.textContent="This bulletin is approved and locked — changes were not saved.";
+    lst.className="statusline err";
+    return;
+  }
   var c=collectEditor(); if(!c) return;
   state.curIsPlaceholder=false;
   var st=$("save-status"); st.textContent="Saving…"; st.className="statusline";
@@ -2879,10 +2998,10 @@ function renderPreview(){
     var badgeCls=(s.navy||s.riskClass==="info")?' navy':(s.riskClass==="mon"?' purp':'');
     return '<div class="story"><div class="badge'+badgeCls+'"><div class="mo">'+esc(s.mo||"")+'</div><div class="dy">'+esc(s.dy||"")+'</div></div><div>'+
       '<h3>'+esc(s.title)+'</h3>'+(s.risk?'<span class="risk '+(esc(s.riskClass||"info"))+'">'+esc(s.risk)+'</span>':"")+
-      '<div class="tagrow">'+tags+'</div><p>'+rich(s.body)+'</p>'+
+      '<div class="tagrow">'+(s.origin? '<span class="tagp originp">'+esc(s.origin)+'</span>':"")+tags+'</div><p>'+rich(s.body)+'</p>'+
       (s.why?'<p><strong style="color:#12294a">Why it matters:</strong> '+esc(s.why)+'</p>':"")+'</div></div>';
   }).join("");
-  var chips=(c.chips||[]).map(function(ch){ return '<div class="chip"><div class="h">'+esc(ch.h)+'</div><p>'+esc(ch.p)+'</p></div>'; }).join("");
+  var chips=(c.chips||[]).map(function(ch){ return '<div class="chip"><div class="h">'+esc(ch.h)+(ch.origin? ' <span class="tagp originp">'+esc(ch.origin)+'</span>':"")+'</div><p>'+esc(ch.p)+'</p></div>'; }).join("");
   var t=c.trend||{};
   var v1=parseFloat(t.v1)||0, v2=parseFloat(t.v2)||0, tmax=Math.max(v1,v2,1);
   var trend='<div class="trendbox"><h3>'+esc(t.title||"Trend watch")+'</h3><div class="sub">'+esc(t.sub||"")+'</div><div class="tbars">'+
@@ -3384,8 +3503,129 @@ function renderNews(){
   wireNewsItems($("news-dismissed"));
   renderSources();
 }
+/* ----- News origin tags -----
+   Every news card shows where the item comes from: "National", a US
+   state name for state/local items, or "International" (with the
+   country when the source record identifies one). Derivation data
+   actually present: source records (state.sources) carry only
+   {group, kind, category, name, url, note} — no state/country field —
+   so the state is read from the record's group ("<Center> — <City>,
+   ST" suffix, or the FBI field-office division, whose city is keyed
+   to its state below) and from the item's own locality field (a state
+   name, a ", ST" code in the NWS zone lists, or a bare city resolved
+   through the cities the source groups and the JK List themselves
+   name). The tag is derived at render time; nothing is stored on the
+   item. Honesty rule: when neither the record nor the item identifies
+   a state or country, the card shows NO tag rather than a guess (the
+   Google News aggregator with an empty locality is the common case).
+   The three-way scope of the same derivation (National / Local /
+   International) is what moveNewsItem stores on bulletin entries. */
+var US_STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+var STATE_NAMES_SORTED=Object.keys(US_STATE_NAMES).map(function(k){ return US_STATE_NAMES[k]; }).sort(function(a,b){ return b.length-a.length; });
+/* FBI field-office cities appearing in the source records' division
+   groups, keyed to the state each office sits in. */
+var FBI_OFFICE_STATE={ "dallas":"TX","albuquerque":"NM","denver":"CO","little rock":"AR","oklahoma city":"OK","atlanta":"GA","birmingham":"AL","nashville":"TN","columbia":"SC","houston":"TX","san antonio":"TX","miami":"FL","tampa":"FL","jacksonville":"FL" };
+var INTL_OUTLET_COUNTRY=[ [/\bBBC\b/,"United Kingdom"], [/al jazeera/i,"Qatar"], [/\bCBC\b/,"Canada"] ];
+var INTL_COUNTRY_NAMES=["United Arab Emirates","United Kingdom","Saudi Arabia","South Africa","South Korea","Canada","Qatar","Germany","France","Australia","India","Pakistan","Ireland","Israel","Ukraine","Netherlands","Spain","Italy","Japan","Brazil","Turkey","Egypt","Nigeria","Kenya","Mexico"];
+var INTL_TLDS={ "ca":"Canada","uk":"United Kingdom","co.uk":"United Kingdom","de":"Germany","fr":"France","au":"Australia","in":"India","pk":"Pakistan","ae":"United Arab Emirates","qa":"Qatar","ie":"Ireland","nz":"New Zealand","za":"South Africa","il":"Israel" };
+function stateFromText(text){
+  if(!text) return "";
+  var padded=" "+String(text).replace(/\s+/g," ")+" ";
+  for(var i=0;i<STATE_NAMES_SORTED.length;i++){
+    var nm=STATE_NAMES_SORTED[i];
+    if(nm==="Washington") continue; /* ambiguous with Washington, D.C.: never inferred from the bare name */
+    if(padded.indexOf(" "+nm+" ")>=0 || padded.indexOf(" "+nm+",")>=0 || padded.indexOf(" "+nm+";")>=0) return nm;
+  }
+  var hits=String(text).match(/,\s*([A-Z]{2})\b/g);
+  if(hits) for(var j=0;j<hits.length;j++){ var code=hits[j].replace(/,\s*/,""); if(US_STATE_NAMES[code]) return US_STATE_NAMES[code]; }
+  return "";
+}
+function cityStateMap(){
+  var map={};
+  (state.sources||[]).forEach(function(s){
+    var m=String(s.group||"").match(/—\s*([^,—]+),\s*([A-Z]{2})\s*$/);
+    if(m && US_STATE_NAMES[m[2]]) map[m[1].trim().toLowerCase()]=m[2];
+  });
+  (state.jk||[]).forEach(function(c){
+    if(c.city && c.state && US_STATE_NAMES[c.state]) map[String(c.city).trim().toLowerCase()]=c.state;
+  });
+  return map;
+}
+function intlDetect(textAll, url, signalText){
+  var i, j;
+  for(i=0;i<INTL_OUTLET_COUNTRY.length;i++)
+    if(INTL_OUTLET_COUNTRY[i][0].test(textAll)) return {scope:"International", label:"International · "+INTL_OUTLET_COUNTRY[i][1]};
+  var clean=String(textAll).replace(/New Mexico/g," "); /* the US state, not the country */
+  for(j=0;j<INTL_COUNTRY_NAMES.length;j++)
+    if(new RegExp("\\b"+INTL_COUNTRY_NAMES[j].replace(/ /g,"\\s")+"\\b").test(clean)) return {scope:"International", label:"International · "+INTL_COUNTRY_NAMES[j]};
+  var host="";
+  try{ host=new URL(String(url||"")).hostname.toLowerCase(); }catch(e){}
+  if(host){
+    var parts=host.split("."), suf2=parts.slice(-2).join("."), suf1=parts[parts.length-1];
+    if(INTL_TLDS[suf2]) return {scope:"International", label:"International · "+INTL_TLDS[suf2]};
+    if(INTL_TLDS[suf1]) return {scope:"International", label:"International · "+INTL_TLDS[suf1]};
+  }
+  if(/\binternational\b/i.test(signalText||"")) return {scope:"International", label:"International"};
+  return null;
+}
+function isNationalSourceRecord(s){
+  if(!s) return false;
+  if((s.group||"")==="National") return true;
+  if(NATIONAL_SOURCES.some(function(x){ return x.name===s.name; })) return true;
+  if((s.group||"")==="" && (/\(national\)/i.test(s.name||"") || /^(FBI|CISA|DHS|FB-ISAO)\b/.test(s.name||""))) return true;
+  return false;
+}
+function newsOrigin(n){
+  if(!n) return null;
+  var srcName=String(n.source||""), src=null, m;
+  (state.sources||[]).forEach(function(s){ if(!src && s.name && s.name===srcName) src=s; });
+  if(!src && srcName){
+    /* Refresh-built NWS items carry the state in the source string
+       itself: "National Weather Service — TX". */
+    m=srcName.match(/—\s*([A-Z]{2})\s*$/);
+    if(m && US_STATE_NAMES[m[1]]) return {scope:"Local", label:US_STATE_NAMES[m[1]]};
+  }
+  if(src){
+    var g=src.group||"";
+    m=g.match(/,\s*([A-Z]{2})\s*$/);
+    if(m && US_STATE_NAMES[m[1]]) return {scope:"Local", label:US_STATE_NAMES[m[1]]};
+    m=g.match(/^FBI — (.+?) division$/);
+    if(m){ var code=FBI_OFFICE_STATE[m[1].toLowerCase()]; if(code) return {scope:"Local", label:US_STATE_NAMES[code]}; }
+    var intl=intlDetect((src.name||"")+" "+g+" "+(src.note||""), src.url, (src.name||"")+" "+g);
+    if(intl) return intl;
+    if(isNationalSourceRecord(src)) return {scope:"National", label:"National"};
+    if(!/google news/i.test(src.name||"") && !/national weather service/i.test(src.name||"")) return null;
+    /* Google News (an aggregator) and the NWS alerts API record carry
+       no locality of their own: fall through to the item's fields. */
+  }
+  var loc=String(n.locality||"").trim();
+  if(loc){
+    if(/^national$/i.test(loc)) return {scope:"National", label:"National"};
+    if(/washington,?\s*d\.?c\.?/i.test(loc)) return {scope:"Local", label:"Washington, D.C."};
+    var st=stateFromText(loc);
+    if(st) return {scope:"Local", label:st};
+    var cc=cityStateMap()[loc.toLowerCase()];
+    if(cc) return {scope:"Local", label:US_STATE_NAMES[cc]};
+  }
+  if(/^National Weather Service/.test(srcName)){
+    /* The generic NWS record has no state; the item's own title names
+       the issuing office and its state: "… by NWS Mobile AL". */
+    m=String(n.title||"").match(/by NWS\s+.+?\s([A-Z]{2})\b/);
+    if(m && US_STATE_NAMES[m[1]]) return {scope:"Local", label:US_STATE_NAMES[m[1]]};
+  }
+  if(srcName && srcName.indexOf(" ")<0 && srcName.indexOf(".")>0){
+    var intl2=intlDetect("", srcName.indexOf("http")===0? srcName : "https://"+srcName, "");
+    if(intl2) return intl2;
+  }
+  return null;
+}
+function newsOriginScope(n){
+  var o=newsOrigin(n);
+  return o? o.scope : "";
+}
 function newsItemHtml(n,archiveKeys,isDismissed){
   var b=badgeFor(n);
+  var og=newsOrigin(n);
   var moveOpts=archiveKeys.map(function(k){ var lab=(state.bulletins[k]&&state.bulletins[k].monthLabel)||(state.cur&&k===state.cur.monthKey?state.cur.monthLabel:k); var sel=(state.cur&&k===state.cur.monthKey)?' selected':''; return '<option value="'+k+'"'+sel+'>'+esc(lab)+'</option>'; }).join("");
   var actions="";
   if(!canWrite()){
@@ -3402,7 +3642,7 @@ function newsItemHtml(n,archiveKeys,isDismissed){
     if(!archiveKeys.length) actions+='<p style="font-size:12.5px;color:var(--dim);margin:4px 0 0">No saved bulletins yet for this region — save one in the Editor and it will appear in this dropdown.</p>';
   }
   return '<div class="nitem"><div class="bdg"><div class="mo">'+esc(b.mo)+'</div><div class="dy">'+esc(b.dy)+'</div></div><div style="flex:1">'+
-    '<h4>'+esc(n.title)+'</h4><div class="meta">'+esc(n.source||"")+(n.dateISO?' · '+esc(n.dateISO):"")+'</div>'+
+    '<h4>'+esc(n.title)+'</h4><div class="meta">'+(og? '<span class="otag">'+esc(og.label)+'</span> ':"")+esc(n.source||"")+(n.dateISO?' · '+esc(n.dateISO):"")+'</div>'+
     '<p>'+esc(n.summary||"")+'</p>'+
     (n.url? '<a href="'+esc(n.url)+'" target="_blank" rel="noreferrer">Read at source</a>' : "")+actions+'</div></div>';
 }
@@ -3427,6 +3667,16 @@ function wireNewsItems(host){
 function moveNewsItem(itemId,mk){
   if(!canWrite()) return;
   var n=state.news.filter(function(x){ return x.id===itemId; })[0]; if(!n) return;
+  var target=state.bulletins[mk];
+  if(target && bulletinStatus(target)==="approved" && !(isAdmin() && overrideLock && state.cur && state.cur.monthKey===mk)){
+    alert("The "+(target.monthLabel||mk)+" bulletin is approved and locked — news can't be moved into it.");
+    return;
+  }
+  /* The bulletin's origin tag is the three-way scope of the News
+     card's fuller tag, stored on the entry so it persists in the
+     saved bulletin (and through sync/export). No derivation, no
+     field — a manually typed entry never gains one retroactively. */
+  var origin=newsOriginScope(n);
   var b=state.bulletins[mk];
   var p;
   if(!b){
@@ -3439,12 +3689,18 @@ function moveNewsItem(itemId,mk){
     if(n.category==="national" || n.category==="local"){
       var bd=badgeFor(n);
       b.stories=b.stories||[];
-      if(!b.stories.some(function(s){ return s.title===n.title; }))
-        b.stories.push({mo:bd.mo,dy:bd.dy,navy:false,title:n.title,risk:"",riskClass:"info",tags:[n.source||""],body:n.summary||"",why:""});
+      if(!b.stories.some(function(s){ return s.title===n.title; })){
+        var newStory={mo:bd.mo,dy:bd.dy,navy:false,title:n.title,risk:"",riskClass:"info",tags:[n.source||""],body:n.summary||"",why:""};
+        if(origin) newStory.origin=origin;
+        b.stories.push(newStory);
+      }
     } else {
       b.chips=b.chips||[];
-      if(!b.chips.some(function(s){ return s.h===n.title; }))
-        b.chips.push({h:n.title,p:n.summary||""});
+      if(!b.chips.some(function(s){ return s.h===n.title; })){
+        var newChip={h:n.title,p:n.summary||""};
+        if(origin) newChip.origin=origin;
+        b.chips.push(newChip);
+      }
     }
     b.updatedAt=serverNow();
     return db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
