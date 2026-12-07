@@ -1,1 +1,238 @@
-[{"monthKey":"2026-12","monthLabel":"December 2026","payload":{"actions":[{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"}],"atAGlance":"November brought 4 internal reports: three medical calls at Chicago Headquarter (Glenview) and a suspicious-person report at Naperville on Nov 21 that also involved an external visitor.","calendar":[{"items":[{"date":"","text":""}],"month":"DECEMBER"},{"items":[{"date":"","text":""}],"month":"JANUARY 2027"},{"items":[{"date":"","text":""}],"month":"FEBRUARY 2027"}],"centers":[{"counts":[0,0,0,0,0],"jkId":70,"metro":"","name":"Chicago Downtown"},{"counts":[0,0,3,0,0],"jkId":71,"metro":"","name":"Chicago Headquarter"},{"counts":[0,0,0,0,0],"jkId":68,"metro":"","name":"Cleveland"},{"counts":[0,0,0,0,0],"jkId":69,"metro":"","name":"Detroit"},{"counts":[0,0,0,0,0],"jkId":74,"metro":"","name":"Kansas"},{"counts":[0,0,0,0,0],"jkId":73,"metro":"","name":"Lansing"},{"counts":[0,0,0,0,0],"jkId":76,"metro":"","name":"Milwaukee"},{"counts":[0,0,0,0,0],"jkId":75,"metro":"","name":"Minneapolis"},{"counts":[1,0,0,0,0],"jkId":72,"metro":"","name":"Naperville"}],"critical":[{"category":"Suspicious activity","center":"Naperville","incident":"Nov 21 — Suspicious person / vehicle activity reported; an external visitor was also involved","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"}],"criticalNote":"Internal figures are preliminary, pending regional lead confirmation.","insights":[{"body":"","color":"green","title":""},{"body":"","color":"orange","title":""},{"body":"","color":"blue","title":""},{"body":"","color":"purple","title":""}],"metroGroups":[],"monthLabel":"December 2026","newsChips":["","",""],"noteworthy":[{"body":"","dateBadge":"","risk":"Monitor","tags":"","title":"","why":""}],"patterns":["","",""],"regionName":"Midwest","reportingPeriod":"Nov 1–30, 2026","sources":"regional incident portal (Nov 1–30, 2026) — internal incident reports; portal figures are preliminary. External and REC reports are noted in the summary and are not counted in the center grid.","trend":{"labelA":"","labelB":"","stats":[{"big":"","caption":""},{"big":"","caption":""},{"big":"","caption":""}],"title":"","valueA":0,"valueB":0}}}]
+[
+ {
+  "monthKey": "2026-12",
+  "monthLabel": "December 2026",
+  "payload": {
+   "actions": [
+    {
+     "due": "Dec 31",
+     "owner": "Regional lead",
+     "text": "Check AED access and first-aid responder coverage at Chicago HQ"
+    },
+    {
+     "due": "Dec 31",
+     "owner": "Regional lead",
+     "text": "Document follow-up and closure for the Nov 21 Naperville report"
+    },
+    {
+     "due": "Jan 15",
+     "owner": "Regional lead",
+     "text": "Close out the region's open October and November reports"
+    }
+   ],
+   "atAGlance": "November brought 4 internal reports: three medical calls at Chicago Headquarter (Glenview) and a suspicious-person report at Naperville on Nov 21 that also involved an external visitor.",
+   "calendar": [
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "DECEMBER"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "JANUARY 2027"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "FEBRUARY 2027"
+    }
+   ],
+   "centers": [
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 70,
+     "metro": "",
+     "name": "Chicago Downtown"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      3,
+      0,
+      0
+     ],
+     "jkId": 71,
+     "metro": "",
+     "name": "Chicago Headquarter"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 68,
+     "metro": "",
+     "name": "Cleveland"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 69,
+     "metro": "",
+     "name": "Detroit"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 74,
+     "metro": "",
+     "name": "Kansas"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 73,
+     "metro": "",
+     "name": "Lansing"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 76,
+     "metro": "",
+     "name": "Milwaukee"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 75,
+     "metro": "",
+     "name": "Minneapolis"
+    },
+    {
+     "counts": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 72,
+     "metro": "",
+     "name": "Naperville"
+    }
+   ],
+   "critical": [
+    {
+     "category": "Suspicious activity",
+     "center": "Naperville",
+     "incident": "Nov 21 — Suspicious person / vehicle activity reported; an external visitor was also involved",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    }
+   ],
+   "criticalNote": "Internal figures are preliminary, pending regional lead confirmation.",
+   "insights": [
+    {
+     "body": "Reports held nearly flat — 5 in October, 4 in November — the most stable region in the country.",
+     "color": "green",
+     "title": "Steady, low volume"
+    },
+    {
+     "body": "All three of Chicago HQ's November reports were medical (two on Nov 14, one on Nov 20). Confirm responder coverage and AED placement for large programs.",
+     "color": "orange",
+     "title": "Chicago HQ medical cluster"
+    },
+    {
+     "body": "Naperville's Nov 21 report carried suspicious-activity and external-visitor tags — the region's only non-medical November report. Confirm its follow-up is documented.",
+     "color": "blue",
+     "title": "Naperville suspicious report"
+    }
+   ],
+   "metroGroups": [],
+   "monthLabel": "December 2026",
+   "newsChips": [
+    "",
+    "",
+    ""
+   ],
+   "noteworthy": [
+    {
+     "body": "",
+     "dateBadge": "",
+     "risk": "Monitor",
+     "tags": "",
+     "title": "",
+     "why": ""
+    }
+   ],
+   "patterns": [
+    "Medical dominates both months — 4 of 5 reports in October, 3 of 4 in November — and November's concentrated at a single center, Chicago HQ.",
+    "October's reports spread across Minneapolis and Naperville; November's shifted to Chicago — watch whether the concentration holds in December."
+   ],
+   "regionName": "Midwest",
+   "reportingPeriod": "Nov 1–30, 2026",
+   "sources": "regional incident portal (Oct 1 – Nov 30, 2026) — November reports in detail; October totals for trend comparison. Figures are as reported in the portal.",
+   "trend": {
+    "labelA": "October 2026",
+    "labelB": "November 2026",
+    "stats": [
+     {
+      "big": "-20%",
+      "caption": "change in internal reports from October (5) to November (4)."
+     },
+     {
+      "big": "3 of 4",
+      "caption": "November reports were medical — all three at Chicago HQ."
+     },
+     {
+      "big": "4",
+      "caption": "November reports still open — none of November's internal reports nationally outside Central show as closed."
+     }
+    ],
+    "title": "Internal incident reports — regional incident portal",
+    "valueA": 5,
+    "valueB": 4
+   }
+  }
+ }
+]

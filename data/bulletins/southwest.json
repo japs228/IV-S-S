@@ -1,1 +1,326 @@
-[{"monthKey":"2026-12","monthLabel":"December 2026","payload":{"actions":[{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"}],"atAGlance":"November brought 15 internal reports by the portal's count (its latest list showed 16 rows), plus 1 REC report at Harvest Green. Medical calls led (10), concentrated at Houston Headquarters, which also logged two altercations. The most serious medical report was in San Antonio on Nov 29 — a suspected stroke during the Thanksgiving program; the man was taken to hospital by paramedics. Two external-visitor reports and one Sugar Land report with no type recorded fall outside the grid's five categories.","calendar":[{"items":[{"date":"","text":""}],"month":"DECEMBER"},{"items":[{"date":"","text":""}],"month":"JANUARY 2027"},{"items":[{"date":"","text":""}],"month":"FEBRUARY 2027"}],"centers":[{"counts":[0,0,0,0,0],"metro":"Austin","name":"Austin Downtown"},{"counts":[0,0,0,0,0],"metro":"Greater Houston","name":"Clear Lake"},{"counts":[0,0,0,0,0],"metro":"Austin","name":"Austin"},{"counts":[0,0,0,0,0],"metro":"Greater Houston","name":"Sugar Land"},{"counts":[0,0,0,0,0],"metro":"Austin","name":"Austin South"},{"counts":[0,1,2,0,0],"metro":"Greater Houston","name":"Darkhana"},{"counts":[0,0,0,0,0],"metro":"Greater Houston","name":"Spring"},{"counts":[0,0,1,0,0],"metro":"Greater Houston","name":"Beaumont"},{"counts":[0,0,1,0,0],"metro":"Greater Houston","name":"College Station"},{"counts":[0,0,0,0,0],"metro":"Greater Houston","name":"Katy"},{"counts":[0,0,3,0,2],"metro":"Greater Houston","name":"Houston"},{"counts":[0,0,1,0,0],"metro":"Greater Houston","name":"Houston South"},{"counts":[0,0,1,0,1],"metro":"Greater Houston","name":"Harvest Green"},{"counts":[0,0,0,0,0],"metro":"Greater Houston","name":"The Woodlands"},{"counts":[0,0,1,0,0],"metro":"Austin","name":"San Antonio"},{"counts":[0,0,0,0,0],"metro":"Austin","name":"Corpus Christi"}],"critical":[{"category":"Medical","center":"San Antonio","incident":"Nov 29 — A 40-year-old male had a medical emergency with a suspected stroke (left side weakness, facial droop, speech difficulty) during the Thanksgiving program. He was transported by the paramedics to the hospital. (Report ID 6ZL9W8)","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"},{"category":"Physical altercation","center":"Houston","incident":"Nov 23 — Physical altercation / abuse reported at Houston Headquarters (Principal)","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"},{"category":"Physical altercation","center":"Harvest Green","incident":"Nov 13 — Physical altercation / abuse reported","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"}],"criticalNote":"Internal figures are preliminary, pending regional lead confirmation.","insights":[{"body":"","color":"green","title":""},{"body":"","color":"orange","title":""},{"body":"","color":"blue","title":""},{"body":"","color":"purple","title":""}],"metroGroups":["Austin","Greater Houston"],"monthLabel":"December 2026","newsChips":["","",""],"noteworthy":[{"body":"","dateBadge":"","risk":"Monitor","tags":"","title":"","why":""}],"patterns":["","",""],"regionName":"Southwest","reportingPeriod":"Nov 1–30, 2026","sources":"regional incident portal (Nov 1–30, 2026) — internal incident reports; portal figures are preliminary. External and REC reports are noted in the summary and are not counted in the center grid.","trend":{"labelA":"","labelB":"","stats":[{"big":"","caption":""},{"big":"","caption":""},{"big":"","caption":""}],"title":"","valueA":0,"valueB":0}}}]
+[
+ {
+  "monthKey": "2026-12",
+  "monthLabel": "December 2026",
+  "payload": {
+   "actions": [
+    {
+     "due": "Dec 31",
+     "owner": "Regional lead",
+     "text": "Closure drive: work down the open October and November reports"
+    },
+    {
+     "due": "Dec 24",
+     "owner": "Regional lead",
+     "text": "Brief event teams at Houston HQ and Harvest Green on de-escalation and altercation response"
+    },
+    {
+     "due": "Dec 24",
+     "owner": "Regional lead",
+     "text": "Confirm AED placement and responder coverage at Houston HQ and San Antonio for holiday programs"
+    }
+   ],
+   "atAGlance": "November brought 15 internal reports by the portal's count (its latest list showed 16 rows), plus 1 REC report at Harvest Green. Medical calls led (10), concentrated at Houston Headquarters, which also logged two altercations. The most serious medical report was in San Antonio on Nov 29 — a suspected stroke during the Thanksgiving program; the man was taken to hospital by paramedics. Two external-visitor reports and one Sugar Land report with no type recorded fall outside the grid's five categories.",
+   "calendar": [
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "DECEMBER"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "JANUARY 2027"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "FEBRUARY 2027"
+    }
+   ],
+   "centers": [
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "metro": "Austin",
+     "name": "Austin Downtown"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "metro": "Greater Houston",
+     "name": "Clear Lake"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "metro": "Austin",
+     "name": "Austin"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "metro": "Greater Houston",
+     "name": "Sugar Land"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "metro": "Austin",
+     "name": "Austin South"
+    },
+    {
+     "counts": [
+      0,
+      1,
+      2,
+      0,
+      0
+     ],
+     "metro": "Greater Houston",
+     "name": "Darkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "metro": "Greater Houston",
+     "name": "Spring"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "metro": "Greater Houston",
+     "name": "Beaumont"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "metro": "Greater Houston",
+     "name": "College Station"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "metro": "Greater Houston",
+     "name": "Katy"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      3,
+      0,
+      2
+     ],
+     "metro": "Greater Houston",
+     "name": "Houston"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "metro": "Greater Houston",
+     "name": "Houston South"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "metro": "Greater Houston",
+     "name": "Harvest Green"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "metro": "Greater Houston",
+     "name": "The Woodlands"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "metro": "Austin",
+     "name": "San Antonio"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "metro": "Austin",
+     "name": "Corpus Christi"
+    }
+   ],
+   "critical": [
+    {
+     "category": "Medical",
+     "center": "San Antonio",
+     "incident": "Nov 29 — A 40-year-old male had a medical emergency with a suspected stroke (left side weakness, facial droop, speech difficulty) during the Thanksgiving program. He was transported by the paramedics to the hospital. (Report ID 6ZL9W8)",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    },
+    {
+     "category": "Physical altercation",
+     "center": "Houston",
+     "incident": "Nov 23 — Physical altercation / abuse reported at Houston Headquarters (Principal)",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    },
+    {
+     "category": "Physical altercation",
+     "center": "Harvest Green",
+     "incident": "Nov 13 — Physical altercation / abuse reported",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    }
+   ],
+   "criticalNote": "Internal figures are preliminary, pending regional lead confirmation.",
+   "insights": [
+    {
+     "body": "Internal reports fell from 24 in October to 15 in November. Medical calls drive both months — 14 tagged in October, 10 of 14 grid-counted reports in November.",
+     "color": "green",
+     "title": "Volume down"
+    },
+    {
+     "body": "Three November reports were physical altercations — 2 at Houston HQ and 1 at Harvest Green. Event staffing and de-escalation coverage at both centers need a look.",
+     "color": "orange",
+     "title": "Altercations at Houston centers"
+    },
+    {
+     "body": "San Antonio went from 4 reports in October to 1 in November — a suspected stroke during the Thanksgiving program, handled by paramedics.",
+     "color": "blue",
+     "title": "San Antonio cooled"
+    }
+   ],
+   "metroGroups": [
+    "Austin",
+    "Greater Houston"
+   ],
+   "monthLabel": "December 2026",
+   "newsChips": [
+    "",
+    "",
+    ""
+   ],
+   "noteworthy": [
+    {
+     "body": "A congregant was suspected of suffering a stroke during the Nov 29 Thanksgiving program at San Antonio and was transported by paramedics (Report 6ZL9W8).",
+     "dateBadge": "Nov 29",
+     "risk": "Monitor",
+     "tags": "MEDICAL · RESPONSE",
+     "title": "Suspected stroke at San Antonio Thanksgiving program",
+     "why": "Large holiday programs concentrate medical risk — responder coverage and AED placement matter most at exactly these gatherings."
+    }
+   ],
+   "patterns": [
+    "Harvest Green repeats: a region-high 6 reports in October, then 2 in November including a physical altercation — the center to watch in December.",
+    "Houston HQ carries the region's November volume (5 grid-counted reports: 3 medical, 2 assault) — concentration is shifting from October's spread.",
+    "Follow-up lags reporting: none of the region's October reports show as closed in the portal, matching the Southeast's backlog pattern."
+   ],
+   "regionName": "Southwest",
+   "reportingPeriod": "Nov 1–30, 2026",
+   "sources": "regional incident portal (Oct 1 – Nov 30, 2026) — November reports in detail; October totals for trend comparison. Figures are as reported in the portal.",
+   "trend": {
+    "labelA": "October 2026",
+    "labelB": "November 2026",
+    "stats": [
+     {
+      "big": "-38%",
+      "caption": "drop in internal reports from October (24) to November (15)."
+     },
+     {
+      "big": "10 of 14",
+      "caption": "grid-counted November reports were medical — the region's dominant category both months."
+     },
+     {
+      "big": "0",
+      "caption": "of the region's 24 October reports show as closed in the portal — follow-up is the open gap."
+     }
+    ],
+    "title": "Internal incident reports — regional incident portal",
+    "valueA": 24,
+    "valueB": 15
+   }
+  }
+ }
+]

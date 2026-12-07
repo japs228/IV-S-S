@@ -1,1 +1,279 @@
-[{"monthKey":"2026-12","monthLabel":"December 2026","payload":{"actions":[{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"}],"atAGlance":"November brought 24 internal reports — the most of any region — plus 1 external and 5 REC reports (30 in total). Medical calls led (13), concentrated at Atlanta HQ (6) and Atlanta Northeast (4). Parking-lot vehicle incidents (3), a facility / property-damage report at Atlanta Northeast, and a physical altercation at Birmingham on Nov 7 also stood out. Three reports had no type recorded in the portal list.","calendar":[{"items":[{"date":"","text":""}],"month":"DECEMBER"},{"items":[{"date":"","text":""}],"month":"JANUARY 2027"},{"items":[{"date":"","text":""}],"month":"FEBRUARY 2027"}],"centers":[{"counts":[0,0,0,0,0],"jkId":24,"metro":"Atlanta-Metro","name":"Atlanta Duluth"},{"counts":[0,1,6,0,0],"jkId":27,"metro":"Atlanta-Metro","name":"Atlanta HQ"},{"counts":[0,3,4,0,0],"jkId":25,"metro":"Atlanta-Metro","name":"Atlanta Northeast"},{"counts":[0,0,1,0,0],"jkId":23,"metro":"Atlanta-Metro","name":"Atlanta Northwest"},{"counts":[0,0,0,0,0],"jkId":26,"metro":"Atlanta-Metro","name":"Atlanta South"},{"counts":[0,0,2,0,1],"jkId":17,"metro":"District","name":"Birmingham"},{"counts":[0,0,0,0,0],"jkId":18,"metro":"District","name":"Chattanooga"},{"counts":[0,0,0,0,0],"jkId":19,"metro":"District","name":"Knoxville"},{"counts":[0,0,0,0,0],"jkId":20,"metro":"District","name":"Memphis"},{"counts":[0,0,0,0,0],"jkId":21,"metro":"District","name":"Nashville"},{"counts":[0,0,0,0,0],"jkId":22,"metro":"District","name":"Spartanburg"}],"critical":[{"category":"Physical altercation","center":"Birmingham","incident":"Nov 7 — Physical altercation / abuse reported, with a verbal altercation the same evening","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"},{"category":"Property damage","center":"Atlanta Northeast","incident":"Nov 13 — Facility issue / property damage reported","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"}],"criticalNote":"Internal figures are preliminary, pending regional lead confirmation.","insights":[{"body":"","color":"green","title":""},{"body":"","color":"orange","title":""},{"body":"","color":"blue","title":""},{"body":"","color":"purple","title":""}],"metroGroups":["District","Atlanta-Metro"],"monthLabel":"December 2026","newsChips":["","",""],"noteworthy":[{"body":"","dateBadge":"","risk":"Monitor","tags":"","title":"","why":""}],"patterns":["","",""],"regionName":"Southeast","reportingPeriod":"Nov 1–30, 2026","sources":"regional incident portal (Nov 1–30, 2026) — internal incident reports; portal figures are preliminary. External and REC reports are noted in the summary and are not counted in the center grid.","trend":{"labelA":"","labelB":"","stats":[{"big":"","caption":""},{"big":"","caption":""},{"big":"","caption":""}],"title":"","valueA":0,"valueB":0}}}]
+[
+ {
+  "monthKey": "2026-12",
+  "monthLabel": "December 2026",
+  "payload": {
+   "actions": [
+    {
+     "due": "Dec 31",
+     "owner": "Regional lead",
+     "text": "Closure drive: work down the open October and November reports, starting with Atlanta HQ and Atlanta Northeast"
+    },
+    {
+     "due": "Dec 24",
+     "owner": "Regional lead",
+     "text": "Confirm AED placement and first-aid responder rosters at Atlanta HQ and Atlanta Northeast for holiday programs"
+    },
+    {
+     "due": "Jan 15",
+     "owner": "Facilities",
+     "text": "Review parking and property-damage follow-ups at Atlanta Northeast (3 property reports in November)"
+    }
+   ],
+   "atAGlance": "November brought 24 internal reports — the most of any region — plus 1 external and 5 REC reports (30 in total). Medical calls led (13), concentrated at Atlanta HQ (6) and Atlanta Northeast (4). Parking-lot vehicle incidents (3), a facility / property-damage report at Atlanta Northeast, and a physical altercation at Birmingham on Nov 7 also stood out. Three reports had no type recorded in the portal list.",
+   "calendar": [
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "DECEMBER"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "JANUARY 2027"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "FEBRUARY 2027"
+    }
+   ],
+   "centers": [
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 24,
+     "metro": "Atlanta-Metro",
+     "name": "Atlanta Duluth"
+    },
+    {
+     "counts": [
+      0,
+      1,
+      6,
+      0,
+      0
+     ],
+     "jkId": 27,
+     "metro": "Atlanta-Metro",
+     "name": "Atlanta HQ"
+    },
+    {
+     "counts": [
+      0,
+      3,
+      4,
+      0,
+      0
+     ],
+     "jkId": 25,
+     "metro": "Atlanta-Metro",
+     "name": "Atlanta Northeast"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "jkId": 23,
+     "metro": "Atlanta-Metro",
+     "name": "Atlanta Northwest"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 26,
+     "metro": "Atlanta-Metro",
+     "name": "Atlanta South"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      2,
+      0,
+      1
+     ],
+     "jkId": 17,
+     "metro": "District",
+     "name": "Birmingham"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 18,
+     "metro": "District",
+     "name": "Chattanooga"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 19,
+     "metro": "District",
+     "name": "Knoxville"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 20,
+     "metro": "District",
+     "name": "Memphis"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 21,
+     "metro": "District",
+     "name": "Nashville"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 22,
+     "metro": "District",
+     "name": "Spartanburg"
+    }
+   ],
+   "critical": [
+    {
+     "category": "Physical altercation",
+     "center": "Birmingham",
+     "incident": "Nov 7 — Physical altercation / abuse reported, with a verbal altercation the same evening",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    },
+    {
+     "category": "Property damage",
+     "center": "Atlanta Northeast",
+     "incident": "Nov 13 — Facility issue / property damage reported",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    }
+   ],
+   "criticalNote": "Internal figures are preliminary, pending regional lead confirmation.",
+   "insights": [
+    {
+     "body": "The Southeast logged 24 of the nation's 58 internal reports in November (41%) — more than the next three regions combined, even after a sharp drop.",
+     "color": "orange",
+     "title": "Still the national hotspot"
+    },
+    {
+     "body": "Reports fell from 68 in October to 24 in November. Sustaining that drop through the holiday season is the test.",
+     "color": "green",
+     "title": "Volume fell sharply"
+    },
+    {
+     "body": "Atlanta HQ and Atlanta Northeast logged 14 of the region's 18 grid-counted November reports. In October the top three Atlanta centers logged 51 of 68 — the same centers carry the region both months.",
+     "color": "purple",
+     "title": "Atlanta concentration"
+    },
+    {
+     "body": "Birmingham logged a physical and verbal altercation on Nov 7 alongside 2 medical reports — the region's only assault-category reports in November. Confirm de-escalation follow-up.",
+     "color": "blue",
+     "title": "Birmingham altercation"
+    }
+   ],
+   "metroGroups": [
+    "District",
+    "Atlanta-Metro"
+   ],
+   "monthLabel": "December 2026",
+   "newsChips": [
+    "",
+    "",
+    ""
+   ],
+   "noteworthy": [
+    {
+     "body": "Atlanta HQ (7 grid-counted reports) and Atlanta Northeast (7) together account for most of the Southeast's November volume, led by medical calls — 6 at Atlanta HQ alone. Both centers also led the region in October.",
+     "dateBadge": "Nov",
+     "risk": "Monitor",
+     "tags": "REGIONAL · VOLUME",
+     "title": "Atlanta's two busiest centers carry the region",
+     "why": "Concentrated volume at two centers makes targeted fixes — responder rosters, AED placement, parking-lot presence — unusually effective here."
+    }
+   ],
+   "patterns": [
+    "Medical is the constant: 44 tags in October, and 13 of November's 18 grid-counted reports — responder coverage at the Atlanta centers is the region's standing priority.",
+    "The same two centers — Atlanta HQ and Atlanta Northeast — top the region in both months; Atlanta Northeast also logged 3 property reports in November.",
+    "Follow-up is the gap: none of the region's October reports show as closed in the portal, and November's are open — the backlog, not new volume, is now the largest exposure."
+   ],
+   "regionName": "Southeast",
+   "reportingPeriod": "Nov 1–30, 2026",
+   "sources": "regional incident portal (Oct 1 – Nov 30, 2026) — November reports in detail; October totals for trend comparison. Figures are as reported in the portal; the region's November rows are preliminary pending lead confirmation.",
+   "trend": {
+    "labelA": "October 2026",
+    "labelB": "November 2026",
+    "stats": [
+     {
+      "big": "41%",
+      "caption": "of all internal reports nationally in November came from the Southeast (24 of 58)."
+     },
+     {
+      "big": "-65%",
+      "caption": "drop from October's 68 reports — the region improved sharply but still leads the country."
+     },
+     {
+      "big": "0",
+      "caption": "of the region's 68 October reports show as closed in the portal — the follow-up backlog is the region's biggest gap."
+     }
+    ],
+    "title": "Internal incident reports — regional incident portal",
+    "valueA": 68,
+    "valueB": 24
+   }
+  }
+ }
+]

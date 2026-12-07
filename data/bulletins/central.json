@@ -1,1 +1,266 @@
-[{"monthKey":"2026-12","monthLabel":"December 2026","payload":{"actions":[{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"}],"atAGlance":"November brought 8 internal reports (9 incidents in total, including 1 external report). Medical calls drove the month — 5 of the 8 — at Dallas HQ, Lewisville and Plano. The most serious report was at Mid-Cities on Nov 5, when a driver struck a parked car and a light-pole base. Three reports were closed during the month. Two external-visitor reports at Waco fall outside the grid's five categories.","calendar":[{"items":[{"date":"","text":""}],"month":"DECEMBER"},{"items":[{"date":"","text":""}],"month":"JANUARY 2027"},{"items":[{"date":"","text":""}],"month":"FEBRUARY 2027"}],"centers":[{"counts":[0,0,0,0,0],"jkId":1,"metro":"District","name":"Albuquerque"},{"counts":[0,0,2,0,0],"jkId":3,"metro":"Dallas Metro","name":"Dallas HQ"},{"counts":[0,0,0,0,0],"jkId":2,"metro":"District","name":"Denver"},{"counts":[0,0,2,0,0],"jkId":11,"metro":"District","name":"Lewisville"},{"counts":[0,0,0,0,0],"jkId":4,"metro":"District","name":"Little Rock"},{"counts":[0,1,0,0,0],"jkId":5,"metro":"Dallas Metro","name":"Mid-Cities"},{"counts":[0,0,0,0,0],"jkId":6,"metro":"District","name":"Oklahoma"},{"counts":[0,0,1,0,0],"jkId":7,"metro":"Dallas Metro","name":"Plano"},{"counts":[0,0,0,0,0],"jkId":8,"metro":"Dallas Metro","name":"Tri-Cities"},{"counts":[0,0,0,0,0],"jkId":9,"metro":"Dallas Metro","name":"Tyler"},{"counts":[0,0,0,0,0],"jkId":10,"metro":"District","name":"Waco"}],"critical":[{"category":"Property damage","center":"Mid-Cities","incident":"Nov 5 — Driver pressed the accelerator instead of the brake, struck a parked white Audi and drove into a light pole base (Report ID X52HC0)","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"}],"criticalNote":"Internal figures are preliminary, pending regional lead confirmation.","insights":[{"body":"","color":"green","title":""},{"body":"","color":"orange","title":""},{"body":"","color":"blue","title":""},{"body":"","color":"purple","title":""}],"metroGroups":["Dallas Metro","District"],"monthLabel":"December 2026","newsChips":["","",""],"noteworthy":[{"body":"","dateBadge":"","risk":"Monitor","tags":"","title":"","why":""}],"patterns":["","",""],"regionName":"Central","reportingPeriod":"Nov 1–30, 2026","sources":"regional incident portal (Nov 1–30, 2026) — internal incident reports; portal figures are preliminary. External and REC reports are noted in the summary and are not counted in the center grid.","trend":{"labelA":"","labelB":"","stats":[{"big":"","caption":""},{"big":"","caption":""},{"big":"","caption":""}],"title":"","valueA":0,"valueB":0}}}]
+[
+ {
+  "monthKey": "2026-12",
+  "monthLabel": "December 2026",
+  "payload": {
+   "actions": [
+    {
+     "due": "Dec 31",
+     "owner": "Regional lead",
+     "text": "Confirm closure decisions on November's reports and October's remaining open 4"
+    },
+    {
+     "due": "Dec 31",
+     "owner": "Regional lead",
+     "text": "Check AED access and first-aid coverage at Dallas HQ and Lewisville"
+    },
+    {
+     "due": "Jan 15",
+     "owner": "Facilities",
+     "text": "Review Mid-Cities parking-lot lighting and light-pole base protection"
+    }
+   ],
+   "atAGlance": "November brought 8 internal reports (9 incidents in total, including 1 external report). Medical calls drove the month — 5 of the 8 — at Dallas HQ, Lewisville and Plano. The most serious report was at Mid-Cities on Nov 5, when a driver struck a parked car and a light-pole base. Three reports were closed during the month. Two external-visitor reports at Waco fall outside the grid's five categories.",
+   "calendar": [
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "DECEMBER"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "JANUARY 2027"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "FEBRUARY 2027"
+    }
+   ],
+   "centers": [
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 1,
+     "metro": "District",
+     "name": "Albuquerque"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     "jkId": 3,
+     "metro": "Dallas Metro",
+     "name": "Dallas HQ"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 2,
+     "metro": "District",
+     "name": "Denver"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     "jkId": 11,
+     "metro": "District",
+     "name": "Lewisville"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 4,
+     "metro": "District",
+     "name": "Little Rock"
+    },
+    {
+     "counts": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "jkId": 5,
+     "metro": "Dallas Metro",
+     "name": "Mid-Cities"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 6,
+     "metro": "District",
+     "name": "Oklahoma"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "jkId": 7,
+     "metro": "Dallas Metro",
+     "name": "Plano"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 8,
+     "metro": "Dallas Metro",
+     "name": "Tri-Cities"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 9,
+     "metro": "Dallas Metro",
+     "name": "Tyler"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 10,
+     "metro": "District",
+     "name": "Waco"
+    }
+   ],
+   "critical": [
+    {
+     "category": "Property damage",
+     "center": "Mid-Cities",
+     "incident": "Nov 5 — Driver pressed the accelerator instead of the brake, struck a parked white Audi and drove into a light pole base (Report ID X52HC0)",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    }
+   ],
+   "criticalNote": "Internal figures are preliminary, pending regional lead confirmation.",
+   "insights": [
+    {
+     "body": "Internal reports fell from 11 in October to 8 in November. Medical calls remain the steady driver — 5 of the 8 November reports.",
+     "color": "green",
+     "title": "Volume eased"
+    },
+    {
+     "body": "On Nov 5 a driver struck a parked car and a light-pole base at Mid-Cities (Report X52HC0). Review lot lighting and pole-base protection there.",
+     "color": "orange",
+     "title": "Mid-Cities vehicle incident"
+    },
+    {
+     "body": "Central closed 7 of its 11 October reports — the strongest closure record alongside the West. Keep the same follow-through on November's reports.",
+     "color": "blue",
+     "title": "Closures are getting done"
+    }
+   ],
+   "metroGroups": [
+    "Dallas Metro",
+    "District"
+   ],
+   "monthLabel": "December 2026",
+   "newsChips": [
+    "",
+    "",
+    ""
+   ],
+   "noteworthy": [
+    {
+     "body": "",
+     "dateBadge": "",
+     "risk": "Monitor",
+     "tags": "",
+     "title": "",
+     "why": ""
+    }
+   ],
+   "patterns": [
+    "Medical calls recur at the same centers — Dallas HQ and Lewisville logged 2 each in November, after Plano led the region with 4 in October.",
+    "Vehicle and parking incidents appear in both months — lot layout, lighting and pole protection are the common thread.",
+    "2 of November's 8 reports carried External Visitor / Specialized tags that sit outside the standard categories — leads should confirm how those are being tracked to closure."
+   ],
+   "regionName": "Central",
+   "reportingPeriod": "Nov 1–30, 2026",
+   "sources": "regional incident portal (Oct 1 – Nov 30, 2026) — November reports in detail; October totals for trend comparison. Figures are as reported in the portal.",
+   "trend": {
+    "labelA": "October 2026",
+    "labelB": "November 2026",
+    "stats": [
+     {
+      "big": "-27%",
+      "caption": "drop in internal reports from October (11) to November (8)."
+     },
+     {
+      "big": "5 of 8",
+      "caption": "November reports were medical — Dallas HQ and Lewisville logged 2 each."
+     },
+     {
+      "big": "7 of 11",
+      "caption": "October reports closed — among the strongest follow-up records nationally."
+     }
+    ],
+    "title": "Internal incident reports — regional incident portal",
+    "valueA": 11,
+    "valueB": 8
+   }
+  }
+ }
+]

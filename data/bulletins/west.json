@@ -1,1 +1,317 @@
-[{"monthKey":"2026-12","monthLabel":"December 2026","payload":{"actions":[{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"}],"atAGlance":"November brought 2 internal reports — a verbal altercation with bullying at Las Vegas on Nov 26 and a medical call at Sacramento on Nov 6 — plus 1 external report at San Fernando Valley on Nov 13.","calendar":[{"items":[{"date":"","text":""}],"month":"DECEMBER"},{"items":[{"date":"","text":""}],"month":"JANUARY 2027"},{"items":[{"date":"","text":""}],"month":"FEBRUARY 2027"}],"centers":[{"counts":[0,0,0,0,0],"jkId":57,"metro":"","name":"Alameda"},{"counts":[0,0,0,0,0],"jkId":53,"metro":"","name":"Bakersfield"},{"counts":[0,0,0,0,0],"jkId":59,"metro":"","name":"LAHQ-Headquarters"},{"counts":[0,0,0,0,1],"jkId":55,"metro":"","name":"Las Vegas"},{"counts":[0,0,0,0,0],"jkId":58,"metro":"","name":"Marin County"},{"counts":[0,0,0,0,0],"jkId":52,"metro":"","name":"Orange County"},{"counts":[0,0,0,0,0],"jkId":56,"metro":"","name":"Phoenix"},{"counts":[0,0,0,0,0],"jkId":54,"metro":"","name":"Portland"},{"counts":[0,0,1,0,0],"jkId":65,"metro":"","name":"Sacramento"},{"counts":[0,0,0,0,0],"jkId":62,"metro":"","name":"San Diego"},{"counts":[0,0,0,0,0],"jkId":61,"metro":"","name":"San Fernando Valley"},{"counts":[0,0,0,0,0],"jkId":60,"metro":"","name":"San Gabriel Valley"},{"counts":[0,0,0,0,0],"jkId":64,"metro":"","name":"Santa Clara Valley"},{"counts":[0,0,0,0,0],"jkId":63,"metro":"","name":"Seattle"},{"counts":[0,0,0,0,0],"jkId":67,"metro":"","name":"Torrance"},{"counts":[0,0,0,0,0],"jkId":66,"metro":"","name":"Visalia"}],"critical":[{"category":"Verbal altercation","center":"Las Vegas","incident":"Nov 26 — Verbal altercation / abuse reported, with bullying also recorded","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"}],"criticalNote":"Internal figures are preliminary, pending regional lead confirmation.","insights":[{"body":"","color":"green","title":""},{"body":"","color":"orange","title":""},{"body":"","color":"blue","title":""},{"body":"","color":"purple","title":""}],"metroGroups":[],"monthLabel":"December 2026","newsChips":["","",""],"noteworthy":[{"body":"","dateBadge":"","risk":"Monitor","tags":"","title":"","why":""}],"patterns":["","",""],"regionName":"West","reportingPeriod":"Nov 1–30, 2026","sources":"regional incident portal (Nov 1–30, 2026) — internal incident reports; portal figures are preliminary. External and REC reports are noted in the summary and are not counted in the center grid.","trend":{"labelA":"","labelB":"","stats":[{"big":"","caption":""},{"big":"","caption":""},{"big":"","caption":""}],"title":"","valueA":0,"valueB":0}}}]
+[
+ {
+  "monthKey": "2026-12",
+  "monthLabel": "December 2026",
+  "payload": {
+   "actions": [
+    {
+     "due": "Jan 15",
+     "owner": "Regional lead",
+     "text": "Share the region's report-closure practice with Southeast and Southwest leads"
+    },
+    {
+     "due": "Dec 31",
+     "owner": "Regional lead",
+     "text": "Confirm follow-up and closure on the Las Vegas altercation report"
+    }
+   ],
+   "atAGlance": "November brought 2 internal reports — a verbal altercation with bullying at Las Vegas on Nov 26 and a medical call at Sacramento on Nov 6 — plus 1 external report at San Fernando Valley on Nov 13.",
+   "calendar": [
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "DECEMBER"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "JANUARY 2027"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "FEBRUARY 2027"
+    }
+   ],
+   "centers": [
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 57,
+     "metro": "",
+     "name": "Alameda"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 53,
+     "metro": "",
+     "name": "Bakersfield"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 59,
+     "metro": "",
+     "name": "LAHQ-Headquarters"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "jkId": 55,
+     "metro": "",
+     "name": "Las Vegas"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 58,
+     "metro": "",
+     "name": "Marin County"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 52,
+     "metro": "",
+     "name": "Orange County"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 56,
+     "metro": "",
+     "name": "Phoenix"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 54,
+     "metro": "",
+     "name": "Portland"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "jkId": 65,
+     "metro": "",
+     "name": "Sacramento"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 62,
+     "metro": "",
+     "name": "San Diego"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 61,
+     "metro": "",
+     "name": "San Fernando Valley"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 60,
+     "metro": "",
+     "name": "San Gabriel Valley"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 64,
+     "metro": "",
+     "name": "Santa Clara Valley"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 63,
+     "metro": "",
+     "name": "Seattle"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 67,
+     "metro": "",
+     "name": "Torrance"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 66,
+     "metro": "",
+     "name": "Visalia"
+    }
+   ],
+   "critical": [
+    {
+     "category": "Verbal altercation",
+     "center": "Las Vegas",
+     "incident": "Nov 26 — Verbal altercation / abuse reported, with bullying also recorded",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    }
+   ],
+   "criticalNote": "Internal figures are preliminary, pending regional lead confirmation.",
+   "insights": [
+    {
+     "body": "Internal reports fell from 13 in October to just 2 in November — the quietest month of any region with prior volume.",
+     "color": "green",
+     "title": "Sharpest drop nationally"
+    },
+    {
+     "body": "The West closed 12 of its 13 October reports. Southeast and Southwest closed none of theirs — this region's follow-up practice is the one to share.",
+     "color": "blue",
+     "title": "Closures are the model"
+    },
+    {
+     "body": "November's only non-medical report was a physical altercation in Las Vegas. Confirm its follow-up is documented and closed.",
+     "color": "orange",
+     "title": "Las Vegas altercation"
+    }
+   ],
+   "metroGroups": [],
+   "monthLabel": "December 2026",
+   "newsChips": [
+    "",
+    "",
+    ""
+   ],
+   "noteworthy": [
+    {
+     "body": "",
+     "dateBadge": "",
+     "risk": "Monitor",
+     "tags": "",
+     "title": "",
+     "why": ""
+    }
+   ],
+   "patterns": [
+    "October's volume centered on LA HQ (6 of 13 reports) — it logged none in November.",
+    "Verbal altercations were October's second category (3 reports) — worth watching even as overall volume falls."
+   ],
+   "regionName": "West",
+   "reportingPeriod": "Nov 1–30, 2026",
+   "sources": "regional incident portal (Oct 1 – Nov 30, 2026) — November reports in detail; October totals for trend comparison. Figures are as reported in the portal.",
+   "trend": {
+    "labelA": "October 2026",
+    "labelB": "November 2026",
+    "stats": [
+     {
+      "big": "-85%",
+      "caption": "drop in internal reports from October (13) to November (2) — the sharpest fall nationally."
+     },
+     {
+      "big": "12 of 13",
+      "caption": "October reports closed — the best follow-up record in the country."
+     },
+     {
+      "big": "2",
+      "caption": "reports in all of November: one medical (Sacramento), one altercation (Las Vegas)."
+     }
+    ],
+    "title": "Internal incident reports — regional incident portal",
+    "valueA": 13,
+    "valueB": 2
+   }
+  }
+ }
+]

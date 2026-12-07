@@ -1,1 +1,304 @@
-[{"monthKey":"2026-12","monthLabel":"December 2026","payload":{"actions":[{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"},{"due":"TBD","owner":"TBD","text":"[ To be added ]"}],"atAGlance":"November brought 4 internal reports — a verbal altercation at Philadelphia (Nov 15), a medical call at Richmond (Nov 14), a parking-lot vehicle incident in Washington DC (Nov 6) and a suspicious-person report at New York HQ (Nov 1) — plus 3 REC reports at Richmond.","calendar":[{"items":[{"date":"","text":""}],"month":"DECEMBER"},{"items":[{"date":"","text":""}],"month":"JANUARY 2027"},{"items":[{"date":"","text":""}],"month":"FEBRUARY 2027"}],"centers":[{"counts":[0,0,0,0,0],"jkId":38,"metro":"New York","name":"Albany Jamatkhana"},{"counts":[0,0,0,0,0],"jkId":44,"metro":"New York","name":"Albany Jamatkhana"},{"counts":[0,0,0,0,0],"jkId":45,"metro":"New York","name":"Brooklyn Jamatkhana"},{"counts":[0,0,0,0,0],"jkId":39,"metro":"District","name":"Lancaster Jamatkhana"},{"counts":[0,0,0,0,0],"jkId":41,"metro":"New York","name":"Lancaster Jamatkhana"},{"counts":[0,0,0,0,0],"jkId":51,"metro":"District","name":"Manhattan Jamatkhana"},{"counts":[1,0,0,0,0],"jkId":48,"metro":"District","name":"NYHQ Jamatkhana"},{"counts":[0,0,0,0,1],"jkId":40,"metro":"New York","name":"Philadelphia Jamatkhana"},{"counts":[0,0,0,0,0],"jkId":42,"metro":"District","name":"Philadelphia Jamatkhana"},{"counts":[0,0,1,0,0],"jkId":43,"metro":"District","name":"Richmond Jamatkhana"},{"counts":[0,0,0,0,0],"jkId":49,"metro":"District","name":"Richmond Jamatkhana"},{"counts":[0,0,0,0,0],"jkId":47,"metro":"New York","name":"Rochester Jamatkhana"},{"counts":[0,1,0,0,0],"jkId":50,"metro":"District","name":"Wash DC Jamatkhana"},{"counts":[0,0,0,0,0],"jkId":46,"metro":"District","name":"Westport Jamatkhana"}],"critical":[{"category":"Verbal altercation","center":"Philadelphia Jamatkhana","incident":"Nov 15 — Verbal altercation / abuse reported","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"},{"category":"Suspicious activity","center":"NYHQ Jamatkhana","incident":"Nov 1 — Suspicious person / vehicle activity reported","nextStep":"Regional lead to confirm follow-up","source":"Internal","status":"Open"}],"criticalNote":"Internal figures are preliminary, pending regional lead confirmation.","insights":[{"body":"","color":"green","title":""},{"body":"","color":"orange","title":""},{"body":"","color":"blue","title":""},{"body":"","color":"purple","title":""}],"metroGroups":["New York","District"],"monthLabel":"December 2026","newsChips":["","",""],"noteworthy":[{"body":"","dateBadge":"","risk":"Monitor","tags":"","title":"","why":""}],"patterns":["","",""],"regionName":"Northeast","reportingPeriod":"Nov 1–30, 2026","sources":"regional incident portal (Nov 1–30, 2026) — internal incident reports; portal figures are preliminary. External and REC reports are noted in the summary and are not counted in the center grid.","trend":{"labelA":"","labelB":"","stats":[{"big":"","caption":""},{"big":"","caption":""},{"big":"","caption":""}],"title":"","valueA":0,"valueB":0}}}]
+[
+ {
+  "monthKey": "2026-12",
+  "monthLabel": "December 2026",
+  "payload": {
+   "actions": [
+    {
+     "due": "Dec 31",
+     "owner": "Regional lead",
+     "text": "Confirm follow-up and closure on Richmond's six October reports"
+    },
+    {
+     "due": "Jan 15",
+     "owner": "Regional lead",
+     "text": "Keep parking-lot checks in place at Richmond and Washington DC"
+    }
+   ],
+   "atAGlance": "November brought 4 internal reports — a verbal altercation at Philadelphia (Nov 15), a medical call at Richmond (Nov 14), a parking-lot vehicle incident in Washington DC (Nov 6) and a suspicious-person report at New York HQ (Nov 1) — plus 3 REC reports at Richmond.",
+   "calendar": [
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "DECEMBER"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "JANUARY 2027"
+    },
+    {
+     "items": [
+      {
+       "date": "",
+       "text": ""
+      }
+     ],
+     "month": "FEBRUARY 2027"
+    }
+   ],
+   "centers": [
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 38,
+     "metro": "New York",
+     "name": "Albany Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 44,
+     "metro": "New York",
+     "name": "Albany Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 45,
+     "metro": "New York",
+     "name": "Brooklyn Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 39,
+     "metro": "District",
+     "name": "Lancaster Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 41,
+     "metro": "New York",
+     "name": "Lancaster Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 51,
+     "metro": "District",
+     "name": "Manhattan Jamatkhana"
+    },
+    {
+     "counts": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 48,
+     "metro": "District",
+     "name": "NYHQ Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "jkId": 40,
+     "metro": "New York",
+     "name": "Philadelphia Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 42,
+     "metro": "District",
+     "name": "Philadelphia Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "jkId": 43,
+     "metro": "District",
+     "name": "Richmond Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 49,
+     "metro": "District",
+     "name": "Richmond Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 47,
+     "metro": "New York",
+     "name": "Rochester Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "jkId": 50,
+     "metro": "District",
+     "name": "Wash DC Jamatkhana"
+    },
+    {
+     "counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "jkId": 46,
+     "metro": "District",
+     "name": "Westport Jamatkhana"
+    }
+   ],
+   "critical": [
+    {
+     "category": "Verbal altercation",
+     "center": "Philadelphia Jamatkhana",
+     "incident": "Nov 15 — Verbal altercation / abuse reported",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    },
+    {
+     "category": "Suspicious activity",
+     "center": "NYHQ Jamatkhana",
+     "incident": "Nov 1 — Suspicious person / vehicle activity reported",
+     "nextStep": "Regional lead to confirm follow-up",
+     "source": "Internal",
+     "status": "Open"
+    }
+   ],
+   "criticalNote": "Internal figures are preliminary, pending regional lead confirmation.",
+   "insights": [
+    {
+     "body": "Internal reports fell from 9 in October to 4 in November, spread across Philadelphia, Richmond, NYHQ and Washington DC.",
+     "color": "green",
+     "title": "Volume more than halved"
+    },
+    {
+     "body": "Richmond logged 6 of the region's 9 October reports but only 1 in November. Confirm the October cluster's follow-ups are documented and closed.",
+     "color": "orange",
+     "title": "Richmond cluster cooled"
+    },
+    {
+     "body": "November's 4 reports span four different categories — assault, medical, suspicious, property — unlike October, when vehicle/parking led the region.",
+     "color": "blue",
+     "title": "No single driver"
+    }
+   ],
+   "metroGroups": [
+    "New York",
+    "District"
+   ],
+   "monthLabel": "December 2026",
+   "newsChips": [
+    "",
+    "",
+    ""
+   ],
+   "noteworthy": [
+    {
+     "body": "",
+     "dateBadge": "",
+     "risk": "Monitor",
+     "tags": "",
+     "title": "",
+     "why": ""
+    }
+   ],
+   "patterns": [
+    "October's Richmond concentration (6 of 9 reports) did not repeat in November — the region's picture normalized.",
+    "Vehicle/parking was October's top category (3 reports) — the only region where medical did not lead that month."
+   ],
+   "regionName": "Northeast",
+   "reportingPeriod": "Nov 1–30, 2026",
+   "sources": "regional incident portal (Oct 1 – Nov 30, 2026) — November reports in detail; October totals for trend comparison. Figures are as reported in the portal.",
+   "trend": {
+    "labelA": "October 2026",
+    "labelB": "November 2026",
+    "stats": [
+     {
+      "big": "-56%",
+      "caption": "drop in internal reports from October (9) to November (4)."
+     },
+     {
+      "big": "6 of 9",
+      "caption": "October reports were at Richmond alone — it logged just 1 in November."
+     },
+     {
+      "big": "4",
+      "caption": "different categories across November's 4 reports — no single driver."
+     }
+    ],
+    "title": "Internal incident reports — regional incident portal",
+    "valueA": 9,
+    "valueB": 4
+   }
+  }
+ }
+]
