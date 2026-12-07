@@ -1,1 +1,137 @@
-[]
+[
+ {
+  "address": "501 W 23rd St",
+  "city": "Austin",
+  "id": 87,
+  "metro": "Austin",
+  "name": "Austin Downtown",
+  "state": "TX",
+  "zip": "78705"
+ },
+ {
+  "address": "2401 S Lakeline Blvd",
+  "city": "Cedar Park",
+  "id": 86,
+  "metro": "Austin",
+  "name": "Austin Main (Cedar Park)",
+  "state": "TX",
+  "zip": "78613"
+ },
+ {
+  "address": "5700 S MoPac Expy",
+  "city": "Austin",
+  "id": 89,
+  "metro": "Austin",
+  "name": "Austin South",
+  "state": "TX",
+  "zip": "78749"
+ },
+ {
+  "address": "8626 Tara Ln",
+  "city": "Port Arthur",
+  "id": 85,
+  "metro": "Greater Houston",
+  "name": "Beaumont",
+  "state": "TX",
+  "zip": "77642"
+ },
+ {
+  "address": "350 FM 1959",
+  "city": "Houston",
+  "id": 84,
+  "metro": "Greater Houston",
+  "name": "Clear Lake",
+  "state": "TX",
+  "zip": "77034"
+ },
+ {
+  "address": "1590 Arrington Rd",
+  "city": "College Station",
+  "id": 90,
+  "metro": "Greater Houston",
+  "name": "College Station",
+  "state": "TX",
+  "zip": "77845"
+ },
+ {
+  "address": "4455 S Padre Island Dr, Suite 12",
+  "city": "Corpus Christi",
+  "id": 91,
+  "metro": "Austin",
+  "name": "Corpus Christi",
+  "state": "TX",
+  "zip": "78411"
+ },
+ {
+  "address": "2323 Allen Pkwy",
+  "city": "Houston",
+  "id": 82,
+  "metro": "Greater Houston",
+  "name": "Darkhana",
+  "state": "TX",
+  "zip": "77019"
+ },
+ {
+  "address": "9550 Harlem Rd",
+  "city": "Richmond",
+  "id": 77,
+  "metro": "Greater Houston",
+  "name": "Harvest Green",
+  "state": "TX",
+  "zip": "77406"
+ },
+ {
+  "address": "1700 First Colony Blvd",
+  "city": "Sugar Land",
+  "id": 81,
+  "metro": "Greater Houston",
+  "name": "Houston Headquarters",
+  "state": "TX",
+  "zip": "77479"
+ },
+ {
+  "address": "11111 Brooklet Dr",
+  "city": "Houston",
+  "id": 80,
+  "metro": "Greater Houston",
+  "name": "Houston South",
+  "state": "TX",
+  "zip": "77099"
+ },
+ {
+  "address": "19424 Park Row, Suite 150",
+  "city": "Houston",
+  "id": 83,
+  "metro": "Greater Houston",
+  "name": "Katy",
+  "state": "TX",
+  "zip": "77084"
+ },
+ {
+  "address": "3559 E Evans Rd",
+  "city": "San Antonio",
+  "id": 88,
+  "metro": "Austin",
+  "name": "San Antonio",
+  "state": "TX",
+  "zip": "78259"
+ },
+ {
+  "address": "24525 Community Center Dr",
+  "city": "Spring",
+  "id": 78,
+  "metro": "Greater Houston",
+  "name": "Spring",
+  "state": "TX",
+  "zip": "77389"
+ },
+ {
+  "address": "10511 Corporate Dr",
+  "city": "Stafford",
+  "id": 79,
+  "metro": "Greater Houston",
+  "name": "Sugar Land",
+  "state": "TX",
+  "zip": "77477"
+ }
+]
