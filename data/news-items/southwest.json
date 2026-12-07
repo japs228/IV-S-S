@@ -1,6 +1,66 @@
 [
   {
     "category": "events",
+    "dateLabel": "Dec 7, 2026",
+    "id": 367,
+    "locality": "Cedar Park, TX",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/mobilize/event/1084007/",
+    "status": "new",
+    "summary": "Indivisible 1431 is holding a bannering and protest on Monday, Dec 7 from 4-6 pm on the East Park Street bridge over US 183A in Cedar Park, with banners and signs for drivers on East Park Street. The listing also shows the same event recurring Dec 14, 21 and 28.",
+    "title": "East Park Street over US 183A",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 366,
+    "locality": "",
+    "sourceName": "washingtontimes-dc.newsmemory.com",
+    "sourceUrl": "https://washingtontimes-dc.newsmemory.com/?publink=074ef4bbd_135237b",
+    "status": "new",
+    "summary": "Mosques around the country were targeted in suspected arsons and break-ins, including two mosques in Edinburg and Weslaco, Texas, torched on a Tuesday about eight hours apart, with no one inside either building and no arrests made. It also reports a Nov. 27 break-in in Loganville, Georgia, where a Quran and prayer mat were burned and a donation box was torn open, followed by two dead pigs left in the parking lot the next day, and a Nov. 28 theft of a crescent from the Makkah Learning Center minaret in Gambrills, Maryland.",
+    "title": "Mosque attacks prompt call for hate crime probe",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 365,
+    "locality": "",
+    "sourceName": "dawahinbraille.org",
+    "sourceUrl": "https://dawahinbraille.org/threats-against-muslim-children-mosque-arson-and-deadly-violence-a-timeline-of-islamophobia-in-november-2026/",
+    "status": "new",
+    "summary": "A chronological roundup of publicly reported incidents through Nov. 30, 2026, describes physical assault, mosque vandalism, arson and religious intimidation across the United States, including a Muslim woman's hijab forcibly removed in Seattle on Nov. 2 and an arson attack on the Gadsden Islamic Society in Alabama on Nov. 11. It also reports anti-Islamic vandalism in Staten Island and Sacramento, threats against a Muslim woman in Champaign, Illinois, and threats against children at a mosque in San Jose.",
+    "title": "Threats against Muslim children, mosque arson, and deadly violence: A timeline of Islamophobia in November 2026 – Dawah in Braille",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 364,
+    "locality": "",
+    "sourceName": "dailymeezan.com",
+    "sourceUrl": "http://dailymeezan.com/factbox-us-mosques-face-dozens-of-attacks-threats-in-2026/",
+    "status": "new",
+    "summary": "The Council on American-Islamic Relations documented 70 incidents targeting Islamic places of worship between Jan. 1 and Dec. 3, 2026, a 112% increase over the 33 recorded in 2025, including 24 cases of intimidation, 16 involving property damage or physical injury, 12 of harassment and 18 involving religious bias in zoning. November had the highest monthly tally, with 13 incidents, followed by September with nine.",
+    "title": "FACTBOX – US mosques face dozens of attacks, threats in 2026",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "weather",
+    "dateLabel": "Dec 7, 2026",
+    "id": 363,
+    "locality": "Kenedy Island; Willacy Island; Cameron Island",
+    "sourceName": "National Weather Service",
+    "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b1b0f5333c9e74817ec6f24626d5c2ef47fffdaf.001.1",
+    "status": "new",
+    "summary": "* WHAT...Dangerous rip currents expected. * WHERE...Kenedy Island, Willacy Island and Cameron Island Counties. * WHEN...From 6 AM CST this morning through this afternoon. * IMPACTS...Rip currents can sweep even the best swimmers away from shore into deeper water.",
+    "title": "Rip Current Statement issued December 7 at 2:22AM CST until December 7 at 6:00PM CST by NWS Brownsville TX",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
     "dateLabel": "",
     "id": 353,
     "locality": "Houston, TX",

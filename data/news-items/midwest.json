@@ -1,5 +1,53 @@
 [
   {
+    "category": "events",
+    "dateLabel": "",
+    "id": 357,
+    "locality": "Chicago",
+    "sourceName": "m.ru24.net",
+    "sourceUrl": "https://m.ru24.net/english/155805268/",
+    "status": "new",
+    "summary": "Thousands of anti-violence protesters marched along the northbound lanes of Interstate 94, the Dan Ryan Expressway, in Chicago on Saturday, shutting down traffic for a roughly 1.5-mile march after Illinois State Police closed all northbound lanes around 11:30 a.m., with officers and vehicles forming a barrier.",
+    "title": "‘Stop The Killing!’: Anti-Violence Protestors Shut Down Chicago Freeway",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "local",
+    "dateLabel": "",
+    "id": 356,
+    "locality": "West Bloomfield Township, Michigan",
+    "sourceName": "Daily Breeze",
+    "sourceUrl": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=ef283c76-6a81-402b-800f-78ef24ee8c01",
+    "status": "new",
+    "summary": "An attacker armed with a rifle rammed his vehicle into Temple Israel in West Bloomfield Township, just outside Detroit, on Thursday, driving through a hallway as security opened fire and fatally shot him. The vehicle caught fire, none of the synagogue's staff, teachers or 140 children at its early childhood center were injured, and one security officer was hit by the vehicle and knocked unconscious but did not suffer life-threatening injuries.",
+    "title": "Armed man rams vehicle into synagogue in Michigan, is gunned down by security - Daily Breeze",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 355,
+    "locality": "",
+    "sourceName": "washingtontimes-dc.newsmemory.com",
+    "sourceUrl": "https://washingtontimes-dc.newsmemory.com/?publink=074ef4bbd_135237b",
+    "status": "new",
+    "summary": "Two mosques in Edinburg and Weslaco, Texas, were torched on Tuesday, with no one inside either mosque and no arrests made, prompting calls for a hate-crime probe. The report also describes a Nov. 27 break-in in Loganville, Georgia, where a vandal burned a Quran and a prayer mat and tore open a donation box, and a Nov. 28 incident in Gambrills, Maryland, where a man allegedly climbed the Makkah Learning Center minaret and stole a crescent.",
+    "title": "Mosque attacks prompt call for hate crime probe",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 354,
+    "locality": "",
+    "sourceName": "dawahinbraille.org",
+    "sourceUrl": "https://dawahinbraille.org/threats-against-muslim-children-mosque-arson-and-deadly-violence-a-timeline-of-islamophobia-in-november-2026/",
+    "status": "new",
+    "summary": "A chronological roundup through Nov. 30, 2026, of reported physical assault, mosque vandalism, arson, religious intimidation and anti-Muslim hostility across the United States, including a Muslim woman's hijab being forcibly removed in Seattle's Capitol Hill neighborhood on Nov. 2 and an arson attack on the Gadsden Islamic Society in Alabama on Nov. 11. It also reports graffiti at the South Sacramento Islamic Center, anti-Islamic vandalism in Staten Island, threats in Champaign, Illinois, and the death of a Somali American rideshare driver in Minnesota following an assault believed possibly…",
+    "title": "Threats against Muslim children, mosque arson, and deadly violence: A timeline of Islamophobia in November 2026 – Dawah in Braille",
+    "usedMonthLabel": ""
+  },
+  {
     "category": "national",
     "dateLabel": "Nov 30, 2026",
     "id": 317,

@@ -1,5 +1,53 @@
 [
   {
+    "category": "local",
+    "dateLabel": "Nov 30, 2026",
+    "id": 387,
+    "locality": "Johnson City, New York",
+    "sourceName": "www.cair-ny.org",
+    "sourceUrl": "https://www.cair-ny.org/news/2026/11/30/cair-ny-welcomes-arrest-over-threat-to-kill-everything-in-the-johnson-city-mosque",
+    "status": "new",
+    "summary": "A 65-year-old Vestal, N.Y., man, Robert John Lucas, was arrested after allegedly calling the FBI early on November 21 and threatening to enter the Johnson City Mosque with a samurai sword and an explosive vest to “kill everything in the Johnson City Mosque.” FBI agents and New York State Police took Lucas into custody, and he was scheduled to appear in federal court in Syracuse.",
+    "title": "CAIR-NY Welcomes Arrest Over Threat to ‘Kill Everything in the Johnson City Mosque’",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 386,
+    "locality": "Loganville",
+    "sourceName": "washingtontimes-dc.newsmemory.com",
+    "sourceUrl": "https://washingtontimes-dc.newsmemory.com/?publink=074ef4bbd_135237b",
+    "status": "new",
+    "summary": "On Nov. 27 in Loganville, a vandal broke into a mosque, burned a Quran and a prayer mat, and tore open a donation box, and the next day a belligerent returned and left two dead pigs in the parking lot. Loganville residents were mounting opposition to a planned expansion of the Islamic center, with a protest march against the mosque scheduled for Saturday.",
+    "title": "Vandal damages Islamic sacred items at Loganville mosque",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "national",
+    "dateLabel": "",
+    "id": 385,
+    "locality": "Seattle",
+    "sourceName": "dawahinbraille.org",
+    "sourceUrl": "https://dawahinbraille.org/threats-against-muslim-children-mosque-arson-and-deadly-violence-a-timeline-of-islamophobia-in-november-2026/",
+    "status": "new",
+    "summary": "A Muslim woman was subjected to an unprovoked assault while walking with a friend in Seattle’s Capitol Hill neighborhood on Nov. 2, during which her hijab was forcibly removed. CAIR-WA condemned the incident on Nov. 17, calling for accountability and a thorough investigation.",
+    "title": "Washington: Muslim woman’s hijab forcibly removed in Seattle",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "weather",
+    "dateLabel": "Dec 7, 2026",
+    "id": 384,
+    "locality": "Kenedy Island; Willacy Island; Cameron Island",
+    "sourceName": "National Weather Service",
+    "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b1b0f5333c9e74817ec6f24626d5c2ef47fffdaf.001.1",
+    "status": "new",
+    "summary": "* WHAT...Dangerous rip currents expected. * WHERE...Kenedy Island, Willacy Island and Cameron Island Counties. * WHEN...From 6 AM CST this morning through this afternoon. * IMPACTS...Rip currents can sweep even the best swimmers away from shore into deeper water.",
+    "title": "Rip Current Statement issued December 7 at 2:22AM CST until December 7 at 6:00PM CST by NWS Brownsville TX",
+    "usedMonthLabel": ""
+  },
+  {
     "category": "agency",
     "dateLabel": "December 2, 2026",
     "id": 332,
