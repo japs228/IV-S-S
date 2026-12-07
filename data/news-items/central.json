@@ -2,6 +2,42 @@
   {
     "category": "events",
     "dateLabel": "Dec 12, 2026",
+    "id": 462,
+    "locality": "Littleton, CO",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/dfadcoalition/event/1046511/",
+    "status": "new",
+    "summary": "A local Indivisible protest is held Saturdays from 11am to 1pm MST at S Broadway & Littleton Blvd in Littleton, CO, with the next date listed as Saturday, Dec 12, 2026. Organizers say they have protested at this location since 2025 and invite all to join and bring signs.",
+    "title": "Never Give Up, Never Give In-John Lewis",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "Dec 13, 2026",
+    "id": 461,
+    "locality": "Portland, OR",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisiblepdxd3/event/1082235/",
+    "status": "new",
+    "summary": "A weekly 'Stand Together — ICE Out, No War & NO KINGS!' protest is held Sundays from 11am to 12pm PST at Northeast Alberta Street and Northeast Martin Luther King Jr. Boulevard in Portland, OR, with the next listed event on Dec 13, 2026.",
+    "title": "🗽 Stand Together- ICE Out, No War & NO KINGS! · Indivisible PDX D3",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "weather",
+    "dateLabel": "Dec 7, 2026",
+    "id": 460,
+    "locality": "Jackson, AR; Woodruff, AR",
+    "sourceName": "National Weather Service",
+    "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.285164ba151d45897db9b8e0e7e2155847e9da27.001.1",
+    "status": "new",
+    "summary": "...The Flood Warning is extended for the following rivers in Arkansas... Cache River Near Patterson affecting Jackson and Woodruff Counties. For the Cache River...including Patterson...Minor flooding is forecast. * WHAT...Minor flooding is forecast. * WHERE...Cache River near Patterson. * WHEN...From Wednesday evening until further notice. * IMPACTS...At 10.0 feet, Pastureland and cropland not protected by levees in Jackson and Woodruff counties affected. Water is over portions of State Highway…",
+    "title": "Flood Warning issued December 7 at 10:33AM CST by NWS Little Rock AR",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
+    "dateLabel": "Dec 12, 2026",
     "id": 420,
     "locality": "Littleton, CO",
     "sourceName": "www.mobilize.us",

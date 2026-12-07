@@ -1,6 +1,42 @@
 [
   {
     "category": "events",
+    "dateLabel": "December 11, 2026",
+    "id": 465,
+    "locality": "Claremont, CA",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisibleelkgrovetownship/event/762716/",
+    "status": "new",
+    "summary": "Indivisible Claremont/Inland Valley will hold its weekly 'Save Our Democracy' protest at the intersection of Foothill and Indian Hill Boulevards in Claremont, California, on Friday, December 11, from 3:30 to 5:30 p.m., protesting anti-democratic actions by the current administration in Washington, D.C.",
+    "title": "Save Our Democracy",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "local",
+    "dateLabel": "",
+    "id": 464,
+    "locality": "Rio Grande Valley",
+    "sourceName": "fox26houston.com",
+    "sourceUrl": "https://fox26houston.com/news/fbi-investigating-fires-2-texas-mosques-newly-elected-state-leaders-condemn-anti-muslim-hate",
+    "status": "new",
+    "summary": "Fires at two mosques in the Rio Grande Valley on Tuesday prompted an FBI investigation, with no one inside the buildings and no injuries reported, but one building severely damaged and the other destroyed. Security footage shared by CAIR appeared to show someone trying to get into the Rio Grande Valley Islamic Center in Weslaco before it went up in flames, while the Al Khair Islamic Society of RGV in Edinburg was mostly destroyed after a fire believed to have started at an entrance.",
+    "title": "FBI investigating fires at 2 Texas mosques as newly elected leaders condemn 'anti-Muslim hate'",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "local",
+    "dateLabel": "",
+    "id": 463,
+    "locality": "",
+    "sourceName": "newsroom.churchofjesuschrist.org",
+    "sourceUrl": "https://newsroom.churchofjesuschrist.org/article/statement-us-southwest-area-presidency-texas-mosque-attacks",
+    "status": "new",
+    "summary": "The United States Southwest Area Presidency said it was deeply saddened by recent arson attacks on two mosques in Texas and prayed for Muslim neighbors and all those affected by the incidents.",
+    "title": "Church Leaders Call for Peace Following Attacks on Texas Mosques",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
     "dateLabel": "Dec 13, 2026",
     "id": 414,
     "locality": "",

@@ -1,6 +1,42 @@
 [
   {
     "category": "events",
+    "dateLabel": "Dec 11, 2026",
+    "id": 459,
+    "locality": "Claremont, CA",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisibleelkgrovetownship/event/762716/",
+    "status": "new",
+    "summary": "Indivisible Claremont/Inland Valley will hold a 'Save Our Democracy' protest at the intersection of Foothill and Indian Hill Boulevards in Claremont, CA, on Friday, December 11, 2026, from 3:30 to 5:30 p.m. The weekly Friday gathering protests anti-democratic actions by the current administration in Washington, D.C., and organizers stress a commitment to nonviolent action.",
+    "title": "Save Our Democracy",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "local",
+    "dateLabel": "",
+    "id": 458,
+    "locality": "West Bloomfield, MI",
+    "sourceName": "edition.pagesuite.com",
+    "sourceUrl": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=42dd4327-f580-48f4-9609-b6067cc5b4d9",
+    "status": "new",
+    "summary": "An attacker armed with a rifle rammed his vehicle into Temple Israel in West Bloomfield Township, Michigan, on Thursday, driving through a hallway as security opened fire, fatally shooting him. None of the synagogue's staff, teachers or the 140 children at its early childhood center were injured, though one security officer was hit by the vehicle and knocked unconscious, and the West Bloomfield School District went on lockdown.",
+    "title": "Armed man rams vehicle into Michigan synagogue - Times-Standard",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "local",
+    "dateLabel": "",
+    "id": 457,
+    "locality": "Urbana, IL",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-chicago-calls-for-hate-crime-probe-of-threat-to-urbana-mosque/",
+    "status": "new",
+    "summary": "CAIR-Chicago called on local, state, and federal law enforcement to investigate a threat made Wednesday evening against the Central Illinois Mosque and Islamic Center in Urbana, Illinois, as a hate crime. It also urged mosques and Islamic institutions across Illinois to review and strengthen their security protocols and report bias incidents to law enforcement and CAIR-Chicago.",
+    "title": "CAIR-Chicago Calls for Hate Crime Probe of Threat to Urbana Mosque",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "events",
     "dateLabel": "Dec 12, 2026",
     "id": 404,
     "locality": "Livonia, MI",

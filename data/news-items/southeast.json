@@ -1,5 +1,53 @@
 [
   {
+    "category": "events",
+    "dateLabel": "Dec 13, 2026",
+    "id": 477,
+    "locality": "Portland, OR",
+    "sourceName": "www.mobilize.us",
+    "sourceUrl": "https://www.mobilize.us/indivisiblepdxd3/event/1082235/",
+    "status": "new",
+    "summary": "A recurring 'Stand Together — ICE Out, No War & NO KINGS!' protest is held Sundays from 11am to 12pm PST at Northeast Alberta Street and Northeast Martin Luther King Junior Boulevard in Portland, OR, with the next listed event on Dec 13, 2026. The event is described as a peaceful, visible protest against Trump's corruption and abuse of power, opposing ICE, war and Project 2025, with street parking and music, dancing and signs.",
+    "title": "🗽 Stand Together- ICE Out, No War & NO KINGS! · Indivisible PDX D3",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "local",
+    "dateLabel": "",
+    "id": 476,
+    "locality": "Birmingham, AL",
+    "sourceName": "www.christianwarriortraining.com",
+    "sourceUrl": "https://www.christianwarriortraining.com/p/elderly-woman-robbed-at-gunpoint",
+    "status": "new",
+    "summary": "Shortly after 11 a.m. on Sunday, November 22, 2026, two teenagers robbed an elderly woman at gunpoint as she walked into Mt. Zion Baptist Church Ishkooda in Birmingham, Alabama, taking her purse, phone, keys and car; she was not hurt. Police used the church's video and arrested the teenage suspects within about two hours, and the car was later found wrecked.",
+    "title": "Elderly Woman Robbed at Gunpoint Walking Into Church; Man Shot in a Church Parking Lot",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "weather",
+    "dateLabel": "Dec 7, 2026",
+    "id": 475,
+    "locality": "Decatur, TN; Hardin, TN",
+    "sourceName": "National Weather Service",
+    "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.97eabf3bb8a57216d28297efa9b83cf97c4012c5.001.1",
+    "status": "new",
+    "summary": "...The National Weather Service in Memphis has issued a Flood Advisory for the following rivers in Tennessee... Tennessee River at Savannah For the Tennessee River...including Pickwick Dam, Savannah, Saltillo, Perryville, Johnsonville...elevated river levels are forecast. * WHAT...Flooding caused by excessive rainfall is expected. * WHERE...Tennessee River at Savannah. * WHEN...From this afternoon until further notice. * IMPACTS...At 369.0 feet, Box Elder Drive is flooding just east of the…",
+    "title": "Flood Advisory issued December 7 at 12:59PM CST by NWS Memphis TN",
+    "usedMonthLabel": ""
+  },
+  {
+    "category": "weather",
+    "dateLabel": "Dec 7, 2026",
+    "id": 474,
+    "locality": "Whitfield, GA",
+    "sourceName": "National Weather Service",
+    "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3913657b0f6d977772139358c7765542e602001e.001.1",
+    "status": "new",
+    "summary": "...Forecast flooding changed to Minor severity and increased in duration for the following rivers in Georgia... Coahulla Creek at Keiths Mill Road near Dalton affecting Whitfield County. * WHAT...Minor flooding is occurring. * WHERE...Coahulla Creek at Keiths Mill Road near Dalton. * WHEN...Until this evening. * IMPACTS...At 18 feet, Minor flooding expands into the pastures... fields and woodlands upstream and downstream from the Keiths Mill Road bridge. * ADDITIONAL DETAILS... - At 11:45 AM…",
+    "title": "Flood Warning issued December 7 at 12:39PM EST until December 7 at 8:20PM EST by NWS Peachtree City GA",
+    "usedMonthLabel": ""
+  },
+  {
     "category": "agency",
     "dateLabel": "",
     "id": 433,
