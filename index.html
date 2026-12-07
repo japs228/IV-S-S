@@ -226,7 +226,8 @@
   .summary .big{font-family:'Inter',sans-serif;font-size:30px;font-weight:800;line-height:1}
   .summary h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin:14px 0 6px}
   .summary .srow{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
-  .jkmetros{margin-top:14px}
+  .jkmetros{margin-top:0}
+  .jkmetros input[type="text"]{width:170px;max-width:60vw}
   .jkmetros h3{margin:0;font-size:15px}
   .jkmetros .metrointro{margin:4px 0 4px;color:var(--dim);font-size:13.5px}
   .metrorow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--border)}
@@ -455,11 +456,11 @@
       <h2 class="disp">Jamatkhanas Across the Region</h2>
       <div class="sub" id="jk-sub"></div>
     </div>
+    <div class="card jkmetros" id="jk-metros" aria-label="Metros in this region"></div>
     <div class="jkgrid">
       <div class="jkcard" id="jk-list"></div>
       <aside class="summary" id="jk-summary" aria-label="JK list summary"></aside>
     </div>
-    <div class="card jkmetros" id="jk-metros" aria-label="Metros in this region"></div>
     <div class="card" style="margin-top:14px">
       <h3 id="jk-form-title">Add a center</h3>
       <label class="fl">Name</label><input type="text" id="jk-name" />
@@ -469,7 +470,7 @@
         <div><label class="fl">State</label><input type="text" id="jk-state" maxlength="2" /></div>
         <div><label class="fl">ZIP</label><input type="text" id="jk-zip" /></div>
       </div>
-      <label class="fl">Metro</label><input type="text" id="jk-metro" placeholder="e.g. Austin" list="jk-metrolist" /><datalist id="jk-metrolist"></datalist>
+      <label class="fl">Metro</label><select id="jk-metro"></select>
       <div class="rowflex" style="margin-top:12px">
         <div><button type="button" class="btn primary" id="jk-save">Save center</button></div>
         <div><button type="button" class="btn" id="jk-cancel">Clear</button></div>
@@ -1410,6 +1411,7 @@ var state={
   cur:null,            /* bulletin currently in the editor */
   jkEditId:null,
   newsMonth:"all", newsFilter:null, collapsed:{},
+  regionMeta:{},       /* the region's regionmeta doc (seed flags, metro list, bulletin top-up record) */
   autoSeedingSlot:null /* slot an automatic first-run seed is writing for, if any */
 };
 var unsubs=[];
@@ -1462,7 +1464,7 @@ function subscribeAll(){
   unsubs.push(db.collection("bulletins").where("slot","==",slot).onSnapshot(function(snap){
     state.bulletins={};
     snap.forEach(function(d){ var b=d.data(); state.bulletins[b.monthKey]=b; });
-    renderArchives(); maybeLoadEditor(); renderSeedBox(); if(state.view==="preview") renderPreview();
+    renderArchives(); maybeLoadEditor(); renderSeedBox(); renderMetros(); if(state.view==="preview") renderPreview();
     markSnap("bulletins");
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("jkcenters").where("slot","==",slot).onSnapshot(function(snap){
@@ -1484,6 +1486,13 @@ function subscribeAll(){
     snap.forEach(function(d){ var s=d.data(); s.id=d.id; state.sources.push(s); });
     renderSources(); renderSeedBox();
     markSnap("sources");
+  }, function(e){ console.error(e); }));
+  /* The regionmeta doc carries the region's managed metro list (and the
+     bulletin top-up record); the JK tab's Metros section follows it, so a
+     metro created on one device shows up on every signed-in device. */
+  unsubs.push(metaRef(slot).onSnapshot(function(doc){
+    state.regionMeta = doc.exists? (doc.data()||{}) : {};
+    renderMetros();
   }, function(e){ console.error(e); }));
 }
 function jkSignature(){ return state.jk.map(function(c){ return c.name+"|"+(c.metro||""); }).join(";"); }
@@ -1581,7 +1590,7 @@ function maybeAutoSeed(){
       if(colIsEmpty(key)){ if(!seededCols[key]) toSeed.push(key); }
       else if(!seededCols[key]) toMark.push(key);
     });
-    if(toSeed.length){ autoSeedCollections(reg, slot, toSeed, toMark, data); topUpNewsItems(reg, slot); return; }
+    if(toSeed.length){ autoSeedCollections(reg, slot, toSeed, toMark, data); topUpNewsItems(reg, slot); topUpBulletins(reg, slot); return; }
     if(toMark.length){
       /* Nothing to write — just record the collections that already hold
          real data as initialized, so a later deliberate emptying of one
@@ -1592,6 +1601,7 @@ function maybeAutoSeed(){
       metaRef(slot).set(md, {merge:true}).catch(function(e){ console.error(e); });
     }
     topUpNewsItems(reg, slot);
+    topUpBulletins(reg, slot);
   }).catch(function(e){ console.error(e); });
 }
 function autoSeedCollections(reg, slot, cols, markCols, metaBefore){
@@ -1613,6 +1623,11 @@ function autoSeedCollections(reg, slot, cols, markCols, metaBefore){
         seedWritesFor(reg, slot, stillNeeded).forEach(function(w){ tx.set(w.ref, w.data); });
       }
       var md=metaData(slot, (data&&data.origin)||"auto"); md.seededCols=merged;
+      /* The meta doc also carries app-managed data — the region's metro
+         list and the bulletin top-up record — which a seed write (a full
+         overwrite of the doc) must not wipe. */
+      if(data && data.metros) md.metros=data.metros;
+      if(data && data.toppedUpBulletins) md.toppedUpBulletins=data.toppedUpBulletins;
       tx.set(metaRef(slot), md);
       return stillNeeded.length>0;
     });
@@ -1664,6 +1679,118 @@ function topUpNewsItems(reg, slot){
   });
   batch.commit().catch(function(e){ console.error(e); });
 }
+/* Bulletins get the same treatment as news items, from the repo's own
+   data files: data/bulletins/<region>.json (exported from the Space)
+   lists bulletins as {monthKey, monthLabel, payload}. On every region
+   opening this top-up adds any listed bulletin whose monthKey is not
+   already among the region's stored bulletins — an existing bulletin is
+   never overwritten or modified. Merged monthKeys are recorded on the
+   regionmeta doc (toppedUpBulletins), so a bulletin someone deleted in
+   the app on purpose is not resurrected by the next opening. The files'
+   payloads are in the Space's bulletin shape, so each one is converted
+   to the shape this app stores (see spaceBulletinToApp) as it is
+   written. A failed fetch (offline, file missing) is silent: the app
+   simply keeps what it has. */
+function topUpBulletins(reg, slot){
+  fetch("data/bulletins/"+reg.key+".json").then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(entries){
+    if(!Array.isArray(entries)) return;
+    return metaRef(slot).get().then(function(doc){
+      var data=doc.exists? doc.data() : null;
+      var merged=(data && data.toppedUpBulletins) || [];
+      var fresh=entries.filter(function(e){
+        if(!e || !e.monthKey || !e.payload) return false;
+        if(state.bulletins[e.monthKey]) return false;   /* already stored: never touch */
+        if(merged.indexOf(e.monthKey)>=0) return false; /* merged before, since deleted: stays deleted */
+        return true;
+      });
+      if(!fresh.length) return;
+      var batch=db.batch();
+      fresh.forEach(function(e){
+        batch.set(db.collection("bulletins").doc(slot+"_"+e.monthKey), spaceBulletinToApp(slot, e));
+      });
+      var newMerged=merged.slice();
+      fresh.forEach(function(e){ if(newMerged.indexOf(e.monthKey)<0) newMerged.push(e.monthKey); });
+      batch.set(metaRef(slot), { slot:slot, toppedUpBulletins:newMerged }, {merge:true});
+      return batch.commit();
+    });
+  }).catch(function(){ /* offline / no data file for this region: nothing to top up */ });
+}
+/* The Space's bulletin payload shape -> the shape this app stores.
+   Field mapping: atAGlance->glance, centers->rows, insights' body->text
+   (with the Space's color names mapped to this app's tone/bg pairs),
+   critical's nextStep->next, noteworthy->stories (dateBadge split into
+   the badge month/day, the risk word mapped to this app's risk label
+   and class, the " · "-joined tags string split back into an array),
+   newsChips->chips (each string split at its " — " into heading and
+   text), trend's labelA/valueA/labelB/valueB->l1/v1/l2/v2 with the
+   change percentage computed, calendar->next (item objects become
+   [date, text] pairs). Entries that are entirely blank in the export
+   (placeholder insights, stories, chips, calendar items) are dropped
+   rather than stored as empty cards. The Space's criticalNote has no
+   counterpart in this app and is not carried over. */
+var SPACE_INSIGHT_TONES={ green:["#0e7953","#e8f7f1"], orange:["#b44d1b","#fff0e8"], blue:["#1b59a7","#e8f0fc"], purple:["#4a3aa7","#efebfb"] };
+function spaceBulletinToApp(slot, entry){
+  var p=entry.payload||{};
+  var parts=String(entry.monthKey).split("-"), y=+parts[0]||2026, m=+parts[1]||1;
+  var rows=(p.centers||[]).map(function(c){
+    var r={ name:c.name||"", metro:c.metro||"", counts:(c.counts||[0,0,0,0,0]).slice(0,5) };
+    while(r.counts.length<5) r.counts.push(0);
+    if(c.jkId){ r.fromJK=true; r.jkId=String(c.jkId); } else { r.fromJK=false; r.jkId=""; }
+    return r;
+  });
+  var insights=(p.insights||[]).filter(function(x){ return (x.title||"").trim() || (x.body||"").trim(); }).map(function(x){
+    var t=SPACE_INSIGHT_TONES[(x.color||"").toLowerCase()] || ["#2a78d6","#e9f1fa"];
+    return { tone:t[0], bg:t[1], title:x.title||"", text:x.body||"" };
+  });
+  var critical=(p.critical||[]).filter(function(x){ return (x.incident||"").trim() || (x.center||"").trim() || (x.category||"").trim(); }).map(function(x){
+    return { source:x.source||"Internal", category:x.category||"", center:x.center||"", incident:x.incident||"", next:x.nextStep||"", status:x.status||"Open" };
+  });
+  var stories=(p.noteworthy||[]).filter(function(x){ return (x.title||"").trim() || (x.body||"").trim(); }).map(function(x){
+    var badge=(x.dateBadge||"").trim(), mo="", dy="", navy=false;
+    var bm=badge.match(/^([A-Za-z]+)\s+(\d{1,2})$/);
+    if(bm){ mo=bm[1].slice(0,3).toUpperCase(); dy=bm[2]; }
+    else if(badge.toLowerCase()==="online"){ mo="ONLINE"; dy="@"; navy=true; }
+    else if(badge){ mo=badge.toUpperCase(); }
+    var riskWord=(x.risk||"").toLowerCase(), risk="ⓘ Info", riskClass="info";
+    if(riskWord.indexOf("high")>=0){ risk="▲ High Risk"; riskClass="high"; }
+    else if(riskWord.indexOf("monitor")>=0){ risk="◉ Monitor"; riskClass="mon"; }
+    var tags=String(x.tags||"").split("·").map(function(s){ return s.trim(); }).filter(Boolean).map(function(s){
+      return (s===s.toUpperCase() && s.length>3)? s.charAt(0)+s.slice(1).toLowerCase() : s;
+    });
+    return { mo:mo, dy:dy, navy:navy, title:x.title||"", risk:risk, riskClass:riskClass, tags:tags, body:x.body||"", why:x.why||"" };
+  });
+  var chips=(p.newsChips||[]).filter(function(s){ return (s||"").trim(); }).map(function(s){
+    var i=s.indexOf(" — ");
+    return i>=0? { h:s.slice(0,i), p:s.slice(i+3) } : { h:s, p:"" };
+  });
+  var t=p.trend||{};
+  var v1=parseFloat(t.valueA), v2=parseFloat(t.valueB), chg="";
+  if(isFinite(v1) && isFinite(v2) && v1>0){ var pct=Math.round((v2-v1)/v1*100); chg=(pct>=0?"+":"")+pct+"%"; }
+  var trendTitle=String(t.title||""), trendSub="";
+  var ti=trendTitle.indexOf(" — ");
+  if(ti>=0){ trendSub=trendTitle.slice(ti+3); trendTitle=trendTitle.slice(0,ti); }
+  var trend={ title:trendTitle, sub:trendSub,
+    l1:t.labelA||"", v1:(t.valueA==null || (t.valueA===0 && !t.labelA))? "" : String(t.valueA),
+    l2:t.labelB||"", v2:(t.valueB==null || (t.valueB===0 && !t.labelB))? "" : String(t.valueB),
+    chg:chg,
+    stats:(t.stats||[]).filter(function(s){ return (s.big||"").trim() || (s.caption||"").trim(); }).map(function(s){ return { big:s.big||"", text:s.caption||"" }; }) };
+  var next=(p.calendar||[]).map(function(g){
+    var items=(g.items||[]).filter(function(it){ return (it.date||"").trim() || (it.text||"").trim(); })
+      .map(function(it){ return [it.date||"", it.text||""]; });
+    var mon=String(g.month||"");
+    return { month: mon? mon.charAt(0).toUpperCase()+mon.slice(1).toLowerCase() : "", items:items };
+  }).filter(function(g){ return g.items.length; });
+  return { slot:slot, monthKey:entry.monthKey, year:y, month:m, periodKind:"full",
+    monthLabel:entry.monthLabel || p.monthLabel || (MONTHS[m-1]+" "+y),
+    period:p.reportingPeriod || periodLabel(y,m,"full"),
+    rows:rows, glance:p.atAGlance||"", insights:insights, critical:critical, stories:stories, chips:chips,
+    trend:trend, patterns:(p.patterns||[]).filter(function(s){ return (s||"").trim(); }),
+    actions:(p.actions||[]).map(function(a){ return { title:a.text||"", owner:a.owner||"", due:a.due||"" }; }),
+    next:next, sources:p.sources||"" };
+}
 function renderSeedBox(){
   var host=$("seed-slot"), reg=regionBySlot(state.slot);
   if(regionHasData()){ host.innerHTML=""; return; }
@@ -1684,7 +1811,7 @@ function seedRegion(){
   var batch=db.batch(), writes=seedWrites(reg, slot), n=writes.length;
   writes.forEach(function(w){ batch.set(w.ref, w.data); });
   var mdManual=metaData(slot,"manual"); mdManual.seededCols=allColsSeeded();
-  batch.set(metaRef(slot), mdManual);
+  batch.set(metaRef(slot), mdManual, {merge:true});
   batch.commit().then(function(){ st.textContent="Loaded "+n+" records. "; st.className="statusline ok"; })
     .catch(function(e){ st.textContent="Could not load: "+e.message; st.className="statusline err"; });
 }
@@ -2299,7 +2426,7 @@ function renderJK(){
   list.querySelectorAll("[data-jkedit]").forEach(function(b){ b.addEventListener("click",function(){
     var c=state.jk.filter(function(x){ return x.id===b.getAttribute("data-jkedit"); })[0]; if(!c) return;
     state.jkEditId=c.id; $("jk-form-title").textContent="Edit center — "+c.name;
-    $("jk-name").value=c.name||""; $("jk-metro").value=c.metro||""; $("jk-address").value=c.address||"";
+    $("jk-name").value=c.name||""; setMetroSelectValue(c.metro||""); $("jk-address").value=c.address||"";
     $("jk-city").value=c.city||""; $("jk-state").value=c.state||""; $("jk-zip").value=c.zip||"";
     $("jk-name").focus();
   }); });
@@ -2316,14 +2443,22 @@ function renderJK(){
   renderMetros();
 }
 /* ----- Metros on the JK List -----
-   A metro still lives only on each center's own record (the form field
-   below creates one by assigning it, and offers the region's existing
-   metros as suggestions). The Metros section gathers those assignments
-   into a list and edits them in bulk: renaming or deleting a metro
-   batch-updates every center that carries it, so the JK rows, the form
-   suggestions and the Editor's KPI grid (which follows the centers via
-   the subscription) all move together. Deleting a metro only clears the
-   assignment — the centers themselves are never deleted. */
+   Each region has one managed metro list, shown in the Metros section
+   at the top of this tab and shared with the Metro dropdown in the
+   add/edit form below: a metro name is typed exactly once, when it is
+   created in the Metros section, and only ever picked from the list
+   after that — there is no free-text metro entry anywhere in the JK
+   form, so the same metro can't drift into two spellings.
+   The list is the union of three sources, so a name in use can never
+   be lost: the names stored on the region's regionmeta doc (which is
+   what lets a created metro with no centers yet survive reloads), the
+   metros the region's centers currently carry, and the metros in the
+   region's saved bulletins. Renaming a metro batch-updates every
+   center that carries it and rewrites the stored list, so the JK rows,
+   the dropdown and the Editor's KPI grid (which follows the centers
+   via the subscription) all move together. Deleting a metro only
+   clears the assignment — its centers become Unassigned and are never
+   deleted — and drops the name from the stored list. */
 function metroGroups(){
   var byKey={}, groups=[];
   state.jk.forEach(function(c){
@@ -2334,6 +2469,26 @@ function metroGroups(){
   });
   groups.sort(function(a,b){ return a.name.localeCompare(b.name); });
   return groups;
+}
+function regionMetroList(){
+  var seen={}, list=[];
+  function add(name){
+    var n=(name==null?"":String(name)).trim();
+    if(!n || n.toLowerCase()==="unassigned") return;
+    var k=n.toLowerCase(); if(seen[k]) return; seen[k]=true; list.push(n);
+  }
+  ((state.regionMeta && state.regionMeta.metros) || []).forEach(add);
+  metroGroups().forEach(function(g){ add(g.name); });
+  Object.keys(state.bulletins).forEach(function(k){
+    (state.bulletins[k].rows||[]).forEach(function(r){ add(r.metro); });
+  });
+  list.sort(function(a,b){ return a.localeCompare(b); });
+  return list;
+}
+function persistMetroList(list){
+  state.regionMeta = state.regionMeta || {};
+  state.regionMeta.metros = list.slice();
+  return metaRef(state.slot).set({ slot:state.slot, metros:list.slice() }, {merge:true});
 }
 function setMetroError(msg){
   var e=$("jk-metro-error"); if(e) e.textContent=msg||"";
@@ -2347,48 +2502,91 @@ function batchSetMetro(centers, metro){
 }
 function renderMetroList(){
   var host=$("jk-metros"); if(!host) return;
-  var groups=metroGroups();
+  var list=regionMetroList();
+  var groups=metroGroups(), byKey={};
+  groups.forEach(function(g){ byKey[g.name.toLowerCase()]=g; });
   var unassigned=state.jk.filter(function(c){ return !(c.metro||"").trim(); }).length;
   var html='<h3>Metros</h3>';
-  if(!groups.length){
-    html+='<p class="metrointro">No metros yet. Metros appear here once a center is assigned one in the add/edit form below.</p>';
-  } else {
-    html+='<p class="metrointro">Every metro in this region, from the centers that carry it. Renaming or deleting one updates all of those centers at once.</p>';
-    html+=groups.map(function(g,i){
-      return '<div class="metrorow"><div class="metroinfo"><strong>'+esc(g.name)+'</strong><span>'+g.centers.length+' center'+(g.centers.length===1?"":"s")+'</span></div>'+
-        '<div class="metoractions"><button type="button" class="btn small" data-metrorename="'+i+'">Rename</button> '+
-        '<button type="button" class="btn small danger" data-metrodelete="'+i+'">Delete metro</button></div></div>';
-    }).join("");
-  }
+  html+='<p class="metrointro">This region&rsquo;s metro list. Create a metro here once &mdash; centers then pick it from the dropdown in the form below, so names stay consistent. Renaming or deleting a metro updates every center that carries it.</p>';
+  html+=list.map(function(name,i){
+    var g=byKey[name.toLowerCase()], n=g? g.centers.length : 0;
+    return '<div class="metrorow"><div class="metroinfo"><strong>'+esc(name)+'</strong><span>'+n+' center'+(n===1?"":"s")+'</span></div>'+
+      '<div class="metoractions"><button type="button" class="btn small" data-metrorename="'+i+'">Rename</button> '+
+      '<button type="button" class="btn small danger" data-metrodelete="'+i+'">Delete metro</button></div></div>';
+  }).join("");
   html+='<div class="metrorow"><div class="metroinfo"><strong>Unassigned</strong><span>'+unassigned+' center'+(unassigned===1?"":"s")+' with no metro</span></div><span class="metrostatic">Not editable</span></div>';
+  html+='<div class="metrorow"><div class="metroinfo"><strong>New metro</strong><span>Create it here, then assign it from the form below.</span></div>'+
+    '<div class="metoractions"><input type="text" id="jk-metro-new" placeholder="e.g. Austin" aria-label="New metro name" /> <button type="button" class="btn small" id="jk-metro-add">Add metro</button></div></div>';
   html+='<p class="statusline err" id="jk-metro-error"></p>';
   host.innerHTML=html;
   host.querySelectorAll("[data-metrorename]").forEach(function(b){ b.addEventListener("click",function(){
-    var g=groups[+b.getAttribute("data-metrorename")]; if(!g) return;
-    var entered=prompt("Rename metro", g.name);
+    var oldName=list[+b.getAttribute("data-metrorename")]; if(!oldName) return;
+    var entered=prompt("Rename metro", oldName);
     if(entered===null) return;
     var name=entered.trim();
     if(!name){ setMetroError("Metro name can't be blank."); alert("Metro name can't be blank."); return; }
-    if(name===g.name) return;
-    var clash=groups.some(function(x){ return x!==g && x.name.toLowerCase()===name.toLowerCase(); });
+    if(name===oldName) return;
+    var clash=list.some(function(x){ return x!==oldName && x.toLowerCase()===name.toLowerCase(); });
     if(clash){ setMetroError("There is already a metro named \u201C"+name+"\u201D in this region."); alert("There is already a metro named \u201C"+name+"\u201D in this region."); return; }
-    batchSetMetro(g.centers, name).catch(function(e){ setMetroError("Rename failed: "+e.message); alert("Rename failed: "+e.message); });
+    var g=byKey[oldName.toLowerCase()];
+    var next=list.map(function(x){ return x===oldName? name : x; });
+    var jobs=[persistMetroList(next)];
+    if(g && g.centers.length) jobs.push(batchSetMetro(g.centers, name));
+    Promise.all(jobs).then(function(){ renderMetros(); })
+      .catch(function(e){ setMetroError("Rename failed: "+e.message); alert("Rename failed: "+e.message); });
   }); });
   host.querySelectorAll("[data-metrodelete]").forEach(function(b){ b.addEventListener("click",function(){
-    var g=groups[+b.getAttribute("data-metrodelete")]; if(!g) return;
-    if(!confirm("Delete metro \u201C"+g.name+"\u201D? Its "+g.centers.length+" center"+(g.centers.length===1?"":"s")+" will become Unassigned — the centers won't be deleted.")) return;
-    batchSetMetro(g.centers, "").catch(function(e){ setMetroError("Delete failed: "+e.message); alert("Delete failed: "+e.message); });
+    var name=list[+b.getAttribute("data-metrodelete")]; if(!name) return;
+    var g=byKey[name.toLowerCase()], n=g? g.centers.length : 0;
+    var msg = n? "Delete metro \u201C"+name+"\u201D? Its "+n+" center"+(n===1?"":"s")+" will become Unassigned — the centers won't be deleted."
+               : "Delete metro \u201C"+name+"\u201D? It has no centers; it will be removed from this region's metro list.";
+    if(!confirm(msg)) return;
+    var next=list.filter(function(x){ return x!==name; });
+    var jobs=[persistMetroList(next)];
+    if(g && g.centers.length) jobs.push(batchSetMetro(g.centers, ""));
+    Promise.all(jobs).then(function(){ renderMetros(); })
+      .catch(function(e){ setMetroError("Delete failed: "+e.message); alert("Delete failed: "+e.message); });
   }); });
+  var addBtn=$("jk-metro-add"), newInput=$("jk-metro-new");
+  if(addBtn && newInput) addBtn.addEventListener("click",function(){
+    var name=newInput.value.trim();
+    if(!name){ setMetroError("Metro name can't be blank."); alert("Metro name can't be blank."); return; }
+    var clash=list.some(function(x){ return x.toLowerCase()===name.toLowerCase(); });
+    if(clash){ setMetroError("There is already a metro named \u201C"+name+"\u201D in this region."); alert("There is already a metro named \u201C"+name+"\u201D in this region."); return; }
+    var next=list.concat([name]);
+    next.sort(function(a,b){ return a.localeCompare(b); });
+    persistMetroList(next).then(function(){ renderMetros(); })
+      .catch(function(e){ setMetroError("Add failed: "+e.message); alert("Add failed: "+e.message); });
+  });
 }
 function renderMetros(){
-  var groups=metroGroups();
-  var dl=$("jk-metrolist");
-  if(dl) dl.innerHTML=groups.map(function(g){ return '<option value="'+esc(g.name)+'"></option>'; }).join("");
   renderMetroList();
+  var sel=$("jk-metro"); if(!sel) return;
+  var list=regionMetroList();
+  var cur=sel.value||"";
+  var match=list.filter(function(n){ return n.toLowerCase()===cur.toLowerCase(); })[0];
+  var html='<option value="">Unassigned</option>'+list.map(function(n){ return '<option value="'+esc(n)+'">'+esc(n)+'</option>'; }).join("");
+  if(cur && !match) html+='<option value="'+esc(cur)+'">'+esc(cur)+'</option>';
+  sel.innerHTML=html;
+  sel.value = match || cur;
+}
+/* Sets the form's Metro dropdown to a center's metro when editing,
+   adding the value as an option first if it is not in the region's
+   list, so saving an edited center never silently drops its metro. */
+function setMetroSelectValue(v){
+  var sel=$("jk-metro"); if(!sel) return;
+  v=(v||"").trim();
+  var found=false;
+  for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===v) found=true; }
+  if(v && !found){
+    var o=document.createElement("option"); o.value=v; o.textContent=v; sel.appendChild(o);
+  }
+  sel.value=v;
 }
 function clearJKForm(){
   state.jkEditId=null; $("jk-form-title").textContent="Add a center"; $("jk-error").textContent="";
   ["jk-name","jk-metro","jk-address","jk-city","jk-state","jk-zip"].forEach(function(id){ $(id).value=""; });
+  renderMetros(); /* rebuild the Metro dropdown from the region's list alone */
 }
 $("jk-cancel").addEventListener("click",clearJKForm);
 $("jk-save").addEventListener("click",function(){
