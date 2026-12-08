@@ -1,4 +1,14 @@
-# News Items — exported from the IV-Safety & Security Space
+# News Items
+
+One JSON file per region. The app loads these into the News Feed (as
+pending items) when a region is opened or Update is pressed.
+
+**Since Dec 8, 2026** new items are added every morning by a scheduled Claude
+task that follows [`ops/daily-news-task.md`](../../ops/daily-news-task.md).
+Those items carry `addedAt` and `nearCenters` (JK centers within the radius
+rule, with approximate miles). `python3 ops/check_news.py` validates the files.
+
+## Original export (Dec 6, 2026, from Muse)
 
 Exported 2026-12-06 from the Muse Space "IV-Safety & Security" (News tab feed),
 via the Space's `listnewsitems` action, one JSON file per region. Fields are

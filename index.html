@@ -1535,7 +1535,10 @@ var SEED_SOURCES={
    The five "legacy-sw-*" Southwest items are the October 2026 items the
    app originally shipped with (already moved into that bulletin).
    News items are reference data: they reach the database through the
-   top-up in topUpNewsItems(), not the one-time collection seed. */
+   top-up in topUpNewsItems(), not the one-time collection seed. Since
+   Dec 2026 the top-up also loads data/news-items/<region>.json, which
+   the daily Claude news task (ops/daily-news-task.md) appends to; this
+   built-in copy is the fallback when that file cannot be fetched. */
 var SEED_NEWS={
   southeast: [
     {"seedId": "space-119", "category": "local", "dateISO": "", "locality": "Birmingham", "source": "www.memesita.com", "title": "Older Woman Robbed at Gunpoint Outside Birmingham Church; Pastor Says Suspects ID'd, Car Found - Memesita", "summary": "An older woman arriving for Sunday worship was robbed at gunpoint outside Mount Zion Baptist Church in Birmingham's Ishkooda neighborhood, with her purse, cellphone, car keys and vehicle taken; she was not injured. Church leaders said surveillance footage helped police locate the suspects within hours, while Birmingham police confirmed the robbery but not arrests.", "url": "https://www.memesita.com/older-woman-robbed-at-gunpoint-outside-birmingham-church-pastor-says-suspects-idd-car-found/", "status": "pending", "usedMonth": ""},
@@ -2325,8 +2328,9 @@ auth.onAuthStateChanged(function(user){
 });
 
 /* ================= Space sync status (two-way sync, step 1) =================
-   data/sync-status.json is rewritten on the repo side whenever Space
-   data is exported/synced into this repo. On load the header control
+   data/sync-status.json is rewritten on the repo side whenever data is
+   synced into this repo (originally the Muse Space export; news is now
+   written daily by the Claude news task, see ops/daily-news-task.md). On load the header control
    fetches it (cache-busted) and compares its per-area stamps with the
    stamps this browser last applied (localStorage "ivssSyncApplied",
    same shape): any newer area lights the Update button. Update pulls
@@ -2673,10 +2677,42 @@ function autoSeedCollections(reg, slot, cols, markCols, metaBefore){
    for feed items, not delete.) Writes use the deterministic doc id
    "seed_<seedId>", so simultaneous top-ups by two users converge on
    the same documents instead of duplicating them. */
+/* Map one item from data/news-items/<region>.json (the shape the daily
+   news task writes, same as the old Space export) to the app's fields. */
+var NEWS_STATUS_FROM_FILE={ "new":"pending", used:"used", dismissed:"dismissed" };
+function newsDateLabelToISO(label){
+  var t=(label||"").trim();
+  if(!/^[A-Za-z]{3,9}\.? \d{1,2}, \d{4}$/.test(t)) return /^\d{4}-\d{2}-\d{2}$/.test(t)? t : "";
+  var d=new Date(t.replace(".","")+" 12:00");
+  if(isNaN(d.getTime())) return "";
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function fileNewsToApp(e){
+  var o={ seedId:"space-"+e.id, category:e.category||"local", dateISO:newsDateLabelToISO(e.dateLabel),
+    locality:e.locality||"", source:e.sourceName||"", title:e.title||"", summary:e.summary||"",
+    url:e.sourceUrl||"", status:NEWS_STATUS_FROM_FILE[e.status]||"pending", usedMonth:e.usedMonthLabel||"" };
+  if(Array.isArray(e.nearCenters)) o.nearCenters=e.nearCenters;
+  return o;
+}
+/* The region's news file in this repo, refreshed daily by the Claude
+   news task. A failed fetch falls back to the copy built into this page. */
+function loadRegionNews(reg){
+  return fetch("data/news-items/"+reg.key+".json?_="+Date.now()).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(list){
+    if(!Array.isArray(list)) throw new Error("bad news file");
+    var byId={};
+    (SEED_NEWS[reg.key]||[]).forEach(function(it){ byId[it.seedId]=it; });
+    list.forEach(function(e){ if(e && e.id!=null && e.id!=="" && e.title){ var o=fileNewsToApp(e); if(!byId[o.seedId]) byId[o.seedId]=o; } });
+    return Object.keys(byId).map(function(k){ return byId[k]; });
+  }).catch(function(){ return SEED_NEWS[reg.key]||[]; });
+}
 function topUpNewsItems(reg, slot){
-  if(!canWrite()) return;
-  var seed=SEED_NEWS[reg.key]||[];
+  if(!canWrite()) return Promise.resolve();
+  return loadRegionNews(reg).then(function(seed){
   if(!seed.length) return;
+  if(state.slot!==slot) return; /* region switched while the file loaded */
   var presentIds={}, legacyTitles={};
   state.news.forEach(function(n){
     if(n.seedId) presentIds[n.seedId]=true;
@@ -2693,12 +2729,18 @@ function topUpNewsItems(reg, slot){
     return true;
   });
   if(!missing.length) return;
-  var batch=db.batch();
-  missing.forEach(function(it){
-    var o=clone(it); o.slot=slot;
-    batch.set(db.collection("newsitems").doc("seed_"+it.seedId), stamp(o));
+  /* Firestore caps a batch at 500 writes: commit in chunks of 400. */
+  var commits=[];
+  for(var i=0;i<missing.length;i+=400){
+    var batch=db.batch();
+    missing.slice(i,i+400).forEach(function(it){
+      var o=clone(it); o.slot=slot;
+      batch.set(db.collection("newsitems").doc("seed_"+it.seedId), stamp(o));
+    });
+    commits.push(batch.commit());
+  }
+  return Promise.all(commits).catch(function(e){ console.error(e); });
   });
-  return batch.commit().catch(function(e){ console.error(e); });
 }
 /* Bulletins get the same treatment as news items, from the repo's own
    data files: data/bulletins/<region>.json (exported from the Space)
@@ -4874,7 +4916,7 @@ function newsDateAllowed(o){
   if(!d) return true;
   var cat=o.category||"";
   if(cat==="events" && d>new Date().toISOString().slice(0,10)) return true; /* upcoming events: the standing exception */
-  if(+d.slice(0,4)!==2026) return false; /* the feed covers 2026 only */
+  if(+d.slice(0,4)<2026) return false; /* the feed starts in 2026 */
   var rk=reportingMonthKey();
   if(!rk) return true;
   if(cat==="agency" || cat==="weather") return d>=rk+"-01"; /* rolling window: reporting-month start through now */
