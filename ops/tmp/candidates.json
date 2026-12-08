@@ -1,0 +1,692 @@
+[
+ {
+  "region": "midwest",
+  "kind": "feed-agency",
+  "name": "FBI chicago field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/chicago/news/press-releases/rss.xml"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-agency",
+  "name": "FBI minneapolis field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/minneapolis/news/press-releases/rss.xml"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-agency",
+  "name": "FBI milwaukee field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/milwaukee/news/press-releases/rss.xml"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-agency",
+  "name": "FBI detroit field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/detroit/news/press-releases/rss.xml"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-agency",
+  "name": "FBI cleveland field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/cleveland/news/press-releases/rss.xml"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-agency",
+  "name": "FBI kansascity field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/kansascity/news/press-releases/rss.xml"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-weather",
+  "name": "NWS active alerts IL",
+  "url": "https://api.weather.gov/alerts/active?area=IL"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-weather",
+  "name": "NWS active alerts MN",
+  "url": "https://api.weather.gov/alerts/active?area=MN"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-weather",
+  "name": "NWS active alerts WI",
+  "url": "https://api.weather.gov/alerts/active?area=WI"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-weather",
+  "name": "NWS active alerts MI",
+  "url": "https://api.weather.gov/alerts/active?area=MI"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-weather",
+  "name": "NWS active alerts OH",
+  "url": "https://api.weather.gov/alerts/active?area=OH"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-weather",
+  "name": "NWS active alerts KS",
+  "url": "https://api.weather.gov/alerts/active?area=KS"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-news",
+  "name": "Google News: Chicago safety",
+  "url": "https://news.google.com/rss/search?q=%22Chicago%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-news",
+  "name": "Google News: Naperville safety",
+  "url": "https://news.google.com/rss/search?q=%22Naperville%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-news",
+  "name": "Google News: Minneapolis safety",
+  "url": "https://news.google.com/rss/search?q=%22Minneapolis%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-news",
+  "name": "Google News: Milwaukee safety",
+  "url": "https://news.google.com/rss/search?q=%22Milwaukee%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-news",
+  "name": "Google News: Detroit safety",
+  "url": "https://news.google.com/rss/search?q=%22Detroit%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-news",
+  "name": "Google News: Lansing safety",
+  "url": "https://news.google.com/rss/search?q=%22Lansing%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-news",
+  "name": "Google News: Cleveland safety",
+  "url": "https://news.google.com/rss/search?q=%22Cleveland%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "midwest",
+  "kind": "feed-news",
+  "name": "Google News: Kansas City safety",
+  "url": "https://news.google.com/rss/search?q=%22Kansas%20City%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-agency",
+  "name": "FBI newyork field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/newyork/news/press-releases/rss.xml"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-agency",
+  "name": "FBI albany field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/albany/news/press-releases/rss.xml"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-agency",
+  "name": "FBI buffalo field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/buffalo/news/press-releases/rss.xml"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-agency",
+  "name": "FBI boston field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/boston/news/press-releases/rss.xml"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-agency",
+  "name": "FBI newark field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/newark/news/press-releases/rss.xml"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-agency",
+  "name": "FBI philadelphia field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/philadelphia/news/press-releases/rss.xml"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-agency",
+  "name": "FBI newhaven field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/newhaven/news/press-releases/rss.xml"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-agency",
+  "name": "FBI washingtondc field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/washingtondc/news/press-releases/rss.xml"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-agency",
+  "name": "FBI richmond field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/richmond/news/press-releases/rss.xml"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts NY",
+  "url": "https://api.weather.gov/alerts/active?area=NY"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts MA",
+  "url": "https://api.weather.gov/alerts/active?area=MA"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts NJ",
+  "url": "https://api.weather.gov/alerts/active?area=NJ"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts PA",
+  "url": "https://api.weather.gov/alerts/active?area=PA"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts CT",
+  "url": "https://api.weather.gov/alerts/active?area=CT"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts VA",
+  "url": "https://api.weather.gov/alerts/active?area=VA"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: New York City safety",
+  "url": "https://news.google.com/rss/search?q=%22New%20York%20City%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Long Island safety",
+  "url": "https://news.google.com/rss/search?q=%22Long%20Island%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Albany safety",
+  "url": "https://news.google.com/rss/search?q=%22Albany%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Rochester NY safety",
+  "url": "https://news.google.com/rss/search?q=%22Rochester%20NY%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Boston safety",
+  "url": "https://news.google.com/rss/search?q=%22Boston%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Edison NJ safety",
+  "url": "https://news.google.com/rss/search?q=%22Edison%20NJ%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Philadelphia safety",
+  "url": "https://news.google.com/rss/search?q=%22Philadelphia%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Lancaster PA safety",
+  "url": "https://news.google.com/rss/search?q=%22Lancaster%20PA%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Fairfield County CT safety",
+  "url": "https://news.google.com/rss/search?q=%22Fairfield%20County%20CT%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Fairfax VA safety",
+  "url": "https://news.google.com/rss/search?q=%22Fairfax%20VA%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Richmond VA safety",
+  "url": "https://news.google.com/rss/search?q=%22Richmond%20VA%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "northeast",
+  "kind": "feed-news",
+  "name": "Google News: Poughkeepsie safety",
+  "url": "https://news.google.com/rss/search?q=%22Poughkeepsie%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-agency",
+  "name": "FBI sanfrancisco field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/sanfrancisco/news/press-releases/rss.xml"
+ },
+ {
+  "region": "west",
+  "kind": "feed-agency",
+  "name": "FBI sacramento field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/sacramento/news/press-releases/rss.xml"
+ },
+ {
+  "region": "west",
+  "kind": "feed-agency",
+  "name": "FBI losangeles field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/losangeles/news/press-releases/rss.xml"
+ },
+ {
+  "region": "west",
+  "kind": "feed-agency",
+  "name": "FBI sandiego field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/sandiego/news/press-releases/rss.xml"
+ },
+ {
+  "region": "west",
+  "kind": "feed-agency",
+  "name": "FBI seattle field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/seattle/news/press-releases/rss.xml"
+ },
+ {
+  "region": "west",
+  "kind": "feed-agency",
+  "name": "FBI portland field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/portland/news/press-releases/rss.xml"
+ },
+ {
+  "region": "west",
+  "kind": "feed-agency",
+  "name": "FBI lasvegas field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/lasvegas/news/press-releases/rss.xml"
+ },
+ {
+  "region": "west",
+  "kind": "feed-agency",
+  "name": "FBI phoenix field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/phoenix/news/press-releases/rss.xml"
+ },
+ {
+  "region": "west",
+  "kind": "feed-weather",
+  "name": "NWS active alerts CA",
+  "url": "https://api.weather.gov/alerts/active?area=CA"
+ },
+ {
+  "region": "west",
+  "kind": "feed-weather",
+  "name": "NWS active alerts WA",
+  "url": "https://api.weather.gov/alerts/active?area=WA"
+ },
+ {
+  "region": "west",
+  "kind": "feed-weather",
+  "name": "NWS active alerts OR",
+  "url": "https://api.weather.gov/alerts/active?area=OR"
+ },
+ {
+  "region": "west",
+  "kind": "feed-weather",
+  "name": "NWS active alerts NV",
+  "url": "https://api.weather.gov/alerts/active?area=NV"
+ },
+ {
+  "region": "west",
+  "kind": "feed-weather",
+  "name": "NWS active alerts AZ",
+  "url": "https://api.weather.gov/alerts/active?area=AZ"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Los Angeles safety",
+  "url": "https://news.google.com/rss/search?q=%22Los%20Angeles%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Orange County safety",
+  "url": "https://news.google.com/rss/search?q=%22Orange%20County%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: San Diego safety",
+  "url": "https://news.google.com/rss/search?q=%22San%20Diego%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: San Jose safety",
+  "url": "https://news.google.com/rss/search?q=%22San%20Jose%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Oakland safety",
+  "url": "https://news.google.com/rss/search?q=%22Oakland%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Sacramento safety",
+  "url": "https://news.google.com/rss/search?q=%22Sacramento%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Bakersfield safety",
+  "url": "https://news.google.com/rss/search?q=%22Bakersfield%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Visalia safety",
+  "url": "https://news.google.com/rss/search?q=%22Visalia%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Seattle safety",
+  "url": "https://news.google.com/rss/search?q=%22Seattle%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Portland safety",
+  "url": "https://news.google.com/rss/search?q=%22Portland%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Las Vegas safety",
+  "url": "https://news.google.com/rss/search?q=%22Las%20Vegas%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Phoenix safety",
+  "url": "https://news.google.com/rss/search?q=%22Phoenix%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "west",
+  "kind": "feed-news",
+  "name": "Google News: Marin County safety",
+  "url": "https://news.google.com/rss/search?q=%22Marin%20County%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-agency",
+  "name": "FBI memphis field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/memphis/news/press-releases/rss.xml"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-agency",
+  "name": "FBI knoxville field office (RSS)",
+  "url": "https://www.fbi.gov/contact-us/field-offices/knoxville/news/press-releases/rss.xml"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts GA",
+  "url": "https://api.weather.gov/alerts/active?area=GA"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts AL",
+  "url": "https://api.weather.gov/alerts/active?area=AL"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts TN",
+  "url": "https://api.weather.gov/alerts/active?area=TN"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-weather",
+  "name": "NWS active alerts SC",
+  "url": "https://api.weather.gov/alerts/active?area=SC"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-news",
+  "name": "Google News: Atlanta safety",
+  "url": "https://news.google.com/rss/search?q=%22Atlanta%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-news",
+  "name": "Google News: Birmingham safety",
+  "url": "https://news.google.com/rss/search?q=%22Birmingham%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-news",
+  "name": "Google News: Nashville safety",
+  "url": "https://news.google.com/rss/search?q=%22Nashville%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-news",
+  "name": "Google News: Chattanooga safety",
+  "url": "https://news.google.com/rss/search?q=%22Chattanooga%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-news",
+  "name": "Google News: Memphis safety",
+  "url": "https://news.google.com/rss/search?q=%22Memphis%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-news",
+  "name": "Google News: Knoxville safety",
+  "url": "https://news.google.com/rss/search?q=%22Knoxville%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southeast",
+  "kind": "feed-news",
+  "name": "Google News: Spartanburg safety",
+  "url": "https://news.google.com/rss/search?q=%22Spartanburg%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "central",
+  "kind": "feed-weather",
+  "name": "NWS active alerts TX",
+  "url": "https://api.weather.gov/alerts/active?area=TX"
+ },
+ {
+  "region": "central",
+  "kind": "feed-weather",
+  "name": "NWS active alerts NM",
+  "url": "https://api.weather.gov/alerts/active?area=NM"
+ },
+ {
+  "region": "central",
+  "kind": "feed-weather",
+  "name": "NWS active alerts CO",
+  "url": "https://api.weather.gov/alerts/active?area=CO"
+ },
+ {
+  "region": "central",
+  "kind": "feed-weather",
+  "name": "NWS active alerts AR",
+  "url": "https://api.weather.gov/alerts/active?area=AR"
+ },
+ {
+  "region": "central",
+  "kind": "feed-weather",
+  "name": "NWS active alerts OK",
+  "url": "https://api.weather.gov/alerts/active?area=OK"
+ },
+ {
+  "region": "central",
+  "kind": "feed-news",
+  "name": "Google News: Dallas safety",
+  "url": "https://news.google.com/rss/search?q=%22Dallas%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "central",
+  "kind": "feed-news",
+  "name": "Google News: Plano safety",
+  "url": "https://news.google.com/rss/search?q=%22Plano%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "central",
+  "kind": "feed-news",
+  "name": "Google News: Tyler TX safety",
+  "url": "https://news.google.com/rss/search?q=%22Tyler%20TX%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "central",
+  "kind": "feed-news",
+  "name": "Google News: Waco safety",
+  "url": "https://news.google.com/rss/search?q=%22Waco%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "central",
+  "kind": "feed-news",
+  "name": "Google News: Albuquerque safety",
+  "url": "https://news.google.com/rss/search?q=%22Albuquerque%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "central",
+  "kind": "feed-news",
+  "name": "Google News: Denver safety",
+  "url": "https://news.google.com/rss/search?q=%22Denver%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "central",
+  "kind": "feed-news",
+  "name": "Google News: Little Rock safety",
+  "url": "https://news.google.com/rss/search?q=%22Little%20Rock%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "central",
+  "kind": "feed-news",
+  "name": "Google News: Oklahoma City safety",
+  "url": "https://news.google.com/rss/search?q=%22Oklahoma%20City%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southwest",
+  "kind": "feed-weather",
+  "name": "NWS active alerts TX",
+  "url": "https://api.weather.gov/alerts/active?area=TX"
+ },
+ {
+  "region": "southwest",
+  "kind": "feed-news",
+  "name": "Google News: Houston safety",
+  "url": "https://news.google.com/rss/search?q=%22Houston%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southwest",
+  "kind": "feed-news",
+  "name": "Google News: Sugar Land safety",
+  "url": "https://news.google.com/rss/search?q=%22Sugar%20Land%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southwest",
+  "kind": "feed-news",
+  "name": "Google News: Austin safety",
+  "url": "https://news.google.com/rss/search?q=%22Austin%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southwest",
+  "kind": "feed-news",
+  "name": "Google News: San Antonio safety",
+  "url": "https://news.google.com/rss/search?q=%22San%20Antonio%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southwest",
+  "kind": "feed-news",
+  "name": "Google News: Corpus Christi safety",
+  "url": "https://news.google.com/rss/search?q=%22Corpus%20Christi%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southwest",
+  "kind": "feed-news",
+  "name": "Google News: College Station safety",
+  "url": "https://news.google.com/rss/search?q=%22College%20Station%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "southwest",
+  "kind": "feed-news",
+  "name": "Google News: Beaumont Port Arthur safety",
+  "url": "https://news.google.com/rss/search?q=%22Beaumont%20Port%20Arthur%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "florida",
+  "kind": "feed-weather",
+  "name": "NWS active alerts FL",
+  "url": "https://api.weather.gov/alerts/active?area=FL"
+ },
+ {
+  "region": "florida",
+  "kind": "feed-news",
+  "name": "Google News: Broward County safety",
+  "url": "https://news.google.com/rss/search?q=%22Broward%20County%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "florida",
+  "kind": "feed-news",
+  "name": "Google News: Orlando safety",
+  "url": "https://news.google.com/rss/search?q=%22Orlando%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "florida",
+  "kind": "feed-news",
+  "name": "Google News: Ocala safety",
+  "url": "https://news.google.com/rss/search?q=%22Ocala%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "florida",
+  "kind": "feed-news",
+  "name": "Google News: Tampa safety",
+  "url": "https://news.google.com/rss/search?q=%22Tampa%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "florida",
+  "kind": "feed-news",
+  "name": "Google News: Miami safety",
+  "url": "https://news.google.com/rss/search?q=%22Miami%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "all",
+  "kind": "feed-news",
+  "name": "Google News: houses of worship (national)",
+  "url": "https://news.google.com/rss/search?q=%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "region": "all",
+  "kind": "feed-agency",
+  "name": "DHS news releases",
+  "url": "https://www.dhs.gov/news-releases/rss.xml"
+ }
+]
