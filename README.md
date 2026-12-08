@@ -19,8 +19,12 @@ once enabled under Settings → Pages → Deploy from branch `main`).
   (National News, Regional/Local News, Weather Emergency, Agency Alerts),
   collapsible sections, and the source directory
 
-## Snapshot note
+## Data updates
 
-Snapshot dated December 5, 2026. This is a static copy: it does not save
-edits, refresh news, or sync with the live Space, which remains the working
-copy. Re-export and re-push to update this snapshot.
+The app keeps its working data in Firebase. Files under `data/` seed it.
+News in `data/news-items/` is refreshed every morning by a scheduled Claude
+task that commits straight to `main` (see `ops/daily-news-task.md`); the app
+picks new items up when a region is opened or Update is pressed. The earlier
+Muse "Space" sync has been retired.
+
+`snapshot.html` is a static copy dated December 5, 2026 and does not update.
