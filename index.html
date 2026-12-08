@@ -466,6 +466,183 @@
     body.nat-active #national-stage{margin:0;padding:0}
   }
   .previewstage{display:block}
+  /* =====================================================================
+     App shell v2 (UI/UX rework). Everything below restyles the app
+     chrome only — sidebar, header, editor, news triage, setup pages.
+     The bulletin document (.doc, .mast, .kpi …) is untouched.
+     ===================================================================== */
+  :root{
+    --brand:#1d4a7f; --brand-ink:#12294a; --brand-soft:#e9f1fa; --brand-line:#c9d9ec;
+    --sidebar-w:264px; --radius:12px; --shadow:0 1px 2px rgba(16,30,50,.06),0 1px 1px rgba(16,30,50,.04);
+    --ok-soft:#e9f6ef; --warn-soft:#fff4d6; --danger-soft:#fdecea;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --brand:#7db3e8; --brand-ink:#cfe2f7; --brand-soft:#1a2a3d; --brand-line:#2b4260; --ok-soft:#123528; --warn-soft:#3d2c12; --danger-soft:#3a1a18; }
+  }
+  body{font-size:14.5px}
+  /* --- Buttons: one primary colour (IV blue); coral kept only as an alias --- */
+  .btn{border-radius:8px;transition:background .12s,border-color .12s}
+  .btn:hover{border-color:var(--brand-line);background:var(--surface2)}
+  .btn.primary,.btn.coral,#panel-setup .btn.primary,#panel-jk .btn.primary,#panel-users .btn.primary{background:#1d4a7f;border-color:#1d4a7f;color:#fff}
+  .btn.primary:hover,.btn.coral:hover{background:#163b66;border-color:#163b66}
+  .btn.danger{background:var(--surface)}
+  .btn.ghostdanger{border-color:transparent;background:none;color:var(--dim)}
+  .btn.ghostdanger:hover{color:var(--danger);background:var(--danger-soft);border-color:transparent}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  /* --- Sidebar (the drawer becomes a permanent sidebar on laptop screens) --- */
+  #drawer,#drawer .drawer-item,#drawer .drawer-foot-name,#drawer .drawer-regionpick label{background:var(--surface);color:var(--text)}
+  #drawer{border-right:1px solid var(--border);box-shadow:none;padding:18px 12px 12px}
+  #drawer .drawer-regionpick select{border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:600}
+  #drawer .drawer-regionpick{padding:4px 8px 12px}
+  #drawer .drawer-item{font-size:14.5px;padding:9px 10px;min-height:2.5rem;border-radius:8px;margin:1px 0}
+  #drawer .drawer-item:hover{background:var(--surface2)}
+  #drawer .drawer-item[aria-current="page"]{background:var(--brand-soft);color:var(--brand-ink)}
+  #drawer .drawer-item[aria-current="page"] .dic{color:var(--brand)}
+  #drawer .dic{color:var(--dim)}
+  #drawer .drawer-sub{color:var(--dim)}
+  #drawer .drawer-foot{border-top:1px solid var(--border)}
+  .drawer-brand{border-bottom:0;padding:0 8px 14px;margin-bottom:4px}
+  .drawer-brand-k{color:var(--brand)}
+  .drawer-brand-t{color:var(--text);font-size:17px}
+  .drawer-brand-s{color:var(--dim)}
+  #drawer .syncctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px 10px;border-bottom:1px solid var(--border);margin-bottom:8px}
+  #drawer .syncstatus{font-size:12px;line-height:1.35;flex:1 1 140px}
+  #drawer #btn-sync-update{min-height:1.9rem;padding:2px 10px;font-size:12.5px}
+  @media (min-width:1024px){
+    #drawer{transform:none !important;width:var(--sidebar-w);z-index:900}
+    #drawer-backdrop{display:none !important}
+    #btn-menu{display:none}
+    #app.wrap{max-width:none;margin:0 0 0 var(--sidebar-w);padding:0 32px 56px}
+    #app.wrap > :not(#drawer):not(#drawer-backdrop):not(.topbar){max-width:1120px;margin-left:auto;margin-right:auto}
+  }
+  /* --- Header: page title + Edit / Preview switch, sticky --- */
+  .topbar{position:sticky;top:0;z-index:800;display:flex;flex-wrap:nowrap;align-items:center;gap:14px;justify-content:flex-start;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 0;margin:0 0 18px}
+  @media (min-width:1024px){ .topbar{margin:0 -32px 20px;padding:14px 32px} }
+  .tb-title{min-width:0;flex:1}
+  .tb-k{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+  .tb-t{font-size:19px;font-weight:800;letter-spacing:-.2px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .views{display:inline-flex;gap:2px;border:1px solid var(--border);background:var(--surface2);border-radius:10px;padding:3px;margin:0;flex-wrap:nowrap}
+  .topbar .views button{border:0;border-radius:7px;min-height:2.1rem;padding:4px 16px;font-size:14px;color:var(--body);margin:0}
+  .topbar .views button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(16,30,50,.14)}
+  .topbar .views [data-view="news"]{display:none} /* News Feed is its own page in the sidebar */
+  body:not(.view-editor):not(.view-preview) .topbar .views{display:none !important}
+  #app .topbar .who{display:none}
+  /* --- Bulletin status bar: one stepper + the next action --- */
+  #bulletin-topbar{border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow)}
+  #ed-statusbar .statuspill{display:none} /* the stepper already says it */
+  #preview-status{display:none}            /* was a second copy of the stepper on Preview */
+  .stepper .step.current{background:#1d4a7f;border-color:#1d4a7f}
+  /* --- Cards --- */
+  .card{border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);scroll-margin-top:calc(var(--tbh,71px) + 60px)}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:10px}
+  label.fl{font-size:11.5px;letter-spacing:.5px;margin:8px 0 4px}
+  input[type="text"],input[type="email"],input[type="password"],input[type="url"],input[type="date"],select,textarea{border-radius:8px;padding:8px 10px;transition:border-color .12s,box-shadow .12s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+  /* --- Editor: section jump bar, compact repeatable items, sticky save bar --- */
+  .ednav{position:sticky;top:var(--tbh,71px);z-index:700;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 10px;margin-bottom:6px;background:var(--bg)}
+  .ednav::-webkit-scrollbar{display:none}
+  .ednav a{flex:none;text-decoration:none;color:var(--body);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface)}
+  .ednav a:hover{border-color:var(--brand-line)}
+  .ednav a.on{background:#1d4a7f;border-color:#1d4a7f;color:#fff}
+  .edtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--border)}
+  #ed-monthlabel{margin:10px 0 0;font-weight:600;color:var(--body)}
+  .rep{background:var(--surface);border-radius:10px;padding:12px 14px 14px}
+  .rep .rh{margin-bottom:2px}
+  .rep .rh strong{font-size:14px}
+  .rep .reptitle{font-weight:600;color:var(--dim)}
+  .repgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 14px}
+  .repf.long{grid-column:1/-1}
+  .repgrid textarea{min-height:3.2rem}
+  [data-add]{border-style:dashed}
+  table.grid td,table.grid th{padding:4px 8px}
+  table.grid tbody tr:hover td{background:var(--surface2)}
+  table.grid input[type="number"]{width:58px;text-align:right}
+  .savebar{position:sticky;bottom:12px;z-index:700;display:flex;align-items:center;gap:12px;margin-top:18px;padding:10px 12px 10px 18px;border-radius:var(--radius);
+    background:var(--surface);border:1px solid var(--border);box-shadow:0 6px 24px rgba(16,30,50,.14)}
+  .savebar .statusline{flex:1;margin:0;font-weight:600}
+  .savebar .savedot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+  .savebar.dirty{border-color:#f0b84a;background:var(--warn-soft)}
+  .savebar.dirty .savedot{background:#e0a020}
+  .savebar.dirty .statusline{color:var(--text)}
+  /* --- News triage --- */
+  #panel-news > h2{font-size:22px !important}
+  .newsctl{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;box-shadow:var(--shadow)}
+  .totals{gap:10px}
+  .totals button{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);min-height:3.6rem;padding:10px 14px}
+  .totals button .n{font-size:24px}
+  .totals button[aria-pressed="true"]{background:#1d4a7f;border-color:#1d4a7f}
+  .metrochips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 2px}
+  .metrochips .mclab{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--dim);margin-right:4px}
+  .metrochips button{border:1px solid var(--border);background:var(--surface);color:var(--body);border-radius:999px;padding:3px 12px;min-height:2rem;font-size:13px;font-weight:600}
+  .metrochips button span{color:var(--dim);font-weight:700;margin-left:3px}
+  .metrochips button[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink)}
+  .newssec > .hd{border-bottom-width:1px;border-bottom-color:var(--border);padding:8px 0}
+  .newssec > .hd h3{font-size:13px}
+  .nitem{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:start;margin-top:8px;padding:12px 14px;border-radius:10px;transition:border-color .12s,box-shadow .12s}
+  .nitem:hover{border-color:var(--brand-line);box-shadow:var(--shadow)}
+  .nitem .bdg{width:44px;padding:5px 2px 6px;background:#1d4a7f}
+  .nitem .bdg .dy{font-size:17px}
+  .nitem .bdg .dy.sm{font-size:9px;font-weight:800;letter-spacing:1px;line-height:1.6}
+  .nitem.undated .bdg{background:var(--surface2);color:var(--dim);border:1px dashed var(--border)}
+  .nitem .nbody{min-width:0}
+  .nitem h4{font-size:14.5px}
+  .nitem h4 a{color:var(--text);text-decoration:none}
+  .nitem h4 a:hover{color:var(--brand);text-decoration:underline}
+  .nitem p{font-size:13.5px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nitem:hover p{-webkit-line-clamp:unset}
+  .nitem .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+  .neartag{display:inline-block;background:var(--ok-soft);color:#0b7a5c;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px}
+  .nitem .moveto{flex-direction:column;align-items:stretch;gap:5px;margin:0;min-width:170px}
+  .nitem .moveto .ghostdanger{min-height:1.7rem;padding:0 8px;font-size:12.5px}
+  .nitem .moveto select{width:100%;font-size:13px;padding:5px 8px;min-height:2rem}
+  .nitem .moveto .btn{width:100%}
+  @media (max-width:760px){ .nitem{grid-template-columns:40px 1fr} .nitem .moveto{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;min-width:0} .nitem .moveto .btn,.nitem .moveto select{width:auto;flex:1} }
+  details.addcard > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+  details.addcard > summary::-webkit-details-marker{display:none}
+  details.addcard > summary h3{margin:0}
+  details.addcard > summary::before{content:"+";font-weight:800;color:var(--brand);font-size:18px;line-height:1}
+  details.addcard[open] > summary{margin-bottom:6px}
+  details.addcard[open] > summary::before{content:"–"}
+  /* --- Setup / Users / Archives: follow the theme (dark mode works) --- */
+  #panel-archives .card,#panel-jk .card,#panel-setup .card,#panel-users .card{background:var(--surface);color:var(--text)}
+  #panel-archives h3,#panel-jk h3,#panel-setup h3,#panel-users h3{color:var(--text)}
+  .setuptabs{border-bottom:1px solid var(--border)}
+  .setuptabs button{color:var(--dim)}
+  .setuptabs button[aria-selected="true"]{color:var(--text);border-bottom-color:#1d4a7f}
+  .sysrow,.purow{border-bottom-color:var(--border)}
+  .sysnote{color:var(--dim)}
+  #panel-archives .archrow{border-bottom-color:var(--border)}
+  .jkhead .k{color:var(--brand)}
+  .jkhead .sub{color:var(--dim)}
+  .jkcard,.summary{box-shadow:var(--shadow)}
+  /* --- Phones --- */
+  @media (max-width:1023px){
+    .topbar{flex-wrap:wrap;gap:8px 12px;padding:10px 0}
+    .tb-t{font-size:17px}
+  }
+  @media (max-width:560px){
+    .topbar .views{width:100%}
+    .topbar .views button{flex:1}
+    .totals{grid-template-columns:repeat(2,1fr)}
+    .savebar{bottom:8px;padding:8px 8px 8px 14px}
+  }
+  .tb-s{font-size:12.5px;color:var(--dim);font-weight:600;margin-top:1px}
+  .draftswitch{display:flex;gap:6px}
+  .phase{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-right:4px;vertical-align:1px}
+  .phase.live{background:var(--danger-soft);color:#c0272d}
+  .phase.closed{background:var(--ok-soft);color:#0b7a5c}
+  .livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d93a2b;margin-right:5px;vertical-align:1px;animation:livepulse 1.6s ease-in-out infinite}
+  @keyframes livepulse{50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){ .livedot{animation:none} }
+  .draftswitch button{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:5px 12px;min-height:2.6rem;color:var(--body)}
+  .draftswitch .dsm{font-weight:800;font-size:13.5px;color:var(--text)}
+  .draftswitch .dss{font-size:11.5px;color:var(--dim);font-weight:600}
+  .draftswitch button[aria-pressed="true"]{border-color:#1d4a7f;background:var(--brand-soft);box-shadow:inset 0 0 0 1px #1d4a7f}
+  body:not(.view-editor):not(.view-preview) .draftswitch{display:none}
+  @media (max-width:560px){ .draftswitch{width:100%} .draftswitch button{flex:1} }
+  @media print{ .ednav,.savebar,.metrochips{display:none !important} }
 </style>
 </head>
 <body>
@@ -514,9 +691,19 @@
 <!-- ============ APP ============ -->
 <div id="app" class="wrap" hidden>
   <div class="topbar">
-    <div><button type="button" class="btn small" id="btn-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">&#9776;</button> <strong class="disp">IV-Safety &amp; Security</strong> <span style="color:var(--dim);font-size:13px">· shared editable bulletin</span> <span id="hdr-region" style="color:var(--dim);font-size:13px"></span></div>
-    <div class="syncctl"><span id="sync-status" class="syncstatus">Checking for updates…</span><button type="button" class="btn small" id="btn-sync-update">Update</button></div>
-    <div class="who"><span id="who-email"></span> · <button type="button" class="btn small" id="btn-users" hidden>Users</button> <button type="button" class="btn small" id="btn-signout">Sign out</button></div>
+    <button type="button" class="btn small" id="btn-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">&#9776;</button>
+    <div class="tb-title">
+      <div class="tb-k">IV-Safety &amp; Security</div>
+      <div class="tb-t" id="hdr-region">Select a region</div>
+      <div class="tb-s" id="hdr-covers"></div>
+    </div>
+    <div class="draftswitch" id="draft-switch" role="group" aria-label="Bulletins in progress"></div>
+    <div class="views" role="tablist" aria-label="View">
+      <button type="button" role="tab" data-view="editor" aria-selected="true">Edit</button>
+      <button type="button" role="tab" data-view="preview" aria-selected="false">Preview</button>
+      <button type="button" role="tab" data-view="news" aria-selected="false">News Feed</button>
+    </div>
+    <div class="who" hidden><span id="who-email"></span> <button type="button" class="btn small" id="btn-users" hidden>Users</button> <button type="button" class="btn small" id="btn-signout">Sign out</button></div>
   </div>
 
   <!-- ===== SLIDE-IN SIDE MENU ===== -->
@@ -538,6 +725,7 @@
     <button type="button" class="drawer-item" id="dr-setup"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8.8M17.2 7H20M4 12h3.3M11.7 12H20M4 17h10.8M19.2 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg><span class="drawer-txt"><span class="drawer-label">Setup</span></span></button>
     <button type="button" class="drawer-item" id="dr-users"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.6 5.9a3.2 3.2 0 0 1 0 5.9M17.9 15.3c1.5.7 2.4 2 2.7 4.2"/></svg><span class="drawer-txt"><span class="drawer-label">Roles &amp; Users</span></span></button>
     <div class="drawer-foot">
+      <div class="syncctl"><span id="sync-status" class="syncstatus">Checking for updates…</span><button type="button" class="btn small" id="btn-sync-update">Update</button></div>
       <div class="drawer-foot-name" id="drawer-foot-name"></div>
       <button type="button" class="drawer-item" id="dr-logout"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4H7A1.5 1.5 0 0 0 5.5 5.5v13A1.5 1.5 0 0 0 7 20h6.5"/><path d="M10.5 12H21"/><path d="M17.5 8L21 12l-3.5 4"/></svg><span class="drawer-txt"><span class="drawer-label">Logout</span></span></button>
     </div>
@@ -547,11 +735,6 @@
        applyRoleUI (readers: Preview + News Feed, no Editor). The JK
        List is not a region tab — it is the first tab of the Setup
        page the drawer's Setup entry opens. -->
-  <div class="views" role="tablist" aria-label="View">
-    <button type="button" role="tab" data-view="editor" aria-selected="true">Editor</button>
-    <button type="button" role="tab" data-view="preview" aria-selected="false">Preview</button>
-    <button type="button" role="tab" data-view="news" aria-selected="false">News Feed</button>
-  </div>
 
   <!-- ===== BULLETIN TOP BAR (Part C) =====
        On the bulletin page everything access-related sits at the top:
@@ -645,7 +828,8 @@
 
   <!-- ===== EDITOR ===== -->
   <section class="panel" id="panel-editor">
-    <div class="card">
+    <nav class="ednav no-print" id="ednav" aria-label="Jump to bulletin section"></nav>
+    <div class="card" id="sec-month" data-navlabel="Month">
       <h3>Bulletin month</h3>
       <div class="rowflex">
         <div><label class="fl" for="ed-month">Month</label><select id="ed-month"></select></div>
@@ -656,18 +840,16 @@
             <option value="first">First half (1st–15th)</option>
             <option value="second">Second half (16th–end)</option>
           </select></div>
-        <div><label class="fl" for="ed-archives">Archives — open a saved bulletin</label><select id="ed-archives"><option value="">—</option></select></div>
+        <div><label class="fl" for="ed-archives">Open a saved bulletin</label><select id="ed-archives"><option value="">—</option></select></div>
       </div>
       <p class="statusline" id="ed-monthlabel"></p>
-      <div class="rowflex">
-        <div><button type="button" class="btn coral" id="btn-save">Save bulletin</button></div>
-        <div><button type="button" class="btn" id="btn-newmonth">Start a new month (blank counts)</button></div>
-        <div><button type="button" class="btn" id="btn-syncjk">Sync centers from JK List</button></div>
+      <div class="edtools">
+        <button type="button" class="btn small" id="btn-newmonth">Start a new month (blank counts)</button>
+        <button type="button" class="btn small" id="btn-syncjk">Sync centers from JK List</button>
       </div>
-      <p class="statusline" id="save-status"></p>
     </div>
 
-    <div class="card">
+    <div class="card" id="sec-counts" data-navlabel="Incident counts">
       <h3>Incident counts — centers × categories</h3>
       <p style="font-size:13px;color:var(--dim);margin:0 0 8px">Center names and metros come from this region's JK List. Type the counts; totals, shares and the metro split update on their own.</p>
       <div class="scrollx"><table class="grid" id="kpi-grid"></table></div>
@@ -675,12 +857,12 @@
       <button type="button" class="btn small" id="btn-addrow" style="margin-top:8px">+ Add a center row (not in JK List)</button>
     </div>
 
-    <div class="card"><h3>At a glance</h3><textarea id="ed-glance" rows="4"></textarea></div>
-    <div class="card"><h3>Insight cards</h3><div id="ed-insights"></div><button type="button" class="btn small" data-add="insights">+ Add insight</button></div>
-    <div class="card"><h3>Most critical reports</h3><div id="ed-critical"></div><button type="button" class="btn small" data-add="critical">+ Add critical report</button></div>
-    <div class="card"><h3>Noteworthy incidents (page 2 stories)</h3><div id="ed-stories"></div><button type="button" class="btn small" data-add="stories">+ Add story</button></div>
-    <div class="card"><h3>News chips (small items under the stories)</h3><div id="ed-chips"></div><button type="button" class="btn small" data-add="chips">+ Add chip</button></div>
-    <div class="card"><h3>Trend watch</h3>
+    <div class="card" id="sec-glance" data-navlabel="At a glance"><h3>At a glance</h3><textarea id="ed-glance" rows="4"></textarea></div>
+    <div class="card" id="sec-insights" data-navlabel="Insights"><h3>Insight cards</h3><div id="ed-insights"></div><button type="button" class="btn small" data-add="insights">+ Add insight</button></div>
+    <div class="card" id="sec-critical" data-navlabel="Critical reports"><h3>Most critical reports</h3><div id="ed-critical"></div><button type="button" class="btn small" data-add="critical">+ Add critical report</button></div>
+    <div class="card" id="sec-stories" data-navlabel="Stories"><h3>Noteworthy incidents (page 2 stories)</h3><div id="ed-stories"></div><button type="button" class="btn small" data-add="stories">+ Add story</button></div>
+    <div class="card" id="sec-chips" data-navlabel="News chips"><h3>News chips (small items under the stories)</h3><div id="ed-chips"></div><button type="button" class="btn small" data-add="chips">+ Add chip</button></div>
+    <div class="card" id="sec-trend" data-navlabel="Trend watch"><h3>Trend watch</h3>
       <label class="fl">Title</label><input type="text" id="ed-trend-title" />
       <label class="fl">Subtitle</label><input type="text" id="ed-trend-sub" />
       <div class="rowflex">
@@ -692,10 +874,15 @@
       </div>
       <label class="fl">Stat lines (one per line, format: big number | text)</label><textarea id="ed-trend-stats" rows="4"></textarea>
     </div>
-    <div class="card"><h3>Patterns this month (one per line)</h3><textarea id="ed-patterns" rows="4"></textarea></div>
-    <div class="card"><h3>Recommended actions</h3><div id="ed-actions"></div><button type="button" class="btn small" data-add="actions">+ Add action</button></div>
-    <div class="card"><h3>Next 30–90 days</h3><div id="ed-next"></div><button type="button" class="btn small" data-add="next">+ Add month group</button></div>
-    <div class="card"><h3>Sources line</h3><textarea id="ed-sources" rows="3"></textarea></div>
+    <div class="card" id="sec-patterns" data-navlabel="Patterns"><h3>Patterns this month (one per line)</h3><textarea id="ed-patterns" rows="4"></textarea></div>
+    <div class="card" id="sec-actions" data-navlabel="Actions"><h3>Recommended actions</h3><div id="ed-actions"></div><button type="button" class="btn small" data-add="actions">+ Add action</button></div>
+    <div class="card" id="sec-next" data-navlabel="Next 30–90 days"><h3>Next 30–90 days</h3><div id="ed-next"></div><button type="button" class="btn small" data-add="next">+ Add month group</button></div>
+    <div class="card" id="sec-sources" data-navlabel="Sources"><h3>Sources line</h3><textarea id="ed-sources" rows="3"></textarea></div>
+    <div class="savebar no-print" id="savebar">
+      <span class="savedot" aria-hidden="true"></span>
+      <p class="statusline" id="save-status" role="status">All changes saved.</p>
+      <button type="button" class="btn primary" id="btn-save">Save bulletin</button>
+    </div>
   </section>
 
   <!-- ===== PREVIEW ===== -->
@@ -772,7 +959,7 @@
   <!-- ===== NEWS ===== -->
   <section class="panel" id="panel-news" hidden>
     <h2 style="margin:0;font-size:19px" class="disp" id="news-title">News feed</h2>
-    <p style="margin:6px 0 0;color:var(--dim);max-width:72ch">Every item lands here first. Pick the ones that belong in a month's bulletin with the <strong>Move to:</strong> dropdown on each item. 2026 items only.</p>
+    <p style="margin:6px 0 0;color:var(--dim);max-width:72ch">Every item lands here first. <strong>Add</strong> it to the bulletin you're editing, pick another month, or dismiss it. Filter by category or by the metro it's near. 2026 items only.</p>
     <div class="newsctl">
       <label for="news-month">News month</label>
       <select id="news-month"></select>
@@ -782,14 +969,15 @@
     <p class="statusline" id="refresh-status"></p>
     <p style="margin:10px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--dim)">Pending review — <span id="totals-scope">all months</span> · tap a category to filter</p>
     <div class="totals" role="group" aria-label="Pending review totals" id="news-totals"></div>
+    <div class="metrochips" role="group" aria-label="Filter by metro" id="news-metros"></div>
     <p class="statusline" id="totals-line"></p>
     <div id="news-sections"></div>
     <details style="margin-top:22px">
       <summary style="font-weight:700;cursor:pointer;min-height:2.75rem;padding-top:10px">Dismissed</summary>
       <div id="news-dismissed" style="padding-bottom:6px"><p style="color:var(--dim);font-size:14px;margin:6px 0 0">Nothing dismissed.</p></div>
     </details>
-    <div class="card" id="ni-card">
-      <h3>Add a news item by hand</h3>
+    <details class="card addcard" id="ni-card">
+      <summary><h3>Add a news item by hand</h3></summary>
       <div class="rowflex">
         <div><label class="fl">Category</label><select id="ni-cat">
           <option value="national">National News</option><option value="local">Regional / Local News</option>
@@ -802,7 +990,7 @@
       <label class="fl">Link (optional)</label><input type="url" id="ni-url" />
       <button type="button" class="btn primary" id="ni-add" style="margin-top:10px">Add item</button>
       <p class="statusline err" id="ni-error"></p>
-    </div>
+    </details>
     <p style="font-size:13px;color:var(--dim);margin:14px 0 0">The source directory now lives under <strong>Setup → News Sources</strong>.</p>
   </section>
 </div>
@@ -1871,7 +2059,7 @@ $("btn-users").addEventListener("click",function(){
    waiting screen — never gets a hamburger at all. */
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
-  el.textContent= NAT.active? "· National" : state.slot? "· "+regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : "";
+  el.textContent= NAT.active? "National — compiled view" : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : "Select a region";
 }
 function renderDrawer(){
   var rp=$("dr-region"); if(rp) rp.value= NAT.active? "national" : (state.slot? String(state.slot) : ""); /* the dropdown always opens on the current selection (placeholder before any pick) */
@@ -1894,7 +2082,9 @@ function renderDrawer(){
   }
   var uu=$("dr-users"); if(uu) uu.hidden=!isAdmin();
   var su=$("dr-setup"); if(su) su.hidden=!canWrite(); /* Setup is editor/admin only: readers never see the entry */
+  markActiveView();
   syncHeaderRegion();
+  renderDraftSwitch();
 }
 function openDrawer(){
   renderDrawer();
@@ -3239,6 +3429,7 @@ function setView(view){
   if(view==="setup" && !canWrite()) view="preview"; /* Setup is editor/admin only, enforced here as well as in the drawer */
   if(view==="users" && !isAdmin()) view="preview"; /* Roles & Users is admin only, same rule */
   state.view=view;
+  markActiveView();
   document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x.getAttribute("data-view")===view? "true":"false"); });
   ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!==view; });
   if(view==="preview") renderPreview();
@@ -3248,6 +3439,66 @@ function setView(view){
   placeJK();
   applyRegionGate();
   syncTopbar();
+}
+/* Two bulletins are always in progress: e.g. the December bulletin
+   (covering November's incidents and news) and the one after or before
+   it. Each bulletin reports the month BEFORE its own; coversLabel says
+   which. The switch in the header jumps between the in-progress
+   (not yet approved) bulletins without going through the menu. */
+function coversLabel(b){
+  if(!b || !b.year || !b.month) return "";
+  var y=b.year, m=b.month-1; if(m<1){ m=12; y--; }
+  return MONTHS[m-1]+" "+y;
+}
+/* Where a bulletin's data month stands today: "closed" (the month is
+   over — finish, review, submit), "live" (data still arriving this
+   month) or "upcoming". */
+function coverPhase(b){
+  if(!b || !b.year || !b.month) return "";
+  var y=b.year, m=b.month-1; if(m<1){ m=12; y--; }
+  var now=new Date(), ck=monthKey(y,m), nk=monthKey(now.getFullYear(), now.getMonth()+1);
+  return ck<nk? "closed" : ck===nk? "live" : "upcoming";
+}
+function inProgressBulletins(){
+  return Object.keys(state.bulletins).sort().reverse().map(function(k){ return state.bulletins[k]; })
+    .filter(function(b){ return b && bulletinStatus(b)!=="approved"; }).slice(0,2).reverse();
+}
+function renderDraftSwitch(){
+  var host=$("draft-switch"), cv=$("hdr-covers"); if(!host) return;
+  if(cv){
+    var ph=coverPhase(state.cur), cl=coversLabel(state.cur);
+    cv.innerHTML= (!NAT.active && state.slot && state.cur)?
+      (ph==="live"? '<span class="phase live">Live</span> Collecting '+esc(cl)+' data as it arrives'
+       : ph==="closed"? '<span class="phase closed">Data complete</span> Covers '+esc(cl)+' · ready to finish and submit'
+       : 'Covers '+esc(cl)) : "";
+  }
+  var list=(!NAT.active && state.slot)? inProgressBulletins() : [];
+  if(state.cur && list.length && !list.some(function(b){ return b.monthKey===state.cur.monthKey; })) list=list.slice(-1).concat([]); /* an archived month is open: keep one in-progress shortcut */
+  host.innerHTML= list.length<1? "" : list.map(function(b){
+    var on= state.cur && state.cur.monthKey===b.monthKey;
+    return '<button type="button" data-openmk="'+b.monthKey+'" aria-pressed="'+(on?"true":"false")+'"><span class="dsm">'+esc(MSHORT[b.month-1]+" "+b.year)+' bulletin</span>'+
+      '<span class="dss">'+(coverPhase(b)==="live"? '<i class="livedot"></i>Live · '+esc(coversLabel(b).split(" ")[0])+' data coming in' : esc(coversLabel(b).split(" ")[0])+' data · '+esc(statusWord(b)))+'</span></button>';
+  }).join("");
+  host.querySelectorAll("[data-openmk]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var b=state.bulletins[btn.getAttribute("data-openmk")]; if(!b || (state.cur && state.cur.monthKey===b.monthKey)) return;
+      if(typeof edDirty!=="undefined" && edDirty && !confirm("You have unsaved changes in "+state.cur.monthLabel+". Switch anyway?")) return;
+      loadIntoEditor(b); if(state.view==="preview") renderPreview();
+    });
+  });
+}
+/* The page in view is mirrored on <body> (view-<name>) so the shell can
+   show the Edit / Preview switch only on the bulletin page, and the
+   matching sidebar entry is marked as the current page. */
+var VIEW_NAV={ editor:"dr-live", preview:"dr-live", news:"dr-newsfeed", archives:"dr-archives", setup:"dr-setup", users:"dr-users", jk:"dr-setup" };
+function markActiveView(){
+  ["editor","preview","jk","news","archives","setup","users"].forEach(function(v){ document.body.classList.toggle("view-"+v, v===state.view && !NAT.active); });
+  ["dr-live","dr-prev","dr-archives","dr-newsfeed","dr-setup","dr-users"].forEach(function(id){
+    var el=$(id); if(!el) return;
+    var target=VIEW_NAV[state.view];
+    if(target==="dr-live" && state.cur && typeof liveDraftBulletin==="function"){ var lb=liveDraftBulletin(); if(lb && lb.monthKey!==state.cur.monthKey) target="dr-prev"; }
+    if(!NAT.active && state.slot && target===id) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");
+  });
 }
 /* Part C: the bulletin top bar (stepper + approval actions) rides
    directly under the view switch and belongs to the bulletin page —
@@ -3301,7 +3552,7 @@ function countsByName(rows){ return countMaps(rows).byName; }
 function loadIntoEditor(b){
   state.cur=clone(b); state.curJkSig=jkSignature(); state.curIsPlaceholder=false;
   $("ed-month").value=state.cur.month; $("ed-year").value=state.cur.year; $("ed-period").value=state.cur.periodKind||"full";
-  $("ed-monthlabel").textContent="Editing: "+state.cur.monthLabel+" · Reporting period "+state.cur.period;
+  $("ed-monthlabel").textContent="Editing the "+state.cur.monthLabel+" bulletin · covers "+coversLabel(state.cur)+" data · reporting period "+state.cur.period;
   $("ed-glance").value=state.cur.glance||"";
   var t=state.cur.trend||{};
   $("ed-trend-title").value=t.title||""; $("ed-trend-sub").value=t.sub||"";
@@ -3312,6 +3563,7 @@ function loadIntoEditor(b){
   renderKpiGrid(); renderRepeatables();
   overrideLock=false; /* the override never carries across bulletins */
   renderStatusBars();
+  if(typeof setDirty==="function"){ setDirty(false); var st=$("save-status"); st.textContent="All changes saved."; st.className="statusline"; }
 }
 function placeholderUntouched(b){
   return !!b && !b.glance && !b.sources && !(b.trend && b.trend.title) &&
@@ -3568,9 +3820,11 @@ function renderRepeatables(){
         var long = (f[0]==="text"||f[0]==="body"||f[0]==="incident"||f[0]==="itemsText"||f[0]==="why");
         var input = long ? '<textarea rows="2" data-rep="'+key+'" data-idx="'+i+'" data-field="'+f[0]+'">'+esc(v||"")+'</textarea>'
                          : '<input type="text" value="'+esc(v||"")+'" data-rep="'+key+'" data-idx="'+i+'" data-field="'+f[0]+'" />';
-        return '<label class="fl">'+esc(f[1])+'</label>'+input;
+        return '<div class="repf'+(long?' long':'')+'"><label class="fl">'+esc(f[1])+'</label>'+input+'</div>';
       }).join("");
-      return '<div class="rep"><div class="rh"><strong>'+esc(key)+" #"+(i+1)+'</strong>'+(((key==="stories"||key==="chips") && item.origin)? ' <span class="otag">'+esc(item.origin)+'</span>':"")+'<button type="button" class="btn small danger" data-delrep="'+key+'" data-idx="'+i+'">Delete</button></div>'+fields+"</div>";
+      var nameOf={insights:"Insight",critical:"Report",stories:"Story",chips:"Chip",actions:"Action",next:"Month"}[key]||key;
+      var headline=form.title||form.h||form.month||form.center||"";
+      return '<div class="rep"><div class="rh"><strong>'+esc(nameOf)+" "+(i+1)+(headline? ' <span class="reptitle">· '+esc(headline)+'</span>':'')+'</strong>'+(((key==="stories"||key==="chips") && item.origin)? ' <span class="otag">'+esc(item.origin)+'</span>':"")+'<button type="button" class="btn small ghostdanger" data-delrep="'+key+'" data-idx="'+i+'">Delete</button></div><div class="repgrid">'+fields+"</div></div>";
     }).join("");
     host.querySelectorAll("[data-rep]").forEach(function(inp){
       inp.addEventListener("input",function(){
@@ -3622,8 +3876,52 @@ $("btn-save").addEventListener("click",function(){
   out.slot=state.slot; out.updatedAt=serverNow(); out.updatedBy=(auth.currentUser&&auth.currentUser.email)||"";
   db.collection("bulletins").doc(state.slot+"_"+c.monthKey).set(out).then(function(){
     st.textContent="Saved — "+c.monthLabel+" is in the Archives dropdown."; st.className="statusline ok";
+    setDirty(false);
   }).catch(function(e){ st.textContent="Save failed: "+e.message; st.className="statusline err"; });
 });
+
+/* ----- Unsaved-changes indicator + section jump bar -----
+   Any edit inside the editor marks the bulletin dirty: the sticky save
+   bar at the bottom of the editor says so and the browser warns before
+   the page is closed. A successful save (above) clears it; loading a
+   different bulletin into the editor clears it too. */
+var edDirty=false;
+function setDirty(on){
+  edDirty=!!on;
+  var bar=$("savebar"); if(bar) bar.classList.toggle("dirty", edDirty);
+  if(edDirty){ var st=$("save-status"); st.textContent="Unsaved changes"; st.className="statusline"; }
+}
+(function initEditorChrome(){
+  var pe=$("panel-editor");
+  ["input","change"].forEach(function(ev){
+    pe.addEventListener(ev,function(e){
+      if(e.target.closest && e.target.closest("#sec-month")) return; /* month pickers retarget, they are not content edits */
+      setDirty(true);
+    });
+  });
+  pe.addEventListener("click",function(e){ if(e.target.closest("[data-add],#btn-addrow")) setDirty(true); });
+  window.addEventListener("beforeunload",function(e){ if(edDirty){ e.preventDefault(); e.returnValue=""; } });
+  /* the jump bar sticks right under the (sticky) header, whatever its height */
+  var tb=document.querySelector(".topbar");
+  function setTbh(){ document.documentElement.style.setProperty("--tbh", tb.offsetHeight+"px"); }
+  if(tb){ setTbh(); if("ResizeObserver" in window) new ResizeObserver(setTbh).observe(tb); else window.addEventListener("resize",setTbh); }
+  var nav=$("ednav"), secs=[].slice.call(pe.querySelectorAll("[data-navlabel]"));
+  nav.innerHTML=secs.map(function(sec){ return '<a href="#'+sec.id+'" data-jump="'+sec.id+'">'+esc(sec.getAttribute("data-navlabel"))+'</a>'; }).join("");
+  nav.addEventListener("click",function(e){
+    var a=e.target.closest("[data-jump]"); if(!a) return; e.preventDefault();
+    $(a.getAttribute("data-jump")).scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        nav.querySelectorAll("a").forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-jump")===en.target.id); });
+        var on=nav.querySelector("a.on"); if(on && nav.scrollWidth>nav.clientWidth) nav.scrollLeft=on.offsetLeft-nav.clientWidth/2+on.offsetWidth/2;
+      });
+    },{rootMargin:"-140px 0px -65% 0px"});
+    secs.forEach(function(sec){ io.observe(sec); });
+  }
+})();
 
 /* ================= Preview (two-page US Letter bulletin) ================= */
 /* Bulletin rich text: **bold** markers in glance / story body text render
@@ -4566,7 +4864,17 @@ function renderNews(){
   sel.value = (prev==="all" || opts.indexOf(prev)>=0)? prev : "all"; state.newsMonth=sel.value;
   $("totals-scope").textContent = state.newsMonth==="all"? "all months" : itemMonthLabel(state.newsMonth);
   var inMonth=function(n){ return state.newsMonth==="all" || itemMonthKey(n)===state.newsMonth; };
-  var pend=pendingItems().filter(inMonth);
+  /* Metro filter: "All", each metro of the region, or "Not near a center". */
+  var metroOf=function(n){ var nr=newsNear(n); return nr? nr.metro||"" : ""; };
+  var metroList=[]; state.jk.forEach(function(c){ if(c.metro && metroList.indexOf(c.metro)<0) metroList.push(c.metro); }); metroList.sort();
+  if(state.newsMetro && state.newsMetro!=="none" && metroList.indexOf(state.newsMetro)<0) state.newsMetro=null;
+  var inMetro=function(n){ if(!state.newsMetro) return true; var m=metroOf(n); return state.newsMetro==="none"? !m : m===state.newsMetro; };
+  var monthPend=pendingItems().filter(inMonth);
+  var mchips=[{k:"",l:"All areas",c:monthPend.length}].concat(metroList.map(function(m){ return {k:m,l:m,c:monthPend.filter(function(n){ return metroOf(n)===m; }).length}; }))
+    .concat([{k:"none",l:"Not near a center",c:monthPend.filter(function(n){ return !metroOf(n); }).length}]);
+  $("news-metros").innerHTML='<span class="mclab">Area</span>'+mchips.map(function(x){ return '<button type="button" data-metro="'+esc(x.k)+'" aria-pressed="'+((state.newsMetro||"")===x.k)+'">'+esc(x.l)+' <span>'+x.c+'</span></button>'; }).join("");
+  $("news-metros").querySelectorAll("[data-metro]").forEach(function(b){ b.addEventListener("click",function(){ state.newsMetro=b.getAttribute("data-metro")||null; renderNews(); }); });
+  var pend=monthPend.filter(inMetro);
   /* totals (pending review, act as filters) */
   $("news-totals").innerHTML=NEWS_CATS.map(function(cat){
     var cnt=pend.filter(function(n){ return n.category===cat.key; }).length;
@@ -4725,8 +5033,28 @@ function newsOriginScope(n){
   var o=newsOrigin(n);
   return o? o.scope : "";
 }
+/* Which of this region's centers / metros an item is about. Until the
+   news job tags items with the nearest center and a distance, this is a
+   text match of the item's locality, title and summary against the JK
+   List's center cities and metro names. Items carrying nearCenter /
+   nearMetro / distanceMi (written by a future radius job) use those. */
+function newsNear(n){
+  if(n.nearMetro || n.nearCenter) return { center:n.nearCenter||"", metro:n.nearMetro||"", mi:n.distanceMi };
+  var txt=" "+[n.locality,n.title,n.summary].join(" ").toLowerCase()+" ";
+  var hit=null;
+  state.jk.some(function(c){
+    var city=(c.city||"").toLowerCase();
+    if(city.length>3 && txt.indexOf(city)>=0){ hit={ center:c.name, metro:c.metro||"", city:c.city }; return true; }
+    return false;
+  });
+  if(hit) return hit;
+  var metros={}; state.jk.forEach(function(c){ if(c.metro) metros[c.metro]=true; });
+  var m=Object.keys(metros).filter(function(x){ var k=x.toLowerCase().replace(/^greater\s+/,""); return k.length>3 && txt.indexOf(k)>=0; })[0];
+  return m? { center:"", metro:m } : null;
+}
 function newsItemHtml(n,archiveKeys,isDismissed){
   var b=badgeFor(n);
+  var near=newsNear(n);
   var og=newsOrigin(n);
   var moveOpts=archiveKeys.map(function(k){ var lab=(state.bulletins[k]&&state.bulletins[k].monthLabel)||(state.cur&&k===state.cur.monthKey?state.cur.monthLabel:k); var sel=(state.cur&&k===state.cur.monthKey)?' selected':''; return '<option value="'+k+'"'+sel+'>'+esc(lab)+'</option>'; }).join("");
   var actions="";
@@ -4739,17 +5067,28 @@ function newsItemHtml(n,archiveKeys,isDismissed){
   } else if(n.status==="used"){
     actions='<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin</span></div>';
   } else {
-    actions='<div class="moveto"><label for="mv-'+n.id+'">Move to:</label><select id="mv-'+n.id+'" data-move="'+n.id+'"><option value="">Choose month bulletin…</option>'+moveOpts+'</select>'+
-      '<button type="button" class="btn small danger" data-dismiss="'+n.id+'">Dismiss</button></div>';
+    /* One click adds the item to the bulletin open in the editor; any
+       other month is in the dropdown (which now always starts on its
+       placeholder, so picking the open month there works too). */
+    var curKey=state.cur && state.cur.monthKey, curLab=state.cur && state.cur.monthLabel;
+    actions='<div class="moveto">'+
+      (curKey? '<button type="button" class="btn small primary" data-moveto="'+n.id+'" data-mk="'+curKey+'">Add to '+esc(curLab)+'</button>' : '')+
+      '<select id="mv-'+n.id+'" data-move="'+n.id+'" aria-label="Add to another month\u2019s bulletin"><option value="" selected>'+(curKey?'Other month…':'Add to month…')+'</option>'+moveOpts.replace(/ selected/g,"")+'</select>'+
+      '<button type="button" class="btn small ghostdanger" data-dismiss="'+n.id+'">Dismiss</button></div>';
     if(!archiveKeys.length) actions+='<p style="font-size:12.5px;color:var(--dim);margin:4px 0 0">No saved bulletins yet for this region — save one in the Editor and it will appear in this dropdown.</p>';
   }
-  return '<div class="nitem"><div class="bdg"><div class="mo">'+esc(b.mo)+'</div><div class="dy">'+esc(b.dy)+'</div></div><div style="flex:1">'+
-    '<h4>'+esc(n.title)+'</h4><div class="meta">'+(og? '<span class="otag">'+esc(og.label)+'</span> ':"")+esc(n.source||"")+(n.dateISO?' · '+esc(n.dateISO):"")+'</div>'+
-    '<p>'+esc(n.summary||"")+'</p>'+
-    (n.url? '<a href="'+esc(n.url)+'" target="_blank" rel="noreferrer">Read at source</a>' : "")+actions+'</div></div>';
+  var nearHtml= near? '<span class="neartag" title="'+(near.mi!=null? "Distance from the nearest center" : "Matched on the place named in the item")+'">&#128205; '+
+      esc(near.center? near.center+(near.mi!=null? " · "+near.mi+" mi" : "")+(near.metro? " · "+near.metro : "") : near.metro+" metro")+'</span> ' : "";
+  return '<article class="nitem'+(b.mo==="—"?" undated":"")+'"><div class="bdg">'+(b.mo==="—"? '<div class="mo">NO</div><div class="dy sm">DATE</div>' : '<div class="mo">'+esc(b.mo)+'</div><div class="dy">'+esc(b.dy)+'</div>')+'</div><div class="nbody">'+
+    '<h4>'+(n.url? '<a href="'+esc(n.url)+'" target="_blank" rel="noreferrer">'+esc(n.title)+'</a>' : esc(n.title))+'</h4>'+
+    '<div class="meta">'+nearHtml+(og? '<span class="otag">'+esc(og.label)+'</span> ':"")+esc(n.source||"")+(n.dateISO?' · '+esc(n.dateISO):"")+'</div>'+
+    '<p>'+esc(n.summary||"")+'</p></div>'+actions+'</article>';
 }
 function wireNewsItems(host){
   if(!host) return;
+  host.querySelectorAll("[data-moveto]").forEach(function(b){
+    b.addEventListener("click",function(){ moveNewsItem(b.getAttribute("data-moveto"), b.getAttribute("data-mk")); });
+  });
   host.querySelectorAll("[data-move]").forEach(function(sel){
     sel.addEventListener("change",function(){ if(sel.value) moveNewsItem(sel.getAttribute("data-move"), sel.value); });
   });
