@@ -27,4 +27,19 @@ task that commits straight to `main` (see `ops/daily-news-task.md`); the app
 picks new items up when a region is opened or Update is pressed. The earlier
 Muse "Space" sync has been retired.
 
+Incident counts come from the regional incident portal. A GitHub Action
+(`.github/workflows/incident-pull.yml`) runs every day at 5 AM Central, signs
+in with the `PORTAL_USERNAME` / `PORTAL_PASSWORD` repository secrets, and
+reads the internal and external incident lists **read only**: it never
+clicks, edits, submits or deletes anything on the portal, and any request
+other than signing in and reading the list is blocked. `ops/portal_pull.py`
+reads the lists; `ops/apply_incidents.py` writes the report list to
+`data/incidents/<region>.json` (no names or descriptions) and refreshes the
+center x category counts, reporting period and trend numbers in
+`data/bulletins/<region>.json` for last month's bulletin and this month's
+(month to date). Written sections are never touched. Portal center names
+that differ from the JK List are mapped in `ops/center-aliases.json`.
+Press Update in the app to load new counts; bulletins edited in the app or
+approved are not overwritten.
+
 `snapshot.html` is a static copy dated December 5, 2026 and does not update.

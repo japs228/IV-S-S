@@ -1,0 +1,24 @@
+{
+  "_note": "Portal Jamatkhana name -> JK List center name, per region. Names that match the JK List exactly (or after dropping a trailing '(...)') need no entry. A portal name with no match is kept as its own 'Unassigned' row so no report is lost; add it here to map it.",
+  "central": {},
+  "florida": {},
+  "midwest": {"Chicago HQ (Glenview)": "Chicago Headquarter"},
+  "northeast": {
+    "Philadelphia": "Philadelphia Jamatkhana",
+    "Richmond": "Richmond Jamatkhana",
+    "Washington DC": "Wash DC Jamatkhana",
+    "New York HQ (Queens)": "NYHQ Jamatkhana",
+    "Brooklyn": "Brooklyn Jamatkhana",
+    "Manhattan": "Manhattan Jamatkhana",
+    "Albany": "Albany Jamatkhana",
+    "Lancaster": "Lancaster Jamatkhana",
+    "Rochester": "Rochester Jamatkhana",
+    "Westport": "Westport Jamatkhana"
+  },
+  "southeast": {"Duluth": "Atlanta Duluth", "Atlanta HQ Overflow": "Atlanta HQ"},
+  "southwest": {
+    "Darkhana / Ismaili Center": "Darkhana",
+    "Sugarland": "Sugar Land"
+  },
+  "west": {"LA HQ (Santa Monica)": "LAHQ-Headquarters", "Santa Clara": "Santa Clara Valley"}
+}
