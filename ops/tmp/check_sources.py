@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 UA = "Mozilla/5.0 (compatible; ivss-source-check/1.0)"
 now = datetime.datetime.now(datetime.timezone.utc)
 srcs = []
-for f in sorted(glob.glob("data/news-sources/*.json")):
+for f in []:
     r = os.path.basename(f)[:-5]
     for s in json.load(open(f)): srcs.append({"set": "current", "region": r, "kind": s["kind"], "name": s["name"], "url": s["url"]})
 for s in json.load(open("ops/tmp/candidates.json")): srcs.append(dict(s, set="candidate"))
