@@ -7150,8 +7150,12 @@ function incHistoryView(b, hist){
   } else out.period=periodLabel(ry,rm,b.periodKind);
   if(out.period!==b.period) ch.period=true;
   /* 3. Trend watch: the portal's full monthly totals */
-  var t=clone(b.trend||{}), a=prev.length, n=list.length;
-  var nt={ l1:MONTHS[pm-1]+" "+py, v1:String(a), l2:MONTHS[rm-1]+" "+ry+(live? " (to date)" : ""), v2:String(n),
+  /* While the reported month is still running, both sides cover the
+     same days (Dec 1-9 against Nov 1-9), as the box's "same period" says. */
+  var t=clone(b.trend||{}), day=now.getDate(), n=list.length;
+  var a= live? prev.filter(function(r){ return +String(r.date||"").slice(8,10)<=day; }).length : prev.length;
+  var nt={ l1: live? MSHORT[pm-1]+" 1\u2013"+Math.min(day, new Date(py,pm,0).getDate())+", "+py : MONTHS[pm-1]+" "+py, v1:String(a),
+    l2: live? MSHORT[rm-1]+" 1\u2013"+day+", "+ry : MONTHS[rm-1]+" "+ry, v2:String(n),
     chg: a>0? (function(){ var pc=Math.round((n-a)/a*100); return (pc>0? "+" : "")+pc+"%"; })() : "" };
   if(!t.title) nt.title="Internal incident reports";
   if(!t.sub) nt.sub="regional incident portal";
@@ -7203,6 +7207,7 @@ function incStaleText(b){
   if(stale(b.glance)) out.push("At a glance");
   if((b.insights||[]).some(function(x){ return stale((x.title||"")+" "+(x.text||"")); })) out.push("Insight cards");
   if((b.patterns||[]).some(function(x){ return stale(typeof x==="string"? x : JSON.stringify(x)); })) out.push("Patterns");
+  if(((b.trend||{}).stats||[]).some(function(x){ return stale((x.big||"")+" "+(x.text||x.caption||"")); })) out.push("Trend watch stat lines");
   return out;
 }
 function incTotals(rows){
