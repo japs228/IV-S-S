@@ -746,6 +746,18 @@
   .ana-addnote{font-size:12.5px;font-weight:700}
   .ana-addnote.ok,.ana-addmsg.ok{color:#0b7a5c}
   .ana-addmsg{margin:0;width:100%;font-size:12.5px;color:var(--dim)}
+  .draft-hint{font-size:13px;color:var(--dim);margin:0 0 8px}
+  .draft-row{margin-top:8px}
+  .draftbox{margin-top:10px;border:1px solid var(--border);border-left:4px solid #2f9e9a;border-radius:10px;padding:12px 14px;background:var(--surface)}
+  .draftbox h4{margin:0 0 4px;font-size:14px}
+  .draftbox .draft-read{font-size:12.5px;color:var(--dim);margin:0 0 10px}
+  .draftbox .draft-glance{font-size:14px;line-height:1.5;margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--bg,transparent);border:1px dashed var(--border)}
+  .draftbox ol{list-style:none;margin:0 0 10px;padding:0}
+  .draftbox li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;margin-bottom:8px}
+  .draftbox li input{margin-top:4px;flex-shrink:0}
+  .draftbox .src{display:inline-block;font:700 11px 'Inter',sans-serif;letter-spacing:.3px;text-transform:uppercase;color:#1d6f6c;background:#e3f4f3;border-radius:99px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+  .draftbox .draft-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .draftbox .draft-empty{font-size:14px;color:var(--dim);margin:0 0 10px}
   .ana-addmsg:empty{display:none}
   .ana-addmsg.err{color:#b3261e}
   @media (prefers-color-scheme: dark){ .ana-addnote.ok,.ana-addmsg.ok{color:#5fd3a5} .ana-addmsg.err{color:#f08a8a} }
@@ -1054,7 +1066,7 @@
       <button type="button" class="btn small" id="btn-addrow" style="margin-top:8px">+ Add a center row (not in JK List)</button>
     </div>
 
-    <div class="card" id="sec-glance" data-navlabel="At a glance"><h3>At a glance</h3><textarea id="ed-glance" rows="4"></textarea></div>
+    <div class="card" id="sec-glance" data-navlabel="At a glance"><h3>At a glance</h3><p class="draft-hint">Three or four sentences on the whole bulletin: any direct threats to our centers, what drove internal reports and where, and the outside events that matter with the priorities they point to.</p><textarea id="ed-glance" rows="4"></textarea><div class="draft-row no-print"><button type="button" class="btn small" id="btn-draft-glance">Draft from incidents &amp; news</button></div><div class="draftbox" id="draft-glance" hidden></div></div>
     <div class="card" id="sec-insights" data-navlabel="Insights"><h3>Insight cards</h3><div id="ed-insights"></div><button type="button" class="btn small" data-add="insights">+ Add insight</button></div>
     <div class="card" id="sec-critical" data-navlabel="Critical reports"><h3>Most critical reports</h3><div id="ed-critical"></div><button type="button" class="btn small" data-add="critical">+ Add critical report</button></div>
     <div class="card" id="sec-stories" data-navlabel="Stories"><h3>Noteworthy incidents (page 2 stories)</h3><div id="ed-stories"></div><button type="button" class="btn small" data-add="stories">+ Add story</button></div>
@@ -1071,7 +1083,7 @@
       </div>
       <label class="fl">Stat lines (one per line, format: big number | text)</label><textarea id="ed-trend-stats" rows="4"></textarea>
     </div>
-    <div class="card" id="sec-patterns" data-navlabel="Patterns"><h3>Patterns this month (one per line)</h3><textarea id="ed-patterns" rows="4"></textarea></div>
+    <div class="card" id="sec-patterns" data-navlabel="Patterns"><h3>Patterns this month (one per line)</h3><p class="draft-hint">Patterns across internal incident reports, outside incidents (near our centers or affecting faith communities) and what is happening in the region's news. Start a line with a short lead and " – " to bold it.</p><textarea id="ed-patterns" rows="4"></textarea><div class="draft-row no-print"><button type="button" class="btn small" id="btn-draft-patterns">Draft from incidents &amp; news</button></div><div class="draftbox" id="draft-patterns" hidden></div></div>
     <div class="card" id="sec-actions" data-navlabel="Actions"><h3>Recommended actions</h3><div id="ed-actions"></div><button type="button" class="btn small" data-add="actions">+ Add action</button></div>
     <div class="card" id="sec-next" data-navlabel="Next 30–90 days"><h3>Next 30–90 days</h3><div id="ed-next"></div><button type="button" class="btn small" data-add="next">+ Add month group</button></div>
     <div class="card" id="sec-sources" data-navlabel="Sources"><h3>Sources line</h3><textarea id="ed-sources" rows="3"></textarea></div>
@@ -6147,6 +6159,233 @@ function countMaps(rows){
   return {byName:byName, byId:byId};
 }
 function countsByName(rows){ return countMaps(rows).byName; }
+/* ---------- Draft At a glance and Patterns from incidents and news ----------
+   "Draft from incidents & news" in the editor reads three things for the
+   bulletin in the editor and writes plain-language drafts for a person to
+   review: (1) internal incident reports (this bulletin's center counts and
+   critical reports, compared with the bulletin before), (2) outside
+   incidents (the portal's external list in data/incidents/<region>.json,
+   plus news of attacks, threats or hate crimes against faith communities
+   near a center or in the region), and (3) what is happening in the
+   region's news (local safety news near centers, rallies, weather,
+   government advisories). A bulletin dated month M reports month M-1, so
+   the news window runs from the 1st of M-1 to today (or the end of M).
+   Nothing is saved: the draft only fills the box, and Save stores it. */
+var DRAFT={ data:null };
+var DRAFT_CAT_WORDS=["suspicious-activity reports","property and parking-lot issues","medical calls","theft and vandalism","altercations"];
+var DRAFT_PRIORITIES=[
+  { re:/arson|set on fire|fires? at|firebomb|vandal|graffiti|spray-?paint|break-?in|broke into|burglar/i, text:"after-hours building security" },
+  { re:/shoot|shot|gun|armed|revolver|firearm|active[- ]shooter|stabb/i, text:"armed-intruder readiness" },
+  { re:/threat|e-?mail|online|social media|plot|bomb/i, text:"online threat reporting" },
+  { re:/rally|rallies|protest|march|demonstrat/i, text:"access planning on rally days" }
+];
+function draftCleanTitle(t){
+  t=String(t||"").replace(/\s+/g," ").trim();
+  var parts=t.split(/ [-|–—] /);
+  if(parts.length>1 && parts[parts.length-1].length<=40) t=parts.slice(0,-1).join(" - ");
+  var dot=t.indexOf(". "); if(dot>20) t=t.slice(0,dot);
+  return t.replace(/[.\s]+$/,"");
+}
+function draftWords(t){
+  var stop={"with":1,"that":1,"this":1,"from":1,"after":1,"their":1,"have":1,"were":1,"into":1,"about":1,"over":1,"says":1,"said":1,"news":1};
+  var o={}; String(t||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).forEach(function(w){ if(w.length>3 && !stop[w]) o[w]=1; }); return o;
+}
+/* One story per event: the daily feed often carries several write-ups of the same incident. */
+function draftDedupe(list){
+  var out=[];
+  list.forEach(function(c){
+    var w=draftWords(c.title+" "+c.locality);
+    var dup=out.some(function(o){ var n=0, tot=0; for(var k in w){ tot++; if(o._w[k]) n++; } return n>=3 || (tot && n/tot>=0.5); });
+    if(!dup){ c._w=w; out.push(c); }
+  });
+  return out;
+}
+function draftMiles(c){ var n=c.near; return n && n.miles!=null && n.miles!==""? +n.miles : null; }
+function draftNear(c){ var mi=draftMiles(c); return mi==null? "" : (mi<=1? "next to "+c.near.name : "about "+mi+" miles from "+c.near.name); }
+function draftList(a){ return a.length<=1? (a[0]||"") : a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
+function draftCap(n){ var w=["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"]; return w[n]||String(n); }
+function draftPlural(n, one, many){ return n+" "+(n===1? one : many); }
+function draftLoadIncidents(reg){
+  return fetch("data/incidents/"+reg.key+".json?_="+Date.now()).then(function(r){ return r.ok? r.json() : null; }).catch(function(){ return null; });
+}
+function draftGather(){
+  var c=state.cur, reg=regionBySlot(state.slot);
+  var by=+c.year, bm=+c.month, ry=bm===1? by-1 : by, rm=bm===1? 12 : bm-1;
+  var start=new Date(ry, rm-1, 1, 0,0,0), endOfB=new Date(by, bm, 0, 23,59,59), now=anaToday();
+  var end= now<endOfB? new Date(now.getTime()+12*3600000) : endOfB;
+  return draftLoadIncidents(reg).then(function(inc){
+    var d={ reg:reg, rMonth:MONTHS[rm-1], rKey:monthKey(ry,rm), start:start, end:end };
+    /* 1. Internal: this bulletin's counts, and the bulletin before for comparison. */
+    function totals(rows){
+      var tot=[0,0,0,0,0], grand=0, centers=[];
+      (rows||[]).forEach(function(r){ var n=0; (r.counts||[]).forEach(function(v,j){ if(j<5){ tot[j]+=+v||0; n+=+v||0; } }); grand+=n; if(n) centers.push({ name:r.name, n:n, counts:r.counts }); });
+      centers.sort(function(a,b){ return b.n-a.n; });
+      return { tot:tot, grand:grand, centers:centers };
+    }
+    d.cur=totals(c.rows);
+    var pk=monthKey(bm===1? by-1 : by, bm===1? 12 : bm-1), pb=state.bulletins[pk];
+    d.prev= pb && (pb.rows||[]).some(function(r){ return rowTotal(r)>0; })? totals(pb.rows) : null;
+    d.prevMonth=MONTHS[(rm+10)%12];
+    /* The trend box carries the portal's full count (some report types sit outside the grid). */
+    var tv=c.trend && parseFloat(c.trend.v2);
+    d.total= (isFinite(tv) && tv>=d.cur.grand && String(c.trend.l2||"").indexOf(d.rMonth)>=0)? tv : d.cur.grand;
+    d.critical=(c.critical||[]).filter(function(x){ return (x.incident||x.category||"").trim(); });
+    d.openAlt=d.critical.filter(function(x){ return /open/i.test(x.status||"") && /altercation|assault|fight|abuse/i.test((x.category||"")+" "+(x.incident||"")); });
+    /* 2a. Outside incidents logged in the portal's external list. */
+    var m=inc && inc.months && inc.months[d.rKey];
+    d.external=(m && m.external) || [];
+    d.portalPulled=!!inc;
+    /* 2b and 3. The region's news in the window (dismissed items left out). */
+    /* Items already used in a different month's bulletin are old news for this one. */
+    var news=(state.news||[]).filter(function(n){ return n && n.status!=="dismissed" && n.title && !(n.status==="used" && n.usedMonth && n.usedMonth!==c.monthLabel); }).map(function(n){ var o=clone(n); o.slot=state.slot; return anaClassify(o); });
+    var inWin=news.filter(function(x){ return x.date && x.date>=start && x.date<=end; });
+    /* Faith and hate stories often carry no date: a story added to the feed in the window still counts. */
+    var undated=news.filter(function(x){ return !x.date && (x.hate || x.faithThreat); });
+    var pool=inWin.concat(undated);
+    d.newsCount=inWin.length;
+    d.faithLocal=draftDedupe(pool.filter(function(x){ return !x.national && (x.faithThreat || x.hate); }));
+    d.faithNational=draftDedupe(pool.filter(function(x){ return x.national && (x.faithThreat || x.hate); }));
+    d.nearViolence=draftDedupe(inWin.filter(function(x){ var mi=draftMiles(x); return x.src.category==="local" && !x.faithThreat && !x.hate && mi!=null && mi<=10 && ANA_THREAT_RE.test(x.title+" "+(x.src.summary||"")); }))
+      .sort(function(a,b){ return draftMiles(a)-draftMiles(b); });
+    /* Rallies coming up later in the bulletin's month count too. */
+    d.events=draftDedupe(news.filter(function(x){ var mi=draftMiles(x); return x.src.category==="events" && x.date && x.date>=start && x.date<=endOfB && mi!=null && mi<=10; }))
+      .sort(function(a,b){ return a.date-b.date; });
+    var wx=inWin.filter(function(x){ return x.weather && x.hazard; }), byHaz={};
+    wx.forEach(function(x){ (byHaz[x.hazard.key]=byHaz[x.hazard.key]||{ hz:x.hazard, n:0, days:{} }); byHaz[x.hazard.key].n++; byHaz[x.hazard.key].days[anaShortDate(x.date)]=1; });
+    d.weather=Object.keys(byHaz).map(function(k){ return byHaz[k]; }).sort(function(a,b){ return b.n-a.n; });
+    /* Advisories that speak to faith communities or the national threat level, not routine field-office news. */
+    d.advisories=draftDedupe(pool.filter(function(x){ var t=x.title+" "+(x.src.summary||""); return x.threatAdvisory && (ANA_FAITH_RE.test(t) || /ntas|national terrorism|homeland security|houses? of worship/i.test(t)); }));
+    /* "Direct": an outside report logged against one of our centers, or faith/hate news within a mile of one. */
+    d.direct=d.faithLocal.filter(function(x){ var mi=draftMiles(x); return mi!=null && mi<=1; });
+    return d;
+  });
+}
+function draftPriorities(d, items){
+  var out=[], text=items.map(function(x){ return x.title+" "+(x.src? x.src.summary||"" : ""); }).join(" ");
+  DRAFT_PRIORITIES.forEach(function(p){ if(out.length<2 && p.re.test(text) && out.indexOf(p.text)<0) out.push(p.text); });
+  if(out.length<2 && d.cur.tot[4]>0) out.push("de-escalation coverage at events");
+  if(out.length<2 && d.weather.length && d.weather[0].n>=3) out.push("weather closure plans");
+  if(out.length<2 && d.cur.grand && d.cur.tot.indexOf(Math.max.apply(null,d.cur.tot))===2) out.push("medical response coverage");
+  return out;
+}
+function draftGlance(d){
+  var s=[], mo=d.rMonth;
+  /* Direct threats */
+  if(d.external.length || d.direct.length){
+    var bits=[];
+    if(d.external.length) bits.push(draftPlural(d.external.length,"outside report","outside reports")+" logged against our centers");
+    if(d.direct.length) bits.push(draftPlural(d.direct.length,"news report","news reports")+" of an attack or threat "+draftNear(d.direct[0]));
+    s.push("Direct concerns for our region's centers in "+mo+": "+draftList(bits)+".");
+  } else s.push("No direct threats against our region's centers in "+mo+".");
+  /* Internal */
+  var cu=d.cur;
+  if(!cu.grand) s.push("No internal incident reports were logged.");
+  else{
+    var j=cu.tot.indexOf(Math.max.apply(null,cu.tot)), top=cu.centers.filter(function(x){ return x.n>=2; }).slice(0,2).map(function(x){ return x.name; });
+    var lead= d.prev? (cu.grand<d.prev.grand? "Internal reports fell to "+d.total : cu.grand>d.prev.grand? "Internal reports rose to "+d.total : "Internal reports held at "+d.total) : "Internal reports totaled "+d.total;
+    var t=lead+(cu.tot[j]*2>=cu.grand? " and were driven by "+DRAFT_CAT_WORDS[j] : ", led by "+DRAFT_CAT_WORDS[j])+(top.length? ", concentrated at "+draftList(top) : "");
+    if(d.openAlt.length) t+=", with "+(d.openAlt.length===1? "one altercation" : draftCap(d.openAlt.length).toLowerCase()+" altercations")+" still open";
+    s.push(t+".");
+  }
+  /* External */
+  var ext=d.faithLocal.slice(0,2);
+  if(ext.length<2) ext=ext.concat(d.nearViolence.slice(0,2-ext.length));
+  if(ext.length<2) ext=ext.concat(d.faithNational.slice(0,2-ext.length));
+  if(ext.length){
+    var pr=draftPriorities(d, ext), names=ext.map(function(x){ return "\u201C"+draftCleanTitle(x.title)+"\u201D"; });
+    s.push("Externally, "+draftList(names)+(pr.length? (ext.length>1? " point" : " points")+" to "+(pr.length===2? "two priorities: " : "one priority: ")+draftList(pr) : " "+(ext.length>1? "are" : "is")+" worth keeping in view")+".");
+  } else if(d.events.length) s.push("Externally, the region's news was quiet; the main item is "+draftCleanTitle(d.events[0].title)+" "+draftNear(d.events[0])+".");
+  else s.push("Externally, the region's news was quiet for our centers.");
+  return s.join(" ");
+}
+function draftPatterns(d){
+  var out=[], mo=d.rMonth;
+  function add(lead, text, src){ out.push({ lead:lead, text:text, src:src }); }
+  /* Outside: faith communities */
+  if(d.faithLocal.length || d.faithNational.length>=3){
+    var t=[];
+    if(d.faithLocal.length) t.push(draftPlural(d.faithLocal.length,"attack, threat or hate incident","attacks, threats or hate incidents")+" against faith communities in the region: "+d.faithLocal.slice(0,2).map(function(x){ var n=draftNear(x); return draftCleanTitle(x.title)+(n? " ("+n+")" : ""); }).join("; ")+".");
+    if(d.faithNational.length>=3) t.push(d.faithNational.length+" more stories nationally on attacks on houses of worship.");
+    t.push(d.direct.length? "One was close to a center; confirm site checks." : "None involved our centers.");
+    add("Faith communities are being targeted", t.join(" "), d.external.length? ["Outside incidents","News"] : ["News"]);
+  }
+  /* Outside: portal external reports */
+  if(d.external.length){
+    var cs={}, ty={};
+    d.external.forEach(function(x){ if(x.center||x.portalCenter) cs[x.center||x.portalCenter]=(cs[x.center||x.portalCenter]||0)+1; (x.types||[]).forEach(function(k){ ty[k]=(ty[k]||0)+1; }); });
+    var topC=Object.keys(cs).sort(function(a,b){ return cs[b]-cs[a]; }).slice(0,2), topT=Object.keys(ty).sort(function(a,b){ return ty[b]-ty[a]; }).slice(0,2);
+    add("Outside reports at our centers", draftPlural(d.external.length,"outside report was","outside reports were")+" logged in the portal in "+mo+(topC.length? ", at "+draftList(topC) : "")+(topT.length? " ("+topT.join(", ").toLowerCase()+")" : "")+".", ["Outside incidents"]);
+  }
+  /* Internal: altercations */
+  var cu=d.cur, pv=d.prev;
+  if(cu.tot[4]>0){
+    var ac=cu.centers.filter(function(x){ return +x.counts[4]>0; }).map(function(x){ return (+x.counts[4]>1? x.counts[4]+" at " : "one at ")+x.name; });
+    add("Altercations at "+(ac.length===1? cu.centers.filter(function(x){ return +x.counts[4]>0; })[0].name : "our centers"),
+      (cu.tot[4]===1? "One assault or altercation in "+mo+", at "+cu.centers.filter(function(x){ return +x.counts[4]>0; })[0].name+"." : cu.tot[4]+" assaults or altercations in "+mo+": "+draftList(ac)+".")+(d.openAlt.length? " "+(d.openAlt.length===1? "One is" : draftCap(d.openAlt.length)+" are")+" still open." : "")+(pv? (cu.tot[4]>pv.tot[4]? " Up from "+pv.tot[4]+" in "+d.prevMonth+"." : "") : ""), ["Internal"]);
+  }
+  /* Internal: what drives the volume */
+  if(cu.grand){
+    var j=cu.tot.indexOf(Math.max.apply(null,cu.tot)), lead=DRAFT_CAT_WORDS[j].charAt(0).toUpperCase()+DRAFT_CAT_WORDS[j].slice(1);
+    var pj= pv? pv.tot.indexOf(Math.max.apply(null,pv.tot)) : -1, top=cu.centers[0];
+    var t2=cu.tot[j]+" of "+cu.grand+" counted internal reports in "+mo+" were "+DRAFT_CAT_WORDS[j]+(pj===j? ", the same as "+d.prevMonth : "")+"."+(top && top.n>=2? " Most came from "+top.name+" ("+top.n+")." : "");
+    if(pv) t2+=" Overall reports "+(cu.grand<pv.grand? "fell from "+pv.grand+" to "+cu.grand : cu.grand>pv.grand? "rose from "+pv.grand+" to "+cu.grand : "held at "+cu.grand)+".";
+    if(j!==4 && cu.tot[j]>=2) add(lead+(pj===j? " still lead" : " lead")+" internal reports", t2, ["Internal"]);
+  }
+  /* Internal: repeat centers */
+  if(pv){
+    var rep=cu.centers.filter(function(x){ var p=pv.centers.filter(function(y){ return y.name===x.name; })[0]; return x.n>=2 && p && p.n>=2; });
+    if(rep.length) add("Same centers month after month", draftList(rep.slice(0,3).map(function(x){ var p=pv.centers.filter(function(y){ return y.name===x.name; })[0]; return x.name+" ("+p.n+" in "+d.prevMonth+", "+x.n+" in "+mo+")"; }))+" keep reporting incidents.", ["Internal"]);
+  }
+  /* News: violence near centers */
+  if(d.nearViolence.length){
+    add("Violence near centers, not at them", d.nearViolence.slice(0,2).map(function(x){ return draftCleanTitle(x.title)+" ("+draftNear(x)+(x.date? ", "+anaShortDate(x.date) : "")+")"; }).join("; ")+". None involved a center.", ["News"]);
+  }
+  /* News: rallies and weather */
+  var cal=[];
+  if(d.events.length) cal.push((d.events.length===1? "A rally or protest " : d.events.length+" rallies and protests near centers, the closest ")+draftNear(d.events[0])+(d.events[0].date? " on "+anaShortDate(d.events[0].date) : ""));
+  if(d.weather.length && d.weather[0].n>=2) cal.push(d.weather[0].n+" "+d.weather[0].hz.label+" alerts ("+Object.keys(d.weather[0].days).slice(0,3).join(", ")+")");
+  if(cal.length) add("Busy calendar around our centers", cal.join("; ")+".", ["News"]);
+  /* News: advisories */
+  if(d.advisories.length) add("Government threat advisories in effect", draftPlural(d.advisories.length,"DHS, FBI or CISA advisory","DHS, FBI or CISA advisories")+" on threats or targeted violence: "+draftCleanTitle(d.advisories[0].title)+".", ["News"]);
+  return out.slice(0,6);
+}
+function draftPatternLine(p){ return p.lead+" \u2013 "+p.text+" ("+p.src.join(" + ")+")"; }
+function draftReadLine(d){
+  var f=function(x){ return anaShortDate(x); };
+  return "Read: "+draftPlural(d.total,"internal report","internal reports")+" ("+d.rMonth+")"+(d.prev? " compared with "+d.prevMonth : "")+"; "+
+    (d.portalPulled? draftPlural(d.external.length,"outside portal report","outside portal reports") : "no outside portal reports yet (the daily portal pull hasn't saved any)")+"; "+
+    draftPlural(d.newsCount,"news item","news items")+" from "+f(d.start)+" to "+f(d.end)+".";
+}
+function draftCanUse(sec){ return canWrite() && state.cur && !state.curIsPlaceholder && !bulletinLocked(state.cur) && canEditSection(sec); }
+function draftClose(which){ var b=$("draft-"+which); if(b){ b.hidden=true; b.innerHTML=""; } }
+function draftSet(id, val){ var el=$(id); el.value=val; el.dispatchEvent(new Event("input",{ bubbles:true })); }
+function draftOpen(which){
+  if(!draftCanUse(which)) return;
+  var box=$("draft-"+which); box.hidden=false; box.innerHTML='<p class="draft-read">Reading incident reports and news\u2026</p>';
+  draftGather().then(function(d){
+    if(which==="glance"){
+      var g=draftGlance(d);
+      box.innerHTML='<h4>Suggested At a glance</h4><p class="draft-read">'+esc(draftReadLine(d))+'</p><p class="draft-glance">'+esc(g)+'</p>'+
+        '<div class="draft-btns"><button type="button" class="btn small primary" data-draft-use>Use this</button><button type="button" class="btn small" data-draft-close>Close</button></div>';
+      box.querySelector("[data-draft-use]").addEventListener("click",function(){ if(!draftCanUse("glance")) return; draftSet("ed-glance", g); draftClose("glance"); });
+    } else {
+      var ps=draftPatterns(d);
+      box.innerHTML='<h4>Suggested patterns</h4><p class="draft-read">'+esc(draftReadLine(d))+'</p>'+
+        (ps.length? '<ol>'+ps.map(function(p,i){ return '<li><input type="checkbox" checked data-draft-i="'+i+'" id="draft-p'+i+'"><label for="draft-p'+i+'"><strong>'+esc(p.lead)+'</strong> \u2013 '+esc(p.text)+' '+p.src.map(function(s){ return '<span class="src">'+esc(s)+'</span>'; }).join("")+'</label></li>'; }).join("")+'</ol>'
+          : '<p class="draft-empty">Nothing stands out for this month yet.</p>')+
+        '<div class="draft-btns">'+(ps.length? '<button type="button" class="btn small primary" data-draft-use>Replace with ticked</button><button type="button" class="btn small" data-draft-add>Add ticked to current</button>' : '')+'<button type="button" class="btn small" data-draft-close>Close</button></div>';
+      var picked=function(){ return [].map.call(box.querySelectorAll("[data-draft-i]:checked"), function(el){ return draftPatternLine(ps[+el.getAttribute("data-draft-i")]); }); };
+      var u=box.querySelector("[data-draft-use]"), a=box.querySelector("[data-draft-add]");
+      if(u) u.addEventListener("click",function(){ if(!draftCanUse("patterns")) return; draftSet("ed-patterns", picked().join("\n")); draftClose("patterns"); });
+      if(a) a.addEventListener("click",function(){ if(!draftCanUse("patterns")) return; var cur=$("ed-patterns").value.replace(/\s+$/,""); draftSet("ed-patterns", (cur? cur+"\n" : "")+picked().join("\n")); draftClose("patterns"); });
+    }
+    box.querySelector("[data-draft-close]").addEventListener("click",function(){ draftClose(which); });
+  }).catch(function(e){ console.error(e); box.innerHTML='<p class="draft-empty">Couldn\u2019t read the reports and news: '+esc(e.message||String(e))+'</p><div class="draft-btns"><button type="button" class="btn small" data-draft-close>Close</button></div>';
+    box.querySelector("[data-draft-close]").addEventListener("click",function(){ draftClose(which); }); });
+}
+$("btn-draft-glance").addEventListener("click",function(){ draftOpen("glance"); });
+$("btn-draft-patterns").addEventListener("click",function(){ draftOpen("patterns"); });
+
 function loadIntoEditor(b){
   edBase=clone(b); /* the copy Discard changes goes back to */
   state.cur=clone(b); state.curJkSig=jkSignature(); state.curIsPlaceholder=false;
@@ -6158,6 +6397,7 @@ function loadIntoEditor(b){
   $("ed-trend-l1").value=t.l1||""; $("ed-trend-v1").value=t.v1||""; $("ed-trend-l2").value=t.l2||""; $("ed-trend-v2").value=t.v2||""; $("ed-trend-chg").value=t.chg||"";
   $("ed-trend-stats").value=(t.stats||[]).map(function(s){ return s.big+" | "+s.text; }).join("\n");
   $("ed-patterns").value=(state.cur.patterns||[]).join("\n");
+  draftClose("glance"); draftClose("patterns");
   $("ed-sources").value=state.cur.sources||"";
   renderKpiGrid(); renderRepeatables();
   overrideLock=false; /* the override never carries across bulletins */

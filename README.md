@@ -42,4 +42,20 @@ that differ from the JK List are mapped in `ops/center-aliases.json`.
 Press Update in the app to load new counts; bulletins edited in the app or
 approved are not overwritten.
 
+## Drafting At a glance and Patterns
+
+In the editor, **Draft from incidents & news** under At a glance and under
+Patterns this month writes a suggested version for the bulletin being
+edited. It reads the bulletin's internal incident counts and critical
+reports (compared with the month before), outside incidents (the portal's
+external list in `data/incidents/<region>.json`, plus news of attacks,
+threats or hate crimes against faith communities), and the region's news
+feed (local safety news near centers, rallies, weather, advisories) from
+the 1st of the reported month to today. At a glance comes out as three
+sentences: direct threats to our centers, what drove internal reports and
+where, and the outside events with the priorities they point to. Each
+suggested pattern shows where it came from (Internal, Outside incidents,
+News) and can be ticked or left out. Nothing is saved until Save is
+pressed, and the text can be edited freely after it is placed.
+
 `snapshot.html` is a static copy dated December 5, 2026 and does not update.
