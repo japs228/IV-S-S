@@ -27,6 +27,15 @@ task that commits straight to `main` (see `ops/daily-news-task.md`); the app
 picks new items up when a region is opened or Update is pressed. The earlier
 Muse "Space" sync has been retired.
 
+The same task keeps `data/events/upcoming.json`: dated events in the next
+10 weeks that matter for safety at the centers (rallies and protests,
+elections, major religious holidays, large public gatherings, VIP visits and
+anniversaries of attacks), nationwide or by region. Admins see them on the
+Analytics page under "Upcoming events to plan for" and can add any event to
+the Current or Next Month Bulletin of every region or one region, where it
+appears as a card in the row under Noteworthy U.S. incidents.
+`ops/check_events.py` validates the file.
+
 Incident counts come from the regional incident portal. A GitHub Action
 (`.github/workflows/incident-pull.yml`) runs every day at 5 AM Central, signs
 in with the `PORTAL_USERNAME` / `PORTAL_PASSWORD` repository secrets, and

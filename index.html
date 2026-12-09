@@ -318,6 +318,16 @@
   .chip{background:#eef7f3;border-radius:8px;padding:7px 4px}
   .chip .h{line-height:1.25;font-size:10.5px;font-weight:700;color:#126a4a}
   .chip p{margin:2px 0 0;font-size:10px;line-height:1.25;letter-spacing:-.05px;color:#2b3a54}
+  .evhead{margin:14px 0 0;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#126a4a}
+  .evcards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+  .evcard{display:flex;gap:9px;background:#eef7f3;border-radius:9px;padding:9px 10px}
+  .evcard .badge{width:40px;padding:5px 2px 6px}
+  .evcard .badge .dy{font-size:17px}
+  .evcard .badge .to{font-size:7.8px;font-weight:700;color:#fff;opacity:.9;margin-top:1px;line-height:1.1}
+  .evcard .kind{font-size:8.6px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+  .evcard h4{margin:1px 0 0;font-size:11.6px;font-weight:800;line-height:1.28;color:#12294a}
+  .evcard .pl{margin:2px 0 0;font-size:10px;font-weight:700;line-height:1.3;color:#126a4a}
+  .evcard p{margin:3px 0 0;font-size:10px;line-height:1.36;color:#2b3a54}
   .trendbox{background:#fbf6f4;border:1px solid #f0e2dc;border-radius:10px;padding:13px}
   .trendbox h3{font-size:12.7px;font-weight:800;line-height:1.3;margin:0;color:#12294a}
   .trendbox .sub{font-size:10px;line-height:1.35;color:#8090a7;margin-top:2px}
@@ -465,7 +475,7 @@
     .chartpanel{grid-template-columns:1fr}
     .insights{grid-template-columns:1fr 1fr}
     .cols2{grid-template-columns:1fr}
-    .chips,.actions,.cal{grid-template-columns:1fr}
+    .chips,.evcards,.actions,.cal{grid-template-columns:1fr}
     .glance{flex-direction:column;gap:4px}
     .crow .nm{width:84px;font-size:10.5px}
     .jkgrid{grid-template-columns:1fr}
@@ -503,7 +513,7 @@
        blank pages — its Download button saves the PDF file itself. */
     .pdfwrap,.pdfalt{display:none !important}
     #preview-stage{margin:0;padding:0}
-    .doc{box-shadow:none;border-radius:0;margin:0 auto;page-break-after:always;break-after:page;min-height:1048px}
+    .doc{box-shadow:none;border-radius:0;margin:0 auto;page-break-after:always;break-after:page;min-height:1048px;overflow:visible}
     .doc:last-child{page-break-after:auto;break-after:auto}
   }
   /* Print while the compiled National view is active: isolate the
@@ -781,6 +791,23 @@
   .ana-addmsg:empty{display:none}
   .ana-addmsg.err{color:#b3261e}
   @media (prefers-color-scheme: dark){ .ana-addnote.ok,.ana-addmsg.ok{color:#5fd3a5} .ana-addmsg.err{color:#f08a8a} }
+  .ana-ev{margin-top:12px}
+  .ana-evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:10px;margin-top:4px}
+  .ana-evc{display:grid;grid-template-columns:54px 1fr;gap:12px;border:1px solid var(--border);border-radius:10px;padding:11px 13px;background:var(--surface)}
+  .ana-evc.hi{border-color:#f18a59;box-shadow:inset 3px 0 0 #f18a59}
+  .ana-evd{align-self:start;border-radius:8px;color:#fff;text-align:center;padding:6px 2px 7px;line-height:1.05}
+  .ana-evd span{display:block;font-size:11px;font-weight:800;letter-spacing:.8px}
+  .ana-evd b{display:block;font-size:22px;font-weight:800}
+  .ana-evd small{display:block;font-size:10px;font-weight:700;margin-top:2px;opacity:.9}
+  .ana-evb{min-width:0}
+  .ana-evtags{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+  .ana-evhi{background:#f18a59;color:#0b0b0b;border-radius:999px;padding:1px 8px;text-transform:none;letter-spacing:0;font-size:12px}
+  .ana-evsc{margin-left:auto;color:var(--dim);font-weight:700}
+  .ana-evc h4{margin:3px 0 0;font-size:15px;color:var(--text);line-height:1.3}
+  .ana-evc p{margin:3px 0 0;font-size:13.5px;color:var(--body);line-height:1.45}
+  .ana-evc p.ana-evpl{font-weight:600;color:var(--text)}
+  .ana-evc p.ana-evnear{font-size:12.5px;color:var(--dim)}
+  .ana-evsrc{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--link)}
   .ana-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
   .ana-tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px}
   .ana-big{font-size:30px;font-weight:800;color:var(--text);line-height:1.1}
@@ -1121,7 +1148,7 @@
       <a class="bt" id="btn-download-pdf" href="#" download hidden>&#8681; Download PDF</a>
       <a class="bt mail" id="btn-email-bulletin" href="#">&#9993; Email</a>
       <span id="preview-status"></span>
-      <span class="note" id="preview-note">Two-page US Letter preview. Download saves a PDF file of just these two bulletin pages. Email shares that PDF &mdash; on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.</span>
+      <span class="note" id="preview-note">US Letter preview. Download saves a PDF of just the bulletin; when there is more news than fits, it continues onto extra pages. Email shares that PDF &mdash; on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.</span>
     </div>
     <div class="previewstage" id="preview-stage"></div>
   </section>
@@ -5450,7 +5477,7 @@ $("dr-home").addEventListener("click",goHome);
    It is read-only and stores nothing. Opened from the drawer; it
    lives on the no-region page like the admin home, so picking a
    region (or National, or Status by Region) leaves it. */
-var ANA={ cards:[], added:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30 };
+var ANA={ cards:[], evCards:[], events:[], added:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30 };
 var ANA_HATE_RE=/hate[- ]?crime|\bhate\b|bias[- ](incident|crime|motivated)|antisemit|islamophob|anti-?muslim|anti-?jewish|anti-?sikh|anti-?hindu|anti-?asian|anti-?semit|swastika|racially motivated|ethnic intimidation/i;
 var ANA_FAITH_RE=/mosque|church|synagogue|temple|jamatkhana|gurdwara|chabad|menorah|houses? of worship|places? of worship|faith[- ]based|faith communit|congregation|parish|imam\b|pastor|rabbi|worshipp?ers|\bquran\b/i;
 var ANA_THREAT_RE=/threat|attack|shoot|shot|gun|arson|fire|vandal|bomb|stab|assault|hate|swastika|graffiti|evacuat|lockdown|suspicious|plot|rams?\b|rammed|robbed|desecrat/i;
@@ -5506,8 +5533,11 @@ function loadAnalytics(force){
       .then(function(list){ return (Array.isArray(list)? list : []).filter(function(e){ return e && e.title; }).map(function(e){ return anaFileItem(r.slot, e); }); })
       .catch(function(){ return (SEED_NEWS[r.key]||[]).map(function(o){ var c=clone(o); c.slot=r.slot; return c; }); });
   }));
-  Promise.all([pBulletins, pStored, pFiles]).then(function(res){
+  var pEvents=fetch("data/events/upcoming.json?_="+Date.now()).then(function(x){ return x.ok? x.json() : []; })
+    .then(function(list){ return Array.isArray(list)? list.filter(function(e){ return e && e.title && e.start; }) : []; }).catch(function(){ return []; });
+  Promise.all([pBulletins, pStored, pFiles, pEvents]).then(function(res){
     ANA.bulletins=res[0];
+    ANA.events=res[3];
     /* One list per region: the file items, with the app's own copy
        (review status, items added by hand) taking precedence. */
     var news=[];
@@ -5727,6 +5757,7 @@ function paintAnalytics(){
   var html="";
   if(ANA.err) html+='<p class="statusline err">'+esc(ANA.err)+'</p>';
   html+=anaWatchHtml(watch, region);
+  html+=anaEventsHtml(region);
   html+=anaTilesHtml(news, lc, days);
   html+='<div class="ana-grid">'+anaIncidentChartHtml(months, region)+anaTypeHtml(lc)+'</div>';
   html+=anaNewsChartsHtml(news);
@@ -5874,7 +5905,8 @@ function anaWire(host){
   host.querySelectorAll("[data-ana-open]").forEach(function(b){
     b.addEventListener("click",function(){ ANA.active=false; switchRegion(+b.getAttribute("data-ana-open")); setView("preview"); });
   });
-  host.querySelectorAll(".ana-add").forEach(function(box){
+  anaEvWire(host);
+  host.querySelectorAll(".ana-add[data-ana-card]").forEach(function(box){
     var w=ANA.cards[+box.getAttribute("data-ana-card")], form=box.querySelector(".ana-addform"), open=box.querySelector("[data-ana-addopen]");
     open.addEventListener("click",function(){ form.hidden=false; open.hidden=true; box.querySelector(".ana-addmsg").textContent=""; });
     box.querySelector("[data-ana-addcancel]").addEventListener("click",function(){ form.hidden=true; open.hidden=false; });
@@ -5889,6 +5921,178 @@ function anaWire(host){
       tip.style.left=x+"px"; tip.style.top=y+"px";
     });
     el.addEventListener("mouseleave",function(){ tip.hidden=true; });
+  });
+}
+/* ---------- Upcoming events to plan for ----------
+   Dated events in the coming weeks that matter for safety at the
+   centers: protests and rallies, elections, major religious holidays,
+   large public gatherings, VIP visits and anniversaries of attacks.
+   Two sources, both read-only here:
+   - data/events/upcoming.json: the event list the daily news task keeps
+     (see ops/daily-news-task.md), nationwide ("regions": ["all"]) or for
+     named regions, with per-region places where they differ;
+   - the News feed's "events" items dated ahead that the task matched to
+     a center, grouped across regions by headline.
+   Each event can go into the Current or Next Month Bulletin of every
+   region or of one region, as an event card under Noteworthy
+   (the bulletin's news chips). An approved bulletin is locked and is
+   skipped, as everywhere else. */
+var ANA_EV_DAYS=70;
+var ANA_EV_TYPES={
+  protest:{ label:"Protest or rally", color:"#c2410c" },
+  election:{ label:"Election", color:"#1d4ed8" },
+  religious:{ label:"Religious holiday", color:"#6d28d9" },
+  gathering:{ label:"Large gathering", color:"#0f766e" },
+  anniversary:{ label:"Anniversary", color:"#9f1239" },
+  government:{ label:"VIP visit or summit", color:"#475569" }
+};
+function anaEvSlotOfKey(k){ for(var i=0;i<REGIONS.length;i++){ if(REGIONS[i].key===k) return REGIONS[i].slot; } return null; }
+function anaEvFromFile(e){
+  var all=!e.regions || !e.regions.length || e.regions.indexOf("all")>=0;
+  var slots= all? [] : e.regions.map(anaEvSlotOfKey).filter(function(s){ return s; });
+  var by={}; Object.keys(e.placesByRegion||{}).forEach(function(k){ var s=anaEvSlotOfKey(k); if(s) by[s]=e.placesByRegion[k]; });
+  return { key:"f:"+(e.id||e.title), title:e.title||"", type:ANA_EV_TYPES[e.type]? e.type : "gathering", start:anaDate(e.start), end:anaDate(e.end),
+    slots:slots, places:e.places||"", placesBy:by, note:e.note||"", why:e.why||"", high:e.priority==="high",
+    url:e.sourceUrl||"", src:e.sourceName||"", near:{} };
+}
+/* Feed events: dated ahead and matched to a center. The same headline
+   in several regions' feeds is one event for those regions. */
+function anaEvFromFeed(fileUrls){
+  var t=anaToday(), by={}, out=[];
+  ANA.news.forEach(function(c){
+    var n=c.src||{};
+    if(n.category!=="events" || !c.date || c.date<t || !(n.nearCenters||[]).length) return;
+    if(c.url && fileUrls[c.url]) return;
+    var k=c.title.toLowerCase(), e=by[k];
+    if(!e){ e=by[k]={ key:"n:"+k, title:c.title, type:"protest", start:c.date, end:null, slots:[], places:"", placesBy:{}, note:n.summary||"", why:"", high:false, url:c.url, src:n.source||n.sourceName||"", near:{}, fromFeed:true }; out.push(e); }
+    if(e.slots.indexOf(c.slot)<0) e.slots.push(c.slot);
+    if(c.locality) e.placesBy[c.slot]=c.locality;
+    var nc=n.nearCenters[0]; if(nc) e.near[c.slot]=nc.name+(nc.miles!=null? " ("+nc.miles+" mi)" : "");
+  });
+  out.forEach(function(e){ e.slots.sort(function(a,b){ return a-b; }); e.places=e.slots.map(function(s){ return e.placesBy[s]; }).filter(Boolean).join("; "); });
+  return out;
+}
+function anaEvents(region){
+  var t=anaToday(), lim=new Date(t.getTime()+ANA_EV_DAYS*86400000), urls={};
+  var list=(ANA.events||[]).map(anaEvFromFile);
+  list.forEach(function(e){ if(e.url) urls[e.url]=1; });
+  list=list.concat(anaEvFromFeed(urls));
+  return list.filter(function(e){
+    if(!e.start || (e.end||e.start)<t || e.start>lim) return false;
+    return region==="all" || !e.slots.length || e.slots.indexOf(+region)>=0;
+  }).sort(function(a,b){ return a.start-b.start || (b.high?1:0)-(a.high?1:0); });
+}
+function anaEvDateText(e){
+  var s=e.start, x=e.end;
+  if(!x || +x===+s) return anaShortDate(s);
+  return s.getMonth()===x.getMonth()? anaShortDate(s)+"–"+x.getDate() : anaShortDate(s)+" – "+anaShortDate(x);
+}
+function anaEvScope(e){ return e.slots.length? e.slots.map(function(s){ return regionBySlot(s).label; }).join(", ") : "Nationwide"; }
+function anaFirstSentence(t){ var m=String(t||"").match(/^.*?[.!?](?=\s|$)/); return m? m[0] : String(t||""); }
+function anaEvChip(e, slot, national){
+  var places= (slot && e.placesBy[slot]) || e.places;
+  var text=e.why || e.note;
+  if(e.fromFeed && slot && e.near[slot]) text="Near "+e.near[slot]+". "+anaFirstSentence(e.note);
+  var ty=ANA_EV_TYPES[e.type], d=e.start;
+  return { h:e.title+" \u00b7 "+anaEvDateText(e), p:(places? places+" \u2013 " : "")+text, origin: national? "National" : "Local",
+    ev:{ mo:MSHORT[d.getMonth()].toUpperCase(), dy:String(d.getDate()), to: e.end && +e.end!==+e.start? anaShortDate(e.end) : "", kind:ty.label, color:ty.color } };
+}
+/* Where "Add" sends the event: "all", "its" (the event's own regions) or one slot. */
+function anaEvTargetSlots(e, to){
+  if(to==="all") return REGIONS.map(function(r){ return r.slot; });
+  if(to==="its") return e.slots.slice();
+  return [+to];
+}
+function anaEvInBulletin(e, slot, mk){
+  var b=anaBulletinFor(slot, mk), h=e.title+" · "+anaEvDateText(e);
+  return !!b && (b.chips||[]).some(function(c){ return c.h===h; });
+}
+function anaEventsHtml(region){
+  var list=anaEvents(region);
+  ANA.evCards=list;
+  var h='<section class="card ana-ev"><div class="ana-cardhd"><h3>Upcoming events to plan for</h3><span class="ana-dim" style="margin:0">Next '+(ANA_EV_DAYS/7)+' weeks'+(region==="all"? ", nationwide and by region" : ", "+esc(regionBySlot(+region).label)+" and nationwide")+'</span></div>'+
+    '<p class="ana-dim">Rallies, elections, religious holidays, large gatherings and anniversaries of attacks that could affect the centers. Add one to a bulletin and it appears as an event card under Noteworthy U.S. incidents.</p>';
+  if(!list.length) return h+'<p class="ana-dim">No upcoming events found'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+'. The daily news task adds new ones each morning.</p></section>';
+  var months=anaTargetMonths();
+  h+='<div class="ana-evlist">'+list.map(function(e, i){
+    var ty=ANA_EV_TYPES[e.type], d=e.start;
+    var done=months.filter(function(t){ return ANA.added["ev|"+e.key+"|"+t.mk] || (e.slots.length? e.slots : REGIONS.map(function(r){ return r.slot; })).every(function(sl){ return anaEvInBulletin(e, sl, t.mk); }); });
+    var near= Object.keys(e.near).length? '<p class="ana-evnear">Near: '+Object.keys(e.near).map(function(s){ return esc(regionBySlot(+s).label)+' – '+esc(e.near[s]); }).join("; ")+'</p>' : "";
+    return '<article class="ana-evc'+(e.high? " hi" : "")+'"><div class="ana-evd" style="background:'+ty.color+'"><span>'+MSHORT[d.getMonth()].toUpperCase()+'</span><b>'+d.getDate()+'</b>'+(e.end && +e.end!==+e.start? '<small>to '+anaShortDate(e.end)+'</small>' : '')+'</div>'+
+      '<div class="ana-evb"><div class="ana-evtags"><span class="ana-evty" style="color:'+ty.color+'">'+esc(ty.label)+'</span>'+(e.high? '<span class="ana-evhi">Plan ahead</span>' : '')+'<span class="ana-evsc">'+esc(anaEvScope(e))+'</span></div>'+
+      '<h4>'+esc(e.title)+'</h4>'+(e.places? '<p class="ana-evpl">'+esc(e.places)+'</p>' : '')+
+      (e.note? '<p>'+esc(e.note)+'</p>' : '')+
+      (e.why? '<p><strong>Why it matters:</strong> '+esc(e.why)+'</p>' : '')+near+
+      (e.url? '<a class="ana-evsrc" href="'+esc(e.url)+'" target="_blank" rel="noopener">Source: '+esc(e.src||"link")+'</a>' : '')+
+      anaEvAddHtml(e, i, done)+'</div></article>';
+  }).join("")+'</div></section>';
+  return h;
+}
+function anaEvAddHtml(e, i, done){
+  if(!canWrite()) return "";
+  var months=anaTargetMonths();
+  var mopts=months.map(function(t, k){ return '<option value="'+t.mk+'"'+(k===0 && done.indexOf(months[0])<0 || k===1 && done.indexOf(months[0])>=0? ' selected' : '')+'>'+esc(t.label)+'</option>'; }).join("");
+  var def= !e.slots.length? "all" : e.slots.length===1? String(e.slots[0]) : "its";
+  var ropts='<option value="all"'+(def==="all"? ' selected' : '')+'>All '+REGIONS.length+' regions</option>'+
+    (e.slots.length>1? '<option value="its" selected>Its regions ('+esc(anaEvScope(e))+')</option>' : '')+
+    REGIONS.map(function(r){ return '<option value="'+r.slot+'"'+(def===String(r.slot)? ' selected' : '')+'>'+esc(r.label)+' only</option>'; }).join("");
+  var note= done.length? '<span class="ana-addnote ok">✓ In the '+done.map(function(t){ return t.label; }).join(" and ")+'</span>' : '';
+  return '<div class="ana-add" data-ana-ev="'+i+'">'+note+
+    '<button type="button" class="btn small" data-ana-addopen>Add to bulletin</button>'+
+    '<div class="ana-addform" hidden><label>Add to <select data-ana-mk>'+mopts+'</select></label>'+
+    '<label>for <select data-ana-to>'+ropts+'</select></label>'+
+    '<button type="button" class="btn small primary" data-ana-add>Add</button>'+
+    '<button type="button" class="btn small" data-ana-addcancel>Cancel</button></div>'+
+    '<p class="ana-addmsg" aria-live="polite"></p></div>';
+}
+function anaEvAddToRegion(slot, mk, chip){
+  var ref=db.collection("bulletins").doc(slot+"_"+mk), reg=regionBySlot(slot);
+  return jkRowsFor(slot).then(function(rows){
+    return db.runTransaction(function(tx){
+      return tx.get(ref).then(function(doc){
+        var b;
+        if(doc.exists){ b=doc.data(); if(bulletinStatus(b)==="approved") return "locked"; }
+        else { var parts=mk.split("-"); b=blankBulletin(slot,+parts[0],+parts[1]); b.rows=rows; }
+        b.chips=b.chips||[];
+        if(b.chips.some(function(x){ return x.h===chip.h; })) return "already";
+        b.chips.push(chip);
+        b.updatedAt=serverNow();
+        tx.set(ref, b);
+        return "added";
+      });
+    });
+  }).then(function(res){ return { region:reg.label, result:res }; })
+    .catch(function(err){ console.error(err); return { region:reg.label, result:"error", msg:err.message }; });
+}
+function anaEvAdd(box, e){
+  if(!requireWrite()) return;
+  var mk=box.querySelector("[data-ana-mk]").value, to=box.querySelector("[data-ana-to]").value;
+  var msg=box.querySelector(".ana-addmsg"), btn=box.querySelector("[data-ana-add]");
+  var t=anaTargetMonths().filter(function(x){ return x.mk===mk; })[0], slots=anaEvTargetSlots(e, to);
+  var national= to==="all" || (!e.slots.length && slots.length>1);
+  btn.disabled=true; msg.className="ana-addmsg"; msg.textContent="Adding…";
+  Promise.all(slots.map(function(sl){ return anaEvAddToRegion(sl, mk, anaEvChip(e, sl, national)); })).then(function(res){
+    btn.disabled=false;
+    var ok=res.filter(function(x){ return x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
+    var locked=res.filter(function(x){ return x.result==="locked"; }).map(function(x){ return x.region; });
+    var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
+    var out= ok.length? "Added to the "+t.label+" event cards for "+(ok.length===REGIONS.length? "all "+REGIONS.length+" regions" : ok.join(", "))+". Review it in the editor before approving." : "";
+    if(locked.length) out+=(out? " " : "")+"Not added where the "+t.label+" is approved and locked: "+locked.join(", ")+".";
+    if(failed.length) out+=(out? " " : "")+"Couldn't update: "+failed.join(", ")+". Try again.";
+    msg.className="ana-addmsg"+(failed.length || !ok.length? " err" : " ok");
+    msg.textContent=out;
+    if(ok.length){
+      if(to==="all" || to==="its" || (e.slots.length===1 && +to===e.slots[0])) ANA.added["ev|"+e.key+"|"+mk]=1;
+      box.querySelector(".ana-addform").hidden=true; box.querySelector("[data-ana-addopen]").hidden=false;
+    }
+  });
+}
+function anaEvWire(host){
+  host.querySelectorAll("[data-ana-ev]").forEach(function(box){
+    var e=ANA.evCards[+box.getAttribute("data-ana-ev")], form=box.querySelector(".ana-addform"), open=box.querySelector("[data-ana-addopen]");
+    open.addEventListener("click",function(){ form.hidden=false; open.hidden=true; box.querySelector(".ana-addmsg").textContent=""; });
+    box.querySelector("[data-ana-addcancel]").addEventListener("click",function(){ form.hidden=true; open.hidden=false; });
+    box.querySelector("[data-ana-add]").addEventListener("click",function(){ anaEvAdd(box, e); });
   });
 }
 /* ---------- Add a watch-list item to a bulletin ----------
@@ -7241,7 +7445,7 @@ function renderPreview(){
   }
   if(dlPrint) dlPrint.hidden=false;
   if(dlPdf) dlPdf.hidden=true;
-  if(pNote) pNote.textContent="Two-page US Letter preview. Download saves a PDF file of just these two bulletin pages. Email shares that PDF \u2014 on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.";
+  if(pNote) pNote.textContent="US Letter preview. Download saves a PDF of just the bulletin; when there is more news than fits, it continues onto extra pages. Email shares that PDF \u2014 on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.";
   var rows=c.rows||[];
   var tot=[0,0,0,0,0]; rows.forEach(function(r){ r.counts.forEach(function(v,j){ tot[j]+=+v||0; }); });
   var grand=tot.reduce(function(a,b){ return a+b; },0);
@@ -7344,7 +7548,7 @@ function renderPreview(){
   metroBlock+
   '</div></div>'+
   '<div class="insights">'+insights+'</div>'+
-  '<footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+' · Page 1 of 2</span></footer>'+
+  '<footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</span></footer>'+
   '</div></article>';
   /* Page 2 */
   var stories=(c.stories||[]).map(function(s){
@@ -7355,7 +7559,18 @@ function renderPreview(){
       '<div class="tagrow">'+(s.origin? '<span class="tagp originp">'+esc(s.origin)+'</span>':"")+tags+'</div><p>'+rich(s.body)+'</p>'+
       (s.why?'<p><strong style="color:#12294a">Why it matters:</strong> '+esc(s.why)+'</p>':"")+'</div></div>';
   }).join("");
-  var chips=(c.chips||[]).map(function(ch){ return '<div class="chip"><div class="h">'+esc(ch.h)+(ch.origin? ' <span class="tagp originp">'+esc(ch.origin)+'</span>':"")+'</div><p>'+esc(ch.p)+'</p></div>'; }).join("");
+  /* Event cards (added from Analytics, they carry ev: date badge and
+     kind) get a fuller card of their own; heading and text stay the
+     editable chip fields ("Places \u2013 why it matters"). */
+  var evs=(c.chips||[]).filter(function(ch){ return ch.ev; }).map(function(ch){
+    var e=ch.ev, title=String(ch.h||"").replace(/ \u00b7 [^\u00b7]+$/,""), txt=String(ch.p||""), k=txt.indexOf(" \u2013 ");
+    var pl= k>0? txt.slice(0,k) : "", body= k>0? txt.slice(k+3) : txt;
+    return '<div class="evcard"><div class="badge" style="background:'+esc(e.color||"#126a4a")+'"><div class="mo">'+esc(e.mo||"")+'</div><div class="dy">'+esc(e.dy||"")+'</div>'+(e.to? '<div class="to">to '+esc(e.to)+'</div>' : '')+'</div><div>'+
+      '<div class="kind" style="color:'+esc(e.color||"#126a4a")+'">'+esc(e.kind||"Event")+(ch.origin? ' <span class="tagp originp">'+esc(ch.origin)+'</span>' : '')+'</div>'+
+      '<h4>'+esc(title)+'</h4>'+(pl? '<div class="pl">'+esc(pl)+'</div>' : '')+(body? '<p><strong style="color:#12294a">Why it matters:</strong> '+esc(body)+'</p>' : '')+'</div></div>';
+  }).join("");
+  if(evs) evs='<div class="evhead">Upcoming events to plan for</div><div class="evcards">'+evs+'</div>';
+  var chips=(c.chips||[]).filter(function(ch){ return !ch.ev; }).map(function(ch){ return '<div class="chip"><div class="h">'+esc(ch.h)+(ch.origin? ' <span class="tagp originp">'+esc(ch.origin)+'</span>':"")+'</div><p>'+esc(ch.p)+'</p></div>'; }).join("");
   var t=c.trend||{};
   var v1=parseFloat(t.v1)||0, v2=parseFloat(t.v2)||0, tmax=Math.max(v1,v2,1);
   var trend='<div class="trendbox"><h3>'+esc(t.title||"Trend watch")+'</h3><div class="sub">'+esc(t.sub||"")+'</div><div class="tbars">'+
@@ -7379,11 +7594,11 @@ function renderPreview(){
   var page2=
   '<article class="doc" aria-label="'+esc(reg.label)+' bulletin page 2"><header class="mast2"><div class="t disp">'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</div><div class="s">Noteworthy U.S. incidents &amp; next steps</div></header>'+
   '<div class="docbody"><div class="sechead"><span class="num">02</span><h2>Noteworthy U.S. incidents</h2><span class="rule"></span></div>'+
-  '<div class="cols2"><div>'+stories+'<div class="chips">'+chips+'</div></div><div>'+trend+patterns+'</div></div>'+
+  '<div class="cols2"><div>'+stories+(chips? '<div class="chips">'+chips+'</div>' : '')+evs+'</div><div>'+trend+patterns+'</div></div>'+
   '<div style="margin-top:18px"><div class="sechead"><span class="num">03</span><h2>Recommended actions</h2><span class="rule"></span></div><div class="actions">'+actions+'</div></div>'+
   '<div style="margin-top:18px"><div class="sechead"><span class="num">04</span><h2>Next 30–90 days</h2><span class="rule"></span></div><div class="cal">'+cal+'</div></div>'+
   '<p class="srcs">Sources: '+esc(c.sources||"")+'</p>'+
-  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+' · Page 2 of 2</span></footer>'+
+  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</span></footer>'+
   '</div></article>';
   stage.innerHTML=page1+page2;
   var eb=$("btn-email-bulletin");
@@ -7457,6 +7672,7 @@ var PDF_STAGE_CSS=
   ".pdfstage .insights{grid-template-columns:repeat(4,1fr)}"+
   ".pdfstage .cols2{grid-template-columns:1.55fr 1fr}"+
   ".pdfstage .chips{grid-template-columns:repeat(3,1fr)}"+
+  ".pdfstage .evcards{grid-template-columns:repeat(2,1fr)}"+
   ".pdfstage .actions{grid-template-columns:repeat(3,1fr)}"+
   ".pdfstage .cal{grid-template-columns:repeat(3,1fr)}"+
   ".pdfstage .glance{flex-direction:row;gap:12px}"+
@@ -7484,6 +7700,50 @@ function generateBulletinPdf(c){
 /* Capture already-rendered .doc pages (from any stage) into a Letter
    PDF blob, via fixed-geometry off-screen clones — shared by the
    regional Preview and the compiled National view. */
+/* A bulletin page that holds more than one Letter page continues onto
+   extra pages instead of being squeezed. pdfPagePlan() picks the cuts in
+   CSS pixels, never through a card, paragraph or table row: any block
+   shorter than 260px that a cut would split moves the cut above it.
+   Continuation pages repeat the page's masthead band. */
+var PDF_PAGE_H=1056, PDF_FOOT_GAP=26;
+function pdfPagePlan(cl){
+  var top=cl.getBoundingClientRect().top, total=cl.scrollHeight;
+  var head=cl.firstElementChild, headH= head? Math.round(head.getBoundingClientRect().height) : 0;
+  if(total<=PDF_PAGE_H+2) return { total:total, headH:headH, slices:[[0,total,0]] };
+  var blocks=[];
+  Array.prototype.forEach.call(cl.querySelectorAll(".docbody *"),function(el){
+    var r=el.getBoundingClientRect();
+    if(r.height>0 && r.height<260 && getComputedStyle(el).display!=="inline") blocks.push([r.top-top, r.bottom-top]);
+  });
+  var cuts=[]; blocks.forEach(function(b){ cuts.push(Math.floor(b[0])-2); });
+  cuts.sort(function(a,b){ return a-b; });
+  function clean(y){ for(var i=0;i<blocks.length;i++){ if(blocks[i][0]<y-1 && blocks[i][1]>y+1) return false; } return true; }
+  var slices=[], start=0, off=0;
+  while(true){
+    var room=PDF_PAGE_H-off-PDF_FOOT_GAP;
+    if(total-start<=room+PDF_FOOT_GAP){ slices.push([start,total,off]); break; }
+    var lim=start+room, cut=lim;
+    for(var i=cuts.length-1;i>=0;i--){ var y=cuts[i]; if(y<=lim && y>start+120 && clean(y)){ cut=y; break; } }
+    slices.push([start,cut,off]);
+    start=cut; off=headH+22;
+  }
+  return { total:total, headH:headH, slices:slices };
+}
+function pdfSlices(canvas, plan){
+  var k=canvas.width/816;
+  if(plan.slices.length===1){
+    /* One Letter page: as before, the page image fills the sheet. */
+    return [canvas.toDataURL("image/jpeg",0.92)];
+  }
+  return plan.slices.map(function(sl){
+    var pc=document.createElement("canvas"); pc.width=canvas.width; pc.height=Math.round(PDF_PAGE_H*k);
+    var g=pc.getContext("2d"); g.fillStyle="#ffffff"; g.fillRect(0,0,pc.width,pc.height);
+    if(sl[2] && plan.headH) g.drawImage(canvas,0,0,canvas.width,Math.round(plan.headH*k),0,0,canvas.width,Math.round(plan.headH*k));
+    var h=Math.round((sl[1]-sl[0])*k);
+    g.drawImage(canvas,0,Math.round(sl[0]*k),canvas.width,h,0,Math.round(sl[2]*k),canvas.width,h);
+    return pc.toDataURL("image/jpeg",0.92);
+  });
+}
 function captureDocs(docs){
   var stage=document.createElement("div");
   stage.className="pdfstage";
@@ -7503,16 +7763,27 @@ function captureDocs(docs){
   var JsPDF=window.jspdf.jsPDF;
   var pdf=new JsPDF({unit:"pt", format:"letter", orientation:"portrait"});
   var chain=Promise.resolve();
-  clones.forEach(function(cl,idx){
+  var nPages=0;
+  clones.forEach(function(cl){
     chain=chain.then(function(){
+      var plan=pdfPagePlan(cl);
       return html2canvas(cl,{scale:2, backgroundColor:"#ffffff", logging:false, windowWidth:1280}).then(function(canvas){
-        var img=canvas.toDataURL("image/jpeg",0.92);
-        if(idx>0) pdf.addPage("letter","portrait");
-        pdf.addImage(img,"JPEG",0,0,612,792);
+        pdfSlices(canvas, plan).forEach(function(img){
+          if(nPages>0) pdf.addPage("letter","portrait");
+          pdf.addImage(img,"JPEG",0,0,612,792);
+          nPages++;
+        });
       });
     });
   });
-  return chain.then(function(){ return pdf.output("blob"); }).then(function(blob){
+  return chain.then(function(){
+    /* Page numbers, once the total is known. */
+    for(var i=1;i<=nPages;i++){
+      pdf.setPage(i); pdf.setFont("helvetica","normal"); pdf.setFontSize(7.5); pdf.setTextColor(128,144,167);
+      pdf.text("Page "+i+" of "+nPages, 306, 784, {align:"center"});
+    }
+    return pdf.output("blob");
+  }).then(function(blob){
     cleanup(); return blob;
   }, function(err){ cleanup(); throw err; });
 }
@@ -7810,7 +8081,7 @@ function renderNational(){
   '<ul>'+donutList+'</ul></div>'+
   '</div></div>'+
   '<div class="insights">'+insights+'</div>'+
-  '<footer class="docfoot"><span>Compiled from the seven regional bulletins; regions without a bulletin this month are excluded.</span><span>National Security Bulletin · '+esc(monthLabel)+' · Page 1 of 2</span></footer>'+
+  '<footer class="docfoot"><span>Compiled from the seven regional bulletins; regions without a bulletin this month are excluded.</span><span>National Security Bulletin · '+esc(monthLabel)+'</span></footer>'+
   '</div></article>';
   /* Page 2 — combined trend with per-region breakdown, watch-outs
      (shared issues first), region-specific patterns, story roll-up. */
@@ -7859,7 +8130,7 @@ function renderNational(){
   '<div class="cols2"><div>'+watchBlock+specBlock+'</div><div>'+trendBox+trendTable+'</div></div>'+
   (storiesHtml? '<div style="margin-top:18px"><div class="sechead"><span class="num">03</span><h2>Noteworthy across regions</h2><span class="rule"></span></div><div>'+storiesHtml+'</div></div>' : "")+
   '<p class="srcs">Sources: the seven regional security bulletins for '+esc(monthLabel)+', compiled automatically. Regions without a bulletin are excluded from every figure.</p>'+
-  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>National Security Bulletin · '+esc(monthLabel)+' · Page 2 of 2</span></footer>'+
+  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>National Security Bulletin · '+esc(monthLabel)+'</span></footer>'+
   '</div></article>';
   stage.innerHTML=page1+page2;
   if(eb){
