@@ -102,10 +102,13 @@ service cloud.firestore {
     function canApprove() {
       return isAdminTier() || (hasRole() && get(rolePath()).data.get('approve', false) == true);
     }
+    // Approving needs Approval (or an admin tier); reopening an
+    // approved bulletin (approved -> review/draft) needs an admin tier.
     function approvalOk() {
       return request.resource.data.get('status', 'draft') == resource.data.get('status', 'draft')
-        || !(request.resource.data.get('status', 'draft') == 'approved' || resource.data.get('status', 'draft') == 'approved')
-        || canApprove();
+        || (resource.data.get('status', 'draft') == 'approved' && isAdminTier())
+        || (resource.data.get('status', 'draft') != 'approved'
+            && (request.resource.data.get('status', 'draft') != 'approved' || canApprove()));
     }
     function bootstrapOpen() {
       return !exists(/databases/$(database)/documents/appmeta/bootstrap);
@@ -230,6 +233,19 @@ service cloud.firestore {
     match /regionmeta/{doc} {
       allow read: if hasRole() && (isAdminTier() || myRegion() == null || doc == 'slot_' + string(myRegion()));
       allow write: if isWriter() && (isAdminTier() || myRegion() == null || doc == 'slot_' + string(myRegion()));
+    }
+
+    // Incident reports pulled from the regional incident portal by the
+    // daily GitHub Action (written with a service account, which these
+    // rules do not apply to). Read-only in the app: a regional user sees
+    // only their own region. No names or personal details are stored.
+    match /incidents/{doc} {
+      allow read: if hasRole() && canSeeSlot(resource.data.get('slot', null));
+      allow write: if false;
+    }
+    match /appmeta/incidentPull {
+      allow read: if hasRole();
+      allow write: if false;
     }
 
     // Everything else is denied (Firestore's default, stated plainly).

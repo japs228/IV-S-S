@@ -1,0 +1,56 @@
+name: Weekly news cleanup
+
+# Every Sunday, find News feed items that are more than 60 days old and
+# were dismissed or never added to a bulletin, and remove them from the
+# database. Anything in a bulletin (draft or approved) or pushed from
+# National is always kept. See ops/news_cleanup.py for the exact rules.
+#
+# Starts in dry-run mode: each run only lists what it would remove, in
+# the run's summary page. To let the weekly run delete, set the
+# repository variable NEWS_CLEANUP_DELETE to "true" (Settings > Secrets
+# and variables > Actions > Variables). A run started by hand from the
+# Actions tab can also delete once, with the "delete" box ticked.
+#
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT.
+
+on:
+  schedule:
+    - cron: "0 12 * * 0"   # Sundays, 6 or 7 AM Central
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: "Actually delete (leave unticked for a dry run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: news-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install firebase-admin==6.6.0
+
+      - name: Clean up old unused news
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DELETE: ${{ (github.event_name == 'workflow_dispatch' && inputs.delete) || (github.event_name == 'schedule' && vars.NEWS_CLEANUP_DELETE == 'true') }}
+        run: |
+          if [ "$DELETE" = "true" ]; then
+            python ops/news_cleanup.py --delete
+          else
+            python ops/news_cleanup.py
+          fi

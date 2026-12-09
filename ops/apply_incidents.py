@@ -6,7 +6,7 @@
 Reads IN_DIR/internal.json (and external.json if present) and, for each
 of the 7 regions:
 
-1. Writes data/incidents/<region>.json: the reports of this month and the
+1. Writes <INCIDENTS_DIR>/<region>.json (outside the repo, uploaded to Firestore): the reports of this month and the
    two months before it (report id, date, center, types, status, bulletin
    category). No names or descriptions.
    Only the six fields portal_pull.py keeps reach this script; no names,
@@ -34,6 +34,11 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Where the per-report incident files go. They are NOT part of the repo
+# (the repo is public): the workflow points this at a temporary folder
+# and ops/incidents_to_firestore.py uploads them to the app's private
+# Firestore database, then the folder is deleted.
+INC_DIR = os.environ.get("INCIDENTS_DIR") or os.path.join(os.sep, "tmp", "ivss-incidents")
 REGIONS = ["central", "florida", "midwest", "northeast", "southeast", "southwest", "west"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
@@ -179,7 +184,16 @@ def main(in_dir, today):
     aliases = load(os.path.join(ROOT, "ops", "center-aliases.json"), {})
 
     cy, cm = today.year, today.month
-    keep = [mkey(*month_add(cy, cm, -i)) for i in (2, 1, 0)]  # oldest first
+    # Every month the portal returned (its whole history), plus the last
+    # three months even when they had no reports. Older months already in
+    # the file and not returned this time are kept as they are.
+    keep = {mkey(*month_add(cy, cm, -i)) for i in (2, 1, 0)}
+    for data in (internal, external):
+        for r in data.get("rows", []):
+            d = parse_date(r[0]) if r else None
+            if d:
+                keep.add(mkey(d.year, d.month))
+    keep = sorted(keep)
     unknown_types, unmatched, changed_regions = set(), {}, []
 
     def rows_for(data, region):
@@ -199,7 +213,7 @@ def main(in_dir, today):
         ints, exts = rows_for(internal, region), rows_for(external, region)
 
         # 1. data/incidents/<region>.json
-        inc_path = os.path.join(ROOT, "data", "incidents", region + ".json")
+        inc_path = os.path.join(INC_DIR, region + ".json")
         inc = load(inc_path, {}) or {}
         months = inc.get("months", {})
         for k in keep:
@@ -225,6 +239,13 @@ def main(in_dir, today):
         for k in keep:
             for kind in ("internal", "external"):
                 months[k][kind].sort(key=lambda x: (x["date"], x["id"]), reverse=True)
+            by_cat = [0] * 5
+            for x in months[k]["internal"]:
+                if x["category"]:
+                    by_cat[COL_LABEL.index(x["category"])] += 1
+            months[k]["summary"] = {"internal": len(months[k]["internal"]),
+                                    "external": len(months[k]["external"]),
+                                    "byCategory": by_cat, "categories": COL_LABEL}
         months = {k: months[k] for k in sorted(months)}
         new_inc = {"region": region, "source": "regional incident portal (read only)", "months": months}
         old_inc_cmp = {k: v for k, v in inc.items() if k != "pulledAt"}
@@ -299,7 +320,18 @@ def main(in_dir, today):
             save(b_path, bulletins)
             changed_regions.append(region)
 
-    # 3. sync status
+    # 3. pull status: when the last pull ran and how it was started, for
+    # the app's "Last updated" line. Written on every successful pull.
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    trig = os.environ.get("PULL_TRIGGER", "")
+    save(os.path.join(INC_DIR, "pull-status.json"), {
+        "lastPulledAt": now,
+        "trigger": "manual" if trig == "workflow_dispatch" else ("automatic" if trig == "schedule" else "manual"),
+        "firstMonth": keep[0], "lastMonth": keep[-1],
+        "internalReports": len(internal.get("rows", [])), "externalReports": len(external.get("rows", [])),
+    })
+
+    # 4. sync status
     if changed_regions:
         sp = os.path.join(ROOT, "data", "sync-status.json")
         s = load(sp, {"areas": {}, "version": 1})

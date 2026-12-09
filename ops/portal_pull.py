@@ -31,9 +31,9 @@ import sys
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("PORTAL_BASE", "https://incidentreport.xyz").rstrip("/")
-# How far back the list goes, in the portal's 30-day blocks. 4 blocks
-# (about 120 days) always covers this month and the two months before it.
-BLOCKS = 4
+# How far back the list goes, in the portal's 30-day blocks. The default
+# (60 blocks, about 5 years) takes the portal's whole history for trends.
+BLOCKS = int(os.environ.get("PORTAL_BLOCKS", "60"))
 LISTS = {
     "internal": "/view_internal_incident_report.php",
     "external": "/view_external_incident_report.php",
@@ -108,6 +108,23 @@ def guard(route, request):
         route.abort()
 
 
+def login_page_report(page, resp):
+    """Log fixed facts about the sign-in page when its form is missing
+    (status, path, title, counts). No page text is printed."""
+    try:
+        html = page.content().lower()
+    except Exception:
+        html = ""
+    markers = [m for m in ("cloudflare", "captcha", "turnstile", "just a moment",
+                           "access denied", "forbidden", "verify you are human") if m in html]
+    print("sign-in page: HTTP", resp.status if resp else "none",
+          "| path", page.url.split("?", 1)[0].replace(BASE, ""),
+          "| title", repr(page.title()[:60]),
+          "| inputs", page.locator("input").count(),
+          "| frames", len(page.frames),
+          "| markers", markers or "none", file=sys.stderr)
+
+
 def main(out_dir):
     user = os.environ.get("PORTAL_USERNAME", "")
     pw = os.environ.get("PORTAL_PASSWORD", "")
@@ -118,7 +135,10 @@ def main(out_dir):
         browser = p.chromium.launch()
         page = browser.new_page()
         page.route("**/*", guard)
-        page.goto(BASE + "/login.php", wait_until="networkidle")
+        resp = page.goto(BASE + "/login.php", wait_until="networkidle")
+        if not page.locator("input[type=password]").count():
+            login_page_report(page, resp)
+            sys.exit("The portal's sign-in form did not appear (see the line above).")
         page.locator("input[type=password]").first.fill(pw)
         page.locator("input:not([type=password]):not([type=hidden]):not([type=checkbox])").first.fill(user)
         submit = page.locator("button:has-text('Sign In'), input[type=submit], button[type=submit], a:has-text('Sign In')")
