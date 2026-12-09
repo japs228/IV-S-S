@@ -8648,7 +8648,7 @@ function renderIncNotes(){
     if(v){
       var list=((hist.months[v.rKey]||{}).internal)||[], inN=list.filter(function(r){ return incIncluded(c, r); }).length;
       n.hidden=false;
-      n.innerHTML='These counts come from the incident history: the <strong>'+inN+'</strong> of '+list.length+' '+esc(incMonthName(v.rKey))+' portal reports in this bulletin (critical reports on their own, others once added). Add or remove reports on <strong>Analytics › Incident Reporting</strong>; the trend watch compares the portal’s full monthly totals.';
+      n.innerHTML='These counts come from the incident history: the <strong>'+inN+'</strong> of '+list.length+' '+esc(incMonthName(v.rKey))+' portal reports in this bulletin (critical reports on their own, others once added). Add or remove reports on <strong>Analytics › Incident Reporting</strong>; Trend watch picks the month’s most important safety point from the history (critical reports, rising categories, repeat centers, open reports, last year) on its own.';
     } else { n.hidden=true; n.innerHTML=""; }
   }
   var g=$("inc-stale-note");
@@ -8668,7 +8668,7 @@ function incLockGrid(on){
   var t=$("kpi-grid");
   if(t) t.querySelectorAll("input[type=number]").forEach(function(inp){ if(on) inp.disabled=true; });
   var add=$("btn-addrow"); if(add) add.hidden=on;
-  ["ed-trend-l1","ed-trend-v1","ed-trend-l2","ed-trend-v2","ed-trend-chg"].forEach(function(id){ var el=$(id); if(el) el.readOnly=on; });
+  ["ed-trend-title","ed-trend-sub","ed-trend-l1","ed-trend-v1","ed-trend-l2","ed-trend-v2","ed-trend-chg"].forEach(function(id){ var el=$(id); if(el) el.readOnly=on; });
 }
 
 /* ----- KPI grid ----- */
