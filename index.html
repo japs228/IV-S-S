@@ -496,7 +496,7 @@
        blank pages — its Download button saves the PDF file itself. */
     .pdfwrap,.pdfalt{display:none !important}
     #preview-stage{margin:0;padding:0}
-    .doc{box-shadow:none;border-radius:0;margin:0 auto;page-break-after:always;break-after:page;min-height:1048px}
+    .doc{box-shadow:none;border-radius:0;margin:0 auto;page-break-after:always;break-after:page;min-height:1048px;overflow:visible}
     .doc:last-child{page-break-after:auto;break-after:auto}
   }
   /* Print while the compiled National view is active: isolate the
@@ -1129,7 +1129,7 @@
       <a class="bt" id="btn-download-pdf" href="#" download hidden>&#8681; Download PDF</a>
       <a class="bt mail" id="btn-email-bulletin" href="#">&#9993; Email</a>
       <span id="preview-status"></span>
-      <span class="note" id="preview-note">Two-page US Letter preview. Download saves a PDF file of just these two bulletin pages. Email shares that PDF &mdash; on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.</span>
+      <span class="note" id="preview-note">US Letter preview. Download saves a PDF of just the bulletin; when there is more news than fits, it continues onto extra pages. Email shares that PDF &mdash; on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.</span>
     </div>
     <div class="previewstage" id="preview-stage"></div>
   </section>
@@ -7169,7 +7169,7 @@ function renderPreview(){
   }
   if(dlPrint) dlPrint.hidden=false;
   if(dlPdf) dlPdf.hidden=true;
-  if(pNote) pNote.textContent="Two-page US Letter preview. Download saves a PDF file of just these two bulletin pages. Email shares that PDF \u2014 on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.";
+  if(pNote) pNote.textContent="US Letter preview. Download saves a PDF of just the bulletin; when there is more news than fits, it continues onto extra pages. Email shares that PDF \u2014 on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.";
   var rows=c.rows||[];
   var tot=[0,0,0,0,0]; rows.forEach(function(r){ r.counts.forEach(function(v,j){ tot[j]+=+v||0; }); });
   var grand=tot.reduce(function(a,b){ return a+b; },0);
@@ -7272,7 +7272,7 @@ function renderPreview(){
   metroBlock+
   '</div></div>'+
   '<div class="insights">'+insights+'</div>'+
-  '<footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+' · Page 1 of 2</span></footer>'+
+  '<footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</span></footer>'+
   '</div></article>';
   /* Page 2 */
   var stories=(c.stories||[]).map(function(s){
@@ -7322,7 +7322,7 @@ function renderPreview(){
   '<div style="margin-top:18px"><div class="sechead"><span class="num">03</span><h2>Recommended actions</h2><span class="rule"></span></div><div class="actions">'+actions+'</div></div>'+
   '<div style="margin-top:18px"><div class="sechead"><span class="num">04</span><h2>Next 30–90 days</h2><span class="rule"></span></div><div class="cal">'+cal+'</div></div>'+
   '<p class="srcs">Sources: '+esc(c.sources||"")+'</p>'+
-  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+' · Page 2 of 2</span></footer>'+
+  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</span></footer>'+
   '</div></article>';
   stage.innerHTML=page1+page2;
   var eb=$("btn-email-bulletin");
@@ -7424,6 +7424,50 @@ function generateBulletinPdf(c){
 /* Capture already-rendered .doc pages (from any stage) into a Letter
    PDF blob, via fixed-geometry off-screen clones — shared by the
    regional Preview and the compiled National view. */
+/* A bulletin page that holds more than one Letter page continues onto
+   extra pages instead of being squeezed. pdfPagePlan() picks the cuts in
+   CSS pixels, never through a card, paragraph or table row: any block
+   shorter than 260px that a cut would split moves the cut above it.
+   Continuation pages repeat the page's masthead band. */
+var PDF_PAGE_H=1056, PDF_FOOT_GAP=26;
+function pdfPagePlan(cl){
+  var top=cl.getBoundingClientRect().top, total=cl.scrollHeight;
+  var head=cl.firstElementChild, headH= head? Math.round(head.getBoundingClientRect().height) : 0;
+  if(total<=PDF_PAGE_H+2) return { total:total, headH:headH, slices:[[0,total,0]] };
+  var blocks=[];
+  Array.prototype.forEach.call(cl.querySelectorAll(".docbody *"),function(el){
+    var r=el.getBoundingClientRect();
+    if(r.height>0 && r.height<260 && getComputedStyle(el).display!=="inline") blocks.push([r.top-top, r.bottom-top]);
+  });
+  var cuts=[]; blocks.forEach(function(b){ cuts.push(Math.floor(b[0])-2); });
+  cuts.sort(function(a,b){ return a-b; });
+  function clean(y){ for(var i=0;i<blocks.length;i++){ if(blocks[i][0]<y-1 && blocks[i][1]>y+1) return false; } return true; }
+  var slices=[], start=0, off=0;
+  while(true){
+    var room=PDF_PAGE_H-off-PDF_FOOT_GAP;
+    if(total-start<=room+PDF_FOOT_GAP){ slices.push([start,total,off]); break; }
+    var lim=start+room, cut=lim;
+    for(var i=cuts.length-1;i>=0;i--){ var y=cuts[i]; if(y<=lim && y>start+120 && clean(y)){ cut=y; break; } }
+    slices.push([start,cut,off]);
+    start=cut; off=headH+22;
+  }
+  return { total:total, headH:headH, slices:slices };
+}
+function pdfSlices(canvas, plan){
+  var k=canvas.width/816;
+  if(plan.slices.length===1){
+    /* One Letter page: as before, the page image fills the sheet. */
+    return [canvas.toDataURL("image/jpeg",0.92)];
+  }
+  return plan.slices.map(function(sl){
+    var pc=document.createElement("canvas"); pc.width=canvas.width; pc.height=Math.round(PDF_PAGE_H*k);
+    var g=pc.getContext("2d"); g.fillStyle="#ffffff"; g.fillRect(0,0,pc.width,pc.height);
+    if(sl[2] && plan.headH) g.drawImage(canvas,0,0,canvas.width,Math.round(plan.headH*k),0,0,canvas.width,Math.round(plan.headH*k));
+    var h=Math.round((sl[1]-sl[0])*k);
+    g.drawImage(canvas,0,Math.round(sl[0]*k),canvas.width,h,0,Math.round(sl[2]*k),canvas.width,h);
+    return pc.toDataURL("image/jpeg",0.92);
+  });
+}
 function captureDocs(docs){
   var stage=document.createElement("div");
   stage.className="pdfstage";
@@ -7443,16 +7487,27 @@ function captureDocs(docs){
   var JsPDF=window.jspdf.jsPDF;
   var pdf=new JsPDF({unit:"pt", format:"letter", orientation:"portrait"});
   var chain=Promise.resolve();
-  clones.forEach(function(cl,idx){
+  var nPages=0;
+  clones.forEach(function(cl){
     chain=chain.then(function(){
+      var plan=pdfPagePlan(cl);
       return html2canvas(cl,{scale:2, backgroundColor:"#ffffff", logging:false, windowWidth:1280}).then(function(canvas){
-        var img=canvas.toDataURL("image/jpeg",0.92);
-        if(idx>0) pdf.addPage("letter","portrait");
-        pdf.addImage(img,"JPEG",0,0,612,792);
+        pdfSlices(canvas, plan).forEach(function(img){
+          if(nPages>0) pdf.addPage("letter","portrait");
+          pdf.addImage(img,"JPEG",0,0,612,792);
+          nPages++;
+        });
       });
     });
   });
-  return chain.then(function(){ return pdf.output("blob"); }).then(function(blob){
+  return chain.then(function(){
+    /* Page numbers, once the total is known. */
+    for(var i=1;i<=nPages;i++){
+      pdf.setPage(i); pdf.setFont("helvetica","normal"); pdf.setFontSize(7.5); pdf.setTextColor(128,144,167);
+      pdf.text("Page "+i+" of "+nPages, 306, 784, {align:"center"});
+    }
+    return pdf.output("blob");
+  }).then(function(blob){
     cleanup(); return blob;
   }, function(err){ cleanup(); throw err; });
 }
@@ -7750,7 +7805,7 @@ function renderNational(){
   '<ul>'+donutList+'</ul></div>'+
   '</div></div>'+
   '<div class="insights">'+insights+'</div>'+
-  '<footer class="docfoot"><span>Compiled from the seven regional bulletins; regions without a bulletin this month are excluded.</span><span>National Security Bulletin · '+esc(monthLabel)+' · Page 1 of 2</span></footer>'+
+  '<footer class="docfoot"><span>Compiled from the seven regional bulletins; regions without a bulletin this month are excluded.</span><span>National Security Bulletin · '+esc(monthLabel)+'</span></footer>'+
   '</div></article>';
   /* Page 2 — combined trend with per-region breakdown, watch-outs
      (shared issues first), region-specific patterns, story roll-up. */
@@ -7799,7 +7854,7 @@ function renderNational(){
   '<div class="cols2"><div>'+watchBlock+specBlock+'</div><div>'+trendBox+trendTable+'</div></div>'+
   (storiesHtml? '<div style="margin-top:18px"><div class="sechead"><span class="num">03</span><h2>Noteworthy across regions</h2><span class="rule"></span></div><div>'+storiesHtml+'</div></div>' : "")+
   '<p class="srcs">Sources: the seven regional security bulletins for '+esc(monthLabel)+', compiled automatically. Regions without a bulletin are excluded from every figure.</p>'+
-  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>National Security Bulletin · '+esc(monthLabel)+' · Page 2 of 2</span></footer>'+
+  '<footer class="docfoot"><span>Confidential – internal distribution only</span><span>National Security Bulletin · '+esc(monthLabel)+'</span></footer>'+
   '</div></article>';
   stage.innerHTML=page1+page2;
   if(eb){
