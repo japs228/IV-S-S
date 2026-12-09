@@ -803,6 +803,7 @@
   .draftswitch .dss{font-size:11.5px;color:var(--dim);font-weight:600}
   .draftswitch button[aria-pressed="true"]{border-color:#1d4a7f;background:var(--brand-soft);box-shadow:inset 0 0 0 1px #1d4a7f}
   body:not(.view-editor):not(.view-preview) .draftswitch{display:none}
+  body.ana-active .draftswitch,body.ana-active #hdr-covers{display:none !important}
   @media (max-width:560px){ .draftswitch{width:100%} .draftswitch button{flex:1} }
   @media print{ .ednav,.savebar,.metrochips{display:none !important} }
   /* --- Analytics page (admins only) --- */
@@ -814,6 +815,7 @@
   .ana-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .ana-ctl label{display:inline-flex;align-items:center;gap:7px;font:600 13px 'Inter',sans-serif;color:var(--dim)}
   .ana-ctl select{width:auto;padding:6px 10px;font-weight:700;font-size:14px}
+  .ana-scope{font:800 13px 'Inter',sans-serif;color:var(--text);background:var(--surface2,var(--surface));border:1px solid var(--border);border-radius:999px;padding:5px 12px}
   .ana-dim{color:var(--dim);font-size:13.5px;margin:2px 0 10px}
   .ana-dim.small{font-size:12px;margin:6px 0 0}
   .ana-cardhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -3989,6 +3991,7 @@ $("btn-users").addEventListener("click",function(){
    waiting screen — never gets a hamburger at all. */
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
+  if(ANA.active && isAdmin()){ el.textContent="Analytics — "+(state.slot? regionBySlot(state.slot).label : "National"); return; }
   el.textContent= NAT.active? "National — compiled view" : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : isAdmin()? (ANA.active? "Analytics" : "All regions") : "Select a region";
 }
 function renderDrawer(){
@@ -3999,7 +4002,7 @@ function renderDrawer(){
     rp.value= NAT.active? "national" : (state.slot? String(state.slot) : "");
   }
   var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active) hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
-  var an=$("dr-analytics"); if(an){ an.hidden=!isAdmin(); if(isAdmin() && ANA.active && !state.slot && !NAT.active) an.setAttribute("aria-current","page"); else an.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
+  var an=$("dr-analytics"); if(an){ an.hidden=!isAdmin(); if(isAdmin() && ANA.active) an.setAttribute("aria-current","page"); else an.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
   /* Next Month + Current Month carry their month as a small sub-label and
      their status as a pill; Archived Bulletin deliberately carries
      neither — its months appear only on the archives page it opens. */
@@ -4038,6 +4041,7 @@ function closeDrawer(){
 }
 function drawerGo(view){
   if(!state.slot && !NAT.active) return; /* region-dependent entries go nowhere before a region is picked */
+  ANA.active=false;
   if(NAT.active) setNational(false); /* drawer destinations are regional surfaces */
   var tab=document.querySelector('[data-view="'+view+'"]');
   if(tab) tab.click();
@@ -5656,7 +5660,22 @@ function applyRegionGate(){
     ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
     placeJK();
   }
-  if(state.slot || NAT.active) ANA.active=false; /* a region or National replaces the Analytics page */
+  /* Analytics follows the region picker: a region shows that region's
+     analytics, National (or no region) shows every region. While it is
+     open it takes the place of the region's pages or the National view;
+     picking another region or National keeps it open. */
+  if(ANA.active && isAdmin()){
+    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden=true; });
+    if(vb) vb.style.display="none";
+    if(ss) ss.style.display="none";
+    if(nr) nr.hidden=true;
+    var np=$("panel-national"); if(np) np.hidden=true;
+    ANA.region= state.slot? String(state.slot) : "all";
+  } else if(NAT.active){
+    var np2=$("panel-national"); if(np2) np2.hidden=false;
+  }
+  document.body.classList.toggle("ana-active", !!(ANA.active && isAdmin()));
+  syncHeaderRegion();
   syncTopbar();
   renderHome();
   renderAnalytics();
@@ -5757,7 +5776,7 @@ $("dr-home").addEventListener("click",goHome);
    lives on the no-region page like the admin home, so picking a
    region (or National, or Status by Region) leaves it. */
 var ANA={ cards:[], evCards:[], events:[], added:{}, dismissed:{}, sel:{}, showDis:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30,
-  tab:"overview", inc:{}, incMonth:"", incShow:"all", incSel:{}, incFlash:null };
+  tab:"analysis", inc:{}, incMonth:"", incShow:"all", incSel:{}, incFlash:null };
 var ANA_HATE_RE=/hate[- ]?crime|\bhate\b|bias[- ](incident|crime|motivated)|antisemit|islamophob|anti-?muslim|anti-?jewish|anti-?sikh|anti-?hindu|anti-?asian|anti-?semit|swastika|racially motivated|ethnic intimidation/i;
 var ANA_FAITH_RE=/mosque|church|synagogue|temple|jamatkhana|gurdwara|chabad|menorah|houses? of worship|places? of worship|faith[- ]based|faith communit|congregation|parish|imam\b|pastor|rabbi|worshipp?ers|\bquran\b/i;
 var ANA_THREAT_RE=/threat|attack|shoot|shot|gun|arson|fire|vandal|bomb|stab|assault|hate|swastika|graffiti|evacuat|lockdown|suspicious|plot|rams?\b|rammed|robbed|desecrat/i;
@@ -6019,25 +6038,26 @@ function anaWatchList(region, days){
 
 /* ---------- Page ---------- */
 function anaControlsHtml(){
-  var opts='<option value="all">All regions</option>'+REGIONS.map(function(r){ return '<option value="'+r.slot+'">'+esc(r.label)+'</option>'; }).join("");
-  return '<div class="ana-head"><div><h2 class="disp">Analytics</h2><p class="ana-sub">Trends in incidents and the news across the regions, and what to keep an eye on.</p></div>'+
-    '<div class="ana-ctl"><label>Region <select id="ana-region">'+opts+'</select></label>'+
+
+  return '<div class="ana-head"><div><h2 class="disp">Analytics</h2><p class="ana-sub">Incidents, trends and the news for the region picked in the menu, and what to keep an eye on. National covers every region.</p></div>'+
+    '<div class="ana-ctl"><span class="ana-scope" id="ana-scope"></span>'+
     '<label>News period <select id="ana-days"><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>'+
     '<button type="button" class="btn small" id="ana-refresh">Refresh</button></div></div>'+
-    '<div class="setuptabs ana-tabs" role="tablist" aria-label="Analytics"><button type="button" role="tab" data-ana-tab="overview">Overview</button><button type="button" role="tab" data-ana-tab="incidents">Incident reports</button></div>';
+    '<div class="setuptabs ana-tabs" role="tablist" aria-label="Analytics"><button type="button" role="tab" data-ana-tab="analysis">Analysis</button><button type="button" role="tab" data-ana-tab="incidents">Incident Reporting</button><button type="button" role="tab" data-ana-tab="trends">Trends</button><button type="button" role="tab" data-ana-tab="events">Upcoming events</button></div>';
 }
 function paintAnalytics(){
   var host=$("ana-stage"); if(!host) return;
-  if(!$("ana-region")){
+  if(!$("ana-scope")){
     $("ana-controls").innerHTML=anaControlsHtml();
-    $("ana-region").addEventListener("change",function(){ ANA.region=this.value; paintAnalytics(); });
     $("ana-days").addEventListener("change",function(){ ANA.days=+this.value; paintAnalytics(); });
     $("ana-refresh").addEventListener("click",function(){ loadAnalytics(true); });
     $("ana-controls").querySelectorAll("[data-ana-tab]").forEach(function(b){ b.addEventListener("click",function(){ ANA.tab=b.getAttribute("data-ana-tab"); paintAnalytics(); }); });
   }
-  $("ana-region").value=ANA.region; $("ana-days").value=String(ANA.days);
+  ANA.region= state.slot? String(state.slot) : "all";
+  $("ana-scope").textContent= state.slot? regionBySlot(state.slot).label+" region" : "National: all regions";
+  $("ana-days").value=String(ANA.days);
   $("ana-controls").querySelectorAll("[data-ana-tab]").forEach(function(b){ b.setAttribute("aria-selected", String(b.getAttribute("data-ana-tab")===ANA.tab)); });
-  var dl=$("ana-days").closest("label"); if(dl) dl.hidden= ANA.tab==="incidents";
+  var dl=$("ana-days").closest("label"); if(dl) dl.hidden= ANA.tab==="incidents" || ANA.tab==="events";
   if(ANA.loading && !ANA.loaded){ host.innerHTML='<p class="ana-dim">Loading every region’s bulletins and news…</p>'; return; }
   if(!ANA.loaded){ host.innerHTML=""; return; }
   var region=ANA.region, days=ANA.days;
@@ -6051,12 +6071,22 @@ function paintAnalytics(){
   var watch=anaWatchList(region, days);
   var html="";
   if(ANA.err) html+='<p class="statusline err">'+esc(ANA.err)+'</p>';
-  html+=anaWatchHtml(watch, region);
-  html+=anaEventsHtml(region);
-  html+=anaTilesHtml(news, lc, days);
-  html+='<div class="ana-grid">'+anaIncidentChartHtml(months, region)+anaTypeHtml(lc)+'</div>';
-  html+=anaNewsChartsHtml(news);
-  if(region==="all") html+=anaRegionTableHtml(days, watch);
+  /* Four tabs: Analysis (what to watch and the headline numbers),
+     Incident Reporting (above), Trends (the charts and, on National, the
+     region table) and Upcoming events. */
+  if(ANA.tab==="events"){
+    host.innerHTML=html+anaEventsHtml(region);
+    anaWire(host);
+    return;
+  }
+  if(ANA.tab==="trends"){
+    html+='<div class="ana-grid">'+anaIncidentChartHtml(months, region)+anaTypeHtml(lc)+'</div>';
+    html+=anaNewsChartsHtml(news);
+    if(region==="all") html+=anaRegionTableHtml(days, watch);
+  } else {
+    html+=anaWatchHtml(watch, region);
+    html+=anaTilesHtml(news, lc, days);
+  }
   var undated=news.filter(function(c){ return !c.date; }).length;
   html+='<p class="ana-foot">How this works: incident numbers come from each region’s bulletin, by the month the reports cover. News numbers count the stories in each region’s news feed, leaving out dismissed ones; stories that reach every region are counted once, as Nationwide. '+
     (undated? undated+' news '+(undated===1? 'story has' : 'stories have')+' no date and '+(undated===1? 'is' : 'are')+' left out of the counts. ' : '')+
@@ -6084,7 +6114,7 @@ function anaWatchHtml(watch, region){
     return '<article class="ana-w '+w.level+(dis? " is-dis" : "")+'">'+anaSelHtml(dk, dis)+'<span class="ana-lv '+w.level+'"><i aria-hidden="true">'+lv.icon+'</i>'+lv.word+'</span>'+
       '<div class="ana-wb"><h4>'+esc(w.title)+'</h4><p>'+esc(w.why)+'</p>'+ev+(dis? '' : anaAddHtml(w, i))+'</div>'+
       '<span class="ana-wr">'+esc(anaRegionLabel(w.slot))+'</span></article>';
-  }).join("")+'</div>'+(watch.length>12? '<p class="ana-dim">'+(watch.length-12)+' more lower-priority items not shown. Pick a region to see them.</p>' : '')+'</section>';
+  }).join("")+'</div>'+(watch.length>12? '<p class="ana-dim">'+(watch.length-12)+' more lower-priority items not shown. Pick a region in the menu to see them.</p>' : '')+'</section>';
   return h;
 }
 function anaDelta(cur, prev, goodWhenDown){
@@ -6200,7 +6230,7 @@ function anaRegionTableHtml(days, watch){
 }
 function anaWire(host){
   host.querySelectorAll("[data-ana-region]").forEach(function(b){
-    b.addEventListener("click",function(){ ANA.region=b.getAttribute("data-ana-region"); paintAnalytics(); window.scrollTo({top:0, behavior:"smooth"}); });
+    b.addEventListener("click",function(){ switchRegion(+b.getAttribute("data-ana-region")); window.scrollTo({top:0, behavior:"smooth"}); });
   });
   host.querySelectorAll("[data-ana-open]").forEach(function(b){
     b.addEventListener("click",function(){ ANA.active=false; switchRegion(+b.getAttribute("data-ana-open")); setView("preview"); });
@@ -6716,11 +6746,11 @@ function anaAddToRegion(slot, mk, entry){
      with edit access can remove it.
    - Any other report stays out until someone adds it.
    - A choice made by hand (add or remove) is kept on the bulletin as
-     incPicks.<report id> = {in, by, at} and always wins over the rule.
+     incPicks.<report id> = {in, at} and always wins over the rule.
    The bulletin's incident numbers follow what is in it: the center x
    category counts (rows) are rebuilt from the included reports, so the
    KPI cards, the center chart, the category donut, the metro breakdown,
-   the National view and the Overview tab all count only those.
+   the National view and the Analysis and Trends tabs all count only those.
    Reports whose types sit outside the five chart categories (fire
    alarms, external visitors, ...) can be added but add nothing to the
    charts. Approved bulletins are locked and are never changed; a draft
@@ -6780,7 +6810,6 @@ function incCountsSame(a, b){
 /* Add (on=true) or remove reports from one region's bulletin, by hand. */
 function incSetPicks(slot, mk, ids, on, rKey){
   var ref=db.collection("bulletins").doc(slot+"_"+mk), reg=regionBySlot(slot);
-  var who=(auth.currentUser && (auth.currentUser.email || auth.currentUser.uid)) || "";
   var list=incList(slot, rKey)||[];
   return jkRowsFor(slot).then(function(jkRows){
     return db.runTransaction(function(tx){
@@ -6789,7 +6818,7 @@ function incSetPicks(slot, mk, ids, on, rKey){
         if(doc.exists){ b=doc.data(); if(bulletinStatus(b)==="approved") return { r:"locked" }; }
         else { var p=mk.split("-"); b=blankBulletin(slot,+p[0],+p[1]); b.rows=jkRows; }
         b.incPicks=b.incPicks||{};
-        ids.forEach(function(id){ b.incPicks[id]={ "in":!!on, by:who, at:Date.now() }; });
+        ids.forEach(function(id){ b.incPicks[id]={ "in":!!on, at:Date.now() }; /* no names or emails, of the reporter or of the app user */ });
         b.rows=incRowsFor(b, list, b.rows);
         b.updatedAt=serverNow();
         tx.set(ref, b);
@@ -6950,7 +6979,7 @@ function incRun(host, slot, ids, on){
   });
 }
 function renderAnalytics(){
-  var show= !!currentUser && isAdmin() && ANA.active && !state.slot && !NAT.active;
+  var show= !!currentUser && isAdmin() && ANA.active;
   var p=$("panel-analytics"); if(p) p.hidden=!show;
   if(!show){ var t=$("ana-tip"); if(t) t.hidden=true; return; }
   var nr=$("panel-noregion"); if(nr) nr.hidden=true;
@@ -6959,10 +6988,11 @@ function renderAnalytics(){
 function openAnalytics(){
   if(!isAdmin()) return;
   closeDrawer();
-  if(NAT.active) setNational(false);
-  state.slot=null; state.cur=null; state.curIsPlaceholder=false; state.pendingOpenMk=null;
+  if(edDirty){ guardLeave(openAnalytics, function(){ renderDrawer(); }); return; }
   ANA.active=true;
-  subscribeAll();
+  /* Analytics is for the region picked in the menu; with none picked it
+     opens on National, which covers every region. */
+  if(!state.slot && !NAT.active){ setNational(true); }
   renderDrawer();
   applyRegionGate();
   window.scrollTo(0,0);
@@ -6998,6 +7028,7 @@ function setView(view){
   if(state.view==="editor" && view!=="editor" && edDirty){ guardLeave(function(){ setView(view); }); return; } /* unsaved edits: ask first */
   if(view==="setup" && !isAdmin()) view="preview"; /* Setup is Admin / Super Admin only, enforced here as well as in the drawer */
   if(view==="users" && !isAdmin()) view="preview"; /* Roles & Users is admin only, same rule */
+  ANA.active=false; /* every other page leaves Analytics; the region (or National) stays */
   state.view=view;
   markActiveView();
   document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x.getAttribute("data-view")===view? "true":"false"); });
@@ -7091,7 +7122,7 @@ function markActiveView(){
    visible on the Editor and the Preview, nowhere else. */
 function syncTopbar(){
   var bar=$("bulletin-topbar"); if(!bar) return;
-  bar.hidden= !(state.slot && !NAT.active && (state.view==="editor" || state.view==="preview"));
+  bar.hidden= !(state.slot && !NAT.active && !ANA.active && (state.view==="editor" || state.view==="preview"));
 }
 document.querySelectorAll("[data-view]").forEach(function(b){
   b.addEventListener("click",function(){ setView(b.getAttribute("data-view")); });
