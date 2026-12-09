@@ -301,6 +301,16 @@
   .chip{background:#eef7f3;border-radius:8px;padding:7px 4px}
   .chip .h{line-height:1.25;font-size:10.5px;font-weight:700;color:#126a4a}
   .chip p{margin:2px 0 0;font-size:10px;line-height:1.25;letter-spacing:-.05px;color:#2b3a54}
+  .evhead{margin:14px 0 0;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#126a4a}
+  .evcards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+  .evcard{display:flex;gap:9px;background:#eef7f3;border-radius:9px;padding:9px 10px}
+  .evcard .badge{width:40px;padding:5px 2px 6px}
+  .evcard .badge .dy{font-size:17px}
+  .evcard .badge .to{font-size:7.8px;font-weight:700;color:#fff;opacity:.9;margin-top:1px;line-height:1.1}
+  .evcard .kind{font-size:8.6px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+  .evcard h4{margin:1px 0 0;font-size:11.6px;font-weight:800;line-height:1.28;color:#12294a}
+  .evcard .pl{margin:2px 0 0;font-size:10px;font-weight:700;line-height:1.3;color:#126a4a}
+  .evcard p{margin:3px 0 0;font-size:10px;line-height:1.36;color:#2b3a54}
   .trendbox{background:#fbf6f4;border:1px solid #f0e2dc;border-radius:10px;padding:13px}
   .trendbox h3{font-size:12.7px;font-weight:800;line-height:1.3;margin:0;color:#12294a}
   .trendbox .sub{font-size:10px;line-height:1.35;color:#8090a7;margin-top:2px}
@@ -448,7 +458,7 @@
     .chartpanel{grid-template-columns:1fr}
     .insights{grid-template-columns:1fr 1fr}
     .cols2{grid-template-columns:1fr}
-    .chips,.actions,.cal{grid-template-columns:1fr}
+    .chips,.evcards,.actions,.cal{grid-template-columns:1fr}
     .glance{flex-direction:column;gap:4px}
     .crow .nm{width:84px;font-size:10.5px}
     .jkgrid{grid-template-columns:1fr}
@@ -5904,7 +5914,7 @@ function anaWire(host){
    - the News feed's "events" items dated ahead that the task matched to
      a center, grouped across regions by headline.
    Each event can go into the Current or Next Month Bulletin of every
-   region or of one region, as a card in the row under Noteworthy
+   region or of one region, as an event card under Noteworthy
    (the bulletin's news chips). An approved bulletin is locked and is
    skipped, as everywhere else. */
 var ANA_EV_DAYS=70;
@@ -5961,10 +5971,11 @@ function anaEvScope(e){ return e.slots.length? e.slots.map(function(s){ return r
 function anaFirstSentence(t){ var m=String(t||"").match(/^.*?[.!?](?=\s|$)/); return m? m[0] : String(t||""); }
 function anaEvChip(e, slot, national){
   var places= (slot && e.placesBy[slot]) || e.places;
-  /* Event cards are small: the first sentence of why it matters. */
-  var text=anaFirstSentence(e.why || e.note);
+  var text=e.why || e.note;
   if(e.fromFeed && slot && e.near[slot]) text="Near "+e.near[slot]+". "+anaFirstSentence(e.note);
-  return { h:e.title+" · "+anaEvDateText(e), p:(places? places+" – " : "")+text, origin: national? "National" : "Local" };
+  var ty=ANA_EV_TYPES[e.type], d=e.start;
+  return { h:e.title+" \u00b7 "+anaEvDateText(e), p:(places? places+" \u2013 " : "")+text, origin: national? "National" : "Local",
+    ev:{ mo:MSHORT[d.getMonth()].toUpperCase(), dy:String(d.getDate()), to: e.end && +e.end!==+e.start? anaShortDate(e.end) : "", kind:ty.label, color:ty.color } };
 }
 /* Where "Add" sends the event: "all", "its" (the event's own regions) or one slot. */
 function anaEvTargetSlots(e, to){
@@ -5980,7 +5991,7 @@ function anaEventsHtml(region){
   var list=anaEvents(region);
   ANA.evCards=list;
   var h='<section class="card ana-ev"><div class="ana-cardhd"><h3>Upcoming events to plan for</h3><span class="ana-dim" style="margin:0">Next '+(ANA_EV_DAYS/7)+' weeks'+(region==="all"? ", nationwide and by region" : ", "+esc(regionBySlot(+region).label)+" and nationwide")+'</span></div>'+
-    '<p class="ana-dim">Rallies, elections, religious holidays, large gatherings and anniversaries of attacks that could affect the centers. Add one to a bulletin and it appears in the row of event cards under Noteworthy U.S. incidents.</p>';
+    '<p class="ana-dim">Rallies, elections, religious holidays, large gatherings and anniversaries of attacks that could affect the centers. Add one to a bulletin and it appears as an event card under Noteworthy U.S. incidents.</p>';
   if(!list.length) return h+'<p class="ana-dim">No upcoming events found'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+'. The daily news task adds new ones each morning.</p></section>';
   var months=anaTargetMonths();
   h+='<div class="ana-evlist">'+list.map(function(e, i){
@@ -7272,7 +7283,18 @@ function renderPreview(){
       '<div class="tagrow">'+(s.origin? '<span class="tagp originp">'+esc(s.origin)+'</span>':"")+tags+'</div><p>'+rich(s.body)+'</p>'+
       (s.why?'<p><strong style="color:#12294a">Why it matters:</strong> '+esc(s.why)+'</p>':"")+'</div></div>';
   }).join("");
-  var chips=(c.chips||[]).map(function(ch){ return '<div class="chip"><div class="h">'+esc(ch.h)+(ch.origin? ' <span class="tagp originp">'+esc(ch.origin)+'</span>':"")+'</div><p>'+esc(ch.p)+'</p></div>'; }).join("");
+  /* Event cards (added from Analytics, they carry ev: date badge and
+     kind) get a fuller card of their own; heading and text stay the
+     editable chip fields ("Places \u2013 why it matters"). */
+  var evs=(c.chips||[]).filter(function(ch){ return ch.ev; }).map(function(ch){
+    var e=ch.ev, title=String(ch.h||"").replace(/ \u00b7 [^\u00b7]+$/,""), txt=String(ch.p||""), k=txt.indexOf(" \u2013 ");
+    var pl= k>0? txt.slice(0,k) : "", body= k>0? txt.slice(k+3) : txt;
+    return '<div class="evcard"><div class="badge" style="background:'+esc(e.color||"#126a4a")+'"><div class="mo">'+esc(e.mo||"")+'</div><div class="dy">'+esc(e.dy||"")+'</div>'+(e.to? '<div class="to">to '+esc(e.to)+'</div>' : '')+'</div><div>'+
+      '<div class="kind" style="color:'+esc(e.color||"#126a4a")+'">'+esc(e.kind||"Event")+(ch.origin? ' <span class="tagp originp">'+esc(ch.origin)+'</span>' : '')+'</div>'+
+      '<h4>'+esc(title)+'</h4>'+(pl? '<div class="pl">'+esc(pl)+'</div>' : '')+(body? '<p><strong style="color:#12294a">Why it matters:</strong> '+esc(body)+'</p>' : '')+'</div></div>';
+  }).join("");
+  if(evs) evs='<div class="evhead">Upcoming events to plan for</div><div class="evcards">'+evs+'</div>';
+  var chips=(c.chips||[]).filter(function(ch){ return !ch.ev; }).map(function(ch){ return '<div class="chip"><div class="h">'+esc(ch.h)+(ch.origin? ' <span class="tagp originp">'+esc(ch.origin)+'</span>':"")+'</div><p>'+esc(ch.p)+'</p></div>'; }).join("");
   var t=c.trend||{};
   var v1=parseFloat(t.v1)||0, v2=parseFloat(t.v2)||0, tmax=Math.max(v1,v2,1);
   var trend='<div class="trendbox"><h3>'+esc(t.title||"Trend watch")+'</h3><div class="sub">'+esc(t.sub||"")+'</div><div class="tbars">'+
@@ -7296,7 +7318,7 @@ function renderPreview(){
   var page2=
   '<article class="doc" aria-label="'+esc(reg.label)+' bulletin page 2"><header class="mast2"><div class="t disp">'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</div><div class="s">Noteworthy U.S. incidents &amp; next steps</div></header>'+
   '<div class="docbody"><div class="sechead"><span class="num">02</span><h2>Noteworthy U.S. incidents</h2><span class="rule"></span></div>'+
-  '<div class="cols2"><div>'+stories+'<div class="chips">'+chips+'</div></div><div>'+trend+patterns+'</div></div>'+
+  '<div class="cols2"><div>'+stories+(chips? '<div class="chips">'+chips+'</div>' : '')+evs+'</div><div>'+trend+patterns+'</div></div>'+
   '<div style="margin-top:18px"><div class="sechead"><span class="num">03</span><h2>Recommended actions</h2><span class="rule"></span></div><div class="actions">'+actions+'</div></div>'+
   '<div style="margin-top:18px"><div class="sechead"><span class="num">04</span><h2>Next 30–90 days</h2><span class="rule"></span></div><div class="cal">'+cal+'</div></div>'+
   '<p class="srcs">Sources: '+esc(c.sources||"")+'</p>'+
@@ -7374,6 +7396,7 @@ var PDF_STAGE_CSS=
   ".pdfstage .insights{grid-template-columns:repeat(4,1fr)}"+
   ".pdfstage .cols2{grid-template-columns:1.55fr 1fr}"+
   ".pdfstage .chips{grid-template-columns:repeat(3,1fr)}"+
+  ".pdfstage .evcards{grid-template-columns:repeat(2,1fr)}"+
   ".pdfstage .actions{grid-template-columns:repeat(3,1fr)}"+
   ".pdfstage .cal{grid-template-columns:repeat(3,1fr)}"+
   ".pdfstage .glance{flex-direction:row;gap:12px}"+
