@@ -40,3 +40,11 @@ Notes:
   used/dismissed and filtered out by the Space), so they are not in this
   export.
 - The feed covers 2026-dated (or undated) items only, per the Space's rules.
+
+## Cleanup
+
+A weekly job (`.github/workflows/news-cleanup.yml`, `ops/news_cleanup.py`)
+removes database copies of items more than 60 days old that were dismissed or
+never added to a bulletin. It starts as a dry run. The app does not re-add
+file items dated before that window, so removed items stay removed. This
+folder itself is not changed.
