@@ -853,6 +853,40 @@
   .ana-addmsg:empty{display:none}
   .ana-addmsg.err{color:#b3261e}
   @media (prefers-color-scheme: dark){ .ana-addnote.ok,.ana-addmsg.ok{color:#5fd3a5} .ana-addmsg.err{color:#f08a8a} }
+  /* The one add-to-bulletin picker (News feed, Analytics cards, upcoming events) */
+  .bp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
+  .moveto .bp{margin-top:0;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:5px}
+  .nitem .moveto.bp-on > .ghostdanger{display:none}
+  .bp-note{font-size:12.5px;font-weight:700;color:#0b7a5c}
+  .bp-form{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--surface2,var(--surface));display:flex;flex-direction:column;gap:10px}
+  .bp-form[hidden]{display:none}
+  .bp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+  .bp-all{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--link);cursor:pointer}
+  .bp input{margin:0;min-height:0;width:15px;height:15px;accent-color:#1d4a7f;flex-shrink:0}
+  .bp-mos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+  .bp-mo{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--surface);cursor:pointer}
+  .bp-mo input{margin-top:2px}
+  .bp-mo span{display:flex;flex-direction:column;line-height:1.25}
+  .bp-mo b{font-size:13px}
+  .bp-mo small{font-size:11.5px;color:var(--dim)}
+  .bp-mo:has(input:checked){border-color:#1d4a7f;box-shadow:inset 0 0 0 1px #1d4a7f}
+  .bp-regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:5px}
+  .bp-reg{display:flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:8px;padding:5px 9px;background:var(--surface);font-size:13px;font-weight:600;cursor:pointer}
+  .bp-reg:has(input:checked){border-color:#1d4a7f;background:#eaf1fa}
+  .bp-reg.is-locked{color:var(--dim)}
+  .bp-lock{margin-left:auto;display:inline-flex;color:#9a6700}
+  .bp-lock[hidden]{display:none}
+  .bp-lock svg{width:13px;height:13px}
+  .bp .bp-locknote{margin:6px 0 0;font-size:12px;color:#9a6700}
+  .bp-btns{display:flex;flex-wrap:wrap;gap:6px}
+  .moveto .bp-btns .btn{width:auto;flex:0 0 auto}
+  .bp .bp-msg{margin:0;width:100%;font-size:12.5px;color:var(--dim)}
+  .bp-msg:empty{display:none}
+  .bp .bp-msg.ok{color:#0b7a5c} .bp .bp-msg.err{color:#b3261e}
+  .nitem .moveto.bp-on{grid-column:2/-1;min-width:0;display:block}
+  .nitem .moveto.bp-on .bp{display:block}
+  .nitem .moveto.bp-on .bp-msg{margin-top:5px}
+  @media (prefers-color-scheme: dark){ .bp-note,.bp .bp-msg.ok{color:#5fd3a5} .bp .bp-msg.err{color:#f08a8a} .bp-reg:has(input:checked){background:#16283f;border-color:#5b8fd0} .bp-mo:has(input:checked){border-color:#5b8fd0;box-shadow:inset 0 0 0 1px #5b8fd0} .bp-lock,.bp .bp-locknote{color:#e3b341} }
   .ana-ev{margin-top:12px}
   .ana-evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:10px;margin-top:4px}
   .ana-evc{display:grid;grid-template-columns:54px 1fr;gap:12px;border:1px solid var(--border);border-radius:10px;padding:11px 13px;background:var(--surface)}
@@ -1287,7 +1321,7 @@
   <!-- ===== NEWS ===== -->
   <section class="panel" id="panel-news" hidden>
     <h2 style="margin:0;font-size:19px" class="disp" id="news-title">News feed</h2>
-    <p style="margin:6px 0 0;color:var(--dim);max-width:72ch">Every item lands here first. <strong>Add</strong> it to the bulletin you're editing, pick another month, or dismiss it. National news is added to every region's bulletin at once; local news stays in this region unless you press <strong>Add to all regions</strong>. Filter by category or by the metro it's near. 2026 items only.</p>
+    <p style="margin:6px 0 0;color:var(--dim);max-width:72ch">Every item lands here first. <strong>Add to bulletin</strong> lets you pick the Current or Next Month Bulletin and any set of regions, or dismiss the item. National news starts with every region ticked; local news starts with this region only. Filter by category or by the metro it's near. 2026 items only.</p>
     <div class="newsctl">
       <label for="news-month">News month</label>
       <select id="news-month"></select>
@@ -5967,13 +6001,7 @@ function anaWire(host){
   host.querySelectorAll("[data-ana-open]").forEach(function(b){
     b.addEventListener("click",function(){ ANA.active=false; switchRegion(+b.getAttribute("data-ana-open")); setView("preview"); });
   });
-  anaEvWire(host);
-  host.querySelectorAll(".ana-add[data-ana-card]").forEach(function(box){
-    var w=ANA.cards[+box.getAttribute("data-ana-card")], form=box.querySelector(".ana-addform"), open=box.querySelector("[data-ana-addopen]");
-    open.addEventListener("click",function(){ form.hidden=false; open.hidden=true; box.querySelector(".ana-addmsg").textContent=""; });
-    box.querySelector("[data-ana-addcancel]").addEventListener("click",function(){ form.hidden=true; open.hidden=false; });
-    box.querySelector("[data-ana-add]").addEventListener("click",function(){ anaAddCard(box, w); });
-  });
+  bpWire(host);
   var tip=$("ana-tip");
   host.querySelectorAll("[data-tip]").forEach(function(el){
     el.addEventListener("mousemove",function(e){
@@ -5983,6 +6011,117 @@ function anaWire(host){
       tip.style.left=x+"px"; tip.style.top=y+"px";
     });
     el.addEventListener("mouseleave",function(){ tip.hidden=true; });
+  });
+}
+/* ---------- One "Add to bulletin" picker for the whole app ----------
+   The News feed, the Analytics watch-list cards and the upcoming
+   events all add to bulletins through this one picker: pick the
+   Current or Next Month Bulletin, then any set of regions (one,
+   several or all, with "Select all"). Each caller says which regions
+   start ticked (national items: all of them) and does the writing;
+   the picker shows which regions' bulletin for the chosen month is
+   approved and locked, and those are skipped with a note, as before.
+   A regional user only gets their own region (Firestore allows no
+   more). */
+function bpMonths(extraMk, extraLabel){
+  var n=new Date(), y=n.getFullYear(), m=n.getMonth()+1, ny=m===12? y+1 : y, nm=m===12? 1 : m+1;
+  var list=[
+    { mk:monthKey(y,m), label:"Current Month Bulletin", sub:MONTHS[m-1]+" "+y },
+    { mk:monthKey(ny,nm), label:"Next Month Bulletin", sub:MONTHS[nm-1]+" "+ny }
+  ];
+  if(extraMk && !list.some(function(t){ return t.mk===extraMk; })){
+    var p=extraMk.split("-");
+    list.push({ mk:extraMk, label:(extraLabel||MONTHS[+p[1]-1]+" "+p[0])+" bulletin", sub:"Open in the editor" });
+  }
+  return list;
+}
+function bpAllowedSlots(){
+  if(isAdmin() || !myRegion) return REGIONS.map(function(r){ return r.slot; });
+  return [+myRegion];
+}
+var BP={ seq:0, opts:{} };
+/* opts: months, defMk, slots (ticked to start), locked(slot, mk) -> bool,
+   done (labels already holding it), add(mk, slots) -> Promise of
+   [{region, result:"added"|"already"|"locked"|"error"}], where (text
+   after "Added to the <bulletin>"), after(mk, slots, results). */
+function bpHtml(opts){
+  var id="bp"+(++BP.seq); BP.opts[id]=opts;
+  var allowed=bpAllowedSlots(), def=opts.defMk || opts.months[0].mk;
+  var ticked=(opts.slots||[]).filter(function(s){ return allowed.indexOf(s)>=0; });
+  if(!ticked.length) ticked=allowed.length===1? allowed.slice() : [];
+  var note= opts.done && opts.done.length? '<span class="bp-note">✓ In the '+esc(opts.done.join(" and "))+'</span>' : '';
+  var months=opts.months.map(function(t){
+    return '<label class="bp-mo"><input type="radio" name="'+id+'-mk" value="'+esc(t.mk)+'"'+(t.mk===def? ' checked' : '')+'><span><b>'+esc(t.label)+'</b><small>'+esc(t.sub||"")+'</small></span></label>';
+  }).join("");
+  var regs=allowed.map(function(s){
+    return '<label class="bp-reg"><input type="checkbox" value="'+s+'"'+(ticked.indexOf(s)>=0? ' checked' : '')+'><span>'+esc(regionBySlot(s).label)+'</span><em class="bp-lock" title="Approved and locked for this month" aria-label="locked" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></em></label>';
+  }).join("");
+  return '<div class="bp" data-bp="'+id+'">'+note+
+    '<button type="button" class="btn small'+(opts.primary? ' primary' : '')+'" data-bp-open>Add to bulletin</button>'+
+    '<div class="bp-form" hidden>'+
+      '<div class="bp-sec"><div class="bp-h">Bulletin</div><div class="bp-mos">'+months+'</div></div>'+
+      '<div class="bp-sec"><div class="bp-h">Regions'+(allowed.length>1? '<label class="bp-all"><input type="checkbox" data-bp-all> Select all</label>' : '')+'</div><div class="bp-regs">'+regs+'</div>'+
+      '<p class="bp-locknote" hidden></p></div>'+
+      '<div class="bp-btns"><button type="button" class="btn small primary" data-bp-add>Add</button><button type="button" class="btn small" data-bp-cancel>Cancel</button></div>'+
+    '</div><p class="bp-msg" aria-live="polite"></p></div>';
+}
+function bpPicked(box){
+  var r=box.querySelector('.bp-mos input:checked'), mk=r? r.value : "";
+  var slots=[].slice.call(box.querySelectorAll('.bp-regs input:checked')).map(function(x){ return +x.value; });
+  return { mk:mk, slots:slots };
+}
+function bpSync(box){
+  var o=BP.opts[box.getAttribute("data-bp")], p=bpPicked(box), allowed=bpAllowedSlots();
+  var all=box.querySelector("[data-bp-all]");
+  if(all){ all.checked=p.slots.length===allowed.length; all.indeterminate=p.slots.length>0 && p.slots.length<allowed.length; }
+  var locked=[];
+  box.querySelectorAll(".bp-reg").forEach(function(l){
+    var s=+l.querySelector("input").value, lk=!!(o.locked && o.locked(s, p.mk));
+    l.querySelector(".bp-lock").hidden=!lk; l.classList.toggle("is-locked", lk);
+    if(lk && p.slots.indexOf(s)>=0) locked.push(regionBySlot(s).label);
+  });
+  var ln=box.querySelector(".bp-locknote");
+  ln.hidden=!locked.length;
+  ln.textContent= locked.length? "Approved and locked, will be skipped: "+locked.join(", ")+"." : "";
+  var n=p.slots.length, add=box.querySelector("[data-bp-add]");
+  add.disabled=!n;
+  add.textContent= !n? "Pick a region" : n===REGIONS.length? "Add to all "+REGIONS.length+" regions" : n===1? "Add to "+regionBySlot(p.slots[0]).label : "Add to "+n+" regions";
+}
+function bpResultText(label, res, where){
+  var ok=res.filter(function(x){ return x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
+  var locked=res.filter(function(x){ return x.result==="locked"; }).map(function(x){ return x.region; });
+  var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
+  var out= ok.length? "Added to the "+label+(where? " "+where : "")+" for "+(ok.length===REGIONS.length? "all "+REGIONS.length+" regions" : ok.join(", "))+". Review it in the editor before approving." : "";
+  if(locked.length) out+=(out? " " : "")+"Not added where the "+label+" is approved and locked: "+locked.join(", ")+".";
+  if(failed.length) out+=(out? " " : "")+"Couldn't update: "+failed.join(", ")+". Try again.";
+  return { text:out, ok:ok, cls: failed.length || !ok.length? "err" : "ok" };
+}
+function bpWire(host){
+  Object.keys(BP.opts).forEach(function(id){ if(!document.querySelector('[data-bp="'+id+'"]')) delete BP.opts[id]; });
+  host.querySelectorAll("[data-bp]").forEach(function(box){
+    if(box.getAttribute("data-bp-wired")) return; box.setAttribute("data-bp-wired","1");
+    var o=BP.opts[box.getAttribute("data-bp")]; if(!o) return;
+    var form=box.querySelector(".bp-form"), open=box.querySelector("[data-bp-open]"), msg=box.querySelector(".bp-msg");
+    function show(on){ form.hidden=!on; open.hidden=on; box.classList.toggle("bp-on", on); var p=box.closest(".moveto"); if(p) p.classList.toggle("bp-on", on); }
+    open.addEventListener("click",function(){ msg.textContent=""; msg.className="bp-msg"; show(true); bpSync(box); });
+    box.querySelector("[data-bp-cancel]").addEventListener("click",function(){ show(false); });
+    form.addEventListener("change",function(ev){
+      if(ev.target.hasAttribute("data-bp-all")){ var on=ev.target.checked; box.querySelectorAll(".bp-regs input").forEach(function(x){ x.checked=on; }); }
+      bpSync(box);
+    });
+    box.querySelector("[data-bp-add]").addEventListener("click",function(){
+      if(!requireWrite()) return;
+      var p=bpPicked(box), btn=this; if(!p.slots.length) return;
+      var t=o.months.filter(function(x){ return x.mk===p.mk; })[0];
+      btn.disabled=true; msg.className="bp-msg"; msg.textContent="Adding…";
+      Promise.resolve(o.add(p.mk, p.slots)).then(function(res){
+        btn.disabled=false;
+        var r=bpResultText(t.label, res||[], o.where);
+        msg.className="bp-msg "+r.cls; msg.textContent=r.text;
+        if(r.ok.length) show(false);
+        if(o.after) o.after(p.mk, p.slots, res||[], r);
+      }).catch(function(e){ btn.disabled=false; msg.className="bp-msg err"; msg.textContent="Add failed: "+e.message; });
+    });
   });
 }
 /* ---------- Upcoming events to plan for ----------
@@ -6059,12 +6198,6 @@ function anaEvChip(e, slot, national){
   return { h:e.title+" \u00b7 "+anaEvDateText(e), p:(places? places+" \u2013 " : "")+text, origin: national? "National" : "Local",
     ev:{ mo:MSHORT[d.getMonth()].toUpperCase(), dy:String(d.getDate()), to: e.end && +e.end!==+e.start? anaShortDate(e.end) : "", kind:ty.label, color:ty.color } };
 }
-/* Where "Add" sends the event: "all", "its" (the event's own regions) or one slot. */
-function anaEvTargetSlots(e, to){
-  if(to==="all") return REGIONS.map(function(r){ return r.slot; });
-  if(to==="its") return e.slots.slice();
-  return [+to];
-}
 function anaEvInBulletin(e, slot, mk){
   var b=anaBulletinFor(slot, mk), h=e.title+" · "+anaEvDateText(e);
   return !!b && (b.chips||[]).some(function(c){ return c.h===h; });
@@ -6092,20 +6225,20 @@ function anaEventsHtml(region){
 }
 function anaEvAddHtml(e, i, done){
   if(!canWrite()) return "";
-  var months=anaTargetMonths();
-  var mopts=months.map(function(t, k){ return '<option value="'+t.mk+'"'+(k===0 && done.indexOf(months[0])<0 || k===1 && done.indexOf(months[0])>=0? ' selected' : '')+'>'+esc(t.label)+'</option>'; }).join("");
-  var def= !e.slots.length? "all" : e.slots.length===1? String(e.slots[0]) : "its";
-  var ropts='<option value="all"'+(def==="all"? ' selected' : '')+'>All '+REGIONS.length+' regions</option>'+
-    (e.slots.length>1? '<option value="its" selected>Its regions ('+esc(anaEvScope(e))+')</option>' : '')+
-    REGIONS.map(function(r){ return '<option value="'+r.slot+'"'+(def===String(r.slot)? ' selected' : '')+'>'+esc(r.label)+' only</option>'; }).join("");
-  var note= done.length? '<span class="ana-addnote ok">✓ In the '+done.map(function(t){ return t.label; }).join(" and ")+'</span>' : '';
-  return '<div class="ana-add" data-ana-ev="'+i+'">'+note+
-    '<button type="button" class="btn small" data-ana-addopen>Add to bulletin</button>'+
-    '<div class="ana-addform" hidden><label>Add to <select data-ana-mk>'+mopts+'</select></label>'+
-    '<label>for <select data-ana-to>'+ropts+'</select></label>'+
-    '<button type="button" class="btn small primary" data-ana-add>Add</button>'+
-    '<button type="button" class="btn small" data-ana-addcancel>Cancel</button></div>'+
-    '<p class="ana-addmsg" aria-live="polite"></p></div>';
+  var months=bpMonths(), all=REGIONS.map(function(r){ return r.slot; });
+  return bpHtml({ months:months, defMk: done.indexOf(months[0])>=0? months[1].mk : months[0].mk,
+    slots: e.slots.length? e.slots.slice() : all,
+    done: done.map(function(t){ return t.label; }),
+    locked: function(sl, mk){ var b=anaBulletinFor(sl, mk); return !!b && bulletinStatus(b)==="approved"; },
+    where: "event cards",
+    add: function(mk, slots){
+      var national= slots.length===REGIONS.length || (!e.slots.length && slots.length>1);
+      return Promise.all(slots.map(function(sl){ return anaEvAddToRegion(sl, mk, anaEvChip(e, sl, national)); }));
+    },
+    after: function(mk, slots, res, r){
+      var own= e.slots.length? e.slots : all;
+      if(r.ok.length && own.every(function(sl){ return slots.indexOf(sl)>=0; })) ANA.added["ev|"+e.key+"|"+mk]=1;
+    } });
 }
 function anaEvAddToRegion(slot, mk, chip){
   var ref=db.collection("bulletins").doc(slot+"_"+mk), reg=regionBySlot(slot);
@@ -6125,37 +6258,6 @@ function anaEvAddToRegion(slot, mk, chip){
     });
   }).then(function(res){ return { region:reg.label, result:res }; })
     .catch(function(err){ console.error(err); return { region:reg.label, result:"error", msg:err.message }; });
-}
-function anaEvAdd(box, e){
-  if(!requireWrite()) return;
-  var mk=box.querySelector("[data-ana-mk]").value, to=box.querySelector("[data-ana-to]").value;
-  var msg=box.querySelector(".ana-addmsg"), btn=box.querySelector("[data-ana-add]");
-  var t=anaTargetMonths().filter(function(x){ return x.mk===mk; })[0], slots=anaEvTargetSlots(e, to);
-  var national= to==="all" || (!e.slots.length && slots.length>1);
-  btn.disabled=true; msg.className="ana-addmsg"; msg.textContent="Adding…";
-  Promise.all(slots.map(function(sl){ return anaEvAddToRegion(sl, mk, anaEvChip(e, sl, national)); })).then(function(res){
-    btn.disabled=false;
-    var ok=res.filter(function(x){ return x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
-    var locked=res.filter(function(x){ return x.result==="locked"; }).map(function(x){ return x.region; });
-    var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
-    var out= ok.length? "Added to the "+t.label+" event cards for "+(ok.length===REGIONS.length? "all "+REGIONS.length+" regions" : ok.join(", "))+". Review it in the editor before approving." : "";
-    if(locked.length) out+=(out? " " : "")+"Not added where the "+t.label+" is approved and locked: "+locked.join(", ")+".";
-    if(failed.length) out+=(out? " " : "")+"Couldn't update: "+failed.join(", ")+". Try again.";
-    msg.className="ana-addmsg"+(failed.length || !ok.length? " err" : " ok");
-    msg.textContent=out;
-    if(ok.length){
-      if(to==="all" || to==="its" || (e.slots.length===1 && +to===e.slots[0])) ANA.added["ev|"+e.key+"|"+mk]=1;
-      box.querySelector(".ana-addform").hidden=true; box.querySelector("[data-ana-addopen]").hidden=false;
-    }
-  });
-}
-function anaEvWire(host){
-  host.querySelectorAll("[data-ana-ev]").forEach(function(box){
-    var e=ANA.evCards[+box.getAttribute("data-ana-ev")], form=box.querySelector(".ana-addform"), open=box.querySelector("[data-ana-addopen]");
-    open.addEventListener("click",function(){ form.hidden=false; open.hidden=true; box.querySelector(".ana-addmsg").textContent=""; });
-    box.querySelector("[data-ana-addcancel]").addEventListener("click",function(){ form.hidden=true; open.hidden=false; });
-    box.querySelector("[data-ana-add]").addEventListener("click",function(){ anaEvAdd(box, e); });
-  });
 }
 /* ---------- Add a watch-list item to a bulletin ----------
    Act now / Elevated cards carry "Add to bulletin". It goes into one of
@@ -6185,23 +6287,19 @@ function anaAlreadyIn(b, w){
 }
 function anaAddHtml(w, i){
   if(w.level==="watch" || !canWrite()) return "";
-  var months=anaTargetMonths(), slots=anaCardSlots(w);
+  var months=bpMonths(), slots=anaCardSlots(w);
   var done=months.filter(function(t){ return ANA.added[w.title+"|"+t.mk] || slots.every(function(sl){ return anaAlreadyIn(anaBulletinFor(sl, t.mk), w); }); });
   /* default: the bulletin going out now, unless it is approved (locked) or already has it */
   var def=months[0];
   var locked0=slots.some(function(sl){ var b=anaBulletinFor(sl, months[0].mk); return b && bulletinStatus(b)==="approved"; });
   if(locked0 || done.indexOf(months[0])>=0) def=months[1];
-  var opts=months.map(function(t){
-    var b=w.slot? anaBulletinFor(w.slot, t.mk) : null, lock= b && bulletinStatus(b)==="approved";
-    return '<option value="'+t.mk+'"'+(t===def? ' selected' : '')+'>'+esc(t.label+(lock? " \u00b7 locked" : ""))+'</option>';
-  }).join("");
-  var note= done.length? '<span class="ana-addnote ok">\u2713 In the '+done.map(function(t){ return t.label; }).join(" and ")+'</span>' : '';
-  return '<div class="ana-add" data-ana-card="'+i+'">'+note+
-    '<button type="button" class="btn small" data-ana-addopen>Add to bulletin</button>'+
-    '<div class="ana-addform" hidden><label>Add to <select data-ana-mk>'+opts+'</select></label>'+
-    '<button type="button" class="btn small primary" data-ana-add>Add'+(w.slot? "" : " to all "+REGIONS.length+" regions")+'</button>'+
-    '<button type="button" class="btn small" data-ana-addcancel>Cancel</button></div>'+
-    '<p class="ana-addmsg" aria-live="polite"></p></div>';
+  var entry=anaEntryFor(w);
+  return bpHtml({ months:months, defMk:def.mk, slots:slots,
+    done: done.map(function(t){ return t.label; }),
+    locked: function(sl, mk){ var b=anaBulletinFor(sl, mk); return !!b && bulletinStatus(b)==="approved"; },
+    where: entry.kind==="story"? "under Noteworthy" : "under Patterns to watch",
+    add: function(mk, picked){ return Promise.all(picked.map(function(sl){ return anaAddToRegion(sl, mk, entry); })); },
+    after: function(mk, picked, res, r){ if(r.ok.length && slots.every(function(sl){ return picked.indexOf(sl)>=0; })) ANA.added[w.title+"|"+mk]=1; } });
 }
 function anaEntryFor(w){
   var lv=ANA_LEVELS[w.level], heads=w.items.slice(0,3).map(function(c){ return c.title; });
@@ -6239,25 +6337,6 @@ function anaAddToRegion(slot, mk, entry){
     });
   }).then(function(res){ return { region:reg.label, result:res }; })
     .catch(function(e){ console.error(e); return { region:reg.label, result:"error", msg:e.message }; });
-}
-function anaAddCard(box, w){
-  if(!requireWrite()) return;
-  var mk=box.querySelector("[data-ana-mk]").value, msg=box.querySelector(".ana-addmsg"), btn=box.querySelector("[data-ana-add]");
-  var t=anaTargetMonths().filter(function(x){ return x.mk===mk; })[0], entry=anaEntryFor(w);
-  btn.disabled=true; msg.className="ana-addmsg"; msg.textContent="Adding\u2026";
-  Promise.all(anaCardSlots(w).map(function(sl){ return anaAddToRegion(sl, mk, entry); })).then(function(res){
-    btn.disabled=false;
-    var ok=res.filter(function(x){ return x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
-    var locked=res.filter(function(x){ return x.result==="locked"; }).map(function(x){ return x.region; });
-    var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
-    var where= entry.kind==="story"? "Noteworthy" : "Patterns to watch";
-    var out= ok.length? "Added to the "+t.label+" under "+where+(w.slot? "" : " for "+(ok.length===REGIONS.length? "all "+REGIONS.length+" regions" : ok.join(", ")))+". Review it in the editor before approving." : "";
-    if(locked.length) out+=(out? " " : "")+"Not added where the "+t.label+" is approved and locked: "+locked.join(", ")+".";
-    if(failed.length) out+=(out? " " : "")+"Couldn't update: "+failed.join(", ")+". Try again.";
-    msg.className="ana-addmsg"+(failed.length || !ok.length? " err" : " ok");
-    msg.textContent=out;
-    if(ok.length){ ANA.added[w.title+"|"+mk]=1; box.querySelector(".ana-addform").hidden=true; box.querySelector("[data-ana-addopen]").hidden=false; }
-  });
 }
 function renderAnalytics(){
   var show= !!currentUser && isAdmin() && ANA.active && !state.slot && !NAT.active;
@@ -7111,6 +7190,26 @@ function nxDay(d){
   if(m) return m[2]? m[1]+"–"+m[2] : m[1];
   return /^[A-Za-z]{3,9}\.?$/.test(t)? "" : t;
 }
+/* Dated lists read earliest first: bulletin news (stories and event
+   cards, by their month/day badge), Next 30–90 days items (by day,
+   no set day last) and the News feed. Sorting is stable, so items on
+   the same day keep the order they were added in. A badge month far
+   after the bulletin's own month is last year's (a December story in
+   a January bulletin). */
+function byDateSort(list, keyOf){
+  return list.map(function(x,i){ return { x:x, i:i, k:keyOf(x) }; })
+    .sort(function(a,b){ var A=a.k==null, B=b.k==null; if(A||B) return A===B? a.i-b.i : A? 1 : -1; return a.k-b.k || a.i-b.i; })
+    .map(function(o){ return o.x; });
+}
+function badgeDateKey(mo, dy, b){
+  var mi=MSHORT.map(function(x){ return x.toUpperCase(); }).indexOf(String(mo||"").trim().slice(0,3).toUpperCase());
+  var d=parseInt(dy,10); if(mi<0) return null;
+  var r=(mi-((b && b.month? b.month : 1)-1)+12)%12; if(r>6) r-=12;
+  return r*40+(isNaN(d)? 0 : d);
+}
+function storiesByDate(list, b){ return byDateSort(list||[], function(s){ return badgeDateKey(s.mo, s.dy, b); }); }
+function chipsByDate(list, b){ return byDateSort(list||[], function(ch){ return ch.ev? badgeDateKey(ch.ev.mo, ch.ev.dy, b) : null; }); }
+function nxItemsByDay(items){ return byDateSort(items||[], function(it){ var d=parseInt(nxDay(it[0]),10); return isNaN(d)? null : d; }); }
 function nxHasItems(g){ return !!g && (g.items||[]).some(function(it){ return String(it[0]||"").trim() || String(it[1]||"").trim(); }); }
 /* The bulletin's months as they would stand with carry-over applied
    (nothing is changed). depth limits the walk back through months
@@ -7134,7 +7233,7 @@ function nxColumns(b, depth){
 function nxApply(c){
   if(!c || !c.year || !c.month || bulletinStatus(c)==="approved") return;
   var r=nxColumns(c);
-  c.next=r.cols.map(function(x){ var o={ mk:x.mk, month:x.month, items:x.items }; if(x.from) o.from=x.from; return o; }).concat(r.extra);
+  c.next=r.cols.map(function(x){ var o={ mk:x.mk, month:x.month, items:nxItemsByDay(x.items) }; if(x.from) o.from=x.from; return o; }).concat(r.extra);
 }
 function nxRowHtml(gi, ii, it){
   return '<div class="nx-it"><input type="text" inputmode="numeric" maxlength="5" placeholder="Day" aria-label="Day of the month (leave blank if no set day)" value="'+esc(it[0]||"")+'" data-nx="'+gi+'" data-nxi="'+ii+'" data-nxf="0" />'+
@@ -7748,7 +7847,7 @@ function renderPreview(){
   '<footer class="docfoot"><span>Internal figures are preliminary, pending regional lead confirmation.</span><span>'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</span></footer>'+
   '</div></article>';
   /* Page 2 */
-  var stories=(c.stories||[]).map(function(s){
+  var stories=storiesByDate(c.stories, c).map(function(s){
     var tags=(s.tags||[]).map(function(t){ return '<span class="tagp">'+esc(t)+'</span>'; }).join("");
     var badgeCls=(s.navy||s.riskClass==="info")?' navy':(s.riskClass==="mon"?' purp':'');
     return '<div class="story"><div class="badge'+badgeCls+'"><div class="mo">'+esc(s.mo||"")+'</div><div class="dy">'+esc(s.dy||"")+'</div></div><div>'+
@@ -7759,7 +7858,7 @@ function renderPreview(){
   /* Event cards (added from Analytics, they carry ev: date badge and
      kind) get a fuller card of their own; heading and text stay the
      editable chip fields ("Places \u2013 why it matters"). */
-  var evs=(c.chips||[]).filter(function(ch){ return ch.ev; }).map(function(ch){
+  var evs=chipsByDate((c.chips||[]).filter(function(ch){ return ch.ev; }), c).map(function(ch){
     var e=ch.ev, title=String(ch.h||"").replace(/ \u00b7 [^\u00b7]+$/,""), txt=String(ch.p||""), k=txt.indexOf(" \u2013 ");
     var pl= k>0? txt.slice(0,k) : "", body= k>0? txt.slice(k+3) : txt;
     return '<div class="evcard"><div class="badge" style="background:'+esc(e.color||"#126a4a")+'"><div class="mo">'+esc(e.mo||"")+'</div><div class="dy">'+esc(e.dy||"")+'</div>'+(e.to? '<div class="to">to '+esc(e.to)+'</div>' : '')+'</div><div>'+
@@ -7786,7 +7885,7 @@ function renderPreview(){
   var calColors=["#1d4f86","#2f9e9a","#6250d6"];
   var cal=(c.next||[]).map(function(g,i){
     return '<div class="calcol"><div class="h" style="background:'+calColors[i%3]+'">'+esc(g.month)+'</div><div class="items">'+
-      (g.items||[]).filter(function(it){ return String(it[0]||"").trim() || String(it[1]||"").trim(); }).map(function(it){ return '<div class="it"><strong>'+esc(g.mk? nxDay(it[0]) : it[0])+'</strong><span>'+esc(it[1])+'</span></div>'; }).join("")+'</div></div>';
+      (g.mk? nxItemsByDay(g.items) : (g.items||[])).filter(function(it){ return String(it[0]||"").trim() || String(it[1]||"").trim(); }).map(function(it){ return '<div class="it"><strong>'+esc(g.mk? nxDay(it[0]) : it[0])+'</strong><span>'+esc(it[1])+'</span></div>'; }).join("")+'</div></div>';
   }).join("");
   var page2=
   '<article class="doc" aria-label="'+esc(reg.label)+' bulletin page 2"><header class="mast2"><div class="t disp">'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</div><div class="s">Noteworthy U.S. incidents &amp; next steps</div></header>'+
@@ -8313,7 +8412,7 @@ function renderNational(){
   }).join("");
   var specBlock='<div class="patterns" style="margin-top:14px"><h3>Region-specific patterns</h3>'+(specHtml||'<p class="sub">No regional patterns recorded this month.</p>')+'</div>';
   var storiesHtml="";
-  data.present.forEach(function(x){ (x.b.stories||[]).forEach(function(s){
+  data.present.forEach(function(x){ storiesByDate(x.b.stories, x.b).forEach(function(s){
     var tags=(s.tags||[]).map(function(t){ return '<span class="tagp">'+esc(t)+'</span>'; }).join("");
     var badgeCls=(s.navy||s.riskClass==="info")?' navy':(s.riskClass==="mon"?' purp':'');
     storiesHtml+='<div class="story"><div class="badge'+badgeCls+'"><div class="mo">'+esc(s.mo||"")+'</div><div class="dy">'+esc(s.dy||"")+'</div></div><div>'+
@@ -8594,6 +8693,8 @@ function badgeFor(n){
   var d=new Date(n.dateISO+"T12:00:00"); if(isNaN(d)) return {mo:"—",dy:"•"};
   return { mo:MSHORT[d.getMonth()].toUpperCase(), dy:String(d.getDate()) };
 }
+/* News feed items earliest first, undated last. */
+function newsByDate(list){ return byDateSort(list, function(n){ var t=n.dateISO? Date.parse(n.dateISO+"T12:00:00") : NaN; return isNaN(t)? null : t; }); }
 function pendingItems(){
   return state.news.filter(function(n){ return n.status==="pending"; });
 }
@@ -8656,7 +8757,7 @@ function renderNews(){
   if(state.cur && state.cur.monthKey && archiveKeys.indexOf(state.cur.monthKey)===-1) archiveKeys.unshift(state.cur.monthKey);
   $("news-sections").innerHTML=NEWS_CATS.map(function(cat){
     if(state.newsFilter && state.newsFilter!==cat.key) return "";
-    var items=pend.filter(function(n){ return n.category===cat.key; });
+    var items=newsByDate(pend.filter(function(n){ return n.category===cat.key; }));
     var open=!state.collapsed[cat.key];
     var body=items.length? items.map(function(n){ return newsItemHtml(n,archiveKeys); }).join("")
       : '<p class="secnote">No pending items in this section for the selected month. Press Refresh feed to pull the latest.</p>';
@@ -8668,7 +8769,7 @@ function renderNews(){
   });
   wireNewsItems($("news-sections"));
   /* dismissed */
-  var dis=state.news.filter(function(n){ return n.status==="dismissed"; }).filter(inMonth);
+  var dis=newsByDate(state.news.filter(function(n){ return n.status==="dismissed"; }).filter(inMonth));
   $("news-dismissed").innerHTML= dis.length? dis.map(function(n){ return newsItemHtml(n,archiveKeys,true); }).join("")
     : '<p style="color:var(--dim);font-size:14px;margin:0">Nothing dismissed.</p>';
   wireNewsItems($("news-dismissed"));
@@ -8817,7 +8918,6 @@ function newsItemHtml(n,archiveKeys,isDismissed){
   var b=badgeFor(n);
   var near=newsNear(n);
   var og=newsOrigin(n);
-  var moveOpts=archiveKeys.map(function(k){ var lab=bulletinNameFor(k, (state.bulletins[k]&&state.bulletins[k].monthLabel)||(state.cur&&k===state.cur.monthKey?state.cur.monthLabel:k)); var sel=(state.cur&&k===state.cur.monthKey)?' selected':''; return '<option value="'+k+'"'+sel+'>'+esc(lab)+'</option>'; }).join("");
   var actions="";
   if(!canWrite()){
     /* Readers see the item and, for used items, where it went — no
@@ -8826,23 +8926,21 @@ function newsItemHtml(n,archiveKeys,isDismissed){
   } else if(isDismissed){
     actions='<div class="moveto"><button type="button" class="btn small" data-restore="'+n.id+'">Restore to pending review</button></div>';
   } else if(n.status==="used"){
-    actions='<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin'+(n.sharedAll?' · all regions':'')+'</span></div>';
+    actions='<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin'+(n.sharedAll?' · all regions':(n.usedRegions&&n.usedRegions.length? ' · '+esc(n.usedRegions.join(", ")) : ''))+'</span></div>';
   } else {
-    /* One click adds the item to the bulletin open in the editor; any
-       other month is in the dropdown (which now always starts on its
-       placeholder, so picking the open month there works too). */
-    var curKey=state.cur && state.cur.monthKey, curLab=state.cur && bulletinNameFor(state.cur.monthKey, state.cur.monthLabel);
-    /* National items go to every region's bulletin on the primary
-       button (with a "this region only" way out); any other item stays
-       in this region unless "Add to all regions" is pressed. */
+    /* The shared picker: Current or Next Month Bulletin (plus the month
+       open in the editor, if it is another one), then any set of
+       regions. National news starts with every region ticked, anything
+       else with this region only. */
+    var curKey=state.cur && state.cur.monthKey;
+    var months=bpMonths(curKey && !relMonthName(curKey) && !(state.cur && bulletinStatus(state.cur)==="approved")? curKey : null, state.cur && state.cur.monthLabel);
+    var defMk= curKey && months.some(function(t){ return t.mk===curKey; })? curKey : months[0].mk;
     var nat=isNationalNews(n);
-    actions='<div class="moveto">'+
-      (curKey? '<button type="button" class="btn small primary" data-moveto="'+n.id+'" data-mk="'+curKey+'"'+(nat?' data-all="1" title="National news: added to the '+esc(curLab)+' of every region"':'')+'>Add to '+esc(curLab)+(nat?' · all regions':'')+'</button>' : '')+
-      (curKey? (nat? '<button type="button" class="btn small" data-moveto="'+n.id+'" data-mk="'+curKey+'" title="Add to this region\u2019s bulletin only">This region only</button>'
-                    : '<button type="button" class="btn small" data-moveto="'+n.id+'" data-mk="'+curKey+'" data-all="1" title="Also add it to the '+esc(curLab)+' of every other region">Add to all regions</button>') : '')+
-      '<select id="mv-'+n.id+'" data-move="'+n.id+'" aria-label="Add to another month\u2019s bulletin"><option value="" selected>'+(curKey?'Other month…':'Add to month…')+'</option>'+moveOpts.replace(/ selected/g,"")+'</select>'+
+    actions='<div class="moveto">'+bpHtml({ months:months, defMk:defMk, primary:true,
+        slots: nat? REGIONS.map(function(r){ return r.slot; }) : [state.slot],
+        locked: function(sl, mk){ if(sl!==state.slot) return false; var b=state.bulletins[mk]; return !!b && bulletinStatus(b)==="approved" && !(isAdmin() && overrideLock && state.cur && state.cur.monthKey===mk); },
+        add: function(mk, slots){ return moveNewsItem(n.id, mk, slots); } })+
       '<button type="button" class="btn small ghostdanger" data-dismiss="'+n.id+'">Dismiss</button></div>';
-    if(!archiveKeys.length) actions+='<p style="font-size:12.5px;color:var(--dim);margin:4px 0 0">No saved bulletins yet for this region — save one in the Editor and it will appear in this dropdown.</p>';
   }
   var nearHtml= near? '<span class="neartag" title="'+(near.mi!=null? "Distance from the nearest center" : "Matched on the place named in the item")+'">&#128205; '+
       esc(near.center? near.center+(near.mi!=null? " · "+near.mi+" mi" : "")+(near.metro? " · "+near.metro : "") : near.metro+" metro")+'</span> ' : "";
@@ -8855,16 +8953,7 @@ function newsItemHtml(n,archiveKeys,isDismissed){
 }
 function wireNewsItems(host){
   if(!host) return;
-  host.querySelectorAll("[data-moveto]").forEach(function(b){
-    b.addEventListener("click",function(){ moveNewsItem(b.getAttribute("data-moveto"), b.getAttribute("data-mk"), b.getAttribute("data-all")==="1"); });
-  });
-  host.querySelectorAll("[data-move]").forEach(function(sel){
-    sel.addEventListener("change",function(){
-      if(!sel.value) return;
-      var it=state.news.filter(function(x){ return x.id===sel.getAttribute("data-move"); })[0];
-      moveNewsItem(sel.getAttribute("data-move"), sel.value, isNationalNews(it));
-    });
-  });
+  bpWire(host);
   host.querySelectorAll("[data-dismiss]").forEach(function(b){
     b.addEventListener("click",function(){
       if(!requireWrite()) return;
@@ -8881,10 +8970,9 @@ function wireNewsItems(host){
 /* ----- National news across regions -----
    An item is national when it sits in the News feed's "National News"
    section (category "national": the daily news task files faith and
-   security news from across the U.S. there). Adding a national item to
-   a bulletin adds it to the same month's bulletin in every region;
-   other items stay in their own region unless "Add to all regions" is
-   pressed. Each region's bulletin is updated in its own transaction, an
+   security news from across the U.S. there). The add-to-bulletin
+   picker starts a national item with every region ticked and any other
+   item with its own region; any set of regions can be picked. Each region's bulletin is updated in its own transaction, an
    approved (locked) bulletin is skipped and named in the status line,
    and a region with no bulletin for that month gets a blank one with
    its JK List rows. The same story in another region's own feed is
@@ -8918,7 +9006,7 @@ function jkRowsFor(slot){
     return list.map(function(c){ return { name:c.name, metro:c.metro||"Unassigned", counts:[0,0,0,0,0], fromJK:true, jkId:c.id }; });
   }).catch(function(){ return []; });
 }
-function shareNewsToRegion(reg, n, mk, origin){
+function shareNewsToRegion(reg, n, mk, origin, all){
   var ref=db.collection("bulletins").doc(reg.slot+"_"+mk), monthLabel="";
   return jkRowsFor(reg.slot).then(function(rows){
     return db.runTransaction(function(tx){
@@ -8942,7 +9030,7 @@ function shareNewsToRegion(reg, n, mk, origin){
     /* The same story waiting in that region's own feed is now covered. */
     return db.collection("newsitems").where("slot","==",reg.slot).where("title","==",n.title).get().then(function(snap){
       var batch=db.batch(), any=false;
-      snap.forEach(function(d){ if((d.data()||{}).status==="pending"){ any=true; batch.update(d.ref,{status:"used", usedMonth:monthLabel, sharedAll:true, updatedAt:serverNow()}); } });
+      snap.forEach(function(d){ if((d.data()||{}).status==="pending"){ any=true; var u={status:"used", usedMonth:monthLabel, updatedAt:serverNow()}; if(all) u.sharedAll=true; batch.update(d.ref,u); } });
       return any? batch.commit() : null;
     }).catch(function(e){ console.error(e); }).then(function(){ return {region:reg.label, result:res}; });
   }).catch(function(e){ console.error(e); return {region:reg.label, result:"error", msg:e.message}; });
@@ -8951,50 +9039,61 @@ function shareStatus(msg, cls){
   var el=$("share-status"); if(!el) return;
   el.textContent=msg||""; el.className="statusline"+(cls?" "+cls:"");
 }
-function moveNewsItem(itemId,mk,allRegions){
-  if(!canWrite()) return;
-  var n=state.news.filter(function(x){ return x.id===itemId; })[0]; if(!n) return;
-  var target=state.bulletins[mk];
-  if(target && bulletinStatus(target)==="approved" && !(isAdmin() && overrideLock && state.cur && state.cur.monthKey===mk)){
-    alert("The "+(target.monthLabel||mk)+" bulletin is approved and locked — news can't be moved into it.");
-    return;
-  }
+/* Adds a News feed item to the chosen month's bulletin in each picked
+   region. This region's bulletin is written from the copy already open
+   here (so an admin's lock override still works); every other region
+   goes through shareNewsToRegion, in its own transaction. The item is
+   then marked used, with the regions it went to when that is not just
+   this one. Resolves to one {region, result} per picked region. */
+function moveNewsItem(itemId, mk, slots){
+  if(!canWrite()) return Promise.resolve([]);
+  var n=state.news.filter(function(x){ return x.id===itemId; })[0]; if(!n) return Promise.resolve([]);
+  var here=regionBySlot(state.slot), withHere=slots.indexOf(state.slot)>=0;
+  var all=slots.length===REGIONS.length;
   /* The bulletin's origin tag is the three-way scope of the News
      card's fuller tag, stored on the entry so it persists in the
      saved bulletin (and through sync/export). No derivation, no
      field — a manually typed entry never gains one retroactively. */
-  var origin=newsOriginScope(n);
-  var b=state.bulletins[mk];
+  var origin=newsOriginScope(n), snapN=clone(n), monthLabel="";
+  var target=state.bulletins[mk];
+  var hereLocked= target && bulletinStatus(target)==="approved" && !(isAdmin() && overrideLock && state.cur && state.cur.monthKey===mk);
   var p;
-  if(!b){
-    var parts=mk.split("-"); b=blankBulletin(state.slot,+parts[0],+parts[1]);
-    if(state.jk.length) b.rows=rowsFromJK({});
-    b.updatedAt=serverNow();
-    p=db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
-  } else { b=clone(b); p=Promise.resolve(); }
-  var snapN=clone(n);
-  if(allRegions) shareStatus("Adding “"+n.title+"” to the "+b.monthLabel+" bulletin in every region…");
-  p.then(function(){
-    addNewsToBulletin(b, n, origin);
-    b.updatedAt=serverNow();
-    return db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
-  }).then(function(){
-    var upd={status:"used",usedMonth:b.monthLabel, updatedAt:serverNow()};
-    if(allRegions) upd.sharedAll=true;
-    return db.collection("newsitems").doc(itemId).update(upd);
-  }).then(function(){
-    if(!allRegions) return;
-    var here=regionBySlot(state.slot);
-    var others=REGIONS.filter(function(r){ return r.slot!==state.slot; });
-    return Promise.all(others.map(function(r){ return shareNewsToRegion(r, snapN, mk, origin); })).then(function(res){
-      var locked=res.filter(function(x){ return x.result==="locked"; }).map(function(x){ return x.region; });
-      var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
-      var msg="Added to the "+b.monthLabel+" bulletin for "+(locked.length||failed.length? here.label+" and "+(others.length-locked.length-failed.length)+" other regions." : "all "+REGIONS.length+" regions.");
-      if(locked.length) msg+=" Skipped (approved and locked): "+locked.join(", ")+".";
-      if(failed.length) msg+=" Couldn't update: "+failed.join(", ")+". Try again from that region's feed.";
-      shareStatus(msg, failed.length? "err" : "ok");
+  if(!withHere) p=Promise.resolve(null);
+  else if(hereLocked) p=Promise.resolve({ region:here.label, result:"locked" });
+  else {
+    var b=state.bulletins[mk], q;
+    if(!b){
+      var parts=mk.split("-"); b=blankBulletin(state.slot,+parts[0],+parts[1]);
+      if(state.jk.length) b.rows=rowsFromJK({});
+      b.updatedAt=serverNow();
+      q=db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
+    } else { b=clone(b); q=Promise.resolve(); }
+    monthLabel=b.monthLabel;
+    p=q.then(function(){
+      var fresh=addNewsToBulletin(b, n, origin);
+      b.updatedAt=serverNow();
+      return db.collection("bulletins").doc(state.slot+"_"+mk).set(b).then(function(){ return { region:here.label, result: fresh? "added" : "already" }; });
+    }).catch(function(e){ console.error(e); return { region:here.label, result:"error", msg:e.message }; });
+  }
+  var others=slots.filter(function(s){ return s!==state.slot; }).map(regionBySlot);
+  if(slots.length>1) shareStatus("Adding “"+n.title+"” to "+(all? "every region’s" : slots.length+" regions’")+" bulletin…");
+  return p.then(function(mine){
+    return Promise.all(others.map(function(r){ return shareNewsToRegion(r, snapN, mk, origin, all); })).then(function(res){
+      return mine? [mine].concat(res) : res;
     });
-  }).catch(function(e){ shareStatus(""); alert("Move failed: "+e.message); });
+  }).then(function(res){
+    var ok=res.filter(function(x){ return x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
+    if(!ok.length){ shareStatus(""); return res; }
+    if(!monthLabel){ var pp=mk.split("-"); monthLabel=MONTHS[+pp[1]-1]+" "+pp[0]; }
+    var upd={ status:"used", usedMonth:monthLabel, updatedAt:serverNow() };
+    if(all) upd.sharedAll=true;
+    else if(!(ok.length===1 && ok[0]===here.label)) upd.usedRegions=ok;
+    /* The item leaves the pending list, so its picker goes with it: the
+       outcome goes in the status line above the feed as well. */
+    var r=bpResultText(bulletinNameFor(mk, monthLabel), res);
+    shareStatus(r.text, r.cls==="err"? "err" : "ok");
+    return db.collection("newsitems").doc(itemId).update(upd).then(function(){ return res; });
+  });
 }
 $("news-month").addEventListener("change",function(){ state.newsMonthTouched=true; state.newsMonth=$("news-month").value; renderNews(); });
 $("ni-add").addEventListener("click",function(){
