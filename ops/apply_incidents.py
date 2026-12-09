@@ -181,6 +181,20 @@ def main(in_dir, today):
     if not internal or not internal.get("rows"):
         sys.exit("internal.json is missing or has no rows; nothing changed")
     external = load(os.path.join(in_dir, "external.json"), {"rows": []}) or {"rows": []}
+    rec = load(os.path.join(in_dir, "rec.json"), {"rows": []}) or {"rows": []}
+    # The REC list has no Region column: find each report's region from
+    # its Jamatkhana, using the JK Lists and center aliases.
+    _al = load(os.path.join(ROOT, "ops", "center-aliases.json"), {})
+    _matchers = {rg: center_matcher(rg, load(os.path.join(ROOT, "data", "jkcenters", rg + ".json"), []), _al)
+                 for rg in REGIONS}
+    rec_unplaced = set()
+    for r in rec.get("rows", []):
+        if len(r) >= 6 and not (r[2] or "").strip():
+            hit = next((rg for rg in REGIONS if _matchers[rg](r[3])), None)
+            if hit:
+                r[2] = hit
+            else:
+                rec_unplaced.add(r[3])
     aliases = load(os.path.join(ROOT, "ops", "center-aliases.json"), {})
 
     cy, cm = today.year, today.month
@@ -188,7 +202,7 @@ def main(in_dir, today):
     # three months even when they had no reports. Older months already in
     # the file and not returned this time are kept as they are.
     keep = {mkey(*month_add(cy, cm, -i)) for i in (2, 1, 0)}
-    for data in (internal, external):
+    for data in (internal, external, rec):
         for r in data.get("rows", []):
             d = parse_date(r[0]) if r else None
             if d:
@@ -210,21 +224,21 @@ def main(in_dir, today):
     for region in REGIONS:
         jk = load(os.path.join(ROOT, "data", "jkcenters", region + ".json"), [])
         match = center_matcher(region, jk, aliases)
-        ints, exts = rows_for(internal, region), rows_for(external, region)
+        ints, exts, recs = rows_for(internal, region), rows_for(external, region), rows_for(rec, region)
 
         # 1. data/incidents/<region>.json
         inc_path = os.path.join(INC_DIR, region + ".json")
         inc = load(inc_path, {}) or {}
         months = inc.get("months", {})
         for k in keep:
-            months[k] = {"internal": [], "external": []}
-        for kind, rows in (("internal", ints), ("external", exts)):
+            months[k] = {"internal": [], "external": [], "rec": []}
+        for kind, rows in (("internal", ints), ("external", exts), ("rec", recs)):
             for r in rows:
                 k = mkey(r["date"].year, r["date"].month)
                 if k not in keep:
                     continue
                 c = match(r["jk"])
-                if not c:
+                if not c and kind != "external":
                     unmatched.setdefault(region, set()).add(r["jk"])
                 for t in r["types"]:
                     if t.lower() not in TYPE_TO_COL and t.lower() not in OUTSIDE_GRID:
@@ -237,7 +251,7 @@ def main(in_dir, today):
                     "category": COL_LABEL[col] if col is not None else "",
                 })
         for k in keep:
-            for kind in ("internal", "external"):
+            for kind in ("internal", "external", "rec"):
                 months[k][kind].sort(key=lambda x: (x["date"], x["id"]), reverse=True)
             by_cat = [0] * 5
             for x in months[k]["internal"]:
@@ -245,6 +259,7 @@ def main(in_dir, today):
                     by_cat[COL_LABEL.index(x["category"])] += 1
             months[k]["summary"] = {"internal": len(months[k]["internal"]),
                                     "external": len(months[k]["external"]),
+                                    "rec": len(months[k]["rec"]),
                                     "byCategory": by_cat, "categories": COL_LABEL}
         months = {k: months[k] for k in sorted(months)}
         new_inc = {"region": region, "source": "regional incident portal (read only)", "months": months}
@@ -329,6 +344,7 @@ def main(in_dir, today):
         "trigger": "manual" if trig == "workflow_dispatch" else ("automatic" if trig == "schedule" else "manual"),
         "firstMonth": keep[0], "lastMonth": keep[-1],
         "internalReports": len(internal.get("rows", [])), "externalReports": len(external.get("rows", [])),
+        "recReports": len(rec.get("rows", [])),
     })
 
     # 4. sync status
@@ -341,6 +357,8 @@ def main(in_dir, today):
         save(sp, s)
 
     print("bulletins changed:", ", ".join(changed_regions) or "none")
+    if rec_unplaced:
+        print(f"REC reports whose Jamatkhana matched no region: {len(rec_unplaced)} names (map them in ops/center-aliases.json)")
     for region, names in sorted(unmatched.items()):
         print(f"unmatched centers in {region}: {', '.join(sorted(names))} (kept as Unassigned rows; map them in ops/center-aliases.json)")
     if unknown_types:

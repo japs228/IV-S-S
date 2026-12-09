@@ -237,15 +237,16 @@ service cloud.firestore {
 
     // Incident reports pulled from the regional incident portal by the
     // daily GitHub Action (written with a service account, which these
-    // rules do not apply to). Read-only in the app: a regional user sees
+    // rules do not apply to). A regional user sees
     // only their own region. No names or personal details are stored.
+    // Admins may also write them, for a history load done from the app.
     match /incidents/{doc} {
       allow read: if hasRole() && canSeeSlot(resource.data.get('slot', null));
-      allow write: if false;
+      allow write: if isAdminTier();
     }
     match /appmeta/incidentPull {
       allow read: if hasRole();
-      allow write: if false;
+      allow write: if isAdminTier();
     }
 
     // Everything else is denied (Firestore's default, stated plainly).

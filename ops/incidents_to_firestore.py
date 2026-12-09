@@ -8,11 +8,11 @@ secret) holding the JSON key of a Firebase service account for project
 iv-ss-992e5. Writes:
 
 - incidents/{slot}_{YYYY-MM}: one doc per region and month with
-  {slot, region, monthKey, internal: [...], external: [...], summary,
+  {slot, region, monthKey, internal: [...], external: [...], rec: [...], summary,
   updatedAt}. Each report has only id, date, center, types, status and
   bulletin category (no names, phone numbers or descriptions).
 - appmeta/incidentPull: {lastPulledAt, trigger ("automatic"|"manual"),
-  firstMonth, lastMonth, internalReports, externalReports} for the app's
+  firstMonth, lastMonth, internalReports, externalReports, recReports} for the app's
   "Last updated" line.
 
 Firestore rules let only signed-in users with a role read these (regional
@@ -46,6 +46,7 @@ def main(in_dir):
             batch.set(db.collection("incidents").document(f"{slot}_{mkey}"), {
                 "slot": slot, "region": region, "monthKey": mkey,
                 "internal": month.get("internal", []), "external": month.get("external", []),
+                "rec": month.get("rec", []),
                 "summary": month.get("summary", {}), "updatedAt": firestore.SERVER_TIMESTAMP,
             })
             n += 1

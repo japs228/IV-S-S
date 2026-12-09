@@ -38,7 +38,8 @@ appears as a card in the row under Noteworthy U.S. incidents.
 
 Incident counts come from the regional incident portal. A GitHub Action
 (`.github/workflows/incident-pull.yml`) runs every day at 5 AM Central (or by
-hand), signs in with the `PORTAL_USERNAME` / `PORTAL_PASSWORD` repository
+hand) on an always-on computer set up as a self-hosted runner (see
+`ops/incident-runner-setup.md`; the portal refuses GitHub's own servers), signs in with the `PORTAL_USERNAME` / `PORTAL_PASSWORD` repository
 secrets, and reads the internal and external incident lists **read only**: it
 never clicks, edits, submits or deletes anything on the portal. Only date,
 report ID, region, center, type and status are read: no names, phone numbers,
