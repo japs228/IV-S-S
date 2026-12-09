@@ -881,7 +881,8 @@
   .bp-mo b{font-size:13px}
   .bp-mo small{font-size:11.5px;color:var(--dim)}
   .bp-mo:has(input:checked){border-color:#1d4a7f;box-shadow:inset 0 0 0 1px #1d4a7f}
-  .bp-regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:5px}
+  .bp-regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:5px}
+  .bp-reg span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .bp-reg{display:flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:8px;padding:5px 9px;background:var(--surface);font-size:13px;font-weight:600;cursor:pointer}
   .bp-reg:has(input:checked){border-color:#1d4a7f;background:#eaf1fa}
   .bp-reg.is-locked{color:var(--dim)}
@@ -895,6 +896,34 @@
   .bp-msg:empty{display:none}
   .bp .bp-msg.ok{color:#0b7a5c} .bp .bp-msg.err{color:#b3261e}
   .nitem .moveto.bp-on{grid-column:2/-1;min-width:0;display:block}
+  .bp-has{margin-left:auto;font-style:normal;font-size:11px;font-weight:900;line-height:1;color:#fff;background:#0b7a5c;border-radius:99px;width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .bp-has[hidden]{display:none}
+  .bp-has + .bp-lock{margin-left:4px}
+  .bp-btns .bp-rm{border-color:#e7b4ae;color:#b3261e}
+  .bp-note{flex-basis:100%}
+  /* selecting several items to dismiss at once (News feed, Analytics) */
+  .selbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 0 6px;padding:6px 10px;border:1px dashed var(--border);border-radius:8px;font-size:13px}
+  .selbar .selall{display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
+  .selbar input,.nsel input,.ana-sel input{margin:0;min-height:0;width:16px;height:16px;accent-color:#1d4a7f}
+  .selbar .selcount{color:var(--dim);font-weight:700}
+  .selbar .selcount:empty{display:none}
+  .selbar .btn[disabled]{opacity:.5;cursor:default}
+  .selbar .btn.ghostdanger:not([disabled]){border-color:#e7b4ae;color:#b3261e;background:var(--surface)}
+  .selbar .selshow{margin-left:auto;font-size:13px}
+  .bdgcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .nsel{display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .nitem.is-sel,.ana-w.is-sel,.ana-evc.is-sel{border-color:#1d4a7f;box-shadow:inset 0 0 0 1px #1d4a7f}
+  .nitem.is-used{background:var(--surface2,var(--surface))}
+  .newssec .cntused{font-size:12px;font-weight:700;color:#0b7a5c;margin-left:6px;white-space:nowrap}
+  .ana-w,.ana-evc{position:relative}
+  .ana-w:has(.ana-sel,.ana-restore) .ana-wr{margin-right:26px}
+  .ana-evc:has(.ana-sel){padding-right:34px}
+  .ana-evc:has(.ana-restore){padding-right:84px}
+  .ana-w:has(.ana-restore) .ana-wr{margin-right:76px}
+  .ana-sel{position:absolute;top:8px;right:8px;display:flex;cursor:pointer;z-index:1}
+  .ana-restore{position:absolute;top:8px;right:8px;z-index:1}
+  .ana-w.is-dis,.ana-evc.is-dis{opacity:.6}
+  @media (prefers-color-scheme: dark){ .newssec .cntused{color:#5fd3a5} .bp-has{background:#1f8f6a} .selbar .btn.ghostdanger:not([disabled]){border-color:#6b2a26;color:#f08a8a} .bp-btns .bp-rm{border-color:#6b2a26;color:#f08a8a} .nitem.is-sel,.ana-w.is-sel,.ana-evc.is-sel{border-color:#5b8fd0;box-shadow:inset 0 0 0 1px #5b8fd0} }
   .nitem .moveto.bp-on .bp{display:block}
   .nitem .moveto.bp-on .bp-msg{margin-top:5px}
   @media (prefers-color-scheme: dark){ .bp-note,.bp .bp-msg.ok{color:#5fd3a5} .bp .bp-msg.err{color:#f08a8a} .bp-reg:has(input:checked){background:#16283f;border-color:#5b8fd0} .bp-mo:has(input:checked){border-color:#5b8fd0;box-shadow:inset 0 0 0 1px #5b8fd0} .bp-lock,.bp .bp-locknote{color:#e3b341} }
@@ -5036,6 +5065,16 @@ function topUpNewsItems(reg, slot){
     if(it.seedId.indexOf("legacy-")===0 && legacyTitles[(it.title||"").toLowerCase()]) return false;
     return true;
   });
+  /* Items stored before the feed carried links (or from the built-in
+     copy, where a few have none) get the file's link now, so their
+     headline opens the story. Only an empty url is filled in. */
+  var bySeed={}; seed.forEach(function(it){ if(it.url) bySeed[it.seedId]=it.url; });
+  var fixes=state.news.filter(function(n){ return n.seedId && !String(n.url||"").trim() && bySeed[n.seedId]; });
+  if(fixes.length){
+    var fb=db.batch();
+    fixes.slice(0,400).forEach(function(n){ fb.update(db.collection("newsitems").doc(n.id), { url:bySeed[n.seedId], updatedAt:serverNow() }); });
+    fb.commit().catch(function(e){ console.error(e); });
+  }
   if(!missing.length) return;
   /* Firestore caps a batch at 500 writes: commit in chunks of 400. */
   var commits=[];
@@ -5673,7 +5712,7 @@ $("dr-home").addEventListener("click",goHome);
    It is read-only and stores nothing. Opened from the drawer; it
    lives on the no-region page like the admin home, so picking a
    region (or National, or Status by Region) leaves it. */
-var ANA={ cards:[], evCards:[], events:[], added:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30 };
+var ANA={ cards:[], evCards:[], events:[], added:{}, dismissed:{}, sel:{}, showDis:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30 };
 var ANA_HATE_RE=/hate[- ]?crime|\bhate\b|bias[- ](incident|crime|motivated)|antisemit|islamophob|anti-?muslim|anti-?jewish|anti-?sikh|anti-?hindu|anti-?asian|anti-?semit|swastika|racially motivated|ethnic intimidation/i;
 var ANA_FAITH_RE=/mosque|church|synagogue|temple|jamatkhana|gurdwara|chabad|menorah|houses? of worship|places? of worship|faith[- ]based|faith communit|congregation|parish|imam\b|pastor|rabbi|worshipp?ers|\bquran\b/i;
 var ANA_THREAT_RE=/threat|attack|shoot|shot|gun|arson|fire|vandal|bomb|stab|assault|hate|swastika|graffiti|evacuat|lockdown|suspicious|plot|rams?\b|rammed|robbed|desecrat/i;
@@ -5731,8 +5770,10 @@ function loadAnalytics(force){
   }));
   var pEvents=fetch("data/events/upcoming.json?_="+Date.now()).then(function(x){ return x.ok? x.json() : []; })
     .then(function(list){ return Array.isArray(list)? list.filter(function(e){ return e && e.title && e.start; }) : []; }).catch(function(){ return []; });
-  Promise.all([pBulletins, pStored, pFiles, pEvents]).then(function(res){
+  var pDis=db.collection("regionmeta").doc("analytics").get().then(function(d){ return (d.exists && (d.data()||{}).dismissed) || {}; }).catch(function(){ return {}; });
+  Promise.all([pBulletins, pStored, pFiles, pEvents, pDis]).then(function(res){
     ANA.bulletins=res[0];
+    ANA.dismissed=res[4]; ANA.sel={};
     ANA.events=res[3];
     /* One list per region: the file items, with the app's own copy
        (review status, items added by hand) taking precedence. */
@@ -5971,14 +6012,19 @@ function anaWatchHtml(watch, region){
   var h='<section class="card ana-watch"><div class="ana-cardhd"><h3>Potential crises to monitor</h3><div class="ana-lvsum">'+sum+'</div></div>';
   if(!watch.length) return h+'<p class="ana-dim">Nothing stands out right now'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+'. Incidents and the news look steady.</p></section>';
   ANA.cards=[];
+  var wk=function(w){ return anaDisKey("w|"+w.title+"|"+(w.slot||0)); };
+  var nDis=watch.filter(function(w){ return ANA.dismissed[wk(w)]; }).length;
+  if(!ANA.showDis.w) watch=watch.filter(function(w){ return !ANA.dismissed[wk(w)]; });
+  h+=anaBulkHtml("w", watch.slice(0,12).map(wk), nDis);
+  if(!watch.length) return h+'<p class="ana-dim">Everything here has been dismissed.</p></section>';
   h+='<div class="ana-wlist">'+watch.slice(0,12).map(function(w, i){
-    var lv=ANA_LEVELS[w.level];
+    var lv=ANA_LEVELS[w.level], dk=wk(w), dis=!!ANA.dismissed[dk];
     var ev=w.items.length? '<details><summary>See the '+w.items.length+' '+(w.items.length===1? 'story' : 'latest stories')+'</summary><ul>'+w.items.map(function(c){
-      return '<li><span class="ana-dt">'+(c.date? anaShortDate(c.date) : "Undated")+'</span>'+(c.url? '<a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a>' : esc(c.title))+'</li>';
+      return '<li><span class="ana-dt">'+(c.date? anaShortDate(c.date) : "Undated")+'</span>'+newsLinkHtml(c.url, c.title)+'</li>';
     }).join("")+'</ul></details>' : (w.extra==="incidents" && w.slot? '<button type="button" class="ana-link" data-ana-open="'+w.slot+'">Open the '+esc(regionBySlot(w.slot).label)+' bulletin</button>' : '');
     ANA.cards[i]=w;
-    return '<article class="ana-w '+w.level+'"><span class="ana-lv '+w.level+'"><i aria-hidden="true">'+lv.icon+'</i>'+lv.word+'</span>'+
-      '<div class="ana-wb"><h4>'+esc(w.title)+'</h4><p>'+esc(w.why)+'</p>'+ev+anaAddHtml(w, i)+'</div>'+
+    return '<article class="ana-w '+w.level+(dis? " is-dis" : "")+'">'+anaSelHtml(dk, dis)+'<span class="ana-lv '+w.level+'"><i aria-hidden="true">'+lv.icon+'</i>'+lv.word+'</span>'+
+      '<div class="ana-wb"><h4>'+esc(w.title)+'</h4><p>'+esc(w.why)+'</p>'+ev+(dis? '' : anaAddHtml(w, i))+'</div>'+
       '<span class="ana-wr">'+esc(anaRegionLabel(w.slot))+'</span></article>';
   }).join("")+'</div>'+(watch.length>12? '<p class="ana-dim">'+(watch.length-12)+' more lower-priority items not shown. Pick a region to see them.</p>' : '')+'</section>';
   return h;
@@ -6102,6 +6148,7 @@ function anaWire(host){
     b.addEventListener("click",function(){ ANA.active=false; switchRegion(+b.getAttribute("data-ana-open")); setView("preview"); });
   });
   bpWire(host);
+  anaSelWire(host);
   var tip=$("ana-tip");
   host.querySelectorAll("[data-tip]").forEach(function(el){
     el.addEventListener("mousemove",function(e){
@@ -6115,23 +6162,31 @@ function anaWire(host){
 }
 /* ---------- One "Add to bulletin" picker for the whole app ----------
    The News feed, the Analytics watch-list cards and the upcoming
-   events all add to bulletins through this one picker: pick the
-   Current or Next Month Bulletin, then any set of regions (one,
-   several or all, with "Select all"). Each caller says which regions
-   start ticked (national items: all of them) and does the writing;
-   the picker shows which regions' bulletin for the chosen month is
-   approved and locked, and those are skipped with a note, as before.
-   A regional user only gets their own region (Firestore allows no
-   more). */
+   events all go through this one picker: pick the Current or Next
+   Month Bulletin, then any set of regions (one, several or all, with
+   "Select all"). The item never leaves its list once it is in a
+   bulletin: a line under it says which bulletins and regions hold it,
+   and the picker can add it to more regions or remove it again. When
+   the picker opens it reads each region's two bulletins, so every
+   region shows whether it already holds the item and whether that
+   bulletin is approved and locked (locked ones are skipped with a
+   note, as before). A regional user only gets their own region
+   (Firestore allows no more).
+   opts: months, defMk, slots (ticked to start), has(bulletin) -> bool,
+   initialIn {mk:[slots]} (what the list knows before the picker reads
+   the bulletins), add(mk, slots) / remove(mk, slots) -> Promise of
+   [{region, result}], where (text after "Added to the <bulletin>"),
+   lockOverride(slot, mk), after(status, months) once the bulletins are
+   read again after a change, primary (button style). */
 function bpMonths(extraMk, extraLabel){
   var n=new Date(), y=n.getFullYear(), m=n.getMonth()+1, ny=m===12? y+1 : y, nm=m===12? 1 : m+1;
   var list=[
-    { mk:monthKey(y,m), label:"Current Month Bulletin", sub:MONTHS[m-1]+" "+y },
-    { mk:monthKey(ny,nm), label:"Next Month Bulletin", sub:MONTHS[nm-1]+" "+ny }
+    { mk:monthKey(y,m), label:"Current Month Bulletin", sub:MONTHS[m-1]+" "+y, name:MONTHS[m-1]+" "+y },
+    { mk:monthKey(ny,nm), label:"Next Month Bulletin", sub:MONTHS[nm-1]+" "+ny, name:MONTHS[nm-1]+" "+ny }
   ];
   if(extraMk && !list.some(function(t){ return t.mk===extraMk; })){
     var p=extraMk.split("-");
-    list.push({ mk:extraMk, label:(extraLabel||MONTHS[+p[1]-1]+" "+p[0])+" bulletin", sub:"Open in the editor" });
+    list.push({ mk:extraMk, label:(extraLabel||MONTHS[+p[1]-1]+" "+p[0])+" bulletin", sub:"Open in the editor", name:MONTHS[+p[1]-1]+" "+p[0] });
   }
   return list;
 }
@@ -6139,89 +6194,165 @@ function bpAllowedSlots(){
   if(isAdmin() || !myRegion) return REGIONS.map(function(r){ return r.slot; });
   return [+myRegion];
 }
-var BP={ seq:0, opts:{} };
-/* opts: months, defMk, slots (ticked to start), locked(slot, mk) -> bool,
-   done (labels already holding it), add(mk, slots) -> Promise of
-   [{region, result:"added"|"already"|"locked"|"error"}], where (text
-   after "Added to the <bulletin>"), after(mk, slots, results). */
+var BP={ seq:0, opts:{}, st:{} };
+/* "✓ In the Current Month Bulletin (Central, West) and the Next Month
+   Bulletin (all regions)", from {mk:[slots]}. */
+function bpInText(inMap, months){
+  var parts=months.filter(function(t){ return inMap && inMap[t.mk] && inMap[t.mk].length; }).map(function(t){
+    var sl=inMap[t.mk].slice().sort(function(a,b){ return a-b; });
+    return t.label+" ("+(sl.length===REGIONS.length? "all "+REGIONS.length+" regions" : sl.map(function(s){ return regionBySlot(+s).label; }).join(", "))+")";
+  });
+  return parts.length? "✓ In the "+parts.join(" and the ") : "";
+}
+function bpInFromStatus(st, months){
+  var o={};
+  months.forEach(function(t){ var m=st[t.mk]||{}; var sl=Object.keys(m).filter(function(s){ return m[s].has; }).map(Number); if(sl.length) o[t.mk]=sl; });
+  return o;
+}
+/* Reads the chosen months' bulletins for each region (one query per
+   region, so a regional user's own-region rule is met). */
+function bpFetchStatus(o){
+  var mks=o.months.map(function(t){ return t.mk; });
+  return Promise.all(bpAllowedSlots().map(function(sl){
+    return db.collection("bulletins").where("slot","==",sl).where("monthKey","in",mks).get().then(function(snap){
+      var docs={}; snap.forEach(function(d){ var b=d.data(); if(b && b.monthKey) docs[b.monthKey]=b; }); return { slot:sl, docs:docs };
+    }).catch(function(e){ console.error(e); return { slot:sl, docs:null }; });
+  })).then(function(list){
+    var st={}; mks.forEach(function(mk){ st[mk]={}; });
+    list.forEach(function(x){ mks.forEach(function(mk){
+      var b=x.docs && x.docs[mk];
+      st[mk][x.slot]={ b:b||null, has: !!b && !!o.has(b), unknown: !x.docs,
+        locked: !!b && bulletinStatus(b)==="approved" && !(o.lockOverride && o.lockOverride(x.slot, mk)) };
+    }); });
+    return st;
+  });
+}
 function bpHtml(opts){
   var id="bp"+(++BP.seq); BP.opts[id]=opts;
   var allowed=bpAllowedSlots(), def=opts.defMk || opts.months[0].mk;
   var ticked=(opts.slots||[]).filter(function(s){ return allowed.indexOf(s)>=0; });
   if(!ticked.length) ticked=allowed.length===1? allowed.slice() : [];
-  var note= opts.done && opts.done.length? '<span class="bp-note">✓ In the '+esc(opts.done.join(" and "))+'</span>' : '';
+  var inTxt=bpInText(opts.initialIn, opts.months);
   var months=opts.months.map(function(t){
     return '<label class="bp-mo"><input type="radio" name="'+id+'-mk" value="'+esc(t.mk)+'"'+(t.mk===def? ' checked' : '')+'><span><b>'+esc(t.label)+'</b><small>'+esc(t.sub||"")+'</small></span></label>';
   }).join("");
   var regs=allowed.map(function(s){
-    return '<label class="bp-reg"><input type="checkbox" value="'+s+'"'+(ticked.indexOf(s)>=0? ' checked' : '')+'><span>'+esc(regionBySlot(s).label)+'</span><em class="bp-lock" title="Approved and locked for this month" aria-label="locked" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></em></label>';
+    return '<label class="bp-reg"><input type="checkbox" value="'+s+'"'+(ticked.indexOf(s)>=0? ' checked' : '')+'><span>'+esc(regionBySlot(s).label)+'</span>'+
+      '<em class="bp-has" title="Already in this bulletin" aria-label="already in" hidden>✓</em>'+
+      '<em class="bp-lock" title="Approved and locked for this month" aria-label="locked" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></em></label>';
   }).join("");
-  return '<div class="bp" data-bp="'+id+'">'+note+
-    '<button type="button" class="btn small'+(opts.primary? ' primary' : '')+'" data-bp-open>Add to bulletin</button>'+
+  return '<div class="bp" data-bp="'+id+'">'+
+    '<span class="bp-note"'+(inTxt? '' : ' hidden')+'>'+esc(inTxt)+'</span>'+
+    '<button type="button" class="btn small'+(opts.primary && !inTxt? ' primary' : '')+'" data-bp-open>'+(inTxt? "Add or remove" : "Add to bulletin")+'</button>'+
     '<div class="bp-form" hidden>'+
       '<div class="bp-sec"><div class="bp-h">Bulletin</div><div class="bp-mos">'+months+'</div></div>'+
       '<div class="bp-sec"><div class="bp-h">Regions'+(allowed.length>1? '<label class="bp-all"><input type="checkbox" data-bp-all> Select all</label>' : '')+'</div><div class="bp-regs">'+regs+'</div>'+
       '<p class="bp-locknote" hidden></p></div>'+
-      '<div class="bp-btns"><button type="button" class="btn small primary" data-bp-add>Add</button><button type="button" class="btn small" data-bp-cancel>Cancel</button></div>'+
-    '</div><p class="bp-msg" aria-live="polite"></p></div>';
+      '<div class="bp-btns"><button type="button" class="btn small primary" data-bp-add>Add</button><button type="button" class="btn small ghostdanger bp-rm" data-bp-remove hidden>Remove</button><button type="button" class="btn small" data-bp-cancel>Cancel</button></div>'+
+    '</div><p class="bp-msg'+(opts.msg? ' '+opts.msg.cls : '')+'" aria-live="polite">'+(opts.msg? esc(opts.msg.text) : '')+'</p></div>';
 }
 function bpPicked(box){
   var r=box.querySelector('.bp-mos input:checked'), mk=r? r.value : "";
   var slots=[].slice.call(box.querySelectorAll('.bp-regs input:checked')).map(function(x){ return +x.value; });
   return { mk:mk, slots:slots };
 }
+function bpSplit(st, p){
+  var m=(st && st[p.mk]) || {}, add=[], rm=[], locked=[];
+  p.slots.forEach(function(s){ var x=m[s]||{}; if(x.locked) locked.push(s); else if(x.has) rm.push(s); else add.push(s); });
+  return { add:add, rm:rm, locked:locked };
+}
+function bpCountText(slots){ return slots.length===REGIONS.length? "all "+REGIONS.length+" regions" : slots.length===1? regionBySlot(slots[0]).label : slots.length+" regions"; }
 function bpSync(box){
-  var o=BP.opts[box.getAttribute("data-bp")], p=bpPicked(box), allowed=bpAllowedSlots();
+  var id=box.getAttribute("data-bp"), st=BP.st[id], p=bpPicked(box), allowed=bpAllowedSlots();
   var all=box.querySelector("[data-bp-all]");
   if(all){ all.checked=p.slots.length===allowed.length; all.indeterminate=p.slots.length>0 && p.slots.length<allowed.length; }
-  var locked=[];
+  var m=(st && st[p.mk]) || {};
   box.querySelectorAll(".bp-reg").forEach(function(l){
-    var s=+l.querySelector("input").value, lk=!!(o.locked && o.locked(s, p.mk));
-    l.querySelector(".bp-lock").hidden=!lk; l.classList.toggle("is-locked", lk);
-    if(lk && p.slots.indexOf(s)>=0) locked.push(regionBySlot(s).label);
+    var s=+l.querySelector("input").value, x=m[s]||{};
+    l.querySelector(".bp-lock").hidden=!x.locked; l.classList.toggle("is-locked", !!x.locked);
+    l.querySelector(".bp-has").hidden=!x.has;
   });
+  var sp=bpSplit(st, p);
   var ln=box.querySelector(".bp-locknote");
-  ln.hidden=!locked.length;
-  ln.textContent= locked.length? "Approved and locked, will be skipped: "+locked.join(", ")+"." : "";
-  var n=p.slots.length, add=box.querySelector("[data-bp-add]");
-  add.disabled=!n;
-  add.textContent= !n? "Pick a region" : n===REGIONS.length? "Add to all "+REGIONS.length+" regions" : n===1? "Add to "+regionBySlot(p.slots[0]).label : "Add to "+n+" regions";
+  ln.hidden=!sp.locked.length;
+  ln.textContent= sp.locked.length? "Approved and locked, will be skipped: "+sp.locked.map(function(s){ return regionBySlot(s).label; }).join(", ")+"." : "";
+  var add=box.querySelector("[data-bp-add]"), rm=box.querySelector("[data-bp-remove]");
+  if(!st){ add.disabled=true; add.textContent="Checking bulletins…"; rm.hidden=true; return; }
+  add.disabled=!sp.add.length;
+  add.textContent= !p.slots.length? "Pick a region" : !sp.add.length? (sp.rm.length? "Already added" : "Nothing to add") : "Add to "+bpCountText(sp.add);
+  rm.hidden=!sp.rm.length;
+  rm.textContent= "Remove from "+bpCountText(sp.rm);
 }
-function bpResultText(label, res, where){
-  var ok=res.filter(function(x){ return x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
+function bpResultText(label, res, where, removing){
+  var ok=res.filter(function(x){ return removing? x.result==="removed" || x.result==="absent" : x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
   var locked=res.filter(function(x){ return x.result==="locked"; }).map(function(x){ return x.region; });
   var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
-  var out= ok.length? "Added to the "+label+(where? " "+where : "")+" for "+(ok.length===REGIONS.length? "all "+REGIONS.length+" regions" : ok.join(", "))+". Review it in the editor before approving." : "";
-  if(locked.length) out+=(out? " " : "")+"Not added where the "+label+" is approved and locked: "+locked.join(", ")+".";
+  var who=ok.length===REGIONS.length? "all "+REGIONS.length+" regions" : ok.join(", ");
+  var out= !ok.length? "" : removing? "Removed from the "+label+" for "+who+"." : "Added to the "+label+(where? " "+where : "")+" for "+who+". Review it in the editor before approving.";
+  if(locked.length) out+=(out? " " : "")+"Not "+(removing? "removed" : "added")+" where the "+label+" is approved and locked: "+locked.join(", ")+".";
   if(failed.length) out+=(out? " " : "")+"Couldn't update: "+failed.join(", ")+". Try again.";
   return { text:out, ok:ok, cls: failed.length || !ok.length? "err" : "ok" };
 }
+/* Takes the item out of one region's bulletin; strip(b) edits the
+   bulletin and says whether anything was there. */
+function bpRemoveFromRegion(slot, mk, strip){
+  var ref=db.collection("bulletins").doc(slot+"_"+mk), reg=regionBySlot(slot);
+  return db.runTransaction(function(tx){
+    return tx.get(ref).then(function(doc){
+      if(!doc.exists) return "absent";
+      var b=doc.data(); if(bulletinStatus(b)==="approved") return "locked";
+      if(!strip(b)) return "absent";
+      b.updatedAt=serverNow(); tx.set(ref, b);
+      return "removed";
+    });
+  }).then(function(r){ return { region:reg.label, result:r }; })
+    .catch(function(e){ console.error(e); return { region:reg.label, result:"error", msg:e.message }; });
+}
 function bpWire(host){
-  Object.keys(BP.opts).forEach(function(id){ if(!document.querySelector('[data-bp="'+id+'"]')) delete BP.opts[id]; });
+  Object.keys(BP.opts).forEach(function(id){ if(!document.querySelector('[data-bp="'+id+'"]')){ delete BP.opts[id]; delete BP.st[id]; } });
   host.querySelectorAll("[data-bp]").forEach(function(box){
     if(box.getAttribute("data-bp-wired")) return; box.setAttribute("data-bp-wired","1");
-    var o=BP.opts[box.getAttribute("data-bp")]; if(!o) return;
-    var form=box.querySelector(".bp-form"), open=box.querySelector("[data-bp-open]"), msg=box.querySelector(".bp-msg");
+    var id=box.getAttribute("data-bp"), o=BP.opts[id]; if(!o) return;
+    var form=box.querySelector(".bp-form"), open=box.querySelector("[data-bp-open]"), msg=box.querySelector(".bp-msg"), note=box.querySelector(".bp-note");
     function show(on){ form.hidden=!on; open.hidden=on; box.classList.toggle("bp-on", on); var p=box.closest(".moveto"); if(p) p.classList.toggle("bp-on", on); }
-    open.addEventListener("click",function(){ msg.textContent=""; msg.className="bp-msg"; show(true); bpSync(box); });
+    function load(){
+      delete BP.st[id]; bpSync(box);
+      return bpFetchStatus(o).then(function(st){ BP.st[id]=st; bpSync(box); return st; });
+    }
+    function setNote(st){
+      var t=bpInText(bpInFromStatus(st, o.months), o.months);
+      note.textContent=t; note.hidden=!t;
+      open.textContent= t? "Add or remove" : "Add to bulletin";
+      open.classList.toggle("primary", !!o.primary && !t);
+    }
+    open.addEventListener("click",function(){ msg.textContent=""; msg.className="bp-msg"; show(true); load(); });
     box.querySelector("[data-bp-cancel]").addEventListener("click",function(){ show(false); });
     form.addEventListener("change",function(ev){
       if(ev.target.hasAttribute("data-bp-all")){ var on=ev.target.checked; box.querySelectorAll(".bp-regs input").forEach(function(x){ x.checked=on; }); }
       bpSync(box);
     });
-    box.querySelector("[data-bp-add]").addEventListener("click",function(){
+    function run(removing){
       if(!requireWrite()) return;
-      var p=bpPicked(box), btn=this; if(!p.slots.length) return;
+      var p=bpPicked(box), sp=bpSplit(BP.st[id], p), slots= removing? sp.rm : sp.add;
+      if(!slots.length) return;
       var t=o.months.filter(function(x){ return x.mk===p.mk; })[0];
-      btn.disabled=true; msg.className="bp-msg"; msg.textContent="Adding…";
-      Promise.resolve(o.add(p.mk, p.slots)).then(function(res){
-        btn.disabled=false;
-        var r=bpResultText(t.label, res||[], o.where);
+      box.querySelectorAll(".bp-btns .btn").forEach(function(b){ b.disabled=true; });
+      msg.className="bp-msg"; msg.textContent= removing? "Removing…" : "Adding…";
+      var skipped=sp.locked.map(function(s){ return { region:regionBySlot(s).label, result:"locked" }; });
+      Promise.resolve(removing? o.remove(p.mk, slots) : o.add(p.mk, slots)).then(function(res){
+        res=(res||[]).concat(skipped);
+        var r=bpResultText(t.label, res, o.where, removing);
         msg.className="bp-msg "+r.cls; msg.textContent=r.text;
-        if(r.ok.length) show(false);
-        if(o.after) o.after(p.mk, p.slots, res||[], r);
-      }).catch(function(e){ btn.disabled=false; msg.className="bp-msg err"; msg.textContent="Add failed: "+e.message; });
-    });
+        return load().then(function(st){
+          box.querySelectorAll(".bp-btns .btn").forEach(function(b){ b.disabled=false; }); bpSync(box);
+          setNote(st);
+          if(r.ok.length) show(false);
+          if(o.after) o.after(st, o.months, r);
+        });
+      }).catch(function(e){ box.querySelectorAll(".bp-btns .btn").forEach(function(b){ b.disabled=false; }); bpSync(box); msg.className="bp-msg err"; msg.textContent=(removing? "Remove" : "Add")+" failed: "+e.message; });
+    }
+    box.querySelector("[data-bp-add]").addEventListener("click",function(){ run(false); });
+    box.querySelector("[data-bp-remove]").addEventListener("click",function(){ run(true); });
   });
 }
 /* ---------- Upcoming events to plan for ----------
@@ -6307,38 +6438,108 @@ function anaEventsHtml(region){
   ANA.evCards=list;
   var h='<section class="card ana-ev"><div class="ana-cardhd"><h3>Upcoming events to plan for</h3><span class="ana-dim" style="margin:0">Next '+(ANA_EV_DAYS/7)+' weeks'+(region==="all"? ", nationwide and by region" : ", "+esc(regionBySlot(+region).label)+" and nationwide")+'</span></div>'+
     '<p class="ana-dim">Rallies, elections, religious holidays, large gatherings and anniversaries of attacks that could affect the centers. Add one to a bulletin and it appears as an event card under Noteworthy U.S. incidents.</p>';
-  if(!list.length) return h+'<p class="ana-dim">No upcoming events found'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+'. The daily news task adds new ones each morning.</p></section>';
-  var months=anaTargetMonths();
+  var nDis=list.filter(function(e){ return ANA.dismissed[anaDisKey("ev|"+e.key)]; }).length;
+  if(!ANA.showDis.ev) list=list.filter(function(e){ return !ANA.dismissed[anaDisKey("ev|"+e.key)]; });
+  ANA.evCards=list;
+  h+=anaBulkHtml("ev", list.map(function(e){ return anaDisKey("ev|"+e.key); }), nDis);
+  if(!list.length) return h+'<p class="ana-dim">No upcoming events found'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+(nDis? ' besides the dismissed ones' : '')+'. The daily news task adds new ones each morning.</p></section>';
   h+='<div class="ana-evlist">'+list.map(function(e, i){
-    var ty=ANA_EV_TYPES[e.type], d=e.start;
-    var done=months.filter(function(t){ return ANA.added["ev|"+e.key+"|"+t.mk] || (e.slots.length? e.slots : REGIONS.map(function(r){ return r.slot; })).every(function(sl){ return anaEvInBulletin(e, sl, t.mk); }); });
+    var ty=ANA_EV_TYPES[e.type], d=e.start, dk=anaDisKey("ev|"+e.key), dis=!!ANA.dismissed[dk];
     var near= Object.keys(e.near).length? '<p class="ana-evnear">Near: '+Object.keys(e.near).map(function(s){ return esc(regionBySlot(+s).label)+' – '+esc(e.near[s]); }).join("; ")+'</p>' : "";
-    return '<article class="ana-evc'+(e.high? " hi" : "")+'"><div class="ana-evd" style="background:'+ty.color+'"><span>'+MSHORT[d.getMonth()].toUpperCase()+'</span><b>'+d.getDate()+'</b>'+(e.end && +e.end!==+e.start? '<small>to '+anaShortDate(e.end)+'</small>' : '')+'</div>'+
+    return '<article class="ana-evc'+(e.high? " hi" : "")+(dis? " is-dis" : "")+'">'+anaSelHtml(dk, dis)+'<div class="ana-evd" style="background:'+ty.color+'"><span>'+MSHORT[d.getMonth()].toUpperCase()+'</span><b>'+d.getDate()+'</b>'+(e.end && +e.end!==+e.start? '<small>to '+anaShortDate(e.end)+'</small>' : '')+'</div>'+
       '<div class="ana-evb"><div class="ana-evtags"><span class="ana-evty" style="color:'+ty.color+'">'+esc(ty.label)+'</span>'+(e.high? '<span class="ana-evhi">Plan ahead</span>' : '')+'<span class="ana-evsc">'+esc(anaEvScope(e))+'</span></div>'+
       '<h4>'+esc(e.title)+'</h4>'+(e.places? '<p class="ana-evpl">'+esc(e.places)+'</p>' : '')+
       (e.note? '<p>'+esc(e.note)+'</p>' : '')+
       (e.why? '<p><strong>Why it matters:</strong> '+esc(e.why)+'</p>' : '')+near+
       (e.url? '<a class="ana-evsrc" href="'+esc(e.url)+'" target="_blank" rel="noopener">Source: '+esc(e.src||"link")+'</a>' : '')+
-      anaEvAddHtml(e, i, done)+'</div></article>';
+      (dis? '' : anaEvAddHtml(e, i))+'</div></article>';
   }).join("")+'</div></section>';
   return h;
 }
-function anaEvAddHtml(e, i, done){
+function anaEvTitle(e){ return e.title+" \u00b7 "+anaEvDateText(e); }
+function anaEvAddHtml(e, i){
   if(!canWrite()) return "";
-  var months=bpMonths(), all=REGIONS.map(function(r){ return r.slot; });
-  return bpHtml({ months:months, defMk: done.indexOf(months[0])>=0? months[1].mk : months[0].mk,
-    slots: e.slots.length? e.slots.slice() : all,
-    done: done.map(function(t){ return t.label; }),
-    locked: function(sl, mk){ var b=anaBulletinFor(sl, mk); return !!b && bulletinStatus(b)==="approved"; },
+  var months=bpMonths(), all=REGIONS.map(function(r){ return r.slot; }), h=anaEvTitle(e);
+  var has=function(b){ return (b.chips||[]).some(function(c){ return c.h===h; }); };
+  return bpHtml({ months:months, slots: e.slots.length? e.slots.slice() : all, has:has,
+    initialIn: anaInitialIn(months, has),
     where: "event cards",
     add: function(mk, slots){
       var national= slots.length===REGIONS.length || (!e.slots.length && slots.length>1);
       return Promise.all(slots.map(function(sl){ return anaEvAddToRegion(sl, mk, anaEvChip(e, sl, national)); }));
     },
-    after: function(mk, slots, res, r){
-      var own= e.slots.length? e.slots : all;
-      if(r.ok.length && own.every(function(sl){ return slots.indexOf(sl)>=0; })) ANA.added["ev|"+e.key+"|"+mk]=1;
-    } });
+    remove: function(mk, slots){
+      return Promise.all(slots.map(function(sl){ return bpRemoveFromRegion(sl, mk, function(b){ var n=(b.chips||[]).length; b.chips=(b.chips||[]).filter(function(c){ return c.h!==h; }); return b.chips.length<n; }); }));
+    },
+    after: anaPatchBulletins });
+}
+/* What Analytics already knows: the bulletins it loaded. */
+function anaInitialIn(months, has){
+  var o={};
+  months.forEach(function(t){ var sl=REGIONS.map(function(r){ return r.slot; }).filter(function(s){ var b=anaBulletinFor(s, t.mk); return b && has(b); }); if(sl.length) o[t.mk]=sl; });
+  return o;
+}
+/* After a change, keep Analytics' copy of the bulletins in step. */
+function anaPatchBulletins(st){
+  Object.keys(st).forEach(function(mk){ Object.keys(st[mk]).forEach(function(sl){
+    var b=st[mk][sl].b; if(!b) return;
+    var k=-1; ANA.bulletins.forEach(function(x, i){ if(x.slot===+sl && x.monthKey===mk) k=i; });
+    if(k>=0) ANA.bulletins[k]=b; else ANA.bulletins.push(b);
+  }); });
+}
+/* ----- Dismissing Analytics items, one or several at once -----
+   Upcoming events and watch-list cards can be ticked and dismissed
+   together (or one at a time). Dismissals are shared by every admin:
+   they are stored on regionmeta/analytics as dismissed.<key>, the key
+   a short hash of the item. "Show dismissed" brings them back into
+   view with a Restore button. */
+function anaDisKey(t){ var h=5381, str=String(t); for(var i=0;i<str.length;i++) h=((h<<5)+h+str.charCodeAt(i))|0; return "k"+(h>>>0).toString(36); }
+function anaSelHtml(k, dis){
+  if(!canWrite()) return "";
+  return dis? '<button type="button" class="btn small ana-restore" data-ana-restore="'+k+'">Restore</button>'
+    : '<label class="ana-sel" title="Select"><input type="checkbox" data-ana-sel="'+k+'"'+(ANA.sel[k]? ' checked' : '')+' aria-label="Select this item"></label>';
+}
+function anaBulkHtml(kind, keys, nDis){
+  if(!canWrite()) return "";
+  var n=keys.filter(function(k){ return ANA.sel[k]; }).length;
+  return '<div class="selbar" data-ana-bulk="'+kind+'" data-keys="'+keys.filter(function(k){ return !ANA.dismissed[k]; }).join(" ")+'">'+
+    '<label class="selall"><input type="checkbox" data-ana-selall'+(n && n===keys.filter(function(k){ return !ANA.dismissed[k]; }).length? ' checked' : '')+'> Select all</label>'+
+    '<span class="selcount">'+(n? n+' selected' : '')+'</span>'+
+    '<button type="button" class="btn small ghostdanger" data-ana-dismiss'+(n? '' : ' disabled')+'>Dismiss'+(n? ' '+n : ' selected')+'</button>'+
+    (nDis? '<button type="button" class="ana-link selshow" data-ana-showdis="'+kind+'">'+(ANA.showDis[kind]? 'Hide dismissed' : 'Show '+nDis+' dismissed')+'</button>' : '')+'</div>';
+}
+function anaSetDismissed(keys, on){
+  if(!requireWrite() || !keys.length) return Promise.resolve();
+  var ref=db.collection("regionmeta").doc("analytics");
+  var who=(auth.currentUser && (auth.currentUser.email || auth.currentUser.uid)) || "";
+  var p;
+  if(on){ var d={}; keys.forEach(function(k){ d[k]={ at:Date.now(), by:who }; ANA.dismissed[k]=d[k]; delete ANA.sel[k]; }); p=ref.set({ dismissed:d, updatedAt:serverNow() }, { merge:true }); }
+  else { var u={ updatedAt:serverNow() }; keys.forEach(function(k){ u["dismissed."+k]=firebase.firestore.FieldValue.delete(); delete ANA.dismissed[k]; }); p=ref.update(u); }
+  paintAnalytics();
+  return p.catch(function(e){ alert("Couldn't save the dismissal: "+e.message); });
+}
+function anaSelWire(host){
+  host.querySelectorAll("[data-ana-sel]").forEach(function(c){
+    c.addEventListener("change",function(){ var k=c.getAttribute("data-ana-sel"); if(c.checked) ANA.sel[k]=1; else delete ANA.sel[k]; anaBulkSync(host); });
+  });
+  host.querySelectorAll("[data-ana-restore]").forEach(function(b){
+    b.addEventListener("click",function(){ anaSetDismissed([b.getAttribute("data-ana-restore")], false); });
+  });
+  host.querySelectorAll("[data-ana-bulk]").forEach(function(bar){
+    var keys=(bar.getAttribute("data-keys")||"").split(" ").filter(Boolean);
+    bar.querySelector("[data-ana-selall]").addEventListener("change",function(){ var on=this.checked; keys.forEach(function(k){ if(on) ANA.sel[k]=1; else delete ANA.sel[k]; }); host.querySelectorAll("[data-ana-sel]").forEach(function(c){ if(keys.indexOf(c.getAttribute("data-ana-sel"))>=0) c.checked=on; }); anaBulkSync(host); });
+    bar.querySelector("[data-ana-dismiss]").addEventListener("click",function(){ anaSetDismissed(keys.filter(function(k){ return ANA.sel[k]; }), true); });
+    var sh=bar.querySelector("[data-ana-showdis]"); if(sh) sh.addEventListener("click",function(){ var k=sh.getAttribute("data-ana-showdis"); ANA.showDis[k]=!ANA.showDis[k]; paintAnalytics(); });
+  });
+}
+function anaBulkSync(host){
+  host.querySelectorAll("[data-ana-bulk]").forEach(function(bar){
+    var keys=(bar.getAttribute("data-keys")||"").split(" ").filter(Boolean), n=keys.filter(function(k){ return ANA.sel[k]; }).length;
+    bar.querySelector(".selcount").textContent= n? n+" selected" : "";
+    var d=bar.querySelector("[data-ana-dismiss]"); d.disabled=!n; d.textContent= n? "Dismiss "+n : "Dismiss selected";
+    var a=bar.querySelector("[data-ana-selall]"); a.checked= n>0 && n===keys.length; a.indeterminate= n>0 && n<keys.length;
+    host.querySelectorAll("[data-ana-sel]").forEach(function(c){ var art=c.closest("article"); if(art) art.classList.toggle("is-sel", c.checked); });
+  });
 }
 function anaEvAddToRegion(slot, mk, chip){
   var ref=db.collection("bulletins").doc(slot+"_"+mk), reg=regionBySlot(slot);
@@ -6387,19 +6588,24 @@ function anaAlreadyIn(b, w){
 }
 function anaAddHtml(w, i){
   if(w.level==="watch" || !canWrite()) return "";
-  var months=bpMonths(), slots=anaCardSlots(w);
-  var done=months.filter(function(t){ return ANA.added[w.title+"|"+t.mk] || slots.every(function(sl){ return anaAlreadyIn(anaBulletinFor(sl, t.mk), w); }); });
+  var months=bpMonths(), slots=anaCardSlots(w), t=anaEntryTitle(w);
+  var has=function(b){ return anaAlreadyIn(b, w); };
+  var initialIn=anaInitialIn(months, has);
   /* default: the bulletin going out now, unless it is approved (locked) or already has it */
   var def=months[0];
   var locked0=slots.some(function(sl){ var b=anaBulletinFor(sl, months[0].mk); return b && bulletinStatus(b)==="approved"; });
-  if(locked0 || done.indexOf(months[0])>=0) def=months[1];
+  if(locked0 || (initialIn[months[0].mk]||[]).length>=slots.length) def=months[1];
   var entry=anaEntryFor(w);
-  return bpHtml({ months:months, defMk:def.mk, slots:slots,
-    done: done.map(function(t){ return t.label; }),
-    locked: function(sl, mk){ var b=anaBulletinFor(sl, mk); return !!b && bulletinStatus(b)==="approved"; },
+  return bpHtml({ months:months, defMk:def.mk, slots:slots, has:has, initialIn:initialIn,
     where: entry.kind==="story"? "under Noteworthy" : "under Patterns to watch",
     add: function(mk, picked){ return Promise.all(picked.map(function(sl){ return anaAddToRegion(sl, mk, entry); })); },
-    after: function(mk, picked, res, r){ if(r.ok.length && slots.every(function(sl){ return picked.indexOf(sl)>=0; })) ANA.added[w.title+"|"+mk]=1; } });
+    remove: function(mk, picked){ return Promise.all(picked.map(function(sl){ return bpRemoveFromRegion(sl, mk, function(b){
+      var n=(b.stories||[]).length+(b.patterns||[]).length;
+      b.stories=(b.stories||[]).filter(function(x){ return x.title!==t; });
+      b.patterns=(b.patterns||[]).filter(function(x){ return String(x).indexOf(t)!==0; });
+      return b.stories.length+b.patterns.length<n;
+    }); })); },
+    after: anaPatchBulletins });
 }
 function anaEntryFor(w){
   var lv=ANA_LEVELS[w.level], heads=w.items.slice(0,3).map(function(c){ return c.title; });
@@ -8802,12 +9008,16 @@ function badgeFor(n){
 }
 /* News feed items earliest first, undated last. */
 function newsByDate(list){ return byDateSort(list, function(n){ var t=n.dateISO? Date.parse(n.dateISO+"T12:00:00") : NaN; return isNaN(t)? null : t; }); }
+/* Items in a bulletin stay in the feed, marked with where they are. */
+function shownItems(){
+  return state.news.filter(function(n){ return n.status==="pending" || n.status==="used"; });
+}
 function pendingItems(){
   return state.news.filter(function(n){ return n.status==="pending"; });
 }
 function monthOptions(){
   var seen={};
-  pendingItems().concat(state.news.filter(function(n){ return n.status==="dismissed"; })).forEach(function(n){ seen[itemMonthKey(n)]=true; });
+  shownItems().concat(state.news.filter(function(n){ return n.status==="dismissed"; })).forEach(function(n){ seen[itemMonthKey(n)]=true; });
   return Object.keys(seen).filter(function(k){ return k==="undated" || k.indexOf("2026-")===0; })
     .sort(function(a,b){ if(a==="undated") return 1; if(b==="undated") return -1; return b.localeCompare(a); });
 }
@@ -8844,6 +9054,7 @@ function renderNews(){
   $("news-metros").innerHTML='<span class="mclab">Area</span>'+mchips.map(function(x){ return '<button type="button" data-metro="'+esc(x.k)+'" aria-pressed="'+((state.newsMetro||"")===x.k)+'">'+esc(x.l)+' <span>'+x.c+'</span></button>'; }).join("");
   $("news-metros").querySelectorAll("[data-metro]").forEach(function(b){ b.addEventListener("click",function(){ state.newsMetro=b.getAttribute("data-metro")||null; renderNews(); }); });
   var pend=monthPend.filter(inMetro);
+  var shown=shownItems().filter(inMonth).filter(inMetro);
   /* totals (pending review, act as filters) */
   $("news-totals").innerHTML=NEWS_CATS.map(function(cat){
     var cnt=pend.filter(function(n){ return n.category===cat.key; }).length;
@@ -8862,19 +9073,27 @@ function renderNews(){
   var archiveKeys=Object.keys(state.bulletins).sort().reverse();
   /* The bulletin currently open in the Editor shows in Move to even before it is saved. */
   if(state.cur && state.cur.monthKey && archiveKeys.indexOf(state.cur.monthKey)===-1) archiveKeys.unshift(state.cur.monthKey);
-  $("news-sections").innerHTML=NEWS_CATS.map(function(cat){
+  /* Several pending items can be ticked and dismissed at once. */
+  state.newsSel=state.newsSel||{};
+  var selable=shown.filter(function(n){ return n.status==="pending" && (!state.newsFilter || n.category===state.newsFilter) && !state.collapsed[n.category]; }).map(function(n){ return n.id; });
+  Object.keys(state.newsSel).forEach(function(id){ if(!state.news.some(function(n){ return n.id===id && n.status==="pending"; })) delete state.newsSel[id]; });
+  var bulk= canWrite() && selable.length? '<div class="selbar" id="news-bulk" data-keys="'+selable.join(" ")+'"><label class="selall"><input type="checkbox" data-nselall> Select all shown ('+selable.length+')</label><span class="selcount"></span>'+
+    '<button type="button" class="btn small ghostdanger" data-nbulkdismiss disabled>Dismiss selected</button><button type="button" class="ana-link" data-nselclear hidden>Clear</button></div>' : '';
+  $("news-sections").innerHTML=bulk+NEWS_CATS.map(function(cat){
     if(state.newsFilter && state.newsFilter!==cat.key) return "";
-    var items=newsByDate(pend.filter(function(n){ return n.category===cat.key; }));
+    var items=newsByDate(shown.filter(function(n){ return n.category===cat.key; }));
+    var nPend=items.filter(function(n){ return n.status==="pending"; }).length, nUsed=items.length-nPend;
     var open=!state.collapsed[cat.key];
     var body=items.length? items.map(function(n){ return newsItemHtml(n,archiveKeys); }).join("")
-      : '<p class="secnote">No pending items in this section for the selected month. Press Refresh feed to pull the latest.</p>';
-    return '<section class="newssec"><button type="button" class="hd" data-collapse="'+cat.key+'" aria-expanded="'+open+'"><span class="chev">'+(open?"▾":"▸")+'</span><h3>'+esc(cat.label)+'</h3><span class="cnt">'+items.length+'</span><span class="hint">'+esc(cat.hint)+'</span></button>'+
+      : '<p class="secnote">No items in this section for the selected month. Press Refresh feed to pull the latest.</p>';
+    return '<section class="newssec"><button type="button" class="hd" data-collapse="'+cat.key+'" aria-expanded="'+open+'"><span class="chev">'+(open?"▾":"▸")+'</span><h3>'+esc(cat.label)+'</h3><span class="cnt">'+nPend+'</span>'+(nUsed? '<span class="cntused">'+nUsed+' in bulletins</span>' : '')+'<span class="hint">'+esc(cat.hint)+'</span></button>'+
       (open? '<div class="secbody">'+body+'</div>' : "")+'</section>';
   }).join("");
   $("news-sections").querySelectorAll("[data-collapse]").forEach(function(b){
     b.addEventListener("click",function(){ var k=b.getAttribute("data-collapse"); state.collapsed[k]=!state.collapsed[k]; renderNews(); });
   });
   wireNewsItems($("news-sections"));
+  wireNewsBulk($("news-sections"));
   /* dismissed */
   var dis=newsByDate(state.news.filter(function(n){ return n.status==="dismissed"; }).filter(inMonth));
   $("news-dismissed").innerHTML= dis.length? dis.map(function(n){ return newsItemHtml(n,archiveKeys,true); }).join("")
@@ -9021,42 +9240,131 @@ function newsNear(n){
   var m=Object.keys(metros).filter(function(x){ var k=x.toLowerCase().replace(/^greater\s+/,""); return k.length>3 && txt.indexOf(k)>=0; })[0];
   return m? { center:"", metro:m } : null;
 }
+/* A headline always opens something: the story's own link, else a
+   news search for its headline (items saved before the feed carried
+   links, or typed in by hand, have none). */
+function newsHref(url, title){
+  var u=String(url||"").trim();
+  if(/^https?:\/\//i.test(u)) return u;
+  if(/^[\w-]+(\.[\w-]+)+(\/|$)/.test(u)) return "https://"+u;
+  return title? "https://news.google.com/search?q="+encodeURIComponent(String(title).replace(/\s+-\s+[^-]+$/,"")) : "";
+}
+function newsLinkHtml(url, title){
+  var h=newsHref(url, title); if(!h) return esc(title||"");
+  var own=/^https?:\/\//i.test(String(url||"").trim()) || /^[\w-]+(\.[\w-]+)+(\/|$)/.test(String(url||"").trim());
+  return '<a href="'+esc(h)+'" target="_blank" rel="noopener noreferrer"'+(own? '' : ' title="No link was saved with this item: opens a news search for the headline"')+'>'+esc(title||"")+'</a>';
+}
+/* Which bulletins hold a News feed item, as {mk:[slots]}: written on
+   the item after every add or remove (inBulletins); older items fall
+   back to this region's bulletins plus the "all regions" / region
+   names they were marked with. */
+function newsInBulletins(n, months){
+  if(n.inBulletins) return n.inBulletins;
+  var o={};
+  months.forEach(function(t){
+    var b=state.bulletins[t.mk], here= !!b && bulletinHasNews(b, n.title);
+    var lab=(b && b.monthLabel) || t.name, match= n.usedMonth && String(n.usedMonth).indexOf(lab)>=0;
+    var sl=[];
+    if(match && n.sharedAll) sl=REGIONS.map(function(r){ return r.slot; });
+    else {
+      if(here) sl.push(state.slot);
+      if(match) (n.usedRegions||[]).forEach(function(l){ var r=REGIONS.filter(function(x){ return x.label===l; })[0]; if(r && sl.indexOf(r.slot)<0) sl.push(r.slot); });
+    }
+    if(sl.length) o[t.mk]=sl;
+  });
+  return o;
+}
+/* After a change, the item records where it now is, and goes back to
+   pending review once it is in no bulletin at all. */
+function newsSaveIn(n, st, months){
+  var mine=bpInFromStatus(st, months), allowed=bpAllowedSlots(), old=n.inBulletins||newsInBulletins(n, months), inb={};
+  months.forEach(function(t){
+    var keep=(old[t.mk]||[]).filter(function(s){ return allowed.indexOf(+s)<0; });
+    var sl=keep.concat(mine[t.mk]||[]); if(sl.length) inb[t.mk]=sl;
+  });
+  var mks=Object.keys(inb).sort(), any=mks.length>0;
+  var all= any && mks.every(function(mk){ return inb[mk].length===REGIONS.length; });
+  var regs={}; mks.forEach(function(mk){ inb[mk].forEach(function(s){ regs[regionBySlot(+s).label]=1; }); });
+  var upd={ inBulletins:inb, status: any? "used" : "pending", sharedAll:all,
+    usedMonth: mks.map(function(mk){ var t=months.filter(function(x){ return x.mk===mk; })[0]; return t? t.name : mk; }).join(" and "),
+    usedRegions: all? [] : Object.keys(regs), updatedAt:serverNow() };
+  return db.collection("newsitems").doc(n.id).update(upd).catch(function(e){ console.error(e); });
+}
 function newsItemHtml(n,archiveKeys,isDismissed){
   var b=badgeFor(n);
   var near=newsNear(n);
   var og=newsOrigin(n);
-  var actions="";
+  var actions="", sel="";
+  var curKey=state.cur && state.cur.monthKey;
+  var months=bpMonths(curKey && !relMonthName(curKey) && !(state.cur && bulletinStatus(state.cur)==="approved")? curKey : null, state.cur && state.cur.monthLabel);
   if(!canWrite()){
     /* Readers see the item and, for used items, where it went — no
        move / dismiss / restore controls. */
-    actions = n.status==="used"? '<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin</span></div>' : "";
+    var rt=n.status==="used"? (bpInText(newsInBulletins(n, months), months) || "\u2713 In the "+(n.usedMonth||"")+" bulletin") : "";
+    actions = rt? '<div class="moveto"><span class="movedtag">'+esc(rt)+'</span></div>' : "";
   } else if(isDismissed){
     actions='<div class="moveto"><button type="button" class="btn small" data-restore="'+n.id+'">Restore to pending review</button></div>';
-  } else if(n.status==="used"){
-    actions='<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin'+(n.sharedAll?' · all regions':(n.usedRegions&&n.usedRegions.length? ' · '+esc(n.usedRegions.join(", ")) : ''))+'</span></div>';
   } else {
     /* The shared picker: Current or Next Month Bulletin (plus the month
        open in the editor, if it is another one), then any set of
        regions. National news starts with every region ticked, anything
-       else with this region only. */
-    var curKey=state.cur && state.cur.monthKey;
-    var months=bpMonths(curKey && !relMonthName(curKey) && !(state.cur && bulletinStatus(state.cur)==="approved")? curKey : null, state.cur && state.cur.monthLabel);
+       else with this region only. An item already in a bulletin stays
+       in the list, says where it is, and can go to more regions or be
+       taken out again. */
     var defMk= curKey && months.some(function(t){ return t.mk===curKey; })? curKey : months[0].mk;
     var nat=isNationalNews(n);
     actions='<div class="moveto">'+bpHtml({ months:months, defMk:defMk, primary:true,
         slots: nat? REGIONS.map(function(r){ return r.slot; }) : [state.slot],
-        locked: function(sl, mk){ if(sl!==state.slot) return false; var b=state.bulletins[mk]; return !!b && bulletinStatus(b)==="approved" && !(isAdmin() && overrideLock && state.cur && state.cur.monthKey===mk); },
-        add: function(mk, slots){ return moveNewsItem(n.id, mk, slots); } })+
-      '<button type="button" class="btn small ghostdanger" data-dismiss="'+n.id+'">Dismiss</button></div>';
+        has: function(bb){ return bulletinHasNews(bb, n.title); },
+        initialIn: newsInBulletins(n, months),
+        lockOverride: function(sl, mk){ return sl===state.slot && isAdmin() && overrideLock && state.cur && state.cur.monthKey===mk; },
+        add: function(mk, slots){ return moveNewsItem(n.id, mk, slots); },
+        remove: function(mk, slots){ return Promise.all(slots.map(function(sl){ return bpRemoveFromRegion(sl, mk, function(bb){ return newsStrip(bb, n.title); }); })); },
+        msg: state.newsFlash && state.newsFlash[n.id],
+        after: function(st, ms, r){ state.newsFlash=state.newsFlash||{}; state.newsFlash[n.id]={ text:r.text, cls:r.cls }; return newsSaveIn(n, st, months); } })+
+      (n.status==="used"? '' : '<button type="button" class="btn small ghostdanger" data-dismiss="'+n.id+'">Dismiss</button>')+'</div>';
+    if(n.status!=="used") sel='<label class="nsel" title="Select"><input type="checkbox" data-nsel="'+n.id+'"'+(state.newsSel && state.newsSel[n.id]? ' checked' : '')+' aria-label="Select this item"></label>';
   }
   var nearHtml= near? '<span class="neartag" title="'+(near.mi!=null? "Distance from the nearest center" : "Matched on the place named in the item")+'">&#128205; '+
       esc(near.center? near.center+(near.mi!=null? " · "+near.mi+" mi" : "")+(near.metro? " · "+near.metro : "") : near.metro+" metro")+'</span> ' : "";
-  return '<article class="nitem'+(b.mo==="—"?" undated":"")+'"><div class="bdg">'+(b.mo==="—"? '<div class="mo">NO</div><div class="dy sm">DATE</div>' : '<div class="mo">'+esc(b.mo)+'</div><div class="dy">'+esc(b.dy)+'</div>')+'</div><div class="nbody">'+
-    '<h4>'+(n.url? '<a href="'+esc(n.url)+'" target="_blank" rel="noreferrer">'+esc(n.title)+'</a>' : esc(n.title))+'</h4>'+
+  return '<article class="nitem'+(b.mo==="—"?" undated":"")+(n.status==="used"?" is-used":"")+(state.newsSel && state.newsSel[n.id]?" is-sel":"")+'"><div class="bdgcol">'+sel+'<div class="bdg">'+(b.mo==="—"? '<div class="mo">NO</div><div class="dy sm">DATE</div>' : '<div class="mo">'+esc(b.mo)+'</div><div class="dy">'+esc(b.dy)+'</div>')+'</div></div><div class="nbody">'+
+    '<h4>'+newsLinkHtml(n.url, n.title)+'</h4>'+
     '<div class="meta">'+(n.faith? '<span class="faithtag" title="Involves a house of worship or faith community">Faith-related</span> ' : "")+
       (n.hateCrime? '<span class="faithtag hate" title="Hate crime or bias incident">Hate crime</span> ' : "")+
       (n.report? '<span class="faithtag report" title="Report, study or statistics">Report / study</span> ' : "")+nearHtml+(og? '<span class="otag">'+esc(og.label)+'</span> ':"")+esc(n.source||"")+(n.dateISO?' · '+esc(n.dateISO):"")+'</div>'+
     '<p>'+esc(n.summary||"")+'</p></div>'+actions+'</article>';
+}
+function newsBulkSync(host){
+  var bar=$("news-bulk"); if(!bar) return;
+  var keys=(bar.getAttribute("data-keys")||"").split(" ").filter(Boolean), n=keys.filter(function(k){ return state.newsSel[k]; }).length;
+  bar.querySelector(".selcount").textContent= n? n+" selected" : "";
+  var d=bar.querySelector("[data-nbulkdismiss]"); d.disabled=!n; d.textContent= n? "Dismiss "+n : "Dismiss selected";
+  bar.querySelector("[data-nselclear]").hidden=!n;
+  var a=bar.querySelector("[data-nselall]"); a.checked= n>0 && n===keys.length; a.indeterminate= n>0 && n<keys.length;
+  host.querySelectorAll("[data-nsel]").forEach(function(c){ c.checked=!!state.newsSel[c.getAttribute("data-nsel")]; var art=c.closest("article"); if(art) art.classList.toggle("is-sel", c.checked); });
+}
+function wireNewsBulk(host){
+  var bar=$("news-bulk"); if(!bar) return;
+  var keys=(bar.getAttribute("data-keys")||"").split(" ").filter(Boolean);
+  host.querySelectorAll("[data-nsel]").forEach(function(c){
+    c.addEventListener("change",function(){ var k=c.getAttribute("data-nsel"); if(c.checked) state.newsSel[k]=1; else delete state.newsSel[k]; newsBulkSync(host); });
+  });
+  bar.querySelector("[data-nselall]").addEventListener("change",function(){ var on=this.checked; keys.forEach(function(k){ if(on) state.newsSel[k]=1; else delete state.newsSel[k]; }); newsBulkSync(host); });
+  bar.querySelector("[data-nselclear]").addEventListener("click",function(){ state.newsSel={}; newsBulkSync(host); });
+  bar.querySelector("[data-nbulkdismiss]").addEventListener("click",function(){
+    if(!requireWrite()) return;
+    var ids=keys.filter(function(k){ return state.newsSel[k]; }); if(!ids.length) return;
+    var commits=[];
+    for(var i=0;i<ids.length;i+=400){
+      var batch=db.batch();
+      ids.slice(i,i+400).forEach(function(id){ batch.update(db.collection("newsitems").doc(id), { status:"dismissed", updatedAt:serverNow() }); });
+      commits.push(batch.commit());
+    }
+    state.newsSel={};
+    Promise.all(commits).then(function(){ shareStatus("Dismissed "+ids.length+" item"+(ids.length===1? "" : "s")+". They're under Dismissed if you need them back.", "ok"); })
+      .catch(function(e){ alert("Dismiss failed: "+e.message); });
+  });
+  newsBulkSync(host);
 }
 function wireNewsItems(host){
   if(!host) return;
@@ -9161,7 +9469,7 @@ function moveNewsItem(itemId, mk, slots){
      card's fuller tag, stored on the entry so it persists in the
      saved bulletin (and through sync/export). No derivation, no
      field — a manually typed entry never gains one retroactively. */
-  var origin=newsOriginScope(n), snapN=clone(n), monthLabel="";
+  var origin=newsOriginScope(n), snapN=clone(n);
   var target=state.bulletins[mk];
   var hereLocked= target && bulletinStatus(target)==="approved" && !(isAdmin() && overrideLock && state.cur && state.cur.monthKey===mk);
   var p;
@@ -9175,7 +9483,6 @@ function moveNewsItem(itemId, mk, slots){
       b.updatedAt=serverNow();
       q=db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
     } else { b=clone(b); q=Promise.resolve(); }
-    monthLabel=b.monthLabel;
     p=q.then(function(){
       var fresh=addNewsToBulletin(b, n, origin);
       b.updatedAt=serverNow();
@@ -9183,24 +9490,18 @@ function moveNewsItem(itemId, mk, slots){
     }).catch(function(e){ console.error(e); return { region:here.label, result:"error", msg:e.message }; });
   }
   var others=slots.filter(function(s){ return s!==state.slot; }).map(regionBySlot);
-  if(slots.length>1) shareStatus("Adding “"+n.title+"” to "+(all? "every region’s" : slots.length+" regions’")+" bulletin…");
   return p.then(function(mine){
     return Promise.all(others.map(function(r){ return shareNewsToRegion(r, snapN, mk, origin, all); })).then(function(res){
       return mine? [mine].concat(res) : res;
     });
-  }).then(function(res){
-    var ok=res.filter(function(x){ return x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
-    if(!ok.length){ shareStatus(""); return res; }
-    if(!monthLabel){ var pp=mk.split("-"); monthLabel=MONTHS[+pp[1]-1]+" "+pp[0]; }
-    var upd={ status:"used", usedMonth:monthLabel, updatedAt:serverNow() };
-    if(all) upd.sharedAll=true;
-    else if(!(ok.length===1 && ok[0]===here.label)) upd.usedRegions=ok;
-    /* The item leaves the pending list, so its picker goes with it: the
-       outcome goes in the status line above the feed as well. */
-    var r=bpResultText(bulletinNameFor(mk, monthLabel), res);
-    shareStatus(r.text, r.cls==="err"? "err" : "ok");
-    return db.collection("newsitems").doc(itemId).update(upd).then(function(){ return res; });
   });
+}
+/* Takes a news item (story or chip, by headline) out of a bulletin. */
+function newsStrip(b, title){
+  var n=(b.stories||[]).length+(b.chips||[]).length;
+  b.stories=(b.stories||[]).filter(function(x){ return x.title!==title; });
+  b.chips=(b.chips||[]).filter(function(x){ return x.h!==title; });
+  return b.stories.length+b.chips.length<n;
 }
 $("news-month").addEventListener("change",function(){ state.newsMonthTouched=true; state.newsMonth=$("news-month").value; renderNews(); });
 $("ni-add").addEventListener("click",function(){
