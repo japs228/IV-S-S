@@ -1443,7 +1443,7 @@
 
     <div class="card" id="sec-counts" data-navlabel="Incident counts">
       <h3>Incident counts — centers × categories</h3>
-      <p style="font-size:13px;color:var(--dim);margin:0 0 8px">Center names and metros come from this region's JK List. Type the counts; totals, shares and the metro split update on their own.</p>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 8px">Center names and metros come from this region's JK List. Once the portal reports for the month are pulled, the counts follow them; until then, type them here. Totals, shares and the metro split update on their own.</p>
       <p class="inc-note" id="inc-counts-note" hidden></p>
       <div class="scrollx"><table class="grid" id="kpi-grid"></table></div>
       <div id="kpi-summary" style="margin-top:10px;font-size:14px"></div>
@@ -8779,6 +8779,7 @@ function applyLockState(){
     el.disabled=locked;
   });
   applySectionAccess();
+  renderIncNotes(); /* counts that follow the incident history stay read-only */
 }
 
 /* ----- Repeatable sections ----- */
