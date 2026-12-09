@@ -31,9 +31,9 @@ import sys
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("PORTAL_BASE", "https://incidentreport.xyz").rstrip("/")
-# How far back the list goes, in the portal's 30-day blocks. 4 blocks
-# (about 120 days) always covers this month and the two months before it.
-BLOCKS = 4
+# How far back the list goes, in the portal's 30-day blocks. The default
+# (60 blocks, about 5 years) takes the portal's whole history for trends.
+BLOCKS = int(os.environ.get("PORTAL_BLOCKS", "60"))
 LISTS = {
     "internal": "/view_internal_incident_report.php",
     "external": "/view_external_incident_report.php",
