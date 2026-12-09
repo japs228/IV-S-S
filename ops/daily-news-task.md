@@ -126,16 +126,77 @@ city or ZIP is within **50 miles** of a center.
 - Keep each file as a JSON array, 2-space indented, newest items first
   (insert new items at the top).
 
+## Upcoming events (data/events/upcoming.json)
+
+Besides the news items, keep a list of **dated events in the next 10 weeks**
+that matter for safety at the centers. Admins see it on the Analytics page
+under "Upcoming events to plan for" and can add any event to the Current or
+Next Month Bulletin of every region or of one region, where it becomes a card
+in the row under Noteworthy U.S. incidents.
+
+Look for, nationally and near each region's centers and metros:
+
+- **Protests, rallies and marches** announced with a date (national days of
+  action such as No Kings, local marches, campus or court-related rallies),
+  especially ones near a center or touching faith communities.
+- **Elections**: election days, runoffs and special elections in a state or
+  city with centers.
+- **Major religious holidays and festivals** with large gatherings (Ramadan,
+  the Eids, Navratri, Diwali, Hanukkah, Passover, Christmas, Easter, Vaisakhi
+  and similar), plus Ismaili community occasions with large jamatkhana
+  attendance when the date is confirmed.
+- **Large public gatherings**: parades, festivals, championship games,
+  marathons and holiday celebrations that close roads near centers.
+- **VIP visits and summits** that bring motorcades, closures or protests.
+- **Anniversaries of attacks** on houses of worship or crowds, which can draw
+  copycats or threats.
+
+Format (one object per event, list sorted by `start`, 2-space indented):
+
+```json
+{
+  "id": "2027-02-08-ramadan",
+  "title": "Ramadan begins (expected)",
+  "type": "religious",
+  "start": "2027-02-08",
+  "end": "2027-03-09",
+  "regions": ["all"],
+  "places": "Mosques and Muslim community centers nationwide",
+  "placesByRegion": {"southwest": "Houston and Austin"},
+  "note": "One or two plain-language sentences: what, where, when.",
+  "why": "Why it matters for the centers. The first sentence goes on the bulletin card, so make it stand alone.",
+  "priority": "high",
+  "sourceName": "www.example.com",
+  "sourceUrl": "https://www.example.com/story",
+  "addedAt": "2026-12-09"
+}
+```
+
+- `type`: `protest`, `election`, `religious`, `gathering`, `government`
+  (VIP visit or summit) or `anniversary`.
+- `regions`: `["all"]` for nationwide events, otherwise the region keys
+  (`central`, `florida`, `midwest`, `northeast`, `southeast`, `southwest`,
+  `west`) whose centers it affects. `placesByRegion` is optional: use it
+  when a nationwide event has different local sites per region.
+- `end` is optional (multi-day events). `priority` is `high` (shown as
+  "Plan ahead") or `normal`.
+- `sourceName` and `sourceUrl` may be empty only for fixed calendar dates
+  (holidays); everything else needs a source.
+- Add new events, correct dates when a source updates them, and remove
+  events whose `end` (or `start`) date has passed. Never duplicate an `id`.
+- Run `python3 ops/check_events.py` and fix every error before committing.
+
 ## Finish
 
-1. Run `python3 ops/check_news.py` and fix every error it reports.
+1. Run `python3 ops/check_news.py` and `python3 ops/check_events.py` and fix
+   every error they report.
 2. If at least one item was added, set `areas.news` and `updatedAt` in
    `data/sync-status.json` to the current UTC time
    (`2026-12-08T13:05:00Z` style). Leave `areas.bulletins` and
    `areas.jkcenters` alone. This lights the app's Update button.
-3. Commit only `data/news-items/` and `data/sync-status.json` with the message
-   `Daily news sync (Claude): N items` and push to `main`. If the push is
+3. Commit only `data/news-items/`, `data/events/` and `data/sync-status.json`
+   with the message `Daily news sync (Claude): N items, M events` and push to `main`. If the push is
    rejected, `git pull --rebase origin main`, re-run the checker (renumber if
    ids now clash), and push again.
-4. If nothing new was found, do not commit.
+4. If nothing new or changed was found, do not commit.
 5. Do not touch any other file, branch, or pull request.

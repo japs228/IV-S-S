@@ -1,0 +1,189 @@
+[
+  {
+    "id": "2026-12-12-jacky-liang-rallies",
+    "title": "Rallies for Jacky Liang",
+    "type": "protest",
+    "start": "2026-12-12",
+    "regions": [
+      "all"
+    ],
+    "places": "27 cities nationwide",
+    "placesByRegion": {
+      "southwest": "Houston (The Galleria, 1 p.m.) and Austin (Wooldridge Square, 11:30 a.m.)",
+      "central": "Plano",
+      "midwest": "Chicago and St. Paul",
+      "northeast": "Brooklyn, Boston, Philadelphia, Washington D.C. and New Jersey",
+      "southeast": "Doraville (Atlanta)",
+      "west": "Irvine, Los Angeles, the Bay Area and Bellevue"
+    },
+    "note": "Vigils and marches for the chef killed after a subway beating in Brooklyn. Earlier marches were large and peaceful.",
+    "why": "Expect crowds and road closures near several centers on a Saturday. Anti-Asian hostility is part of the story, so watch for counter-protest or online threats.",
+    "priority": "high",
+    "sourceName": "gsmglobalnews.com",
+    "sourceUrl": "https://gsmglobalnews.com/article/d20261209-liangrally22.html",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2026-12-12-austin-runoffs",
+    "title": "Austin City Council runoffs",
+    "type": "election",
+    "start": "2026-12-12",
+    "regions": [
+      "southwest"
+    ],
+    "places": "Austin (districts 1, 3 and 5)",
+    "note": "Runoff election day for three council seats; early voting runs the week before.",
+    "why": "Polling places draw crowds and campaigners. If a center hosts voting, plan parking and an on-site contact.",
+    "priority": "normal",
+    "sourceName": "news.ballotpedia.org",
+    "sourceUrl": "https://news.ballotpedia.org/2026/12/01/elections-ballotpedia-is-covering-in-december-2026/",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2026-12-14-g20-doral",
+    "title": "G20 Leaders Summit",
+    "type": "government",
+    "start": "2026-12-14",
+    "end": "2026-12-15",
+    "regions": [
+      "florida"
+    ],
+    "places": "Trump National Doral, Miami",
+    "note": "World leaders meet in Doral. Motorcades, street closures around the resort and about 70 miles of Florida Turnpike closures.",
+    "why": "Heavy security, road closures and likely protests across South Florida. Allow extra travel time and expect delays for events at Miami-area centers.",
+    "priority": "high",
+    "sourceName": "www.wlrn.org",
+    "sourceUrl": "https://www.wlrn.org/government-politics/2026-11-23/g20-summit-miami-what-does-it-mean-for-locals",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2026-12-14-bondi-anniversary",
+    "title": "One year since the Bondi Beach Hanukkah attack",
+    "type": "anniversary",
+    "start": "2026-12-14",
+    "regions": [
+      "all"
+    ],
+    "places": "Nationwide (attack was in Sydney, Australia)",
+    "note": "Two gunmen killed 15 people at a Chabad Hanukkah celebration on Dec 14, 2025. Australian security services warned of copycats.",
+    "why": "Anniversaries of attacks on worshippers can inspire copycats and online threats against houses of worship of every faith.",
+    "priority": "normal",
+    "sourceName": "www.timesofisrael.com",
+    "sourceUrl": "https://www.timesofisrael.com/thousands-of-lights-illuminate-bondi-beach-on-1st-anniversary-of-hanukkah-terror-attack/",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2026-12-24-christmas",
+    "title": "Christmas Eve and Christmas Day",
+    "type": "religious",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "regions": [
+      "all"
+    ],
+    "places": "Churches and holiday events nationwide",
+    "note": "Peak attendance at churches, and holiday markets and gatherings in every metro.",
+    "why": "Holiday crowds are a known target period. Many staff and volunteers are away, so check coverage at centers over the break.",
+    "priority": "normal",
+    "sourceName": "",
+    "sourceUrl": "",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2026-12-31-new-years",
+    "title": "New Year's Eve and Day",
+    "type": "anniversary",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "regions": [
+      "all"
+    ],
+    "places": "Downtown celebrations nationwide; New Orleans",
+    "note": "Large street crowds. Jan 1 is two years since the Bourbon Street truck attack in New Orleans that killed 14.",
+    "why": "Vehicle-ramming risk at crowded events. Centers near downtown celebrations should expect closures and late-night crowds.",
+    "priority": "normal",
+    "sourceName": "www.npr.org",
+    "sourceUrl": "https://www.npr.org/2025/12/31/g-s1-104078/national-guard-arrives-in-new-orleans-for-1st-new-years-since-bourbon-street-attack",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2027-01-01-rose-parade",
+    "title": "Rose Parade",
+    "type": "gathering",
+    "start": "2027-01-01",
+    "regions": [
+      "west"
+    ],
+    "places": "Pasadena",
+    "note": "Hundreds of thousands line Colorado Boulevard, many camping overnight.",
+    "why": "Road closures and heavy policing across the San Gabriel Valley on Jan 1.",
+    "priority": "normal",
+    "sourceName": "",
+    "sourceUrl": "",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2027-01-18-mlk-day",
+    "title": "Martin Luther King Jr. Day",
+    "type": "gathering",
+    "start": "2027-01-18",
+    "regions": [
+      "all"
+    ],
+    "places": "Marches and parades in most metros",
+    "note": "Federal holiday with marches, parades and interfaith services.",
+    "why": "Large peaceful crowds and road closures; some years these marches have drawn counter-protesters.",
+    "priority": "normal",
+    "sourceName": "",
+    "sourceUrl": "",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2027-02-06-lunar-new-year",
+    "title": "Lunar New Year",
+    "type": "gathering",
+    "start": "2027-02-06",
+    "regions": [
+      "all"
+    ],
+    "places": "Festivals and parades in Asian American communities",
+    "note": "Festivals run through the following weekends in many metros.",
+    "why": "Crowded community festivals; the 2023 Monterey Park shooting happened at a Lunar New Year event.",
+    "priority": "normal",
+    "sourceName": "",
+    "sourceUrl": "",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2027-02-08-ramadan",
+    "title": "Ramadan begins (expected)",
+    "type": "religious",
+    "start": "2027-02-08",
+    "regions": [
+      "all"
+    ],
+    "places": "Mosques and Muslim community centers nationwide",
+    "note": "About 30 days of fasting with nightly prayers and iftar dinners; the exact start depends on the moon sighting.",
+    "why": "Evening attendance rises sharply for a month, with people arriving and leaving after dark. Review evening staffing, lighting and parking at centers.",
+    "priority": "high",
+    "sourceName": "www.thenationalnews.com",
+    "sourceUrl": "https://www.thenationalnews.com/news/uae/2026/09/09/ramadan-2027-dates-eid-al-fitr-holiday/",
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": "2027-02-14-super-bowl",
+    "title": "Super Bowl LXI",
+    "type": "gathering",
+    "start": "2027-02-14",
+    "regions": [
+      "west"
+    ],
+    "places": "SoFi Stadium, Inglewood, with fan events across Los Angeles that week",
+    "note": "A national security event with a week of public fan events beforehand.",
+    "why": "Heavy security, road closures and crowds across Los Angeles for about a week.",
+    "priority": "normal",
+    "sourceName": "www.foxla.com",
+    "sourceUrl": "https://www.foxla.com/sports/super-bowl-lxi-la-nfl-announces-event-lineup",
+    "addedAt": "2026-12-09"
+  }
+]
