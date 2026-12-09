@@ -610,15 +610,8 @@
   .secpill.edited{color:#8a5a00;background:var(--warn-soft);border-color:#f0b84a}
   .card.secdirty{border-color:#f0b84a;box-shadow:0 0 0 2px rgba(240,184,74,.35)}
   .card.seclocked{opacity:.6;background-image:repeating-linear-gradient(135deg,transparent,transparent 12px,rgba(0,0,0,.025) 12px,rgba(0,0,0,.025) 24px)}
-  .setupbanner{margin:10px 0 0;border:1px solid #e3c27a;border-left:4px solid #d39a1e;background:#fff8e6;color:#3d3220;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.45}
-  .setupbanner ul{margin:6px 0 6px 18px;padding:0}
-  .setupbanner li{margin:1px 0}
-  .setupbanner .sbacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
-  .setupbanner .sbnote{color:#6b5a35;font-size:13px}
-  .setupbanner.locked{border-color:var(--border);border-left-color:#7a8aa3;background:var(--surface);color:var(--body)}
-  .setupbanner.locked .sbnote{color:var(--dim)}
-  @media (prefers-color-scheme:dark){ .setupbanner:not(.locked){background:#2c2414;color:#f1e3c4;border-color:#6b5420} .setupbanner:not(.locked) .sbnote{color:#d5c39b} }
-  @media print{ .setupbanner{display:none !important} }
+  .btn.setuprefresh .sbcount{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#d39a1e;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6}
+  .btn.setuprefresh.pending{border-color:#d39a1e}
   .scopebanner{background:var(--brand-soft,#eef3fa);border:1px solid var(--brand-line,#c9d8ec);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
   #leave-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:3000;padding:16px}
   #leave-modal[hidden]{display:none}
@@ -944,7 +937,6 @@
        editor form. renderStatusBars() paints it (id ed-statusbar). -->
   <div id="bulletin-topbar" class="no-print" hidden>
     <div class="rowflex" id="ed-statusbar" style="align-items:center;gap:10px"></div>
-    <div class="setupbanner" id="setup-banner" role="status" hidden></div>
   </div>
 
   <!-- ===== NO REGION SELECTED (empty state) ===== -->
@@ -1064,7 +1056,6 @@
       <p class="statusline" id="ed-monthlabel"></p>
       <div class="edtools">
         <button type="button" class="btn small" id="btn-newmonth">Start a new month (blank counts)</button>
-        <button type="button" class="btn small" id="btn-syncjk" title="Re-apply the region's current setup (centers and metros from the JK List). Counts and written sections are kept.">Refresh from setup</button>
       </div>
     </div>
 
@@ -6545,33 +6536,27 @@ function refreshFromSetup(announce, save){
     saveBulletin().then(function(ok){ if(ok) say("Refreshed and saved: "+what+". Counts and written sections were kept.", "ok"); });
   } else say("Refreshed: "+what+". Counts and written sections were kept. Save to keep it.", "ok");
 }
-$("btn-syncjk").addEventListener("click",function(){ refreshFromSetup(true, false); });
+/* The Refresh from setup button sits in the status bar, right of the
+   Draft / Review / Approved stepper and its actions. It shows whenever
+   the bulletin can be edited (an approved one only under the admin
+   Override lock) and carries a count badge when setup has changed
+   since the bulletin's centers were last updated; its tooltip lists
+   the changes. */
 function renderSetupBanner(){
-  var el=$("setup-banner"); if(!el) return;
+  var host=$("ed-statusbar"); if(!host) return;
+  var old=$("btn-setup-refresh"); if(old) old.remove();
   var c=state.cur;
-  if(!c || state.curIsPlaceholder || !state.bulletins[c.monthKey] || !state.jk.length || !canWrite()){ el.hidden=true; el.innerHTML=""; return; }
+  if(!c || state.curIsPlaceholder || !state.bulletins[c.monthKey] || !state.jk.length || !canWrite() || bulletinLocked(c) || !canEditSection("counts")) return;
   var ch=setupRefresh(c).changes;
-  if(!ch.length){ el.hidden=true; el.innerHTML=""; return; }
-  var s=bulletinStatus(c), locked=bulletinLocked(c);
-  var lead= s==="approved"? "Setup has changed since this bulletin was approved."
-          : "Setup has changed since this bulletin's centers were last updated.";
-  var shown=ch.slice(0,6), more=ch.length-shown.length;
-  var html='<strong>'+lead+'</strong><ul>'+shown.map(function(x){ return "<li>"+setupChangeText(x)+"</li>"; }).join("")+
-    (more>0? "<li>and "+more+" more</li>" : "")+"</ul>";
-  var acts="";
-  if(locked){
-    acts='<span class="sbnote">Approved bulletins keep the centers and metros they were approved with. '+(isAdmin()? "To refresh it anyway, turn on Override lock above." : "An admin can unlock it to refresh.")+'</span>';
-  } else if(!canEditSection("counts")){
-    acts='<span class="sbnote">Someone who can edit incident counts can refresh it.</span>';
-  } else {
-    acts='<button type="button" class="btn small" id="btn-setup-refresh">Refresh from setup</button>'+
-      '<span class="sbnote">Updates centers and metros only. Counts and every written section stay as they are.</span>';
-  }
-  el.innerHTML=html+'<div class="sbacts">'+acts+'</div>';
-  el.classList.toggle("locked", locked);
-  el.hidden=false;
-  var b=$("btn-setup-refresh");
-  if(b) b.addEventListener("click",function(){ refreshFromSetup(true, true); });
+  var b=document.createElement("button");
+  b.type="button"; b.id="btn-setup-refresh"; b.className="btn small setuprefresh"+(ch.length? " pending" : "");
+  b.innerHTML="\u21bb Refresh from setup"+(ch.length? '<span class="sbcount">'+ch.length+'</span>' : "");
+  var tmp=document.createElement("div");
+  b.title= ch.length? "Setup has changed:\n"+ch.map(function(x){ tmp.innerHTML=setupChangeText(x); return "\u2022 "+tmp.textContent; }).join("\n")+"\nRefreshing updates centers and metros only; counts and written sections stay."
+                    : "Re-apply this region's setup (centers and metros). Counts and written sections stay.";
+  b.setAttribute("aria-label", ch.length? "Refresh from setup, "+ch.length+" change"+(ch.length===1?"":"s")+" waiting" : "Refresh from setup");
+  b.addEventListener("click",function(){ refreshFromSetup(true, true); });
+  host.appendChild(b);
 }
 /* Draft bulletins follow setup on their own (see above). Debounced, so
    a metro rename that touches many centers runs once. */
