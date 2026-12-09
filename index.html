@@ -7287,7 +7287,7 @@ function incTrendPoints(hist, rKey, live, day){
   /* Total against the month before (always there) */
   var prev=past[0].length;
   pts.push({ score:10+(prev? Math.abs(cur.length-prev)/prev*20 : 0), title:"Internal incident reports", sub:"regional incident portal",
-    l1:(live? MSHORT[+mk(rKey,-1).slice(5,7)-1]+" 1–"+day : p1)+" "+mk(rKey,-1).slice(0,4), v1:prev, l2:curLab, v2:cur.length, chg:pct(cur.length,prev), cmp:"same period",
+    l1: live? MSHORT[+mk(rKey,-1).slice(5,7)-1]+" "+mk(rKey,-1).slice(0,4)+" (1–"+day+")" : p1+" "+mk(rKey,-1).slice(0,4), v1:prev, l2:curLab, v2:cur.length, chg:pct(cur.length,prev), cmp:"same period",
     big:pct(cur.length,prev)||String(cur.length), text:(cur.length<prev? "drop" : cur.length>prev? "rise" : "no change")+" in internal reports from "+p1+" ("+prev+") to "+rName+" ("+cur.length+")"+(live? " so far." : ".") });
   pts.sort(function(a,b){ return b.score-a.score; });
   return pts;
