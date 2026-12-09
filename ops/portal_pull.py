@@ -87,6 +87,8 @@ KNOWN_TYPES = {
 # Incident types are picked from a list in the portal; anything with
 # digits, @ or unusual characters is replaced with "Other".
 TYPE_RE = re.compile(r"^[A-Za-z][A-Za-z /&,'()-]{0,79}$")
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
 DATE_RE = re.compile(r"^[A-Z][a-z]+ \d{1,2}, \d{4}")
 ID_RE = re.compile(r"^[A-Z0-9]{3,10}$")
 # A center name: letters, spaces and a little punctuation, no digits or
@@ -100,7 +102,15 @@ def clean_row(r, kind):
     replaced with a fixed placeholder, never copied."""
     date, rid, region, center, types, status = (r + [""] * 6)[:6]
     m = DATE_RE.match(date)
-    if not m or not ID_RE.match(rid):
+    if m:
+        date = m.group(0)
+    else:
+        # The external and REC lists show dates as 2026-12-01 07:30 PM.
+        q = re.match(r"^(\d{4})-(\d{2})-(\d{2})", date)
+        if not q or not 1 <= int(q.group(2)) <= 12:
+            return None
+        date = f"{MONTHS[int(q.group(2)) - 1]} {q.group(3)}, {q.group(1)}"
+    if not ID_RE.match(rid):
         return None
     if region.lower() not in REGIONS:
         if kind != "rec":
@@ -116,7 +126,7 @@ def clean_row(r, kind):
         if t:
             tlist.append(t if (t.lower() in KNOWN_TYPES or TYPE_RE.match(t)) else "Other")
     status = status if status in ("Open", "Closed", "Pending", "In Progress") else "Other"
-    return [m.group(0), rid, region, center, ", ".join(tlist), status]
+    return [date, rid, region, center, ", ".join(tlist), status]
 
 
 def guard(route, request):
