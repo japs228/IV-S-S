@@ -67,4 +67,20 @@ suggested pattern shows where it came from (Internal, Outside incidents,
 News) and can be ticked or left out. Nothing is saved until Save is
 pressed, and the text can be edited freely after it is placed.
 
+## Pushing from National
+
+Admins and Super Admins see two tabs when National is picked in the
+Region menu: **National bulletin** (the compiled view) and **Push to
+regions**. On Push to regions they write an item once — **News**,
+a **Trend or alert**, a **Recommended action** or an **Event** — and add
+it with the usual add-to-bulletin picker to the Current or Next Month
+Bulletin of any set of regions. News lands under Noteworthy U.S.
+incidents, trends and alerts as an insight card on page 1, actions under
+Recommended actions and events as an event card under Upcoming events,
+each with a NATIONAL tag. Regions can still edit the copy in their
+editor. Saving an edit to the item updates the copies in bulletins that
+aren't approved; deleting it takes it out of them. Approved bulletins are
+never changed. Items are stored on `regionmeta/national`, so no rules
+change is needed.
+
 `snapshot.html` is a static copy dated December 5, 2026 and does not update.

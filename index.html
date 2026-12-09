@@ -931,6 +931,60 @@
   .nitem .moveto.bp-on .bp{display:block}
   .nitem .moveto.bp-on .bp-msg{margin-top:5px}
   @media (prefers-color-scheme: dark){ .bp-note,.bp .bp-msg.ok{color:#5fd3a5} .bp .bp-msg.err{color:#f08a8a} .bp-reg:has(input:checked){background:#16283f;border-color:#5b8fd0} .bp-mo:has(input:checked){border-color:#5b8fd0;box-shadow:inset 0 0 0 1px #5b8fd0} .bp-lock,.bp .bp-locknote{color:#e3b341} }
+  /* ----- National: Push to regions ----- */
+  .nat-tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin:0 0 14px;flex-wrap:wrap}
+  .nat-tabs button{border:0;background:none;color:var(--dim);font-weight:700;font-size:15px;padding:8px 16px;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:2.75rem;cursor:pointer}
+  .nat-tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:#1d4a7f}
+  .np-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;margin-bottom:12px}
+  .np-head h2{margin:0;font-size:20px;color:var(--text)}
+  .np-head p{margin:4px 0 0;color:var(--dim);font-size:13.5px;max-width:78ch;line-height:1.45}
+  .np-head .np-new{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+  .np-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .np-filters button{border:1px solid var(--border);background:var(--surface);color:var(--body);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer}
+  .np-filters button[aria-pressed="true"]{background:#1d4a7f;border-color:#1d4a7f;color:#fff}
+  .np-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:12px}
+  .np-card{position:relative;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:12px 14px;box-shadow:inset 4px 0 0 var(--np-c,#1d4a7f)}
+  .np-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+  .np-type{color:var(--np-c,#1d4a7f)}
+  .np-sec{color:var(--dim);font-weight:700;text-transform:none;letter-spacing:0;font-size:12.5px}
+  .np-acts{margin-left:auto;display:flex;gap:4px}
+  .np-card h4{margin:5px 0 0;font-size:15.5px;line-height:1.3;color:var(--text)}
+  .np-card p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--body)}
+  .np-card .np-meta{font-size:12.5px;color:var(--dim)}
+  .np-risk{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800;background:#eef1f6;color:#45566f;text-transform:none;letter-spacing:0}
+  .np-risk.high{background:#fde3dc;color:#9b2c12} .np-risk.mon{background:#ece7fb;color:#4a3aa7}
+  .np-ins{border-radius:9px;padding:8px 10px;margin-top:6px}
+  .np-ins strong{display:flex;align-items:center;gap:6px;font-size:14px}
+  .np-ins strong i{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+  .np-ins p{color:#2a3a53}
+  .np-evrow{display:grid;grid-template-columns:50px 1fr;gap:10px;margin-top:6px}
+  .np-empty{border:1.5px dashed var(--border);border-radius:12px;padding:22px;text-align:center;color:var(--dim);font-size:14px}
+  .np-form{border:1px solid #c9d9ec;background:var(--surface);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:inset 4px 0 0 var(--np-c,#1d4a7f)}
+  .np-form h3{margin:0;font-size:16px;color:var(--text)}
+  .np-form .np-hint{margin:3px 0 4px;font-size:13px;color:var(--dim)}
+  .np-types{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+  .np-types label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700;color:var(--body);cursor:pointer}
+  .np-types label:has(input:checked){border-color:#1d4a7f;background:#e9f1fa;color:#12294a}
+  .np-types input{margin:0;accent-color:#1d4a7f}
+  .np-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+  .np-grid .w2{grid-column:span 2} .np-grid .w3{grid-column:1/-1}
+  .np-grid textarea{min-height:4.4rem}
+  .np-tones{display:flex;gap:6px;align-items:center;padding-top:4px}
+  .np-tones button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+  .np-tones button[aria-pressed="true"]{border-color:var(--text);box-shadow:0 0 0 2px var(--surface) inset}
+  .np-fbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+  .np-fbtns .np-st{font-size:13px;color:var(--dim)}
+  .np-fbtns .np-st.err{color:#b3261e} .np-fbtns .np-st.ok{color:#0b7a5c}
+  .np-msg{font-size:13px;margin:0 0 10px;color:#0b7a5c} .np-msg.err{color:#b3261e}
+  @media (max-width:760px){ .np-grid{grid-template-columns:1fr} .np-grid .w2{grid-column:auto} .np-head .np-new{margin-left:0} }
+  @media (prefers-color-scheme: dark){
+    .nat-tabs button[aria-selected="true"]{border-bottom-color:#7db3e8}
+    .np-filters button[aria-pressed="true"]{background:#2e5f8a;border-color:#2e5f8a}
+    .np-types label:has(input:checked){background:#16283f;border-color:#5b8fd0;color:#eef2f7}
+    .np-form{border-color:#2b3644}
+    .np-risk{background:#26303f;color:#aebdd2} .np-risk.high{background:#3d1d14;color:#f3a48c} .np-risk.mon{background:#272143;color:#bcb0f2}
+    .np-fbtns .np-st.ok,.np-msg{color:#5fd3a5} .np-fbtns .np-st.err,.np-msg.err{color:#f08a8a}
+  }
   .ana-ev{margin-top:12px}
   .ana-evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:10px;margin-top:4px}
   .ana-evc{display:grid;grid-template-columns:54px 1fr;gap:12px;border:1px solid var(--border);border-radius:10px;padding:11px 13px;background:var(--surface)}
@@ -1311,6 +1365,16 @@
 
   <!-- ===== NATIONAL (compiled view — no data of its own) ===== -->
   <section class="panel" id="panel-national" hidden>
+    <!-- Admins and Super Admins get two tabs here: the compiled
+         National bulletin, and "Push to regions", where national
+         news, trends/alerts, recommended actions and events are
+         written once and added to any set of regional bulletins. -->
+    <div class="nat-tabs no-print" id="nat-tabs" role="tablist" aria-label="National" hidden>
+      <button type="button" role="tab" data-nattab="bulletin" aria-selected="true">National bulletin</button>
+      <button type="button" role="tab" data-nattab="push" aria-selected="false">Push to regions</button>
+    </div>
+    <div id="nat-push" hidden></div>
+    <div id="nat-bulletin">
     <div class="btoolbar no-print">
       <button type="button" class="bt" id="btn-download-national">&#8681; Download PDF</button>
       <button type="button" class="bt" id="btn-print-national">&#128424; Print</button>
@@ -1319,6 +1383,7 @@
       <span class="note">Compiled live from the seven regional bulletins for the selected month — National stores nothing of its own, so it is read-only for every role.</span>
     </div>
     <div class="previewstage" id="national-stage"></div>
+    </div>
   </section>
 
   <!-- ===== ANALYTICS (admins only) =====
@@ -3925,6 +3990,7 @@ function applyRoleUI(){
   if(!isAdmin() && state.view==="users"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); }
   if(isAdmin() && state.view==="users") loadUsersPanel(); /* role changed under the open page (e.g. the Super Admin claim): re-render with the new tier's controls */
   if(!isAdmin() && state.view==="setup"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); placeJK(); }
+  if(typeof syncNatTabs==="function") syncNatTabs();
   renderDrawer();
 }
 /* ================= Users page (admin only) ================= */
@@ -3949,7 +4015,7 @@ $("btn-users").addEventListener("click",function(){
    waiting screen — never gets a hamburger at all. */
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
-  el.textContent= NAT.active? "National — compiled view" : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : isAdmin()? (ANA.active? "Analytics" : "All regions") : "Select a region";
+  el.textContent= NAT.active? (typeof NP!=="undefined" && NP.tab==="push"? "National — push to regions" : "National — compiled view") : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : isAdmin()? (ANA.active? "Analytics" : "All regions") : "Select a region";
 }
 function renderDrawer(){
   var rp=$("dr-region");
@@ -7715,7 +7781,7 @@ function renderInsightsEditor(){
       cdTa('data-cd="insights" data-i="'+i+'" data-f="title" style="color:'+esc(tone)+'"', ins.title, "ttl", "Short title", "Insight "+(i+1)+" title")+
       cdTools("insights", i, arr.length)+'</div>'+
       cdTa('data-cd="insights" data-i="'+i+'" data-f="text"', ins.text, "txt", "What it means and what to do about it", "Insight "+(i+1)+" text")+
-      '<div class="cd-sw" role="group" aria-label="Card color"><span>Color</span>'+CD_TONES.map(function(t,ti){
+      '<div class="cd-sw" role="group" aria-label="Card color">'+(ins.origin? '<span class="otag" title="Pushed from National">'+esc(ins.origin)+'</span>' : '')+'<span>Color</span>'+CD_TONES.map(function(t,ti){
         return '<button type="button" data-cdtone="'+i+'" data-t="'+ti+'" style="background:'+t.tone+'" title="'+t.name+'" aria-label="'+t.name+'" aria-pressed="'+(t.tone.toLowerCase()===String(tone).toLowerCase())+'"></button>';
       }).join("")+'</div></div>';
   }).join("")+'<button type="button" class="cd-addtile" data-cdadd="insights">+ Add insight</button></div>';
@@ -7743,7 +7809,7 @@ function renderPatternsEditor(){
 function renderActionsEditor(){
   var arr=cdList("actions");
   return '<div class="cd-act-grid">'+arr.map(function(a,i){
-    return '<div class="cd-act"><div class="top"><span class="k">Action '+(i+1)+'</span>'+cdTools("actions", i, arr.length)+'</div>'+
+    return '<div class="cd-act"><div class="top"><span class="k">Action '+(i+1)+(a.origin? ' <span class="otag" title="Pushed from National">'+esc(a.origin)+'</span>' : '')+'</span>'+cdTools("actions", i, arr.length)+'</div>'+
       cdTa('data-cd="actions" data-i="'+i+'" data-f="title"', a.title, "ttl", "What should be done", "Action "+(i+1))+
       '<div class="meta"><label for="cd-ao'+i+'">Owner</label><input type="text" id="cd-ao'+i+'" data-cd="actions" data-i="'+i+'" data-f="owner" placeholder="TBD" value="'+esc(a.owner||"")+'" />'+
       '<label for="cd-ad'+i+'">Due</label><input type="text" class="due" id="cd-ad'+i+'" data-cd="actions" data-i="'+i+'" data-f="due" placeholder="TBD" value="'+esc(a.due||"")+'" /></div></div>';
@@ -8183,7 +8249,7 @@ function renderPreview(){
   }
   var legend=CATS.map(function(cat){ return '<span><i style="background:'+cat.color+'"></i>'+esc(cat.label)+'</span>'; }).join("");
   var insights=(c.insights||[]).map(function(ins){
-    return '<div class="insight" style="background:'+esc(ins.bg||"#e8f0fc")+'"><div class="t"><span class="dot" style="background:'+esc(ins.tone||"#1c5aa8")+'"></span><strong style="color:'+esc(ins.tone||"#1c5aa8")+'">'+esc(ins.title)+'</strong></div><p>'+esc(ins.text)+'</p></div>';
+    return '<div class="insight" style="background:'+esc(ins.bg||"#e8f0fc")+'">'+(ins.origin? '<div style="margin:-2px 0 3px"><span class="tagp originp" style="margin:0">'+esc(ins.origin)+'</span></div>' : '')+'<div class="t"><span class="dot" style="background:'+esc(ins.tone||"#1c5aa8")+'"></span><strong style="color:'+esc(ins.tone||"#1c5aa8")+'">'+esc(ins.title)+'</strong></div><p>'+esc(ins.text)+'</p></div>';
   }).join("");
   var crit=(c.critical||[]).map(function(r){
     var src=(r.source||"").toLowerCase().indexOf("extern")===0?'<span class="pill ext">External</span>':'<span class="pill int">Internal</span>';
@@ -8246,7 +8312,7 @@ function renderPreview(){
     return '<li><span class="n">'+(i+1)+'</span><span><strong>'+esc(lead)+'</strong>'+(rest?' – '+esc(rest):"")+'</span></li>';
   }).join("")+'</ol></div>';
   var actions=(c.actions||[]).map(function(a,i){
-    return '<div class="action"><div class="k">Action '+(i+1)+'</div><div class="t">'+esc(a.title)+'</div><div class="m"><span>Owner: '+esc(a.owner||"TBD")+'</span><span style="font-weight:700">Due: '+esc(a.due||"TBD")+'</span></div></div>';
+    return '<div class="action"><div class="k">Action '+(i+1)+(a.origin? ' <span class="tagp originp">'+esc(a.origin)+'</span>' : '')+'</div><div class="t">'+esc(a.title)+'</div><div class="m"><span>Owner: '+esc(a.owner||"TBD")+'</span><span style="font-weight:700">Due: '+esc(a.due||"TBD")+'</span></div></div>';
   }).join("");
   var calColors=["#1d4f86","#2f9e9a","#6250d6"];
   var cal=(c.next||[]).map(function(g,i){
@@ -8547,6 +8613,7 @@ function setNational(on){
     ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden=true; });
     if(vb) vb.style.display="none";
     $("panel-national").hidden=false;
+    syncNatTabs(); setNatTab(NP.tab);
     loadNational();
   } else {
     $("panel-national").hidden=true;
@@ -8777,15 +8844,22 @@ function renderNational(){
     }).join("")+'</ol></div>';
   }).join("");
   var specBlock='<div class="patterns" style="margin-top:14px"><h3>Region-specific patterns</h3>'+(specHtml||'<p class="sub">No regional patterns recorded this month.</p>')+'</div>';
-  var storiesHtml="";
+  var storiesHtml="", natSeen={}, natStories=[];
+  /* A story pushed from National sits in several regions' bulletins:
+     list it once, tagged with every region that carries it. */
   data.present.forEach(function(x){ storiesByDate(x.b.stories, x.b).forEach(function(s){
-    var tags=(s.tags||[]).map(function(t){ return '<span class="tagp">'+esc(t)+'</span>'; }).join("");
+    if(s.natId && natSeen[s.natId]){ natSeen[s.natId].regs.push(x.reg.label); return; }
+    var e={ s:s, regs:[x.reg.label] }; if(s.natId) natSeen[s.natId]=e; natStories.push(e);
+  }); });
+  natStories.forEach(function(e){
+    var s=e.s, tags=(s.tags||[]).map(function(t){ return '<span class="tagp">'+esc(t)+'</span>'; }).join("");
+    var regTag= e.regs.length===REGIONS.length? "All regions" : e.regs.join(", ");
     var badgeCls=(s.navy||s.riskClass==="info")?' navy':(s.riskClass==="mon"?' purp':'');
     storiesHtml+='<div class="story"><div class="badge'+badgeCls+'"><div class="mo">'+esc(s.mo||"")+'</div><div class="dy">'+esc(s.dy||"")+'</div></div><div>'+
       '<h3>'+esc(s.title)+'</h3>'+(s.risk?'<span class="risk '+(esc(s.riskClass||"info"))+'">'+esc(s.risk)+'</span>':"")+
-      '<div class="tagrow"><span class="tagp">'+esc(x.reg.label)+'</span>'+(s.origin? '<span class="tagp originp">'+esc(s.origin)+'</span>':"")+tags+'</div><p>'+rich(s.body)+'</p>'+
+      '<div class="tagrow"><span class="tagp">'+esc(regTag)+'</span>'+(s.origin? '<span class="tagp originp">'+esc(s.origin)+'</span>':"")+tags+'</div><p>'+rich(s.body)+'</p>'+
       (s.why?'<p><strong style="color:#12294a">Why it matters:</strong> '+esc(s.why)+'</p>':"")+'</div></div>';
-  }); });
+  });
   var page2=
   '<article class="doc" aria-label="National bulletin page 2"><header class="mast2"><div class="t disp">National Security Bulletin · '+esc(monthLabel)+'</div><div class="s">National trend, watch-outs &amp; noteworthy incidents</div></header>'+
   '<div class="docbody"><div class="sechead"><span class="num">02</span><h2>National trend &amp; watch-outs</h2><span class="rule"></span></div>'+
@@ -8840,6 +8914,348 @@ $("btn-email-national").addEventListener("click",function(ev){
   });
 });
 
+
+/* ================= National: push items to regional bulletins =================
+   Admins and Super Admins write an item once on National > Push to
+   regions and add it to the Current or Next Month Bulletin of any set
+   of regions with the shared add-to-bulletin picker. Four kinds, each
+   landing in its own bulletin section in the editable card format the
+   editor already uses:
+     news   -> Noteworthy U.S. incidents (a story card)
+     alert  -> Insight cards on page 1 (a trend or alert)
+     action -> Recommended actions
+     event  -> Upcoming events (an event card under Noteworthy)
+   Every copy carries origin "National" (printed as a NATIONAL tag) and
+   natId, the item's id, so the picker can tell where it already is and
+   take it out again even after a region edits the wording. Items are
+   kept on regionmeta/national as items.<id>. Saving an edit also
+   refreshes the copies in bulletins that are not approved; approved
+   (locked) bulletins are never touched. */
+var NP_TYPES={
+  news:{ label:"News", sec:"Noteworthy U.S. incidents", key:"stories", color:"#b8381c",
+    hint:"A news story from the national side. It prints as a story card under Noteworthy U.S. incidents." },
+  alert:{ label:"Trend or alert", sec:"Insight cards", key:"insights", color:"#8a5900",
+    hint:"A trend to watch or an alert. It prints as a colored insight card on page 1, under the charts." },
+  action:{ label:"Recommended action", sec:"Recommended actions", key:"actions", color:"#0e7953",
+    hint:"Something every center should do. It prints under Recommended actions with its owner and due date." },
+  event:{ label:"Event", sec:"Upcoming events", key:"chips", color:"#1c5aa8",
+    hint:"A dated event to plan for. It prints as an event card under Upcoming events to plan for." }
+};
+var NP_ORDER=["news","alert","action","event"];
+var NP={ items:{}, loaded:false, loading:false, err:"", bulletins:[], filter:"all", editing:null, draft:null, msg:null, tab:"bulletin" };
+function npRef(){ return db.collection("regionmeta").doc("national"); }
+function npTags(t){ return String(t||"").split(",").map(function(x){ return x.trim(); }).filter(Boolean); }
+function npRisk(r){
+  return r==="high"? { risk:"▲ High Risk", riskClass:"high", word:"High risk" } :
+    r==="mon"? { risk:"◉ Monitor", riskClass:"mon", word:"Monitor" } : { risk:"ⓘ Info", riskClass:"info", word:"Info" };
+}
+function npEvDates(it){
+  var s=anaDate(it.start)||anaToday(), e=anaDate(it.end);
+  return { start:s, end: e && +e>+s? e : null };
+}
+/* The bulletin copy of an item, in that section's card format. */
+function npEntry(it){
+  var base={ origin:"National", natId:it.id };
+  function out(o){ for(var k in base) o[k]=base[k]; return o; }
+  if(it.type==="news"){
+    var d=anaDate(it.date)||anaToday(), r=npRisk(it.risk);
+    return out({ mo:MSHORT[d.getMonth()].toUpperCase(), dy:String(d.getDate()), navy:r.riskClass==="info",
+      title:it.title||"", risk:r.risk, riskClass:r.riskClass, tags:npTags(it.tags), body:it.body||"", why:it.why||"" });
+  }
+  if(it.type==="alert"){
+    var t=CD_TONES[+it.tone||0]||CD_TONES[0];
+    return out({ title:it.title||"", text:it.text||"", tone:t.tone, bg:t.bg });
+  }
+  if(it.type==="action") return out({ title:it.title||"", owner:it.owner||"", due:it.due||"" });
+  var ev=npEvDates(it), ty=ANA_EV_TYPES[it.kind]||ANA_EV_TYPES.gathering;
+  return out({ h:(it.title||"")+" · "+anaEvDateText(ev), p:(it.places? it.places+" – " : "")+(it.why||""),
+    ev:{ mo:MSHORT[ev.start.getMonth()].toUpperCase(), dy:String(ev.start.getDate()), to: ev.end? anaShortDate(ev.end) : "", kind:ty.label, color:ty.color } });
+}
+function npIn(b, it){
+  var a=b && b[NP_TYPES[it.type].key];
+  return Array.isArray(a) && a.some(function(x){ return x && x.natId===it.id; });
+}
+function npBulletinFor(slot, mk){
+  for(var i=0;i<NP.bulletins.length;i++){ var b=NP.bulletins[i]; if(b.slot===slot && b.monthKey===mk) return b; }
+  return null;
+}
+function npInitialIn(months, has){
+  var o={};
+  months.forEach(function(t){ var sl=REGIONS.map(function(r){ return r.slot; }).filter(function(s){ var b=npBulletinFor(s, t.mk); return b && has(b); }); if(sl.length) o[t.mk]=sl; });
+  return o;
+}
+function npPatch(st){
+  Object.keys(st).forEach(function(mk){ Object.keys(st[mk]).forEach(function(sl){
+    var b=st[mk][sl].b; if(!b) return;
+    var k=-1; NP.bulletins.forEach(function(x, i){ if(x.slot===+sl && x.monthKey===mk) k=i; });
+    if(k>=0) NP.bulletins[k]=b; else NP.bulletins.push(b);
+  }); });
+}
+function npLoad(){
+  if(NP.loading) return;
+  NP.loading=true; NP.err="";
+  var mks=bpMonths().map(function(t){ return t.mk; });
+  Promise.all([
+    npRef().get(),
+    db.collection("bulletins").where("monthKey","in",mks).get()
+  ]).then(function(r){
+    var d=r[0].exists? r[0].data() : {};
+    NP.items=(d && d.items) || {};
+    NP.bulletins=[]; r[1].forEach(function(x){ var b=x.data(); if(b && b.slot) NP.bulletins.push(b); });
+    NP.loaded=true; NP.loading=false; renderNatPush();
+  }).catch(function(e){ console.error(e); NP.loading=false; NP.err=e.message; renderNatPush(); });
+}
+function setNatTab(tab){
+  if(tab==="push" && !isAdmin()) tab="bulletin";
+  NP.tab=tab;
+  document.querySelectorAll("[data-nattab]").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-nattab")===tab? "true" : "false"); });
+  $("nat-bulletin").hidden= tab!=="bulletin";
+  $("nat-push").hidden= tab!=="push";
+  document.body.classList.toggle("nat-push", tab==="push");
+  syncHeaderRegion();
+  if(tab==="push") npLoad();
+}
+function syncNatTabs(){
+  var t=$("nat-tabs"); if(!t || typeof NP==="undefined") return;
+  t.hidden=!isAdmin();
+  if(!isAdmin() && NP.tab!=="bulletin") setNatTab("bulletin");
+}
+document.querySelectorAll("[data-nattab]").forEach(function(b){
+  b.addEventListener("click",function(){ setNatTab(b.getAttribute("data-nattab")); });
+});
+function npList(){
+  return Object.keys(NP.items).map(function(k){ return NP.items[k]; }).filter(function(it){ return it && NP_TYPES[it.type]; })
+    .sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
+}
+function npDateText(iso){ var d=anaDate(iso); return d? anaShortDate(d)+", "+d.getFullYear() : ""; }
+function npWho(it){
+  var w=String(it.updatedBy||it.createdBy||""); var at=it.updatedAt||it.createdAt;
+  return (w? "By "+w.replace(/@.*/,"") : "")+(at? (w? " · " : "")+"updated "+anaShortDate(new Date(at)) : "");
+}
+function npBodyHtml(it){
+  if(it.type==="news"){
+    var r=npRisk(it.risk), tags=npTags(it.tags);
+    return '<h4>'+esc(it.title)+'</h4><p class="np-meta">'+(it.date? esc(npDateText(it.date))+' · ' : '')+'<span class="np-risk '+r.riskClass+'">'+esc(r.risk)+'</span>'+(tags.length? ' · '+esc(tags.join(", ")) : '')+'</p>'+
+      (it.body? '<p>'+rich(it.body)+'</p>' : '')+(it.why? '<p><strong>Why it matters:</strong> '+esc(it.why)+'</p>' : '')+
+      (it.url? '<p class="np-meta"><a href="'+esc(it.url)+'" target="_blank" rel="noopener">Source link</a></p>' : '');
+  }
+  if(it.type==="alert"){
+    var t=CD_TONES[+it.tone||0]||CD_TONES[0];
+    return '<div class="np-ins" style="background:'+t.bg+'"><strong style="color:'+t.tone+'"><i style="background:'+t.tone+'"></i>'+esc(it.title)+'</strong><p>'+esc(it.text||"")+'</p></div>';
+  }
+  if(it.type==="action")
+    return '<h4>'+esc(it.title)+'</h4><p class="np-meta">Owner: '+esc(it.owner||"TBD")+' · Due: '+esc(it.due||"TBD")+'</p>';
+  var ev=npEvDates(it), ty=ANA_EV_TYPES[it.kind]||ANA_EV_TYPES.gathering;
+  return '<div class="np-evrow"><div class="ana-evd" style="background:'+ty.color+'"><span>'+MSHORT[ev.start.getMonth()].toUpperCase()+'</span><b>'+ev.start.getDate()+'</b>'+(ev.end? '<small>to '+esc(anaShortDate(ev.end))+'</small>' : '')+'</div><div>'+
+    '<div class="np-meta" style="color:'+ty.color+';font-weight:800">'+esc(ty.label)+'</div><h4 style="margin-top:1px">'+esc(it.title)+'</h4>'+
+    (it.places? '<p style="font-weight:600;color:var(--text)">'+esc(it.places)+'</p>' : '')+
+    (it.why? '<p><strong>Why it matters:</strong> '+esc(it.why)+'</p>' : '')+'</div></div>';
+}
+function npPickerHtml(it){
+  var months=bpMonths(), all=REGIONS.map(function(r){ return r.slot; }), key=NP_TYPES[it.type].key;
+  var has=function(b){ return npIn(b, it); };
+  var initialIn=npInitialIn(months, has);
+  var locked0=all.every(function(sl){ var b=npBulletinFor(sl, months[0].mk); return b && bulletinStatus(b)==="approved"; });
+  return bpHtml({ months:months, defMk:(locked0? months[1] : months[0]).mk, slots:all, has:has, initialIn:initialIn, primary:true,
+    where:"under "+NP_TYPES[it.type].sec,
+    add:function(mk, slots){ return Promise.all(slots.map(function(sl){ return npAddToRegion(sl, mk, it); })); },
+    remove:function(mk, slots){ return Promise.all(slots.map(function(sl){ return bpRemoveFromRegion(sl, mk, function(b){ return npStrip(b, it, key); }); })); },
+    after:npPatch });
+}
+function npStrip(b, it, key){
+  var a=b[key]||[], n=a.length;
+  b[key]=a.filter(function(x){ return !(x && x.natId===it.id); });
+  return b[key].length<n;
+}
+function npAddToRegion(slot, mk, it){
+  var ref=db.collection("bulletins").doc(slot+"_"+mk), reg=regionBySlot(slot), key=NP_TYPES[it.type].key;
+  return jkRowsFor(slot).then(function(rows){
+    return db.runTransaction(function(tx){
+      return tx.get(ref).then(function(doc){
+        var b;
+        if(doc.exists){ b=doc.data(); if(bulletinStatus(b)==="approved") return "locked"; }
+        else { var parts=mk.split("-"); b=blankBulletin(slot,+parts[0],+parts[1]); b.rows=rows; }
+        b[key]=b[key]||[];
+        if(npIn(b, it)) return "already";
+        b[key].push(npEntry(it));
+        b.updatedAt=serverNow();
+        tx.set(ref, b);
+        return "added";
+      });
+    });
+  }).then(function(res){ return { region:reg.label, result:res }; })
+    .catch(function(e){ console.error(e); return { region:reg.label, result:"error", msg:e.message }; });
+}
+/* After an edit: bring the copies already placed in draft / in-review
+   bulletins up to date. Approved bulletins keep what was approved. */
+function npSyncCopies(it){
+  var key=NP_TYPES[it.type].key, targets=NP.bulletins.filter(function(b){ return npIn(b, it); });
+  return Promise.all(targets.map(function(b0){
+    var ref=db.collection("bulletins").doc(b0.slot+"_"+b0.monthKey);
+    return db.runTransaction(function(tx){
+      return tx.get(ref).then(function(doc){
+        if(!doc.exists) return "absent";
+        var b=doc.data(); if(bulletinStatus(b)==="approved") return "locked";
+        var a=b[key]||[], i=-1; a.forEach(function(x, j){ if(x && x.natId===it.id) i=j; });
+        if(i<0) return "absent";
+        a[i]=npEntry(it); b[key]=a; b.updatedAt=serverNow(); tx.set(ref, b);
+        npPatch((function(){ var o={}; o[b.monthKey]={}; o[b.monthKey][b.slot]={ b:b }; return o; })());
+        return "updated";
+      });
+    }).catch(function(e){ console.error(e); return "error"; });
+  })).then(function(res){
+    return { updated:res.filter(function(r){ return r==="updated"; }).length, locked:res.filter(function(r){ return r==="locked"; }).length, failed:res.filter(function(r){ return r==="error"; }).length };
+  });
+}
+function npField(label, name, val, opts){
+  opts=opts||{};
+  var id="np-f-"+name, input;
+  if(opts.select) input='<select id="'+id+'" data-np="'+name+'">'+opts.select.map(function(o){ return '<option value="'+esc(o[0])+'"'+(String(val||"")===o[0]? ' selected' : '')+'>'+esc(o[1])+'</option>'; }).join("")+'</select>';
+  else if(opts.long) input='<textarea id="'+id+'" data-np="'+name+'" rows="3" placeholder="'+esc(opts.ph||"")+'">'+esc(val||"")+'</textarea>';
+  else input='<input type="'+(opts.type||"text")+'" id="'+id+'" data-np="'+name+'" value="'+esc(val||"")+'" placeholder="'+esc(opts.ph||"")+'" />';
+  return '<div class="'+(opts.cls||"")+'"><label class="fl" for="'+id+'">'+esc(label)+(opts.req? ' *' : '')+'</label>'+input+'</div>';
+}
+function npFormHtml(){
+  var d=NP.draft, ty=NP_TYPES[d.type], isNew=!d.id;
+  var types= isNew? '<div class="np-types" role="radiogroup" aria-label="What are you pushing?">'+NP_ORDER.map(function(k){
+    return '<label><input type="radio" name="np-type" value="'+k+'"'+(k===d.type? ' checked' : '')+'> '+esc(NP_TYPES[k].label)+'</label>';
+  }).join("")+'</div>' : '';
+  var f="";
+  if(d.type==="news"){
+    f=npField("Headline","title",d.title,{cls:"w2",req:true,ph:"e.g. Arson at a Dallas mosque"})+
+      npField("Date","date",d.date,{type:"date"})+
+      npField("Risk level","risk",d.risk||"mon",{select:[["high","▲ High Risk"],["mon","◉ Monitor"],["info","ⓘ Info"]]})+
+      npField("Tags (comma separated)","tags",d.tags,{cls:"w2",ph:"e.g. House of worship, Arson"})+
+      npField("Story","body",d.body,{cls:"w3",long:true,req:true,ph:"What happened, where and when. **Bold** works."})+
+      npField("Why it matters","why",d.why,{cls:"w3",long:true,ph:"What it means for our centers"})+
+      npField("Source link (not printed)","url",d.url,{cls:"w3",type:"url",ph:"https://"});
+  } else if(d.type==="alert"){
+    var ti=+d.tone||0;
+    f=npField("Title","title",d.title,{cls:"w2",req:true,ph:"e.g. Holiday-season threat advisory"})+
+      '<div><label class="fl">Card color</label><div class="np-tones" role="group" aria-label="Card color">'+CD_TONES.map(function(t,i){
+        return '<button type="button" data-nptone="'+i+'" style="background:'+t.tone+'" title="'+t.name+'" aria-label="'+t.name+'" aria-pressed="'+(i===ti)+'"></button>';
+      }).join("")+'</div></div>'+
+      npField("Text","text",d.text,{cls:"w3",long:true,req:true,ph:"The trend or alert, and what centers should do about it"});
+  } else if(d.type==="action"){
+    f=npField("What should be done","title",d.title,{cls:"w3",long:true,req:true,ph:"e.g. Review evacuation routes with volunteers before the holidays"})+
+      npField("Owner","owner",d.owner,{ph:"TBD"})+npField("Due","due",d.due,{ph:"TBD"});
+  } else {
+    var kinds=Object.keys(ANA_EV_TYPES).map(function(k){ return [k, ANA_EV_TYPES[k].label]; });
+    f=npField("Event","title",d.title,{cls:"w2",req:true,ph:"e.g. Nationwide rallies"})+
+      npField("Type","kind",d.kind||"gathering",{select:kinds})+
+      npField("Starts","start",d.start,{type:"date",req:true})+npField("Ends (optional)","end",d.end,{type:"date"})+
+      npField("Places","places",d.places,{ph:"e.g. Major cities nationwide"})+
+      npField("Why it matters","why",d.why,{cls:"w3",long:true,ph:"What centers should plan for"});
+  }
+  return '<div class="np-form" id="np-form" style="--np-c:'+ty.color+'"><h3>'+(isNew? "New national item" : "Edit "+esc(ty.label.toLowerCase()))+'</h3>'+types+
+    '<p class="np-hint">'+esc(ty.hint)+(isNew? '' : ' Saving also updates the copies already in bulletins that are not approved.')+'</p>'+
+    '<div class="np-grid">'+f+'</div>'+
+    '<div class="np-fbtns"><button type="button" class="btn primary" data-npsave>'+(isNew? "Save item" : "Save changes")+'</button><button type="button" class="btn" data-npcancel>Cancel</button><span class="np-st" aria-live="polite"></span></div></div>';
+}
+function npCardHtml(it){
+  var ty=NP_TYPES[it.type];
+  if(NP.editing===it.id) return npFormHtml();
+  return '<article class="np-card" style="--np-c:'+ty.color+'"><div class="np-top"><span class="np-type">'+esc(ty.label)+'</span><span class="np-sec">→ '+esc(ty.sec)+'</span>'+
+    '<span class="np-acts"><button type="button" class="btn small" data-npedit="'+esc(it.id)+'">Edit</button><button type="button" class="btn small ghostdanger" data-npdel="'+esc(it.id)+'">Delete</button></span></div>'+
+    npBodyHtml(it)+'<p class="np-meta" style="margin-top:6px">'+esc(npWho(it))+'</p>'+npPickerHtml(it)+'</article>';
+}
+function renderNatPush(){
+  var host=$("nat-push"); if(!host || NP.tab!=="push") return;
+  if(!isAdmin()){ host.innerHTML=""; return; }
+  var list=npList(), counts={ all:list.length };
+  NP_ORDER.forEach(function(k){ counts[k]=list.filter(function(it){ return it.type===k; }).length; });
+  var shown= NP.filter==="all"? list : list.filter(function(it){ return it.type===NP.filter; });
+  var h='<div class="np-head"><div><h2>Push to regions</h2><p>Write national news, a trend or alert, a recommended action or an event once, then add it to the Current or Next Month Bulletin of any set of regions. It lands in the matching section with a National tag, and each region can still edit it in their editor. Approved bulletins are locked and skipped.</p></div>'+
+    '<div class="np-new">'+NP_ORDER.map(function(k){ return '<button type="button" class="btn small'+(k==="news"? ' primary' : '')+'" data-npnew="'+k+'">+ '+esc(NP_TYPES[k].label)+'</button>'; }).join("")+'</div></div>';
+  if(NP.msg) h+='<p class="np-msg'+(NP.msg.cls==="err"? " err" : "")+'" aria-live="polite">'+esc(NP.msg.text)+'</p>';
+  if(NP.editing==="new") h+=npFormHtml();
+  if(NP.err) h+='<p class="np-msg err">Couldn’t load national items: '+esc(NP.err)+'</p>';
+  else if(!NP.loaded) h+='<p class="np-meta" style="color:var(--dim)">Loading national items…</p>';
+  else {
+    h+='<div class="np-filters" role="group" aria-label="Show">'+[["all","All"]].concat(NP_ORDER.map(function(k){ return [k, NP_TYPES[k].label]; })).map(function(x){
+      return '<button type="button" data-npfilter="'+x[0]+'" aria-pressed="'+(NP.filter===x[0])+'">'+esc(x[1])+' ('+counts[x[0]]+')</button>';
+    }).join("")+'</div>';
+    h+= shown.length? '<div class="np-list">'+shown.map(npCardHtml).join("")+'</div>' :
+      '<div class="np-empty">'+(list.length? "Nothing of this kind yet." : "No national items yet. Start with one of the buttons above.")+'</div>';
+  }
+  host.innerHTML=h;
+  npWire(host);
+  bpWire(host);
+}
+function npReadForm(){
+  var form=$("np-form"); if(!form) return;
+  form.querySelectorAll("[data-np]").forEach(function(el){ NP.draft[el.getAttribute("data-np")]=el.value; });
+}
+function npWire(host){
+  host.querySelectorAll("[data-npnew]").forEach(function(b){ b.addEventListener("click",function(){
+    NP.msg=null; NP.editing="new"; NP.draft={ type:b.getAttribute("data-npnew"), risk:"mon", tone:0, kind:"gathering" }; renderNatPush();
+    var t=$("np-f-title"); if(t){ t.focus(); $("np-form").scrollIntoView({ block:"nearest" }); }
+  }); });
+  host.querySelectorAll("[data-npfilter]").forEach(function(b){ b.addEventListener("click",function(){ NP.filter=b.getAttribute("data-npfilter"); renderNatPush(); }); });
+  host.querySelectorAll("[data-npedit]").forEach(function(b){ b.addEventListener("click",function(){
+    var it=NP.items[b.getAttribute("data-npedit")]; if(!it) return;
+    NP.msg=null; NP.editing=it.id; NP.draft=clone(it); renderNatPush();
+  }); });
+  host.querySelectorAll("[data-npdel]").forEach(function(b){ b.addEventListener("click",function(){ npDelete(b.getAttribute("data-npdel")); }); });
+  var form=$("np-form"); if(!form) return;
+  form.querySelectorAll('input[name="np-type"]').forEach(function(r){ r.addEventListener("change",function(){ npReadForm(); NP.draft.type=r.value; renderNatPush(); var t=$("np-f-title"); if(t) t.focus(); }); });
+  form.querySelectorAll("[data-nptone]").forEach(function(b){ b.addEventListener("click",function(){
+    NP.draft.tone=+b.getAttribute("data-nptone");
+    form.querySelectorAll("[data-nptone]").forEach(function(x){ x.setAttribute("aria-pressed", x===b? "true" : "false"); });
+  }); });
+  form.querySelector("[data-npcancel]").addEventListener("click",function(){ NP.editing=null; NP.draft=null; renderNatPush(); });
+  form.querySelector("[data-npsave]").addEventListener("click",npSave);
+}
+function npMissing(d){
+  var need= d.type==="news"? [["title","a headline"],["body","the story"]] : d.type==="alert"? [["title","a title"],["text","the text"]] :
+    d.type==="action"? [["title","what should be done"]] : [["title","the event"],["start","a start date"]];
+  return need.filter(function(n){ return !String(d[n[0]]||"").trim(); }).map(function(n){ return n[1]; });
+}
+function npSave(){
+  if(!isAdmin() || !requireWrite()) return;
+  npReadForm();
+  var d=NP.draft, st=document.querySelector("#np-form .np-st"), miss=npMissing(d);
+  if(miss.length){ st.className="np-st err"; st.textContent="Add "+miss.join(" and ")+" first."; return; }
+  var who=(auth.currentUser && (auth.currentUser.email || auth.currentUser.uid)) || "", now=Date.now(), isNew=!d.id;
+  var fields={ news:["title","date","risk","tags","body","why","url"], alert:["title","text","tone"], action:["title","owner","due"], event:["title","kind","start","end","places","why"] }[d.type];
+  var it={ id: d.id || ("n"+now.toString(36)+Math.random().toString(36).slice(2,6)), type:d.type,
+    createdAt: d.createdAt||now, createdBy: d.createdBy||who, updatedAt:now, updatedBy:who };
+  fields.forEach(function(k){ var v=d[k]; it[k]= k==="tone"? (+v||0) : String(v==null? "" : v).trim(); });
+  var upd={ updatedAt:serverNow() }; upd.items={}; upd.items[it.id]=it;
+  st.className="np-st"; st.textContent="Saving…";
+  form_disable(true);
+  function form_disable(on){ document.querySelectorAll("#np-form .btn").forEach(function(b){ b.disabled=on; }); }
+  npRef().set(upd, { merge:true }).then(function(){
+    NP.items[it.id]=it;
+    return isNew? null : npSyncCopies(it);
+  }).then(function(sync){
+    var t= isNew? "Saved. Use Add to bulletin on the card to push it to the regions." : "Saved.";
+    if(sync && sync.updated) t+=" Updated in "+sync.updated+" bulletin"+(sync.updated===1? "" : "s")+" it was already in.";
+    if(sync && sync.locked) t+=" "+sync.locked+" approved bulletin"+(sync.locked===1? " keeps" : "s keep")+" the earlier wording.";
+    if(sync && sync.failed) t+=" Couldn’t update "+sync.failed+" bulletin"+(sync.failed===1? "" : "s")+"; try saving again.";
+    NP.msg={ text:t, cls: sync && sync.failed? "err" : "ok" };
+    NP.editing=null; NP.draft=null;
+    if(isNew && NP.filter!=="all" && NP.filter!==it.type) NP.filter="all";
+    renderNatPush();
+  }).catch(function(e){ console.error(e); form_disable(false); st.className="np-st err"; st.textContent="Couldn’t save: "+e.message; });
+}
+function npDelete(id){
+  var it=NP.items[id]; if(!it || !isAdmin() || !requireWrite()) return;
+  var inB=NP.bulletins.filter(function(b){ return npIn(b, it); });
+  var open=inB.filter(function(b){ return bulletinStatus(b)!=="approved"; });
+  if(!confirm("Delete “"+it.title+"”?"+(open.length? " It will also be taken out of the "+open.length+" bulletin"+(open.length===1? "" : "s")+" it was added to that aren’t approved." : ""))) return;
+  var key=NP_TYPES[it.type].key;
+  Promise.all(open.map(function(b){ return bpRemoveFromRegion(b.slot, b.monthKey, function(x){ return npStrip(x, it, key); }); })).then(function(){
+    var u={ updatedAt:serverNow() }; u["items."+id]=firebase.firestore.FieldValue.delete();
+    return npRef().update(u);
+  }).then(function(){
+    delete NP.items[id];
+    NP.bulletins.forEach(function(b){ if(bulletinStatus(b)!=="approved") npStrip(b, it, key); });
+    var kept=inB.length-open.length;
+    NP.msg={ text:"Deleted."+(open.length? " Taken out of "+open.length+" bulletin"+(open.length===1? "" : "s")+"." : "")+(kept? " "+kept+" approved bulletin"+(kept===1? " keeps" : "s keep")+" it." : ""), cls:"ok" };
+    renderNatPush();
+  }).catch(function(e){ console.error(e); NP.msg={ text:"Couldn’t delete: "+e.message, cls:"err" }; renderNatPush(); });
+}
 
 /* ================= JK List tab ================= */
 var STATE_NAMES={TX:"Texas",NM:"New Mexico",CO:"Colorado",AR:"Arkansas",OK:"Oklahoma",GA:"Georgia",AL:"Alabama",TN:"Tennessee",SC:"South Carolina",FL:"Florida",PA:"Pennsylvania",NY:"New York",VA:"Virginia",MA:"Massachusetts",NJ:"New Jersey",CT:"Connecticut",CA:"California",NV:"Nevada",AZ:"Arizona",OR:"Oregon",WA:"Washington",IL:"Illinois",OH:"Ohio",MI:"Michigan",KS:"Kansas",WI:"Wisconsin",MN:"Minnesota"};
