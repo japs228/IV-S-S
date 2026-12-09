@@ -32,7 +32,11 @@ concurrency:
 
 jobs:
   pull:
-    runs-on: ubuntu-latest
+    # Runs on Sohail's always-on computer (a self-hosted runner with the
+    # label "incident-pull"), because the portal refuses GitHub's own
+    # servers. If the computer is off at 5 AM, GitHub keeps the job
+    # queued for up to 24 hours and it runs when the computer is back.
+    runs-on: [self-hosted, incident-pull]
     timeout-minutes: 20
     steps:
       - name: Skip the schedule that is not 5 AM Central today
@@ -49,16 +53,15 @@ jobs:
       - uses: actions/checkout@v5
         if: steps.gate.outputs.run == 'true'
 
-      - uses: actions/setup-python@v6
-        if: steps.gate.outputs.run == 'true'
-        with:
-          python-version: "3.12"
-
-      - name: Install Playwright
+      - name: Set up Python and Playwright (kept between runs)
         if: steps.gate.outputs.run == 'true'
         run: |
-          pip install playwright==1.49.1 firebase-admin==6.6.0
-          python -m playwright install --with-deps chromium
+          venv="$HOME/.ivss-incident-pull"
+          [ -x "$venv/bin/python" ] || python3 -m venv "$venv"
+          "$venv/bin/python" -m pip install -q --upgrade pip
+          "$venv/bin/python" -m pip install -q playwright==1.49.1 firebase-admin==6.6.0
+          "$venv/bin/python" -m playwright install chromium
+          echo "$venv/bin" >> "$GITHUB_PATH"
 
       - name: Read the portal (read only)
         if: steps.gate.outputs.run == 'true'
