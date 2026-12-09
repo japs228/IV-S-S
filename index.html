@@ -8273,6 +8273,9 @@ $("btn-draft-glance").addEventListener("click",function(){ draftOpen("glance"); 
 $("btn-draft-patterns").addEventListener("click",function(){ draftOpen("patterns"); });
 
 function loadIntoEditor(b){
+  /* A bulletin that follows the incident history opens with its numbers
+     (autoIncidentSync stores them). */
+  var hv=incHistoryView(b, (INC_HIST[state.slot]||{}).data); if(hv) b=hv.b;
   edBase=clone(b); /* the copy Discard changes goes back to */
   state.cur=clone(b); state.curJkSig=jkSignature(); state.curIsPlaceholder=false;
   $("ed-month").value=state.cur.month; $("ed-year").value=state.cur.year; $("ed-period").value=state.cur.periodKind||"full";
