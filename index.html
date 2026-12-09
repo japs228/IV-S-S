@@ -709,6 +709,17 @@
   .ana-link{background:none;border:0;padding:0;color:var(--link);font:inherit;font-weight:600;cursor:pointer;text-align:left}
   .ana-link:hover{text-decoration:underline}
   .ana-w .ana-link{margin-top:6px;font-size:13px}
+  .ana-add{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .ana-addform{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}
+  .ana-addform[hidden]{display:none}
+  .ana-addform label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%;font-size:12.5px;font-weight:600;color:var(--dim)}
+  .ana-addform select{width:auto;max-width:100%;padding:4px 8px;font-size:12.5px}
+  .ana-addnote{font-size:12.5px;font-weight:700}
+  .ana-addnote.ok,.ana-addmsg.ok{color:#0b7a5c}
+  .ana-addmsg{margin:0;width:100%;font-size:12.5px;color:var(--dim)}
+  .ana-addmsg:empty{display:none}
+  .ana-addmsg.err{color:#b3261e}
+  @media (prefers-color-scheme: dark){ .ana-addnote.ok,.ana-addmsg.ok{color:#5fd3a5} .ana-addmsg.err{color:#f08a8a} }
   .ana-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
   .ana-tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px}
   .ana-big{font-size:30px;font-weight:800;color:var(--text);line-height:1.1}
@@ -5238,7 +5249,7 @@ $("dr-home").addEventListener("click",goHome);
    It is read-only and stores nothing. Opened from the drawer; it
    lives on the no-region page like the admin home, so picking a
    region (or National, or Status by Region) leaves it. */
-var ANA={ active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30 };
+var ANA={ cards:[], added:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30 };
 var ANA_HATE_RE=/hate[- ]?crime|\bhate\b|bias[- ](incident|crime|motivated)|antisemit|islamophob|anti-?muslim|anti-?jewish|anti-?sikh|anti-?hindu|anti-?asian|anti-?semit|swastika|racially motivated|ethnic intimidation/i;
 var ANA_FAITH_RE=/mosque|church|synagogue|temple|jamatkhana|gurdwara|chabad|menorah|houses? of worship|places? of worship|faith[- ]based|faith communit|congregation|parish|imam\b|pastor|rabbi|worshipp?ers|\bquran\b/i;
 var ANA_THREAT_RE=/threat|attack|shoot|shot|gun|arson|fire|vandal|bomb|stab|assault|hate|swastika|graffiti|evacuat|lockdown|suspicious|plot|rams?\b|rammed|robbed|desecrat/i;
@@ -5531,13 +5542,15 @@ function anaWatchHtml(watch, region){
   var sum=Object.keys(ANA_LEVELS).filter(function(k){ return counts[k]; }).map(function(k){ return '<span class="ana-lv '+k+'"><i aria-hidden="true">'+ANA_LEVELS[k].icon+'</i>'+counts[k]+' '+ANA_LEVELS[k].word.toLowerCase()+'</span>'; }).join("");
   var h='<section class="card ana-watch"><div class="ana-cardhd"><h3>Potential crises to monitor</h3><div class="ana-lvsum">'+sum+'</div></div>';
   if(!watch.length) return h+'<p class="ana-dim">Nothing stands out right now'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+'. Incidents and the news look steady.</p></section>';
+  ANA.cards=[];
   h+='<div class="ana-wlist">'+watch.slice(0,12).map(function(w, i){
     var lv=ANA_LEVELS[w.level];
     var ev=w.items.length? '<details><summary>See the '+w.items.length+' '+(w.items.length===1? 'story' : 'latest stories')+'</summary><ul>'+w.items.map(function(c){
       return '<li><span class="ana-dt">'+(c.date? anaShortDate(c.date) : "Undated")+'</span>'+(c.url? '<a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a>' : esc(c.title))+'</li>';
     }).join("")+'</ul></details>' : (w.extra==="incidents" && w.slot? '<button type="button" class="ana-link" data-ana-open="'+w.slot+'">Open the '+esc(regionBySlot(w.slot).label)+' bulletin</button>' : '');
+    ANA.cards[i]=w;
     return '<article class="ana-w '+w.level+'"><span class="ana-lv '+w.level+'"><i aria-hidden="true">'+lv.icon+'</i>'+lv.word+'</span>'+
-      '<div class="ana-wb"><h4>'+esc(w.title)+'</h4><p>'+esc(w.why)+'</p>'+ev+'</div>'+
+      '<div class="ana-wb"><h4>'+esc(w.title)+'</h4><p>'+esc(w.why)+'</p>'+ev+anaAddHtml(w, i)+'</div>'+
       '<span class="ana-wr">'+esc(anaRegionLabel(w.slot))+'</span></article>';
   }).join("")+'</div>'+(watch.length>12? '<p class="ana-dim">'+(watch.length-12)+' more lower-priority items not shown. Pick a region to see them.</p>' : '')+'</section>';
   return h;
@@ -5660,6 +5673,12 @@ function anaWire(host){
   host.querySelectorAll("[data-ana-open]").forEach(function(b){
     b.addEventListener("click",function(){ ANA.active=false; switchRegion(+b.getAttribute("data-ana-open")); setView("preview"); });
   });
+  host.querySelectorAll(".ana-add").forEach(function(box){
+    var w=ANA.cards[+box.getAttribute("data-ana-card")], form=box.querySelector(".ana-addform"), open=box.querySelector("[data-ana-addopen]");
+    open.addEventListener("click",function(){ form.hidden=false; open.hidden=true; box.querySelector(".ana-addmsg").textContent=""; });
+    box.querySelector("[data-ana-addcancel]").addEventListener("click",function(){ form.hidden=true; open.hidden=false; });
+    box.querySelector("[data-ana-add]").addEventListener("click",function(){ anaAddCard(box, w); });
+  });
   var tip=$("ana-tip");
   host.querySelectorAll("[data-tip]").forEach(function(el){
     el.addEventListener("mousemove",function(e){
@@ -5669,6 +5688,108 @@ function anaWire(host){
       tip.style.left=x+"px"; tip.style.top=y+"px";
     });
     el.addEventListener("mouseleave",function(){ tip.hidden=true; });
+  });
+}
+/* ---------- Add a watch-list item to a bulletin ----------
+   Act now / Elevated cards carry "Add to bulletin". It goes into one of
+   the two bulletins in progress for the card's region (every region for
+   a Nationwide card): the one going out this month, or next month's,
+   which covers this month. News-based cards become a Noteworthy story
+   (High Risk for Act now, Monitor otherwise) summing up the card and
+   its latest headlines; incident cards become a Pattern to watch. An
+   approved bulletin is locked and is skipped, as everywhere else. */
+function anaTargetMonths(){
+  var n=anaToday(), y=n.getFullYear(), m=n.getMonth()+1, ny=m===12? y+1 : y, nm=m===12? 1 : m+1;
+  return [
+    { mk:monthKey(y,m), label:MONTHS[m-1]+" bulletin", sub:"going out now, covers "+coversLabel({year:y, month:m}) },
+    { mk:monthKey(ny,nm), label:MONTHS[nm-1]+" bulletin", sub:"covers "+MONTHS[m-1]+" so far" }
+  ];
+}
+function anaBulletinFor(slot, mk){
+  for(var i=0;i<ANA.bulletins.length;i++){ var b=ANA.bulletins[i]; if(b.slot===slot && b.monthKey===mk) return b; }
+  return null;
+}
+function anaCardSlots(w){ return w.slot? [w.slot] : REGIONS.map(function(r){ return r.slot; }); }
+function anaEntryTitle(w){ return w.title; }
+function anaAlreadyIn(b, w){
+  if(!b) return false;
+  var t=anaEntryTitle(w);
+  return (b.stories||[]).some(function(x){ return x.title===t; }) || (b.patterns||[]).some(function(x){ return String(x).indexOf(t)===0; });
+}
+function anaAddHtml(w, i){
+  if(w.level==="watch" || !canWrite()) return "";
+  var months=anaTargetMonths(), slots=anaCardSlots(w);
+  var done=months.filter(function(t){ return ANA.added[w.title+"|"+t.mk] || slots.every(function(sl){ return anaAlreadyIn(anaBulletinFor(sl, t.mk), w); }); });
+  /* default: the bulletin going out now, unless it is approved (locked) or already has it */
+  var def=months[0];
+  var locked0=slots.some(function(sl){ var b=anaBulletinFor(sl, months[0].mk); return b && bulletinStatus(b)==="approved"; });
+  if(locked0 || done.indexOf(months[0])>=0) def=months[1];
+  var opts=months.map(function(t){
+    var b=w.slot? anaBulletinFor(w.slot, t.mk) : null, lock= b && bulletinStatus(b)==="approved";
+    return '<option value="'+t.mk+'"'+(t===def? ' selected' : '')+'>'+esc(t.label+" ("+(lock? "approved, locked" : t.sub)+")")+'</option>';
+  }).join("");
+  var note= done.length? '<span class="ana-addnote ok">\u2713 In the '+done.map(function(t){ return t.label; }).join(" and ")+'</span>' : '';
+  return '<div class="ana-add" data-ana-card="'+i+'">'+note+
+    '<button type="button" class="btn small" data-ana-addopen>Add to bulletin</button>'+
+    '<div class="ana-addform" hidden><label>Add to <select data-ana-mk>'+opts+'</select></label>'+
+    '<button type="button" class="btn small primary" data-ana-add>Add'+(w.slot? "" : " to all "+REGIONS.length+" regions")+'</button>'+
+    '<button type="button" class="btn small" data-ana-addcancel>Cancel</button></div>'+
+    '<p class="ana-addmsg" aria-live="polite"></p></div>';
+}
+function anaEntryFor(w){
+  var lv=ANA_LEVELS[w.level], heads=w.items.slice(0,3).map(function(c){ return c.title; });
+  if(w.kind==="incidents") return { kind:"pattern", text:anaEntryTitle(w)+" \u2014 "+w.why };
+  var d=anaToday(), tags=[{hate:"Hate crime", faith:"Faith-related", weather:"Weather", advisory:"Agency alert"}[w.kind]||"News"];
+  if(!w.slot) tags.push("Nationwide");
+  return { kind:"story", story:{ mo:MSHORT[d.getMonth()].toUpperCase(), dy:String(d.getDate()), navy:false,
+    title:anaEntryTitle(w), risk: w.level==="act"? "\u25B2 High Risk" : "\u25C9 Monitor", riskClass: w.level==="act"? "high" : "mon",
+    tags:tags, body:w.why+(heads.length? " Latest: "+heads.join("; ")+"." : ""),
+    why:"Flagged on the Analytics page ("+lv.word+") on "+anaShortDate(d)+"." } };
+}
+function anaAddToRegion(slot, mk, entry){
+  var ref=db.collection("bulletins").doc(slot+"_"+mk), reg=regionBySlot(slot);
+  return jkRowsFor(slot).then(function(rows){
+    return db.runTransaction(function(tx){
+      return tx.get(ref).then(function(doc){
+        var b;
+        if(doc.exists){ b=doc.data(); if(bulletinStatus(b)==="approved") return "locked"; }
+        else { var parts=mk.split("-"); b=blankBulletin(slot,+parts[0],+parts[1]); b.rows=rows; }
+        if(entry.kind==="story"){
+          b.stories=b.stories||[];
+          if(b.stories.some(function(x){ return x.title===entry.story.title; })) return "already";
+          var st={}; for(var k in entry.story) st[k]=entry.story[k];
+          st.origin= entry.story.tags.indexOf("Nationwide")<0? "Local" : "National";
+          b.stories.push(st);
+        } else {
+          b.patterns=b.patterns||[];
+          if(b.patterns.some(function(x){ return x===entry.text; })) return "already";
+          b.patterns.push(entry.text);
+        }
+        b.updatedAt=serverNow();
+        tx.set(ref, b);
+        return "added";
+      });
+    });
+  }).then(function(res){ return { region:reg.label, result:res }; })
+    .catch(function(e){ console.error(e); return { region:reg.label, result:"error", msg:e.message }; });
+}
+function anaAddCard(box, w){
+  if(!requireWrite()) return;
+  var mk=box.querySelector("[data-ana-mk]").value, msg=box.querySelector(".ana-addmsg"), btn=box.querySelector("[data-ana-add]");
+  var t=anaTargetMonths().filter(function(x){ return x.mk===mk; })[0], entry=anaEntryFor(w);
+  btn.disabled=true; msg.className="ana-addmsg"; msg.textContent="Adding\u2026";
+  Promise.all(anaCardSlots(w).map(function(sl){ return anaAddToRegion(sl, mk, entry); })).then(function(res){
+    btn.disabled=false;
+    var ok=res.filter(function(x){ return x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
+    var locked=res.filter(function(x){ return x.result==="locked"; }).map(function(x){ return x.region; });
+    var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
+    var where= entry.kind==="story"? "Noteworthy" : "Patterns to watch";
+    var out= ok.length? "Added to the "+t.label+" under "+where+(w.slot? "" : " for "+(ok.length===REGIONS.length? "all "+REGIONS.length+" regions" : ok.join(", ")))+". Review it in the editor before approving." : "";
+    if(locked.length) out+=(out? " " : "")+"Not added where the "+t.label+" is approved and locked: "+locked.join(", ")+".";
+    if(failed.length) out+=(out? " " : "")+"Couldn't update: "+failed.join(", ")+". Try again.";
+    msg.className="ana-addmsg"+(failed.length || !ok.length? " err" : " ok");
+    msg.textContent=out;
+    if(ok.length){ ANA.added[w.title+"|"+mk]=1; box.querySelector(".ana-addform").hidden=true; box.querySelector("[data-ana-addopen]").hidden=false; }
   });
 }
 function renderAnalytics(){
