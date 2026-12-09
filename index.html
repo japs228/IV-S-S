@@ -112,6 +112,14 @@
   #panel-users .card{background:#ffffff;color:#111111}
   #panel-users h3{color:#111111}
   #panel-users .btn.primary{background:#1d4a7f;border-color:#1d4a7f;color:#ffffff}
+  /* Page region switcher (Setup, Roles & Users): the page opens on the
+     region picked in the drawer; this dropdown changes it in place. */
+  .pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  .pagehead h2{margin:0;font-size:20px}
+  .pagehead .regpick{display:inline-flex;align-items:center;gap:8px;font:600 13px 'Inter',sans-serif;color:var(--dim)}
+  .pagehead .regpick select{width:auto;min-width:11rem;padding:7px 10px;font-weight:700;font-size:14.5px}
+  .ugroup{margin:14px 0 2px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--dim)}
+  .ugroup:first-child{margin-top:0}
   .purow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #e3e6ea;font-size:14px}
   .purow .puinfo{flex:1;min-width:0}
   /* Bulletin top bar (Part C): view switch above, then this bar with
@@ -798,6 +806,10 @@
 
   <!-- ===== USERS PAGE (admin only) ===== -->
   <section class="panel" id="panel-users" hidden>
+    <div class="pagehead">
+      <h2 class="disp">Roles &amp; Users</h2>
+      <label class="regpick" for="users-region">Region <select id="users-region"></select></label>
+    </div>
     <div class="card" id="claim-super-card" hidden>
       <h3>Claim Super Admin</h3>
       <p style="font-size:13px;color:var(--dim);margin:0 0 10px">No Super Admin exists yet. As an admin, you can promote your own account to <strong>Super Admin</strong> — the top tier, which can assign any role including Admin and Super Admin. This is a one-time action: once a Super Admin exists, it is never offered again.</p>
@@ -805,7 +817,7 @@
       <p class="statusline" id="claim-super-status"></p>
     </div>
     <div class="card">
-      <h3>Users &amp; roles</h3>
+      <h3 id="users-title">Users &amp; roles</h3>
       <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Everyone who has ever signed in, plus everyone holding a role. <strong>Reader</strong> can view, download, print and email. <strong>Editor</strong> can also edit. <strong>Admin</strong> can also manage Reader/Editor access. <strong>Super Admin</strong> can assign any role, including Admin and Super Admin. Users with no role yet are marked “No role — waiting”. Setting a user to “No access” (or Remove) deletes their role — they land on the waiting screen next time they sign in.</p>
       <div id="users-list"></div>
       <p class="statusline" id="users-status"></p>
@@ -826,6 +838,10 @@
 
   <!-- ===== SETUP PAGE (editor/admin only) ===== -->
   <section class="panel" id="panel-setup" hidden>
+    <div class="pagehead">
+      <h2 class="disp">Setup — <span id="setup-region-name"></span></h2>
+      <label class="regpick" for="setup-region">Region <select id="setup-region"></select></label>
+    </div>
     <div class="setuptabs" role="tablist" aria-label="Setup">
       <button type="button" role="tab" data-setuptab="jk" aria-selected="true">JK List</button>
       <button type="button" role="tab" data-setuptab="sources" aria-selected="false">News Sources</button>
@@ -3753,14 +3769,15 @@ $("dr-logout").addEventListener("click",function(){
 $("btn-pick-region").addEventListener("click",function(){ $("btn-menu").click(); });
 $("dr-setup").addEventListener("click",function(){
   if(!canWrite()) return; /* Setup is editor/admin only */
-  if(!state.slot && !NAT.active) return; /* region-dependent: no navigation before a region is picked */
   closeDrawer();
   if(NAT.active) setNational(false);
+  if(!state.slot) switchRegion(lockedRegion() || lastRegion()); /* Setup is per region: with none picked yet it opens on the last one used */
   setView("setup"); /* the Setup page, JK List tab first */
 });
 $("dr-users").addEventListener("click",function(){
   if(!isAdmin()) return;
   closeDrawer();
+  usersRegion= state.slot && !NAT.active? String(state.slot) : ""; /* opens on the region picked in the drawer; none picked = everyone */
   setView("users"); /* the Roles & Users page (Part B) */
 });
 /* ================= Setup page (Part 1) =================
@@ -3803,7 +3820,32 @@ function setSetupTab(tab){
 document.querySelectorAll("[data-setuptab]").forEach(function(b){
   b.addEventListener("click",function(){ setSetupTab(b.getAttribute("data-setuptab")); });
 });
-function renderSetup(){ setSetupTab(setupTab||"jk"); }
+function renderSetup(){ renderSetupRegion(); setSetupTab(setupTab||"jk"); }
+/* The last region this browser had open, so Setup has a region to open
+   on when the admin home (no region) is showing. */
+function lastRegion(){
+  var v=0; try{ v=+localStorage.getItem("ivss-last-region"); }catch(e){}
+  return (v>=1 && v<=REGIONS.length)? v : REGIONS[0].slot;
+}
+/* Setup's region switcher: the page opens on the region picked in the
+   drawer and this dropdown moves the whole app to another region
+   (switchRegion), staying on Setup and on the same tab. A regional
+   user's dropdown offers only their own region. */
+function renderSetupRegion(){
+  var sel=$("setup-region"); if(!sel) return;
+  var lr=lockedRegion();
+  sel.innerHTML=REGIONS.filter(function(r){ return !lr || r.slot===lr; }).map(function(r){
+    return '<option value="'+r.slot+'">'+esc(r.label)+'</option>';
+  }).join("");
+  if(state.slot) sel.value=String(state.slot);
+  sel.disabled=!!lr;
+  var nm=$("setup-region-name"); if(nm) nm.textContent= state.slot? regionBySlot(state.slot).label+" Region" : "";
+}
+$("setup-region").addEventListener("change",function(){
+  var slot=+this.value; if(!slot || slot===state.slot) return;
+  switchRegion(slot);
+  if(state.view==="setup") renderSetup();
+});
 function fmtSyncTs(v){
   var t=tsMillis(v);
   return t? new Date(t).toLocaleString() : "—";
@@ -3868,6 +3910,8 @@ function loadUsersPanel(){
     });
     users.sort(function(a,b){ return String(a.email||a.uid).localeCompare(String(b.email||b.uid)); });
     directoryUsers=users;
+    usersCache={ users:users, roles:roles, pending:pending };
+    renderUsersRegion();
     renderUsersPanel(users, roles);
     renderPendingList(pending);
     refreshClaimSuper();
@@ -3911,6 +3955,27 @@ function regionOptionsHtml(cur){
   }).join("");
 }
 var usersRoles={};
+/* Roles & Users region switcher. "" = All regions (everyone, as
+   before). A region shows the people limited to that region first,
+   then everyone else who can also open it (admins and all-region
+   readers/editors), then anyone still waiting for a role. Picking a
+   region here also moves the app to it, like the Setup switcher. */
+var usersRegion="", usersCache=null;
+function renderUsersRegion(){
+  var sel=$("users-region"); if(!sel) return;
+  sel.innerHTML='<option value="">All regions</option>'+REGIONS.map(function(r){
+    return '<option value="'+r.slot+'">'+esc(r.label)+'</option>';
+  }).join("");
+  sel.value=usersRegion;
+  var t=$("users-title"); if(t) t.textContent= usersRegion? "Users & roles — "+regionBySlot(+usersRegion).label+" Region" : "Users & roles — all regions";
+  var pr=$("pu-region"); if(pr && !$("pu-email").value) pr.value=usersRegion; /* Give access by email defaults to this region */
+}
+$("users-region").addEventListener("change",function(){
+  usersRegion=this.value;
+  if(usersRegion && +usersRegion!==state.slot) switchRegion(+usersRegion);
+  renderUsersRegion();
+  if(usersCache){ renderUsersPanel(usersCache.users, usersCache.roles); renderPendingList(usersCache.pending); }
+});
 function renderUsersPanel(users, roles){
   var host=$("users-list"); if(!host) return;
   usersRoles=roles||{};
@@ -3920,7 +3985,7 @@ function renderUsersPanel(users, roles){
   var roleChoices= isSuperAdmin()
     ? [["","No access"],["reader","Reader"],["editor","Editor"],["admin","Admin"],["superadmin","Super Admin"]]
     : [["","No access"],["reader","Reader"],["editor","Editor"]];
-  host.innerHTML= users.length? users.map(function(u){
+  function rowHtml(u){
     var role=(roles[u.uid] && roles[u.uid].role) || "";
     var isSelf=!!(currentUser && u.uid===currentUser.uid);
     var opts=roleChoices.map(function(o){
@@ -3938,7 +4003,22 @@ function renderUsersPanel(users, roles){
       '<select data-role-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'" aria-label="Role for '+esc(u.email||u.uid)+'"'+dis+'>'+opts+'</select>'+
       ((role==="reader" || role==="editor")? '<select data-region-for="'+esc(u.uid)+'" aria-label="Region for '+esc(u.email||u.uid)+'"'+dis+'>'+regionOptionsHtml(roles[u.uid] && roles[u.uid].region)+'</select>' : '')+
       '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'"'+dis+'>Remove access</button></div>';
-  }).join("") : '<p style="color:var(--dim)">No one has signed in yet.</p>';
+  }
+  if(!users.length) host.innerHTML='<p style="color:var(--dim)">No one has signed in yet.</p>';
+  else if(!usersRegion) host.innerHTML=users.map(rowHtml).join("");
+  else{
+    var rl=regionBySlot(+usersRegion).label, only=[], every=[], waiting=[];
+    users.forEach(function(u){
+      var r=roles[u.uid]||{};
+      if(!r.role) waiting.push(u);
+      else if(r.region && String(r.region)===usersRegion) only.push(u);
+      else if(!r.region || r.role==="admin" || r.role==="superadmin") every.push(u);
+    });
+    var grp=function(title, list, empty){ return '<h4 class="ugroup">'+title+' ('+list.length+')</h4>'+(list.length? list.map(rowHtml).join("") : '<p style="color:var(--dim);font-size:13.5px;margin:4px 0">'+empty+'</p>'); };
+    host.innerHTML= grp(esc(rl)+" only", only, "No one is limited to "+esc(rl)+" yet.")
+      + grp("All regions (can also open "+esc(rl)+")", every, "None.")
+      + (waiting.length? grp("No role yet", waiting, "") : "");
+  }
   host.querySelectorAll("[data-role-for]").forEach(function(sel){
     sel.addEventListener("change",function(){ setUserRole(sel.getAttribute("data-role-for"), sel.value, sel.getAttribute("data-cur-role")||""); });
   });
@@ -4007,6 +4087,7 @@ function setUserRegion(uid, value){
 var directoryUsers=[];
 function renderPendingList(pending){
   var host=$("pending-list"); if(!host) return;
+  if(usersRegion) pending=pending.filter(function(p){ return !p.region || String(p.region)===usersRegion; });
   host.innerHTML= pending.length? '<h4 style="margin:8px 0 4px">Waiting for first sign-in</h4>'+pending.map(function(p){
     return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">Role on first sign-in: '+esc(p.role||"reader")+(p.region? ' · '+esc(regionBySlot(+p.region).label)+' only' : '')+'</span></div>'+
       '<button type="button" class="btn small danger" data-pending-remove="'+esc(p.email)+'">Remove</button></div>';
@@ -5008,9 +5089,16 @@ function switchRegion(slot){
   if(lr && slot!==lr) return; /* a regional user stays in their own region */
   if(NAT.active) setNational(false);
   state.slot=slot; state.cur=null;
+  try{ localStorage.setItem("ivss-last-region", String(slot)); }catch(e){}
   subscribeAll();
   renderDrawer();
   applyRegionGate();
+  /* keep an open Setup / Roles & Users page's switcher on the region */
+  if(state.view==="setup") renderSetupRegion();
+  if(state.view==="users" && usersRegion!==String(slot)){
+    usersRegion=String(slot); renderUsersRegion();
+    if(usersCache){ renderUsersPanel(usersCache.users, usersCache.roles); renderPendingList(usersCache.pending); }
+  }
 }
 /* The no-region gate: until a region is picked, the main page is a
    simple empty state and the region surfaces (tabs, panels, seed
