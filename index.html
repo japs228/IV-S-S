@@ -7163,18 +7163,17 @@ function incHistoryView(b, hist){
     out.period= live? MSHORT[rm-1]+" 1–"+now.getDate()+", "+ry+" (to date)" : periodLabel(ry,rm,"full");
   } else out.period=periodLabel(ry,rm,b.periodKind);
   if(out.period!==b.period) ch.period=true;
-  /* 3. Trend watch: the portal's full monthly totals */
-  /* While the reported month is still running, both sides cover the
-     same days (Dec 1-9 against Nov 1-9), as the box's "same period" says. */
-  var t=clone(b.trend||{}), day=now.getDate(), n=list.length;
-  var a= live? prev.filter(function(r){ return +String(r.date||"").slice(8,10)<=day; }).length : prev.length;
-  var nt={ l1: live? MSHORT[pm-1]+" 1\u2013"+Math.min(day, new Date(py,pm,0).getDate())+", "+py : MONTHS[pm-1]+" "+py, v1:String(a),
-    l2: live? MSHORT[rm-1]+" 1\u2013"+day+", "+ry : MONTHS[rm-1]+" "+ry, v2:String(n),
-    chg: a>0? (function(){ var pc=Math.round((n-a)/a*100); return (pc>0? "+" : "")+pc+"%"; })() : "" };
-  if(!t.title) nt.title="Internal incident reports";
-  if(!t.sub) nt.sub="regional incident portal";
+  /* 3. Trend watch: the month's most important safety point (incTrendPoints) */
+  var t=clone(b.trend||{}), pts=incTrendPoints(hist, rKey, live, now.getDate()), top=pts[0];
+  var nt={ title:top.title, sub:top.sub, l1:top.l1, v1:String(top.v1), l2:top.l2, v2:String(top.v2), chg:top.chg||"", cmp:top.cmp };
   Object.keys(nt).forEach(function(k){ if(String(t[k]==null? "" : t[k])!==nt[k]){ t[k]=nt[k]; ch.trend=true; } });
-  if(!Array.isArray(t.stats)) t.stats=[];
+  /* Stat lines: the next two points, then any line written by hand that
+     still talks about this month (lines about an earlier month go). */
+  var auto=pts.slice(1,3).map(function(x){ return { big:x.big, text:x.text, auto:1 }; });
+  var rmName=MONTHS[rm-1], pmName=MONTHS[pm-1];
+  var kept=(Array.isArray(t.stats)? t.stats : []).filter(function(x){ if(x.auto) return false; var s2=(x.big||"")+" "+(x.text||x.caption||""); return !(s2.indexOf(pmName)>=0 && s2.indexOf(rmName)<0); });
+  var stats=auto.concat(kept).slice(0,3);
+  if(JSON.stringify(stats)!==JSON.stringify(t.stats||[])){ t.stats=stats; ch.trend=true; }
   out.trend=t;
   /* 4. Most critical reports */
   var idx={};
@@ -7209,6 +7208,81 @@ function incHistoryView(b, hist){
      the counts and the trend). */
   var rec=(Array.isArray(mo.rec)? mo.rec : []).slice().sort(function(x,y){ return String(y.date||"").localeCompare(String(x.date||"")); });
   return { b:out, rKey:rKey, total:n, other:other, rec:rec, changed:ch, any:Object.keys(ch).length>0 };
+}
+/* ---------- Trend watch: the month's most important safety point ----------
+   Each bulletin's Trend watch box highlights what matters most for
+   safety in the month it reports, worked out from the incident history,
+   so it changes from month to month. Candidates, most serious first:
+   - critical reports (physical altercation / abuse, break-in / theft,
+     specialized incident) against the 3-month average;
+   - a category clearly above its 3-month average (assaults, theft and
+     suspicious activity weigh more than medical or property);
+   - a center with repeat reports;
+   - reports still open from the month;
+   - otherwise the month's internal total against the month before.
+   The top point fills the box (two bars, the change and a caption); the
+   next two become its stat lines. While the month is still running,
+   every comparison covers the same days (Dec 1-9 against Nov 1-9 ...). */
+var INC_CAT_WEIGHT=[15,5,5,15,20,0]; /* Suspicious, Property, Medical, Theft, Assault, Others */
+function incCatOf(r){ var i=CATS.map(function(c){ return c.label; }).indexOf(r.category); return i<0? CATS.length-1 : i; }
+function incTrendPoints(hist, rKey, live, day){
+  function mk(k, n){ var p=k.split("-"), y=+p[0], m=+p[1]+n; while(m<1){ m+=12; y--; } while(m>12){ m-=12; y++; } return monthKey(y,m); }
+  function list(k){ var m=hist.months[k]; var l=(m && Array.isArray(m.internal))? m.internal : []; return live? l.filter(function(r){ return +String(r.date||"").slice(8,10)<=day; }) : l; }
+  var cur=list(rKey), past=[mk(rKey,-1), mk(rKey,-2), mk(rKey,-3)].map(list);
+  function avg(f){ return Math.round(past.reduce(function(a,l){ return a+l.filter(f).length; },0)/3*10)/10; }
+  function pct(a,b){ if(!(b>0)) return ""; var p=Math.round((a-b)/b*100); return (p>0? "+" : "")+p+"%"; }
+  var rName=MONTHS[+rKey.slice(5,7)-1], p1=MONTHS[+mk(rKey,-1).slice(5,7)-1];
+  var avgLab="3-month avg"+(live? " (days 1–"+day+")" : ""), curLab=MSHORT[+rKey.slice(5,7)-1]+" "+rKey.slice(0,4)+(live? " (1–"+day+")" : "");
+  var pts=[];
+  /* Critical reports */
+  var crit=cur.filter(incIsCritical), cb=avg(incIsCritical);
+  if(crit.length){
+    var where=crit.map(incReportCenter).filter(function(v,i,a){ return a.indexOf(v)===i; });
+    pts.push({ score:100+crit.length*10+Math.max(0,crit.length-cb)*5, title:"Critical reports", sub:draftList(where.slice(0,3))+" · regional incident portal",
+      l1:avgLab, v1:cb, l2:curLab, v2:crit.length, chg:pct(crit.length,cb), cmp:"vs average",
+      big:String(crit.length), text:draftPlural(crit.length,"critical report","critical reports")+" in "+rName+" (altercation, break-in or specialized), against an average of "+cb+" a month." });
+  }
+  /* Categories above their average */
+  CATS.forEach(function(c, j){
+    var f=function(r){ return incCatOf(r)===j; }, n=cur.filter(f).length, b=avg(f);
+    if(n<2 || n-b<1) return;
+    var at=cur.filter(f).map(incReportCenter), top={}; at.forEach(function(x){ top[x]=(top[x]||0)+1; });
+    var lead=Object.keys(top).sort(function(a,b2){ return top[b2]-top[a]; }).slice(0,2);
+    pts.push({ score:50+(n-b)*8+INC_CAT_WEIGHT[j], title:c.label+" reports up", sub:draftList(lead)+" · regional incident portal",
+      l1:avgLab, v1:b, l2:curLab, v2:n, chg:pct(n,b), cmp:"vs average",
+      big:String(n), text:c.label.toLowerCase()+" reports in "+rName+", up from an average of "+b+" a month; most at "+draftList(lead)+"." });
+  });
+  /* Repeat center */
+  var byC={}; cur.forEach(function(r){ var k=incReportCenter(r); byC[k]=(byC[k]||0)+1; });
+  Object.keys(byC).forEach(function(k){
+    var n=byC[k]; if(n<2) return;
+    var f=function(r){ return incReportCenter(r)===k; }, b=avg(f);
+    pts.push({ score:40+n*5+Math.max(0,n-b)*4, title:"Repeat reports at "+k, sub:"One center, several reports · regional incident portal",
+      l1:avgLab, v1:b, l2:curLab, v2:n, chg:pct(n,b), cmp:"vs average",
+      big:String(n), text:"reports at "+k+" in "+rName+" (average "+b+" a month)." });
+  });
+  /* Still open */
+  var open=cur.filter(function(r){ return /open|progress|pending/i.test(r.status||""); }).length;
+  if(open>=2 && cur.length){
+    pts.push({ score:30+open*3, title:"Reports still open", sub:"Follow-up and closure · regional incident portal",
+      l1:"Closed", v1:cur.length-open, l2:"Open", v2:open, chg:Math.round(open/cur.length*100)+"%", cmp:"still open",
+      big:open+" of "+cur.length, text:rName+" reports are still open in the portal; regional leads to confirm follow-up." });
+  }
+  /* Seasonal: this month against the same month last year */
+  var ly=list(mk(rKey,-12)), hasLy=!!hist.months[mk(rKey,-12)];
+  if(hasLy && Math.abs(cur.length-ly.length)>=3){
+    var up=cur.length>ly.length;
+    pts.push({ score:25+Math.abs(cur.length-ly.length)*3, title:(up? "More" : "Fewer")+" reports than last "+rName, sub:"Same month last year \u00b7 regional incident portal",
+      l1:MSHORT[+rKey.slice(5,7)-1]+" "+mk(rKey,-12).slice(0,4)+(live? " (1\u2013"+day+")" : ""), v1:ly.length, l2:curLab, v2:cur.length, chg:pct(cur.length,ly.length), cmp:"vs last year",
+      big:pct(cur.length,ly.length)||String(cur.length), text:"internal reports against "+rName+" last year ("+ly.length+" then, "+cur.length+" now)." });
+  }
+  /* Total against the month before (always there) */
+  var prev=past[0].length;
+  pts.push({ score:10+(prev? Math.abs(cur.length-prev)/prev*20 : 0), title:"Internal incident reports", sub:"regional incident portal",
+    l1:(live? MSHORT[+mk(rKey,-1).slice(5,7)-1]+" 1–"+day : p1)+" "+mk(rKey,-1).slice(0,4), v1:prev, l2:curLab, v2:cur.length, chg:pct(cur.length,prev), cmp:"same period",
+    big:pct(cur.length,prev)||String(cur.length), text:(cur.length<prev? "drop" : cur.length>prev? "rise" : "no change")+" in internal reports from "+p1+" ("+prev+") to "+rName+" ("+cur.length+")"+(live? " so far." : ".") });
+  pts.sort(function(a,b){ return b.score-a.score; });
+  return pts;
 }
 /* Copy the history's numbers onto a bulletin object in place. */
 function incAssign(target, view){
@@ -9541,7 +9615,7 @@ function renderPreview(){
   var trend='<div class="trendbox"><h3>'+esc(t.title||"Trend watch")+'</h3><div class="sub">'+esc(t.sub||"")+'</div><div class="tbars">'+
     '<div class="tcol"><div class="v">'+esc(t.v1||"")+'</div><div class="b" style="height:'+Math.round(v1/tmax*32)+'px;background:#9aa9c2"></div></div>'+
     '<div class="tcol"><div class="v">'+esc(t.v2||"")+'</div><div class="b" style="height:'+Math.round(v2/tmax*32)+'px;background:#d9573b"></div></div>'+
-    '<div class="tchg"><div class="v">'+esc(t.chg||"")+'</div><div class="c">same period</div></div></div>'+
+    '<div class="tchg"><div class="v">'+esc(t.chg||"")+'</div><div class="c">'+esc(t.cmp||"same period")+'</div></div></div>'+
     '<div class="tlabels"><div>'+esc(t.l1||"")+'</div><div>'+esc(t.l2||"")+'</div><div style="flex:0 0 74px"></div></div>'+
     '<div style="margin-top:6px">'+(t.stats||[]).map(function(s){ return '<div class="tstat"><strong>'+esc(s.big)+'</strong><span>'+esc(s.text).replace(/\*\*([^*]+)\*\*/g,'<strong style="font-size:10.5px;color:#1c2a44;min-width:0;font-family:inherit">$1</strong>')+'</span></div>'; }).join("")+'</div></div>';
   var patterns='<div class="patterns"><h3>Patterns this month</h3><ol>'+(c.patterns||[]).map(function(p,i){
