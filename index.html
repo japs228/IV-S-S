@@ -177,6 +177,23 @@
   table.grid input[type="number"]{width:64px;border:1px solid var(--border);border-radius:6px;padding:4px 6px;background:var(--surface);color:var(--text)}
   .scrollx{overflow-x:auto}
   .rep{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--surface2)}
+  /* Next 30–90 days editor: three month columns like the printed page */
+  .nx-hint{font-size:13px;color:var(--dim);margin:0 0 10px}
+  .nx-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .nx-col{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+  .nx-col .nx-h{color:#fff;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:7px 12px}
+  .nx-col .nx-src{font-size:12px;color:var(--dim);padding:7px 12px 0;line-height:1.35}
+  .nx-col .nx-src.new{color:#6250d6;font-weight:700}
+  .nx-col .nx-src.carried{color:#0e7953}
+  .nx-col .nx-items{padding:8px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .nx-it{display:grid;grid-template-columns:54px 1fr auto;gap:6px;align-items:start}
+  .nx-it input{width:100%;min-width:0}
+  .nx-it .nx-del{border:0;background:none;color:var(--dim);font-size:16px;line-height:1;padding:6px 4px;cursor:pointer}
+  .nx-it .nx-del:hover{color:#c2410c}
+  .nx-empty{font-size:12.5px;color:var(--dim);font-style:italic}
+  .nx-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .nx-extra{margin-top:10px;font-size:12.5px;color:var(--dim)}
+  @media (max-width:820px){ .nx-cols{grid-template-columns:1fr} }
   .rep .rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
   .rep .rh strong{font-size:13px}
   .statusline{font-size:13.5px;color:var(--dim);margin:8px 0}
@@ -344,7 +361,7 @@
   .calcol .items{padding:8px 12px}
   .calcol .it{display:flex;gap:7px;font-size:10px;margin-bottom:2px;line-height:1.3}
   .calcol .it:last-child{margin-bottom:0}
-  .calcol .it strong{color:#12294a;min-width:33px;font-weight:700}
+  .calcol .it strong{color:#12294a;min-width:22px;font-weight:700}
   .srcs{font-size:8.3px;color:#8090a7;margin:10px 0 0;line-height:1.45}
   .srcs strong{color:#45566f}
   .emptybox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 18px}
@@ -620,6 +637,9 @@
   .secpill.edited{color:#8a5a00;background:var(--warn-soft);border-color:#f0b84a}
   .card.secdirty{border-color:#f0b84a;box-shadow:0 0 0 2px rgba(240,184,74,.35)}
   .card.seclocked{opacity:.6;background-image:repeating-linear-gradient(135deg,transparent,transparent 12px,rgba(0,0,0,.025) 12px,rgba(0,0,0,.025) 24px)}
+  .btn.setuprefresh .sbcount{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#d39a1e;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6}
+  .btn.setuprefresh.pending{border-color:#d39a1e}
+  #ed-statusbar .btn.setuprefresh{margin-left:auto}
   .scopebanner{background:var(--brand-soft,#eef3fa);border:1px solid var(--brand-line,#c9d8ec);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
   #leave-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:3000;padding:16px}
   #leave-modal[hidden]{display:none}
@@ -1081,7 +1101,6 @@
       <p class="statusline" id="ed-monthlabel"></p>
       <div class="edtools">
         <button type="button" class="btn small" id="btn-newmonth">Start a new month (blank counts)</button>
-        <button type="button" class="btn small" id="btn-syncjk">Sync centers from JK List</button>
       </div>
     </div>
 
@@ -1112,7 +1131,7 @@
     </div>
     <div class="card" id="sec-patterns" data-navlabel="Patterns"><h3>Patterns this month (one per line)</h3><p class="draft-hint">Patterns across internal incident reports, outside incidents (near our centers or affecting faith communities) and what is happening in the region's news. Start a line with a short lead and " – " to bold it.</p><textarea id="ed-patterns" rows="4"></textarea><div class="draft-row no-print"><button type="button" class="btn small" id="btn-draft-patterns">Draft from incidents &amp; news</button></div><div class="draftbox" id="draft-patterns" hidden></div></div>
     <div class="card" id="sec-actions" data-navlabel="Actions"><h3>Recommended actions</h3><div id="ed-actions"></div><button type="button" class="btn small" data-add="actions">+ Add action</button></div>
-    <div class="card" id="sec-next" data-navlabel="Next 30–90 days"><h3>Next 30–90 days</h3><div id="ed-next"></div><button type="button" class="btn small" data-add="next">+ Add month group</button></div>
+    <div class="card" id="sec-next" data-navlabel="Next 30–90 days"><h3>Next 30–90 days</h3><p class="nx-hint" id="ed-next-hint">Three months, starting with this bulletin's month. The first two carry over from last month's bulletin for this region, so usually only the newest month needs filling in. Day is just the number (e.g. 12); leave it blank when there's no set day.</p><div id="ed-next"></div></div>
     <div class="card" id="sec-sources" data-navlabel="Sources"><h3>Sources line</h3><textarea id="ed-sources" rows="3"></textarea></div>
     <div class="savebar no-print" id="savebar">
       <span class="savedot" aria-hidden="true"></span>
@@ -4547,14 +4566,15 @@ function subscribeAll(){
     renderArchives(); maybeLoadEditor(); renderSeedBox(); renderMetros(); if(state.view==="preview") renderPreview();
     renderSyncControl();
     markSnap("bulletins");
+    scheduleDraftAutoRefresh();
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("jkcenters").where("slot","==",slot).onSnapshot(function(snap){
     state.jk=[];
     snap.forEach(function(d){ var c=d.data(); c.id=d.id; state.jk.push(c); });
     state.jk.sort(function(a,b){ return a.name.localeCompare(b.name); });
     renderJK(); renderSeedBox(); renderSyncControl();
-    if(state.cur && jkSignature()!==state.curJkSig){ syncEditorFromJK(false); }
     markSnap("jk");
+    scheduleDraftAutoRefresh(); /* drafts follow setup; in review / approved get the banner */
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("newsitems").where("slot","==",slot).onSnapshot(function(snap){
     state.news=[];
@@ -6603,7 +6623,7 @@ function loadIntoEditor(b){
   $("ed-patterns").value=(state.cur.patterns||[]).join("\n");
   draftClose("glance"); draftClose("patterns");
   $("ed-sources").value=state.cur.sources||"";
-  renderKpiGrid(); renderRepeatables();
+  nxApply(state.cur); renderKpiGrid(); renderRepeatables(); renderNextEditor();
   overrideLock=false; /* the override never carries across bulletins */
   renderStatusBars();
   if(typeof setDirty==="function"){ setDirty(false); var st=$("save-status"); st.textContent="All changes saved."; st.className="statusline"; }
@@ -6662,19 +6682,156 @@ $("btn-newmonth").addEventListener("click",function(){
   $("save-status").textContent="Blank "+b.monthLabel+" bulletin started — fill in the counts and Save.";
   $("save-status").className="statusline";
 });
-function syncEditorFromJK(announce){
-  if(!state.cur) return;
-  if(bulletinLocked(state.cur)){
-    if(announce){ $("save-status").textContent="This bulletin is approved and locked — centers were not synced."; $("save-status").className="statusline err"; }
-    return;
-  }
-  if(!state.jk.length){ if(announce){ $("save-status").textContent="This region's JK List is empty — add centers in the JK List tab first."; $("save-status").className="statusline err"; } return; }
-  state.cur.rows=rowsFromJK(countMaps(state.cur.rows));
-  state.curJkSig=jkSignature();
-  renderKpiGrid();
-  if(announce){ $("save-status").textContent="Centers synced from the JK List ("+state.jk.length+" centers). Counts kept where the center name matched."; $("save-status").className="statusline ok"; }
+/* ----- Refresh from setup -----
+   A bulletin keeps its own copy of each center's name and metro in
+   its rows (so an approved bulletin stays exactly as it was approved).
+   That copy is what the metro breakdown, the KPI grid and Analytics
+   read, so a later change in Setup (a center moved to another metro,
+   a center renamed, added or removed in the JK List) does not reach a
+   saved bulletin on its own. This part brings it across:
+   - setupRefresh(b) works out the bulletin's rows under the current
+     setup and lists what changed. Counts follow each center (by JK id,
+     then by name); a center that left the JK List is dropped only when
+     it has no reports this month, otherwise it stays as a plain row so
+     no count is lost; rows added by hand (not in the JK List) stay.
+     Every written section is untouched: only rows change.
+   - Draft bulletins for the current month and later follow setup
+     automatically (autoRefreshDrafts): whenever the JK List or the
+     bulletins change, such a draft whose rows are behind is rewritten
+     with the refreshed rows. Older months are history and only get
+     the banner. The draft open in
+     the editor with unsaved edits is refreshed in the editor instead
+     and left for the person to save.
+   - In-review and approved bulletins are never changed on their own.
+     The banner under the status bar says what is out of date; In
+     review gets a Refresh from setup button, Approved stays locked
+     (an admin can use Override lock, then refresh with a confirm). */
+function setupRefresh(b){
+  var rows=(b && b.rows)||[], changes=[];
+  if(!state.jk.length) return { rows:rows, changes:changes };
+  var byId={}, byName={}, jkIds={}, jkNames={};
+  rows.forEach(function(r){ if(r.jkId) byId[r.jkId]=r; var n=(r.name||"").toLowerCase(); if(!byName[n]) byName[n]=r; });
+  state.jk.forEach(function(c){ jkIds[c.id]=true; jkNames[(c.name||"").toLowerCase()]=true; });
+  var fresh=rowsFromJK(countMaps(rows));
+  state.jk.forEach(function(c){
+    var r=byId[c.id] || byName[(c.name||"").toLowerCase()];
+    var m=(c.metro||"").trim()||"Unassigned";
+    if(!r){ changes.push({kind:"added", name:c.name, to:m}); return; }
+    var rm=(r.metro||"").trim()||"Unassigned";
+    if(rm!==m) changes.push({kind:"metro", name:c.name, from:rm, to:m});
+    if((r.name||"")!==(c.name||"")) changes.push({kind:"rename", name:c.name, from:r.name});
+  });
+  var extra=[];
+  rows.forEach(function(r){
+    if((r.jkId && jkIds[r.jkId]) || jkNames[(r.name||"").toLowerCase()]) return; /* covered by the JK List */
+    if(r.fromJK){
+      if(rowTotal(r)>0){ var k=clone(r); k.fromJK=false; k.jkId=""; extra.push(k); changes.push({kind:"gone-kept", name:r.name}); }
+      else changes.push({kind:"removed", name:r.name});
+      return;
+    }
+    extra.push(clone(r)); /* a row added by hand stays */
+  });
+  return { rows:fresh.concat(extra), changes:changes };
 }
-$("btn-syncjk").addEventListener("click",function(){ syncEditorFromJK(true); });
+function setupChangeText(ch){
+  if(ch.kind==="metro") return "<strong>"+esc(ch.name)+"</strong> moved from "+esc(ch.from)+" to <strong>"+esc(ch.to)+"</strong>";
+  if(ch.kind==="rename") return "<strong>"+esc(ch.from)+"</strong> is now called <strong>"+esc(ch.name)+"</strong>";
+  if(ch.kind==="added") return "<strong>"+esc(ch.name)+"</strong> ("+esc(ch.to)+") was added to the JK List";
+  if(ch.kind==="removed") return "<strong>"+esc(ch.name)+"</strong> is no longer in the JK List (no reports this month, so it will be dropped)";
+  return "<strong>"+esc(ch.name)+"</strong> is no longer in the JK List (it has reports this month, so it stays as a hand-added row)";
+}
+function refreshFromSetup(announce, save){
+  var c=state.cur, st=$("save-status"); if(!c) return;
+  function say(msg, cls){ if(announce && st){ st.textContent=msg; st.className="statusline"+(cls? " "+cls : ""); } }
+  if(bulletinLocked(c)){ say("This bulletin is approved and locked, so it was not refreshed. An admin can turn on Override lock first.", "err"); return; }
+  if(!canEditSection("counts")){ say("Refreshing from setup changes the incident counts section, which you can't edit.", "err"); return; }
+  if(!state.jk.length){ say("This region's JK List is empty, so there is no setup to refresh from. Add centers in Setup first.", "err"); return; }
+  if(bulletinStatus(c)==="approved" && !confirm("This bulletin is approved. Refresh its centers and metros from the current setup anyway? Counts and written sections stay as they are.")) return;
+  var wasDirty=edDirty, r=setupRefresh(c);
+  c.rows=r.rows; state.curJkSig=jkSignature();
+  renderKpiGrid(); renderSetupBanner();
+  if(state.view==="preview") renderPreview();
+  if(!r.changes.length){ say("Already up to date with setup ("+state.jk.length+" centers). Nothing changed.", "ok"); return; }
+  dirtySecs.counts=true; setDirty(true);
+  var n=r.changes.length, what=n+" change"+(n===1?"":"s")+" from setup";
+  if(save && !wasDirty && state.bulletins[c.monthKey]){
+    saveBulletin().then(function(ok){ if(ok) say("Refreshed and saved: "+what+". Counts and written sections were kept.", "ok"); });
+  } else say("Refreshed: "+what+". Counts and written sections were kept. Save to keep it.", "ok");
+}
+/* The Refresh from setup button sits in the status bar, right of the
+   Draft / Review / Approved stepper and its actions. It shows whenever
+   the bulletin can be edited (an approved one only under the admin
+   Override lock) and carries a count badge when setup has changed
+   since the bulletin's centers were last updated; its tooltip lists
+   the changes. */
+function renderSetupBanner(){
+  var host=$("ed-statusbar"); if(!host) return;
+  var old=$("btn-setup-refresh"); if(old) old.remove();
+  var c=state.cur;
+  if(!c || state.curIsPlaceholder || !state.bulletins[c.monthKey] || !state.jk.length || !canWrite() || bulletinLocked(c) || !canEditSection("counts")) return;
+  var ch=setupRefresh(c).changes;
+  var b=document.createElement("button");
+  b.type="button"; b.id="btn-setup-refresh"; b.className="btn small setuprefresh"+(ch.length? " pending" : "");
+  b.innerHTML="\u21bb Refresh from setup"+(ch.length? '<span class="sbcount">'+ch.length+'</span>' : "");
+  var tmp=document.createElement("div");
+  b.title= ch.length? "Setup has changed:\n"+ch.map(function(x){ tmp.innerHTML=setupChangeText(x); return "\u2022 "+tmp.textContent; }).join("\n")+"\nRefreshing updates centers and metros only; counts and written sections stay."
+                    : "Re-apply this region's setup (centers and metros). Counts and written sections stay.";
+  b.setAttribute("aria-label", ch.length? "Refresh from setup, "+ch.length+" change"+(ch.length===1?"":"s")+" waiting" : "Refresh from setup");
+  b.addEventListener("click",function(){ refreshFromSetup(true, true); });
+  host.appendChild(b);
+}
+/* Draft bulletins follow setup on their own (see above). Debounced, so
+   a metro rename that touches many centers runs once. */
+var draftRefreshTimer=null, draftRefreshBusy={};
+function followsSetup(b){
+  if(!b || bulletinStatus(b)!=="draft") return false;
+  var n=new Date(), mk=b.monthKey || (b.year&&b.month? monthKey(b.year,b.month) : "");
+  return !mk || mk>=monthKey(n.getFullYear(), n.getMonth()+1);
+}
+function scheduleDraftAutoRefresh(){
+  clearTimeout(draftRefreshTimer);
+  draftRefreshTimer=setTimeout(autoRefreshDrafts, 700);
+}
+function autoRefreshDrafts(){
+  renderSetupBanner();
+  if(!canWrite() || !canEditSection("counts") || !state.jk.length || !seedCheck || !seedCheck.ready.bulletins || !seedCheck.ready.jk) return;
+  var slot=state.slot;
+  /* The bulletin open in the editor first: a draft with unsaved edits is
+     refreshed in the editor (the person saves it); a clean draft just
+     takes the refreshed rows so the editor matches what gets stored. */
+  var c=state.cur;
+  if(c && !bulletinLocked(c) && (followsSetup(c) || !state.bulletins[c.monthKey])){
+    var rc=setupRefresh(c);
+    if(rc.changes.length){
+      c.rows=rc.rows; state.curJkSig=jkSignature();
+      if(edDirty || !state.bulletins[c.monthKey]){
+        if(state.bulletins[c.monthKey]){ dirtySecs.counts=true; setDirty(true); }
+      } else if(edBase){ edBase.rows=clone(rc.rows); }
+      renderKpiGrid();
+      if(state.view==="preview") renderPreview();
+      var st=$("save-status");
+      if(st && state.bulletins[c.monthKey]){ st.textContent="Setup changed: centers and metros refreshed ("+rc.changes.length+" change"+(rc.changes.length===1?"":"s")+")."+(edDirty? " Save to keep it." : ""); st.className="statusline ok"; }
+    }
+  }
+  Object.keys(state.bulletins).forEach(function(k){
+    var b=state.bulletins[k];
+    if(!followsSetup(b)) return;
+    if(c && c.monthKey===k && edDirty) return; /* handled in the editor above */
+    var id=slot+"_"+k;
+    if(draftRefreshBusy[id]) return;
+    var r=setupRefresh(b); if(!r.changes.length) return;
+    /* A draft still exactly as the last Space pull left it keeps that
+       status after the refresh (its fingerprint moves with it), so a
+       later Update can still bring the Space's edits in. */
+    var h=pulledHash("bulletins", id), untouched=!!h && recordContentHash(b)===h;
+    draftRefreshBusy[id]=true;
+    db.collection("bulletins").doc(id).update({ rows:r.rows, updatedAt:serverNow() }).then(function(){
+      if(untouched){ var nb=clone(b); nb.rows=r.rows; recordPulledHash("bulletins", id, nb); }
+    }).catch(function(e){ console.error("Draft refresh from setup failed", e); })
+      .then(function(){ delete draftRefreshBusy[id]; });
+  });
+  renderSetupBanner();
+}
 
 /* ----- KPI grid ----- */
 function rowTotal(r){ return r.counts.reduce(function(a,b){ return a+(+b||0); },0); }
@@ -6818,6 +6975,7 @@ function renderStatusBars(){
   var pv=$("preview-status");
   if(pv) pv.innerHTML= state.cur? stepperHtml(state.cur)+" "+statusPillHtml(state.cur)+(bulletinStatus(state.cur)==="approved"? ' <span class="locknote">🔒 Locked</span>':"") : "";
   applyLockState();
+  renderSetupBanner();
   renderDrawer(); /* the drawer's Current Month status label and the header region label ride the same paint */
 }
 function setBulletinStatus(to){
@@ -6854,11 +7012,129 @@ var REPEAT={
   critical:{ host:"ed-critical", fields:[["source","Source (Internal/External)"],["category","Category"],["center","Center"],["incident","Incident"],["next","Next step"],["status","Status"]], blank:function(){ return {source:"Internal",category:"",center:"",incident:"",next:"",status:"Open"}; } },
   stories:{ host:"ed-stories", fields:[["title","Headline"],["mo","Badge month (e.g. OCT)"],["dy","Badge day (e.g. 27)"],["risk","Risk label (e.g. ▲ High Risk)"],["tags","Tags (comma separated)"],["body","Story text"],["why","Why it matters"]], blank:function(){ return {mo:"",dy:"",navy:false,title:"",risk:"",riskClass:"info",tags:[],body:"",why:""}; } },
   chips:{ host:"ed-chips", fields:[["h","Heading"],["p","Text"]], blank:function(){ return {h:"",p:""}; } },
-  actions:{ host:"ed-actions", fields:[["title","Action"],["owner","Owner"],["due","Due"]], blank:function(){ return {title:"",owner:"",due:""}; } },
-  next:{ host:"ed-next", fields:[["month","Month name (e.g. November)"],["itemsText","Items, one per line: date | text"]], blank:function(){ return {month:"",items:[]}; },
-    toForm:function(it){ return {month:it.month, itemsText:(it.items||[]).map(function(x){ return x[0]+" | "+x[1]; }).join("\n")}; },
-    fromForm:function(o){ return {month:o.month, items:o.itemsText.split("\n").filter(function(l){ return l.trim(); }).map(function(l){ var p=l.split("|"); return [(p[0]||"").trim(),(p.slice(1).join("|")||"").trim()]; })}; } }
+  actions:{ host:"ed-actions", fields:[["title","Action"],["owner","Owner"],["due","Due"]], blank:function(){ return {title:"",owner:"",due:""}; } }
 };
+/* ----- Next 30–90 days: three month columns with carry-over -----
+   A bulletin's plan covers its own month and the two after it (the
+   January 2027 bulletin shows January, February and March). The first
+   two months are carried over, per region, from the same months in the
+   previous month's bulletin, so only the newest month starts empty.
+   A month the bulletin already holds is never replaced: carry-over
+   only fills months the bulletin doesn't have yet, and what it fills
+   is saved with the bulletin on the next Save. Approved bulletins are
+   left exactly as they were approved. */
+var NX_COLORS=["#1d4f86","#2f9e9a","#6250d6"];
+function nxAdd(y,m,n){ var t=y*12+(m-1)+n; return { y:Math.floor(t/12), m:t%12+1 }; }
+function nxWindow(b){
+  return [0,1,2].map(function(n){
+    var x=nxAdd(b.year,b.month,n);
+    return { mk:monthKey(x.y,x.m), label:MONTHS[x.m-1]+(x.y!==b.year? " "+x.y : "") };
+  });
+}
+/* Which month a stored group is: its mk, else read from its name
+   ("DECEMBER", "January 2027"); a name without a year is the next
+   such month on or after the bulletin's own month. */
+function nxGroupMk(g, b){
+  if(g && g.mk) return g.mk;
+  var name=String((g && g.month)||"").trim().toLowerCase(); if(!name) return "";
+  var mi=-1;
+  for(var i=0;i<12;i++){ if(name.indexOf(MONTHS[i].toLowerCase().slice(0,3))===0){ mi=i; break; } }
+  if(mi<0) return "";
+  var ym=name.match(/(20\d\d)/), y=ym? +ym[1] : (mi+1<b.month? b.year+1 : b.year);
+  return monthKey(y, mi+1);
+}
+/* The date column holds only the day number ("12"); the month is the
+   column's heading. "Feb 12" -> "12", "Feb" / "Dec" -> "". */
+function nxDay(d){
+  var t=String(d||"").trim(); if(!t) return "";
+  var m=t.match(/(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?/);
+  if(m) return m[2]? m[1]+"–"+m[2] : m[1];
+  return /^[A-Za-z]{3,9}\.?$/.test(t)? "" : t;
+}
+function nxHasItems(g){ return !!g && (g.items||[]).some(function(it){ return String(it[0]||"").trim() || String(it[1]||"").trim(); }); }
+/* The bulletin's months as they would stand with carry-over applied
+   (nothing is changed). depth limits the walk back through months
+   that were never saved with their own plan. */
+function nxColumns(b, depth){
+  depth=depth||0;
+  var own=(b.next||[]), win=nxWindow(b);
+  var pk=nxAdd(b.year,b.month,-1), prev=(state.bulletins||{})[monthKey(pk.y,pk.m)];
+  var prevCols= (prev && depth<3)? nxColumns(prev, depth+1).cols : [];
+  var cols=win.map(function(w){
+    var g=own.filter(function(x){ return nxGroupMk(x,b)===w.mk; })[0];
+    if(g) return { mk:w.mk, month:w.label, items:(g.items||[]).map(function(it){ return [nxDay(it[0]), it[1]||""]; }), from:g.from||"" };
+    var pc=prevCols.filter(function(x){ return x.mk===w.mk; })[0];
+    if(pc && nxHasItems(pc)) return { mk:w.mk, month:w.label, items:pc.items.map(function(it){ return [nxDay(it[0]), it[1]||""]; }), from:prev.monthLabel||"", carried:true };
+    return { mk:w.mk, month:w.label, items:[], from:"" };
+  });
+  var extra=own.filter(function(x){ var k=nxGroupMk(x,b); return !win.some(function(w){ return w.mk===k; }) && nxHasItems(x); });
+  return { cols:cols, extra:extra, prev:prev||null, prevCols:prevCols };
+}
+/* Lay the three months onto the bulletin in the editor. */
+function nxApply(c){
+  if(!c || !c.year || !c.month || bulletinStatus(c)==="approved") return;
+  var r=nxColumns(c);
+  c.next=r.cols.map(function(x){ var o={ mk:x.mk, month:x.month, items:x.items }; if(x.from) o.from=x.from; return o; }).concat(r.extra);
+}
+function nxRowHtml(gi, ii, it){
+  return '<div class="nx-it"><input type="text" inputmode="numeric" maxlength="5" placeholder="Day" aria-label="Day of the month (leave blank if no set day)" value="'+esc(it[0]||"")+'" data-nx="'+gi+'" data-nxi="'+ii+'" data-nxf="0" />'+
+    '<input type="text" placeholder="What’s planned" aria-label="What’s planned" value="'+esc(it[1]||"")+'" data-nx="'+gi+'" data-nxi="'+ii+'" data-nxf="1" />'+
+    '<button type="button" class="nx-del" title="Remove" aria-label="Remove" data-nxdel="'+gi+'" data-nxi="'+ii+'">×</button></div>';
+}
+function renderNextEditor(){
+  var host=$("ed-next"); if(!host || !state.cur) return;
+  var c=state.cur, arr=c.next||[];
+  var locked=bulletinStatus(c)==="approved";
+  var prevCols= locked? [] : nxColumns(c).prevCols;
+  var pk=nxAdd(c.year||2026,c.month||1,-1), prev=(state.bulletins||{})[monthKey(pk.y,pk.m)];
+  var cols=arr.map(function(g,gi){
+    var src="", cls="";
+    if(gi<3 && !locked){
+      if(g.from){ src="Carried over from the "+g.from+" bulletin"; cls="carried"; }
+      else if(nxHasItems(g)) src="Added in this bulletin";
+      else if(gi===2){ src="New month · fill in"; cls="new"; }
+      else src="Nothing to carry over from last month";
+    }
+    var pc=prevCols.filter(function(x){ return x.mk===g.mk; })[0];
+    var canCopy= !locked && pc && nxHasItems(pc) && JSON.stringify(pc.items)!==JSON.stringify(g.items||[]);
+    var items=(g.items||[]);
+    return '<div class="nx-col"><div class="nx-h" style="background:'+NX_COLORS[gi%3]+'">'+esc(g.month||"")+'</div>'+
+      (src? '<div class="nx-src '+cls+'">'+esc(src)+'</div>' : "")+
+      '<div class="nx-items">'+(items.length? items.map(function(it,ii){ return nxRowHtml(gi,ii,it); }).join("") : '<div class="nx-empty">Nothing planned yet.</div>')+
+      '<div class="nx-acts"><button type="button" class="btn small" data-nxadd="'+gi+'">+ Add item</button>'+
+      (canCopy? '<button type="button" class="btn small" data-nxcopy="'+gi+'" title="Replace this month with what the '+esc(prev? prev.monthLabel : "previous")+' bulletin has">Copy from '+esc(prev? prev.monthLabel.split(" ")[0] : "last month")+'</button>' : "")+
+      '</div></div></div>';
+  }).join("");
+  host.innerHTML='<div class="nx-cols">'+cols+'</div>';
+  host.querySelectorAll("[data-nx]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      var g=state.cur.next[+inp.getAttribute("data-nx")], it=g.items[+inp.getAttribute("data-nxi")];
+      it[+inp.getAttribute("data-nxf")]=inp.value;
+    });
+  });
+  host.querySelectorAll("[data-nxadd]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var gi=+b.getAttribute("data-nxadd"), g=state.cur.next[gi];
+      g.items=g.items||[]; g.items.push(["",""]);
+      markSecDirty(b); renderNextEditor();
+      var ins=$("ed-next").querySelectorAll('[data-nx="'+gi+'"][data-nxf="1"]'); if(ins.length) ins[ins.length-1].focus();
+    });
+  });
+  host.querySelectorAll("[data-nxdel]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.cur.next[+b.getAttribute("data-nxdel")].items.splice(+b.getAttribute("data-nxi"),1);
+      markSecDirty(b); renderNextEditor();
+    });
+  });
+  host.querySelectorAll("[data-nxcopy]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var g=state.cur.next[+b.getAttribute("data-nxcopy")];
+      var pc=nxColumns(state.cur).prevCols.filter(function(x){ return x.mk===g.mk; })[0]; if(!pc) return;
+      g.items=clone(pc.items); if(prev) g.from=prev.monthLabel;
+      markSecDirty(b); renderNextEditor();
+    });
+  });
+}
 function renderRepeatables(){
   Object.keys(REPEAT).forEach(function(key){
     var spec=REPEAT[key], host=$(spec.host); if(!host||!state.cur) return;
@@ -7313,7 +7589,7 @@ function renderPreview(){
   var calColors=["#1d4f86","#2f9e9a","#6250d6"];
   var cal=(c.next||[]).map(function(g,i){
     return '<div class="calcol"><div class="h" style="background:'+calColors[i%3]+'">'+esc(g.month)+'</div><div class="items">'+
-      (g.items||[]).map(function(it){ return '<div class="it"><strong>'+esc(it[0])+'</strong><span>'+esc(it[1])+'</span></div>'; }).join("")+'</div></div>';
+      (g.items||[]).filter(function(it){ return String(it[0]||"").trim() || String(it[1]||"").trim(); }).map(function(it){ return '<div class="it"><strong>'+esc(g.mk? nxDay(it[0]) : it[0])+'</strong><span>'+esc(it[1])+'</span></div>'; }).join("")+'</div></div>';
   }).join("");
   var page2=
   '<article class="doc" aria-label="'+esc(reg.label)+' bulletin page 2"><header class="mast2"><div class="t disp">'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</div><div class="s">Noteworthy U.S. incidents &amp; next steps</div></header>'+
