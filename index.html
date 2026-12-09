@@ -7003,8 +7003,12 @@ function incCritIds(b){
   return o;
 }
 function incReportIdsIn(text){
-  var re=/\bReport(?:\s+ID)?\s*[:#]?\s*([A-Za-z0-9]*\d[A-Za-z0-9]*)/gi, m, out=[];
-  while((m=re.exec(String(text||"")))) out.push(m[1]);
+  /* "Report ID GFMUCW" takes any letters and digits (IDs can be all
+     letters); a bare "Report 6ZL9W8" needs a digit, so "Report was" is not an ID. */
+  var t=String(text||""), out=[], m;
+  var re1=/\bReport\s+ID\s*[:#]?\s*([A-Za-z0-9]{4,})/gi, re2=/\bReport\s*[:#]?\s*([A-Za-z0-9]*\d[A-Za-z0-9]*)/gi;
+  while((m=re1.exec(t))) out.push(m[1]);
+  while((m=re2.exec(t))) if(out.indexOf(m[1])<0) out.push(m[1]);
   return out;
 }
 function incIncluded(b, r){ var p=incPick(b, r.id); return p? !!p.in : (INC_DEFAULT_ALL || incIsCritical(r) || !!incCritIds(b)[r.id]); }
@@ -7190,6 +7194,7 @@ function incHistoryViewRaw(b, hist){
   (b.critical||[]).forEach(function(row){
     var id=incReportIdsIn(row.incident).filter(function(k){ return idx[k]; })[0], hit=id && idx[id], pk=id && incPick(b, id);
     if(hit && pk && !pk.in){ ch.critical=true; return; } /* removed from the bulletin on Incident Reporting */
+    if(id && listed[id]){ ch.critical=true; return; } /* the same report twice: keep the first row */
     var x=clone(row);
     if(hit){ listed[id]=1; var st=String(hit.r.status||"").trim(); if(st && st!==x.status){ x.status=st; ch.critical=true; } }
     crit.push(x);
@@ -8604,7 +8609,7 @@ function autoRefreshDrafts(){
    its stored numbers are behind. Only someone who can edit the whole
    bulletin writes; everyone else still sees the history's numbers in
    the preview. */
-var incSyncBusy={};
+var incSyncBusy={}, incSyncWrites={}, incSyncWarned={};
 function autoIncidentSync(){
   var slot=state.slot, hist=(INC_HIST[slot]||{}).data;
   renderIncNotes();
@@ -8625,6 +8630,11 @@ function autoIncidentSync(){
     if(c && c.monthKey===k && edDirty) return; /* the person saves it */
     if(incSyncBusy[id]) return;
     var v=incHistoryView(b, hist); if(!v || !v.any) return;
+    /* Safety net: a bulletin should settle after one write. If it keeps
+       changing, stop writing it this session instead of looping. */
+    var w=incSyncWrites[id]=(incSyncWrites[id]||[]).filter(function(t){ return Date.now()-t<60000; });
+    if(w.length>=3){ if(!incSyncWarned[id]){ incSyncWarned[id]=1; console.error("Incident numbers keep changing for "+id+"; not writing again this session."); } return; }
+    w.push(Date.now());
     var h=pulledHash("bulletins", id), untouched=!!h && recordContentHash(b)===h;
     var upd={ updatedAt:serverNow() };
     ["rows","trend","period","periodKind","critical","sources"].forEach(function(f){ if(v.b[f]!==undefined) upd[f]=v.b[f]; });
