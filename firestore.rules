@@ -20,6 +20,8 @@ rules_version = '2';
 //                        assign any role; an Admin can assign only
 //                        Reader/Editor and cannot modify or remove
 //                        an Admin's or a Super Admin's access.
+//                        Optional approve:true lets any role approve
+//                        bulletins (admin tiers always can).
 //                        Optional sections (list of bulletin section
 //                        keys) on an Editor limits which sections they
 //                        may change; see sectionsAllow().
@@ -94,6 +96,17 @@ service cloud.firestore {
       return mySections() == null
         || request.resource.data.diff(resource.data).affectedKeys().hasOnly(bulletinFieldsFor(mySections()));
     }
+    // Approval is its own permission: approve:true on the role doc
+    // (any role), or any admin tier. Approving or un-approving a
+    // bulletin — a status change to or from 'approved' — needs it.
+    function canApprove() {
+      return isAdminTier() || (hasRole() && get(rolePath()).data.get('approve', false) == true);
+    }
+    function approvalOk() {
+      return request.resource.data.get('status', 'draft') == resource.data.get('status', 'draft')
+        || !(request.resource.data.get('status', 'draft') == 'approved' || resource.data.get('status', 'draft') == 'approved')
+        || canApprove();
+    }
     function bootstrapOpen() {
       return !exists(/databases/$(database)/documents/appmeta/bootstrap);
     }
@@ -126,7 +139,11 @@ service cloud.firestore {
             && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.role
                == request.resource.data.role
             && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('region', null)
-               == request.resource.data.get('region', null));
+               == request.resource.data.get('region', null)
+            && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('sections', null)
+               == request.resource.data.get('sections', null)
+            && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('approve', false)
+               == request.resource.data.get('approve', false));
       // Update: a Super Admin may change anything. An Admin may
       // change only docs that are currently Reader/Editor (or
       // role-less) and only to Reader/Editor — never an Admin's or
@@ -189,7 +206,10 @@ service cloud.firestore {
       allow read: if hasRole() && canSeeSlot(resource.data.get('slot', null));
       // a section-limited editor cannot start or delete a whole bulletin
       allow create: if isWriter() && mySections() == null && canSeeSlot(request.resource.data.get('slot', null));
-      allow update: if isWriter() && canSeeSlot(request.resource.data.get('slot', null)) && sectionsAllow();
+      allow update: if canSeeSlot(request.resource.data.get('slot', null)) && approvalOk() && (
+        (isWriter() && sectionsAllow())
+        // an approver without Edit may change the status only
+        || (canApprove() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])));
       allow delete: if isWriter() && mySections() == null && canSeeSlot(resource.data.get('slot', null));
     }
     match /jkcenters/{doc} {

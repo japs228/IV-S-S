@@ -714,6 +714,17 @@
   .secpick label{display:flex;gap:8px;align-items:center;font-weight:500}
   .secpick label input{width:auto}
   .secsum{font-size:13px;color:#1d4a7f;font-weight:600}
+  /* Access checklist (Roles & Users: add by email, Change access) */
+  .plist{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px}
+  .prow{display:flex;gap:12px;align-items:flex-start;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:14.5px;cursor:pointer}
+  .prow input{width:auto;margin-top:3px;flex:none}
+  .prow .pd{display:block;font-size:12.5px;color:var(--dim);margin-top:2px;font-weight:400}
+  .accsecs{margin:0 0 4px 34px}
+  .accsecs .secall{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;margin-bottom:8px}
+  .accsecs .secall input{width:auto}
+  .accsum{font-size:13.5px;color:#1d4a7f;font-weight:600}
+  .accedit{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:2px 0 10px}
+  @media (prefers-color-scheme: dark){ .secsum,.accsum{color:#9cc3ec} }
   /* --- News triage --- */
   #panel-news > h2{font-size:22px !important}
   .newsctl{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;box-shadow:var(--shadow)}
@@ -1112,18 +1123,21 @@
     </div>
     <div class="card">
       <h3 id="users-title">Users &amp; roles</h3>
-      <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Everyone who has ever signed in, plus everyone holding a role. <strong>Reader</strong> can view, download, print and email. <strong>Editor</strong> can also edit. <strong>Admin</strong> can also manage Reader/Editor access. <strong>Super Admin</strong> can assign any role, including Admin and Super Admin. Users with no role yet are marked “No role — waiting”. Setting a user to “No access” (or Remove) deletes their role — they land on the waiting screen next time they sign in.</p>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Everyone who has ever signed in, plus everyone holding access. <strong>Preview</strong>: see bulletins, draft or approved. <strong>Edit</strong>: edit the ticked sections. <strong>Approval</strong>: approve a month. <strong>Admin</strong>: Setup and managing Preview/Edit/Approval users. <strong>Super Admin</strong>: all access. “No access yet” means they signed in but have nothing; <strong>Remove access</strong> sends them back to the waiting screen.</p>
       <div id="users-list"></div>
       <p class="statusline" id="users-status"></p>
     </div>
     <div class="card">
       <h3>Give access by email</h3>
-      <p style="font-size:13px;color:var(--dim);margin:0 0 6px">Assign a role to an email <em>before</em> the person has ever signed in. When they first sign in with that email, the role is theirs automatically. This does not create an account or a password — the person still signs up / signs in themselves; it only pre-assigns their role. If the email already belongs to someone in the list above, their role is changed directly instead.</p>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 6px">Set what someone can do <em>before</em> they first sign in. When they sign in with this email, the access is theirs automatically. This does not create an account or a password. If the email already belongs to someone in the list above, their access changes directly.</p>
       <div class="rowflex" style="align-items:end">
         <div><label class="fl" for="pu-email">Email</label><input type="email" id="pu-email" autocomplete="off" /></div>
-        <div><label class="fl" for="pu-role">Role</label><select id="pu-role"><option value="reader">Reader</option><option value="editor">Editor</option><option value="admin">Admin</option></select></div>
         <div><label class="fl" for="pu-region">Region</label><select id="pu-region"></select></div>
-        <div><button type="button" class="btn primary" id="pu-add">Assign role</button></div>
+      </div>
+      <div id="pu-access" data-access-form="new"></div>
+      <div class="rowflex" style="align-items:center;justify-content:space-between;margin-top:4px">
+        <span class="accsum" id="pu-summary"></span>
+        <div style="flex:0 0 auto"><button type="button" class="btn primary" id="pu-add">Give access</button></div>
       </div>
       <div id="pending-list" style="margin-top:8px"></div>
       <p class="statusline" id="pending-status"></p>
@@ -3755,7 +3769,7 @@ $("btn-signout-wait").addEventListener("click",function(){ auth.signOut(); });
    Roles gate the UI here AND the write paths below (requireWrite);
    firestore.rules in this repo carries the same model for server-side
    enforcement once it is deployed in the Firebase Console. */
-var currentUser=null, myRole=null, myRegion=null, mySections=null, roleUnsub=null, landedRegion=false;
+var currentUser=null, myRole=null, myRegion=null, mySections=null, myApprove=false, roleUnsub=null, landedRegion=false;
 /* Regional users: a Reader or Editor whose role doc carries a region
    (slot 1-7) sees only that region — the app opens straight onto it,
    the region dropdown offers only it, and National is not offered.
@@ -3775,6 +3789,9 @@ function lockedRegion(){
 function canWrite(){ return myRole==="editor" || myRole==="admin" || myRole==="superadmin"; }
 function isSuperAdmin(){ return myRole==="superadmin"; }
 function isAdmin(){ return myRole==="admin" || myRole==="superadmin"; }
+/* Approval is its own permission (userroles.approve): any role can be
+   given it; the admin tiers always have it. */
+function canApprove(){ return isAdmin() || (!!myRole && myApprove); }
 function roleLabel(r){ return r==="superadmin"? "Super Admin" : r? r.charAt(0).toUpperCase()+r.slice(1) : ""; }
 function requireWrite(){
   if(canWrite()) return true;
@@ -3812,6 +3829,7 @@ function resolveRole(user){
     myRole=(d && d.role)? d.role : null;
     myRegion=(d && d.region)? +d.region : null;
     mySections=(d && Array.isArray(d.sections))? d.sections : null;
+    myApprove=!!(d && d.approve===true);
     if(myRole) enterApp();
     else { showScreen("waiting"); $("wait-msg").textContent="Your account does not have access yet."; refreshClaimVisibility(); }
     applyRoleUI();
@@ -3873,7 +3891,7 @@ function applyRoleUI(){
   }
   if(!isAdmin() && state.view==="users"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); }
   if(isAdmin() && state.view==="users") loadUsersPanel(); /* role changed under the open page (e.g. the Super Admin claim): re-render with the new tier's controls */
-  if(!canWrite() && state.view==="setup"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); placeJK(); }
+  if(!isAdmin() && state.view==="setup"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); placeJK(); }
   renderDrawer();
 }
 /* ================= Users page (admin only) ================= */
@@ -3927,7 +3945,7 @@ function renderDrawer(){
     fn.textContent= nm + (myRole? " · "+roleLabel(myRole) : "");
   }
   var uu=$("dr-users"); if(uu) uu.hidden=!isAdmin();
-  var su=$("dr-setup"); if(su) su.hidden=!canWrite(); /* Setup is editor/admin only: readers never see the entry */
+  var su=$("dr-setup"); if(su) su.hidden=!isAdmin(); /* Setup (JK List, news sources, sync) is Admin / Super Admin only */
   markActiveView();
   syncHeaderRegion();
   renderDraftSwitch();
@@ -4075,7 +4093,7 @@ $("dr-logout").addEventListener("click",function(){
 });
 $("btn-pick-region").addEventListener("click",function(){ $("btn-menu").click(); });
 $("dr-setup").addEventListener("click",function(){
-  if(!canWrite()) return; /* Setup is editor/admin only */
+  if(!isAdmin()) return; /* Setup is Admin / Super Admin only */
   closeDrawer();
   if(NAT.active) setNational(false);
   if(!state.slot) switchRegion(lockedRegion() || lastRegion()); /* Setup is per region: with none picked yet it opens on the last one used */
@@ -4262,6 +4280,98 @@ function regionOptionsHtml(cur){
   }).join("");
 }
 var usersRoles={};
+/* ----- Access (Preview / Edit + sections / Approval / Admin / Super Admin) -----
+   Stored on the role doc (userroles, and pendingroles before first
+   sign-in) as role + approve + sections:
+     Preview only          role "reader"
+     Edit                  role "editor", sections null (all) or a list
+     Approval              approve:true (on any role; always on for admins)
+     Admin                 role "admin" — Setup + users; includes Edit and Approval
+     Super Admin           role "superadmin" — everything
+   firestore.rules enforces the same model. */
+var usersAccessOpen=null;
+function accessFromDoc(d){
+  d=d||{};
+  var r=d.role||"reader";
+  return { role:r, approve:(r==="admin" || r==="superadmin" || d.approve===true),
+           sections:(r==="editor" && Array.isArray(d.sections))? d.sections.slice() : null };
+}
+function accessSummary(d, withRegion){
+  if(!d || !d.role) return "No access yet";
+  var r=d.role, parts;
+  if(r==="superadmin") parts=["Super Admin (all access)"];
+  else if(r==="admin") parts=["Admin","Edit","Approval"];
+  else{
+    parts=["Preview"];
+    if(r==="editor") parts.push("Edit ("+(Array.isArray(d.sections)? d.sections.length+" of "+SECTIONS.length+" sections" : "all sections")+")");
+    if(d.approve===true) parts.push("Approval");
+    if(withRegion) parts.push(d.region? regionBySlot(+d.region).label+" only" : "All regions");
+  }
+  return parts.join(" · ");
+}
+function accessFormHtml(acc){
+  var su=isSuperAdmin(), r=acc.role||"reader", adm=(r==="admin" || r==="superadmin"), secs=acc.sections;
+  function row(name,title,desc,checked,disabled){
+    return '<label class="prow"><input type="checkbox" data-acc="'+name+'"'+(checked?" checked":"")+(disabled?" disabled":"")+'><span><strong>'+title+'</strong><span class="pd">'+desc+'</span></span></label>';
+  }
+  return '<div class="plist">'+
+    row("preview","Preview","See bulletin previews, draft or approved. Download, print and email. Everyone with access has this.",true,true)+
+    row("edit","Edit","Edit the bulletin sections ticked below, section by section.",r==="editor" || adm, adm)+
+    '<div class="secpick accsecs"'+(r==="editor"?"":" hidden")+'><label class="secall"><input type="checkbox" data-acc-all'+(secs?"":" checked")+'> All sections</label><div class="grid2">'+
+      SECTIONS.map(function(sec){ return '<label><input type="checkbox" data-acc-sec value="'+sec[0]+'"'+((!secs || secs.indexOf(sec[0])>=0)?" checked":"")+(secs?"":" disabled")+'> '+esc(sec[1])+'</label>'; }).join("")+'</div></div>'+
+    row("approve","Approval","Approve a bulletin, which locks that month.",acc.approve || adm, adm)+
+    row("admin","Admin","Setup (JK List, news sources, sync) and managing other users' access. Includes Edit and Approval."+(su?"":" Only a Super Admin can grant it."),adm, !su || r==="superadmin")+
+    row("superadmin","Super Admin","All access, including making Admins and Super Admins."+(su?"":" Only a Super Admin can grant it."),r==="superadmin", !su)+
+  '</div>';
+}
+function readAccessForm(host){
+  function on(n){ var el=host.querySelector('[data-acc="'+n+'"]'); return !!(el && el.checked); }
+  var role= on("superadmin")? "superadmin" : on("admin")? "admin" : on("edit")? "editor" : "reader";
+  var sections=null, all=host.querySelector("[data-acc-all]");
+  if(role==="editor" && all && !all.checked)
+    sections=[].slice.call(host.querySelectorAll("[data-acc-sec]")).filter(function(c){ return c.checked; }).map(function(c){ return c.value; });
+  return { role:role, approve:(role==="admin" || role==="superadmin")? true : on("approve"), sections:sections };
+}
+/* Ticking Admin / Super Admin / Edit redraws the checklist (admin
+   tiers force Edit + Approval on); "All sections" unlocks the list. */
+function wireAccessForm(host, onChange){
+  host.addEventListener("change",function(e){
+    var t=e.target;
+    if(t.matches('[data-acc="superadmin"],[data-acc="admin"],[data-acc="edit"]')){
+      var a=readAccessForm(host);
+      if(t.matches('[data-acc="superadmin"]') && !t.checked) a.role="admin";
+      if(t.matches('[data-acc="admin"]') && !t.checked){ a.role="editor"; a.approve=true; }
+      host.innerHTML=accessFormHtml(a);
+    }
+    if(t.matches("[data-acc-all]")){
+      host.querySelectorAll("[data-acc-sec]").forEach(function(c){ c.disabled=t.checked; c.checked=true; });
+    }
+    if(onChange) onChange(readAccessForm(host));
+  });
+}
+function updatePendingSummary(){
+  var pa=$("pu-access"), sm=$("pu-summary"); if(!pa || !sm || !pa.firstChild) return;
+  var a=readAccessForm(pa); a.region=$("pu-region").value? +$("pu-region").value : null;
+  sm.textContent="Summary: "+accessSummary(a,true);
+}
+function setUserAccess(uid, acc, region, prevRole){
+  if(!isAdmin()) return;
+  if(currentUser && uid===currentUser.uid) return; /* self-protection */
+  if(!isSuperAdmin()){
+    if(prevRole==="admin" || prevRole==="superadmin") return;
+    if(acc.role==="admin" || acc.role==="superadmin") return;
+  }
+  var ref=db.collection("userroles").doc(uid);
+  db.collection("userdirectory").doc(uid).get().then(function(s){
+    var d=s.exists? (s.data()||{}) : {};
+    var regional=(acc.role==="reader" || acc.role==="editor");
+    return ref.set({ email:d.email||"", displayName:d.displayName||"", role:acc.role,
+      region: regional? (region||null) : null,
+      sections: acc.role==="editor"? (acc.sections||null) : null,
+      approve: !!acc.approve, updatedAt:serverNow() });
+  }).then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
+    .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
+}
 /* Roles & Users region switcher. "" = All regions (everyone, as
    before). A region shows the people limited to that region first,
    then everyone else who can also open it (admins and all-region
@@ -4304,21 +4414,17 @@ function renderUsersPanel(users, roles){
        Admin's access — those rows are disabled for them. */
     var locked= isSelf || (!isSuperAdmin() && (role==="admin" || role==="superadmin"));
     var dis=locked? " disabled" : "";
-    var roleNote= role? ' <span style="color:var(--dim);font-size:12.5px">· '+esc(roleLabel(role))+'</span>'
-                      : ' <span style="color:var(--dim);font-size:12.5px">· No role — waiting</span>';
-    var secs=(role==="editor" && roles[u.uid] && Array.isArray(roles[u.uid].sections))? roles[u.uid].sections : null;
-    var secNote= role==="editor"? '<div class="secsum">Can edit: '+(secs? (secs.length? esc(secs.map(sectionLabel).join(", ")) : "no sections") : "All sections")+'</div>' : '';
-    var secBtn= role==="editor"? '<button type="button" class="btn small" data-secs-for="'+esc(u.uid)+'" aria-expanded="'+(usersSecsOpen===u.uid)+'"'+dis+'>Sections ('+(secs? secs.length+' of '+SECTIONS.length : 'all')+')</button>' : '';
-    var picker= (role==="editor" && usersSecsOpen===u.uid && !locked)? '<div class="secpick" data-secpick="'+esc(u.uid)+'">'+
-        '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px"><strong>Sections '+esc((u.displayName||u.email||"this person").split(" ")[0])+' can edit</strong>'+
-        '<label style="display:inline-flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" data-secall="'+esc(u.uid)+'"'+(secs?"":" checked")+'> All sections</label></div>'+
-        '<div class="grid2">'+SECTIONS.map(function(sec){ return '<label><input type="checkbox" data-sec-for="'+esc(u.uid)+'" value="'+sec[0]+'"'+((!secs || secs.indexOf(sec[0])>=0)?" checked":"")+(secs?"":" disabled")+'> '+esc(sec[1])+'</label>'; }).join("")+'</div>'+
-        '<p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">Unchecked sections are view-only for this person. Changes save right away.</p></div>' : '';
-    return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+roleNote+'<br><span>'+esc(u.email||"")+'</span>'+secNote+'</div>'+
-      '<select data-role-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'" aria-label="Role for '+esc(u.email||u.uid)+'"'+dis+'>'+opts+'</select>'+
-      ((role==="reader" || role==="editor")? '<select data-region-for="'+esc(u.uid)+'" aria-label="Region for '+esc(u.email||u.uid)+'"'+dis+'>'+regionOptionsHtml(roles[u.uid] && roles[u.uid].region)+'</select>' : '')+
-      secBtn+
-      '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'"'+dis+'>Remove access</button></div>'+picker;
+    var rd=roles[u.uid]||{};
+    var roleNote=' <span style="color:var(--dim);font-size:12.5px">· '+esc(role? accessSummary(rd,true) : "No access yet")+'</span>';
+    var open=(usersAccessOpen===u.uid && !locked);
+    var form= open? '<div class="accedit" data-acc-host="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'">'+
+        '<div class="rowflex" style="align-items:end;margin-bottom:6px"><div><label class="fl">Region</label><select data-acc-region>'+regionOptionsHtml(rd.region)+'</select></div></div>'+
+        '<div data-access-form>'+accessFormHtml(accessFromDoc(rd))+'</div>'+
+        '<div class="rowflex" style="align-items:center;justify-content:space-between"><span class="accsum" data-acc-sum></span>'+
+        '<div style="flex:0 0 auto;display:flex;gap:8px"><button type="button" class="btn small" data-acc-cancel>Cancel</button><button type="button" class="btn small primary" data-acc-save>Save access</button></div></div></div>' : '';
+    return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+roleNote+'<br><span>'+esc(u.email||"")+'</span></div>'+
+      '<button type="button" class="btn small" data-acc-open="'+esc(u.uid)+'" aria-expanded="'+open+'"'+dis+'>Change access</button>'+
+      '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'"'+dis+'>Remove access</button></div>'+form;
   }
   if(!users.length) host.innerHTML='<p style="color:var(--dim)">No one has signed in yet.</p>';
   else if(!usersRegion) host.innerHTML=users.map(rowHtml).join("");
@@ -4335,45 +4441,35 @@ function renderUsersPanel(users, roles){
       + grp("All regions (can also open "+esc(rl)+")", every, "None.")
       + (waiting.length? grp("No role yet", waiting, "") : "");
   }
-  host.querySelectorAll("[data-role-for]").forEach(function(sel){
-    sel.addEventListener("change",function(){ setUserRole(sel.getAttribute("data-role-for"), sel.value, sel.getAttribute("data-cur-role")||""); });
-  });
-  host.querySelectorAll("[data-region-for]").forEach(function(sel){
-    sel.addEventListener("change",function(){ setUserRegion(sel.getAttribute("data-region-for"), sel.value); });
-  });
-  host.querySelectorAll("[data-secs-for]").forEach(function(b){
+  host.querySelectorAll("[data-acc-open]").forEach(function(b){
     b.addEventListener("click",function(){
-      var uid=b.getAttribute("data-secs-for");
-      usersSecsOpen= usersSecsOpen===uid? null : uid;
+      var uid=b.getAttribute("data-acc-open");
+      usersAccessOpen= usersAccessOpen===uid? null : uid;
       renderUsersPanel(users, roles);
     });
   });
-  host.querySelectorAll("[data-secall]").forEach(function(cb){
-    cb.addEventListener("change",function(){
-      var uid=cb.getAttribute("data-secall");
-      /* unticking "All sections" starts from every section ticked, so nothing changes until a box is cleared */
-      setUserSections(uid, cb.checked? null : SECTIONS.map(function(x){ return x[0]; }));
-    });
-  });
-  host.querySelectorAll("[data-sec-for]").forEach(function(cb){
-    cb.addEventListener("change",function(){
-      var uid=cb.getAttribute("data-sec-for");
-      var list=[].slice.call(host.querySelectorAll('[data-sec-for="'+uid+'"]')).filter(function(x){ return x.checked; }).map(function(x){ return x.value; });
-      setUserSections(uid, list);
+  host.querySelectorAll("[data-acc-host]").forEach(function(box){
+    var uid=box.getAttribute("data-acc-host"), f=box.querySelector("[data-access-form]"), sum=box.querySelector("[data-acc-sum]"), rg=box.querySelector("[data-acc-region]");
+    function upd(){ var a=readAccessForm(f); a.region=rg.value? +rg.value : null; sum.textContent="Summary: "+accessSummary(a,true); }
+    wireAccessForm(f, upd); rg.addEventListener("change",upd); upd();
+    box.querySelector("[data-acc-cancel]").addEventListener("click",function(){ usersAccessOpen=null; renderUsersPanel(users, roles); });
+    box.querySelector("[data-acc-save]").addEventListener("click",function(){
+      usersAccessOpen=null;
+      setUserAccess(uid, readAccessForm(f), rg.value? +rg.value : null, box.getAttribute("data-cur-role")||"");
     });
   });
   host.querySelectorAll("[data-remove-for]").forEach(function(b){
     b.addEventListener("click",function(){ setUserRole(b.getAttribute("data-remove-for"), "", b.getAttribute("data-cur-role")||""); });
   });
-  /* The by-email form's role list follows the same cap. */
-  var pu=$("pu-role");
-  if(pu){
-    var cur=pu.value;
-    pu.innerHTML= roleChoices.filter(function(o){ return o[0]; }).map(function(o){
-      return '<option value="'+o[0]+'">'+o[1]+'</option>';
-    }).join("");
-    if([...pu.options].some(function(o){ return o.value===cur; })) pu.value=cur;
+  /* The by-email form: the same access checklist, drawn once per
+     sign-in (its Admin / Super Admin boxes follow the viewer's tier). */
+  var pa=$("pu-access");
+  if(pa && pa.getAttribute("data-tier")!==myRole){
+    pa.setAttribute("data-tier", myRole||"");
+    pa.innerHTML=accessFormHtml({ role:"editor", approve:false, sections:null });
+    if(!pa.getAttribute("data-wired")){ pa.setAttribute("data-wired","1"); wireAccessForm(pa, updatePendingSummary); $("pu-region").addEventListener("change",updatePendingSummary); }
   }
+  updatePendingSummary();
 }
 function setUserRole(uid, role, prevRole, region){
   if(!isAdmin()) return;
@@ -4439,7 +4535,7 @@ function renderPendingList(pending){
   var host=$("pending-list"); if(!host) return;
   if(usersRegion) pending=pending.filter(function(p){ return !p.region || String(p.region)===usersRegion; });
   host.innerHTML= pending.length? '<h4 style="margin:8px 0 4px">Waiting for first sign-in</h4>'+pending.map(function(p){
-    return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">Role on first sign-in: '+esc(p.role||"reader")+(p.region? ' · '+esc(regionBySlot(+p.region).label)+' only' : '')+'</span></div>'+
+    return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">On first sign-in: '+esc(accessSummary({role:p.role||"reader", approve:p.approve, sections:p.sections, region:p.region}, true))+'</span></div>'+
       '<button type="button" class="btn small danger" data-pending-remove="'+esc(p.email)+'">Remove</button></div>';
   }).join("") : "";
   host.querySelectorAll("[data-pending-remove]").forEach(function(b){
@@ -4454,22 +4550,25 @@ function renderPendingList(pending){
 $("pu-add").addEventListener("click",function(){
   if(!isAdmin()) return;
   var st=$("pending-status");
-  var email=($("pu-email").value||"").trim().toLowerCase(), role=$("pu-role").value;
+  var email=($("pu-email").value||"").trim().toLowerCase(), acc=readAccessForm($("pu-access")), role=acc.role;
   var region=(role==="reader" || role==="editor") && $("pu-region").value? +$("pu-region").value : null;
   if(!email || email.indexOf("@")<1){ st.textContent="Enter a valid email address."; return; }
-  if((role==="admin" || role==="superadmin") && !isSuperAdmin()){ st.textContent="Only a Super Admin can assign the "+roleLabel(role)+" role."; return; }
+  if((role==="admin" || role==="superadmin") && !isSuperAdmin()){ st.textContent="Only a Super Admin can give "+roleLabel(role)+" access."; return; }
+  if(role==="editor" && acc.sections && !acc.sections.length){ st.textContent="Tick at least one section for Edit, or untick Edit."; return; }
   /* Already signed in before? Then they are in the directory and
-     their role changes directly — no pending record needed. */
+     their access changes directly — no pending record needed. */
   var known=(directoryUsers||[]).filter(function(u){ return String(u.email||"").toLowerCase()===email; })[0];
   if(known){
-    if(currentUser && known.uid===currentUser.uid){ st.textContent="That is your own email — your role cannot be changed here."; return; }
-    setUserRole(known.uid, role, undefined, region);
-    st.textContent=email+" is already in the directory — role set directly.";
+    if(currentUser && known.uid===currentUser.uid){ st.textContent="That is your own email — your access cannot be changed here."; return; }
+    setUserAccess(known.uid, acc, region, (usersRoles[known.uid] && usersRoles[known.uid].role) || "");
+    st.textContent=email+" is already in the directory — access set directly.";
     $("pu-email").value="";
     return;
   }
-  db.collection("pendingroles").doc(email).set({ email:email, role:role, region:region, updatedAt:serverNow(), assignedBy:(currentUser && currentUser.email)||"" })
-    .then(function(){ st.textContent="Saved — "+email+" will get the "+role+" role on first sign-in."; $("pu-email").value=""; loadUsersPanel(); })
+  db.collection("pendingroles").doc(email).set({ email:email, role:role, region:region,
+      sections: role==="editor"? (acc.sections||null) : null, approve: !!acc.approve,
+      updatedAt:serverNow(), assignedBy:(currentUser && currentUser.email)||"" })
+    .then(function(){ st.textContent="Saved — "+email+" gets "+accessSummary({role:role, approve:acc.approve, sections:acc.sections, region:region}, true)+" on first sign-in."; $("pu-email").value=""; loadUsersPanel(); })
     .catch(function(e){ st.textContent="Save failed: "+e.message; });
 });
 function claimPendingRole(user){
@@ -4482,7 +4581,8 @@ function claimPendingRole(user){
       var d=ps.data()||{};
       if(!d.role) return;
       return db.collection("userroles").doc(user.uid).set({
-        email:user.email||"", displayName:user.displayName||"", role:d.role, region:d.region||null, updatedAt:serverNow()
+        email:user.email||"", displayName:user.displayName||"", role:d.role, region:d.region||null,
+        sections: Array.isArray(d.sections)? d.sections : null, approve: d.approve===true, updatedAt:serverNow()
       }).then(function(){
         db.collection("pendingroles").doc(email).delete().catch(function(){});
       });
@@ -4493,7 +4593,7 @@ auth.onAuthStateChanged(function(user){
   if(!user){
     clearSubs();
     if(roleUnsub){ roleUnsub(); roleUnsub=null; }
-    currentUser=null; myRole=null; myRegion=null; mySections=null; landedRegion=false;
+    currentUser=null; myRole=null; myRegion=null; mySections=null; myApprove=false; landedRegion=false;
     stopHome();
     state.slot=null; state.cur=null;
     showScreen("auth");
@@ -6385,7 +6485,7 @@ $("dr-analytics").addEventListener("click",openAnalytics);
 var ALL_VIEWS=["editor","preview","jk","news","archives","setup","users"];
 function setView(view){
   if(state.view==="editor" && view!=="editor" && edDirty){ guardLeave(function(){ setView(view); }); return; } /* unsaved edits: ask first */
-  if(view==="setup" && !canWrite()) view="preview"; /* Setup is editor/admin only, enforced here as well as in the drawer */
+  if(view==="setup" && !isAdmin()) view="preview"; /* Setup is Admin / Super Admin only, enforced here as well as in the drawer */
   if(view==="users" && !isAdmin()) view="preview"; /* Roles & Users is admin only, same rule */
   state.view=view;
   markActiveView();
@@ -7100,8 +7200,8 @@ function renderStatusBars(){
       if(s==="draft") html+='<button type="button" class="btn small" data-status-to="inreview">Submit for review</button>';
       if(s==="inreview"){
         html+='<button type="button" class="btn small" data-status-to="draft">Back to draft</button>';
-        if(isAdmin()) html+='<button type="button" class="btn small coral" data-status-to="approved">Approve bulletin</button>';
-        else html+='<span class="locknote">Only an admin can approve.</span>';
+        if(canApprove()) html+='<button type="button" class="btn small coral" data-status-to="approved">Approve bulletin</button>';
+        else html+='<span class="locknote">Only someone with Approval can approve.</span>';
       }
     }
     if(isAdmin() && c && s==="approved")
@@ -7114,18 +7214,25 @@ function renderStatusBars(){
     if(ov) ov.addEventListener("change",function(){ overrideLock=ov.checked; renderStatusBars(); });
   }
   var pv=$("preview-status");
-  if(pv) pv.innerHTML= state.cur? stepperHtml(state.cur)+" "+statusPillHtml(state.cur)+(bulletinStatus(state.cur)==="approved"? ' <span class="locknote">🔒 Locked</span>':"") : "";
+  if(pv){
+    pv.innerHTML= state.cur? stepperHtml(state.cur)+" "+statusPillHtml(state.cur)+(bulletinStatus(state.cur)==="approved"? ' <span class="locknote">🔒 Locked</span>':"") : "";
+    /* Approval without Edit: the approver works from the Preview */
+    if(state.cur && !state.curIsPlaceholder && !canWrite() && canApprove() && bulletinStatus(state.cur)==="inreview"){
+      pv.insertAdjacentHTML("beforeend",' <button type="button" class="btn small coral" data-status-to="approved">Approve bulletin</button>');
+      pv.querySelector("[data-status-to]").addEventListener("click",function(){ setBulletinStatus("approved"); });
+    }
+  }
   applyLockState();
   renderSetupBanner();
   renderDrawer(); /* the drawer's Current Month status label and the header region label ride the same paint */
 }
 function setBulletinStatus(to){
-  if(!canWrite()) return;
+  if(!canWrite() && !(to==="approved" && canApprove())) return;
   var c=state.cur; if(!c || state.curIsPlaceholder) return;
   var from=bulletinStatus(c);
   var allowed=(from==="draft" && to==="inreview") || (from==="inreview" && to==="draft") || (from==="inreview" && to==="approved");
   if(!allowed) return;
-  if(to==="approved" && !isAdmin()) return; /* approve is admin-only, enforced here as well as in the UI */
+  if(to==="approved" && !canApprove()) return; /* approving needs the Approval permission, enforced here as well as in the UI */
   c.status=to;
   if(to!=="approved") overrideLock=false;
   db.collection("bulletins").doc(state.slot+"_"+c.monthKey).update({status:to, updatedAt:serverNow()})
