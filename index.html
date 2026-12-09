@@ -5115,6 +5115,7 @@ function topUpSources(reg, slot, meta){
     return batch.commit();
   }).catch(function(e){ console.error(e); });
 }
+var NEWS_KEEP_DAYS=60; /* must match ops/news_cleanup.py */
 function topUpNewsItems(reg, slot){
   if(!canWrite()) return Promise.resolve();
   return loadRegionNews(reg).then(function(seed){
@@ -5125,8 +5126,13 @@ function topUpNewsItems(reg, slot){
     if(n.seedId) presentIds[n.seedId]=true;
     else if(n.title) legacyTitles[n.title.toLowerCase()]=true;
   });
+  /* Old unused items are removed from the database after NEWS_KEEP_DAYS
+     (ops/news_cleanup.py); items from the file dated before that window
+     are not added back. */
+  var keepFrom=new Date(Date.now()-NEWS_KEEP_DAYS*864e5).toISOString().slice(0,10);
   var missing=seed.filter(function(it){
     if(presentIds[it.seedId]) return false;
+    if(it.dateISO && it.dateISO<keepFrom) return false;
     /* Copies of the five original Southwest items may already be stored
        under random doc ids from the app's first seed, which gave them no
        seedId; count a title match among those as present so the legacy
