@@ -4928,7 +4928,7 @@ function subscribeAll(){
   unsubs.push(db.collection("bulletins").where("slot","==",slot).onSnapshot(function(snap){
     state.bulletins={};
     snap.forEach(function(d){ var b=d.data(); state.bulletins[b.monthKey]=b; });
-    renderArchives(); maybeLoadEditor(); renderSeedBox(); renderMetros(); if(state.view==="preview") renderPreview();
+    renderArchives(); maybeLoadEditor(); openCurrentIfReady(!snap.metadata.fromCache); renderSeedBox(); renderMetros(); if(state.view==="preview") renderPreview();
     renderSyncControl();
     markSnap("bulletins");
     scheduleDraftAutoRefresh();
@@ -5725,7 +5725,7 @@ function switchRegion(slot){
   if(lr && slot!==lr) return; /* a regional user stays in their own region */
   if(edDirty && slot!==state.slot){ guardLeave(function(){ switchRegion(slot); }, function(){ renderDrawer(); renderSetupRegion(); }); return; }
   if(NAT.active) setNational(false);
-  state.slot=slot; state.cur=null;
+  state.slot=slot; state.cur=null; state.openCurrent=false;
   try{ localStorage.setItem("ivss-last-region", String(slot)); }catch(e){}
   subscribeAll();
   renderDrawer();
@@ -7197,9 +7197,36 @@ $("dr-analytics").addEventListener("click",openAnalytics);
     if(v==="") return; /* the placeholder is not a selection */
     closeDrawer();
     if(v==="national"){ setNational(true); return; }
-    switchRegion(+v);
+    openRegionCurrent(+v);
   });
 })();
+/* Picking a region in the drawer dropdown opens that region's Current
+   Month Bulletin in Preview, from wherever the user was (Setup, News,
+   Analytics...). The region's bulletins arrive a moment later, so the
+   wish is parked in state.openCurrent and the bulletins snapshot
+   fulfils it (openCurrentIfReady): this month's bulletin when it is on
+   file, otherwise the drawer's Current Month Bulletin entry. National
+   is not a region and keeps its compiled view. */
+function openRegionCurrent(slot){
+  if(edDirty){ guardLeave(function(){ openRegionCurrent(slot); }, function(){ renderDrawer(); }); return; }
+  switchRegion(slot);
+  if(state.slot!==slot) return; /* a regional user stays in their own region */
+  state.openCurrent=true;
+  drawerGo("preview"); /* the bulletins snapshot then calls openCurrentIfReady */
+}
+function openCurrentIfReady(final){
+  if(!state.openCurrent || edDirty) return;
+  var n=new Date(), want=state.bulletins[monthKey(n.getFullYear(), n.getMonth()+1)];
+  if(!want && (!final || !Object.keys(state.bulletins).length)) return; /* a cached first snapshot can be partial, and a region's first open seeds its bulletins a moment later: wait */
+  state.openCurrent=false;
+  if(!want) want=completedBulletin();
+  if(want && want.slot===state.slot && !(state.cur && state.cur.monthKey===want.monthKey && !state.curIsPlaceholder)){
+    loadIntoEditor(want);
+    state.curIsPlaceholder=false;
+    if(state.view==="preview") renderPreview();
+  }
+  renderDrawer();
+}
 /* One view switch for tabs and drawer alike. The tab bar holds only
    Editor / Preview / News Feed; the Setup page and the Users page
    are views of their own, reached from the drawer. */
