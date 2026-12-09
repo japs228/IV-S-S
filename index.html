@@ -7145,6 +7145,10 @@ function incTypesText(r){ return (r.types||[]).join(", ") || r.category || "Inci
    set from the history), rKey, total, other, changed:{counts,trend,
    critical,sources,period}}. */
 function incHistoryView(b, hist){
+  /* A fault here must never stop the bulletin from opening: fall back to what it stored. */
+  try{ return incHistoryViewRaw(b, hist); }catch(e){ console.error("Incident history view failed", e); return null; }
+}
+function incHistoryViewRaw(b, hist){
   if(!hist || !hist.months || !incFollows(b)) return null;
   var rKey=incReportKey(b); if(!rKey) return null;
   var pKey=incPrevKey(rKey), mo=hist.months[rKey]||{}, pmo=hist.months[pKey]||{};
@@ -7207,7 +7211,7 @@ function incHistoryView(b, hist){
      block on page 1 (they are not internal reports, so they stay out of
      the counts and the trend). */
   var rec=(Array.isArray(mo.rec)? mo.rec : []).slice().sort(function(x,y){ return String(y.date||"").localeCompare(String(x.date||"")); });
-  return { b:out, rKey:rKey, total:n, other:other, rec:rec, changed:ch, any:Object.keys(ch).length>0 };
+  return { b:out, rKey:rKey, total:list.length, other:other, rec:rec, changed:ch, any:Object.keys(ch).length>0 };
 }
 /* ---------- Trend watch: the month's most important safety point ----------
    Each bulletin's Trend watch box highlights what matters most for
