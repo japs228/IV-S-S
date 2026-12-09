@@ -610,6 +610,15 @@
   .secpill.edited{color:#8a5a00;background:var(--warn-soft);border-color:#f0b84a}
   .card.secdirty{border-color:#f0b84a;box-shadow:0 0 0 2px rgba(240,184,74,.35)}
   .card.seclocked{opacity:.6;background-image:repeating-linear-gradient(135deg,transparent,transparent 12px,rgba(0,0,0,.025) 12px,rgba(0,0,0,.025) 24px)}
+  .setupbanner{margin:10px 0 0;border:1px solid #e3c27a;border-left:4px solid #d39a1e;background:#fff8e6;color:#3d3220;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.45}
+  .setupbanner ul{margin:6px 0 6px 18px;padding:0}
+  .setupbanner li{margin:1px 0}
+  .setupbanner .sbacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+  .setupbanner .sbnote{color:#6b5a35;font-size:13px}
+  .setupbanner.locked{border-color:var(--border);border-left-color:#7a8aa3;background:var(--surface);color:var(--body)}
+  .setupbanner.locked .sbnote{color:var(--dim)}
+  @media (prefers-color-scheme:dark){ .setupbanner:not(.locked){background:#2c2414;color:#f1e3c4;border-color:#6b5420} .setupbanner:not(.locked) .sbnote{color:#d5c39b} }
+  @media print{ .setupbanner{display:none !important} }
   .scopebanner{background:var(--brand-soft,#eef3fa);border:1px solid var(--brand-line,#c9d8ec);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
   #leave-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:3000;padding:16px}
   #leave-modal[hidden]{display:none}
@@ -935,6 +944,7 @@
        editor form. renderStatusBars() paints it (id ed-statusbar). -->
   <div id="bulletin-topbar" class="no-print" hidden>
     <div class="rowflex" id="ed-statusbar" style="align-items:center;gap:10px"></div>
+    <div class="setupbanner" id="setup-banner" role="status" hidden></div>
   </div>
 
   <!-- ===== NO REGION SELECTED (empty state) ===== -->
@@ -1054,7 +1064,7 @@
       <p class="statusline" id="ed-monthlabel"></p>
       <div class="edtools">
         <button type="button" class="btn small" id="btn-newmonth">Start a new month (blank counts)</button>
-        <button type="button" class="btn small" id="btn-syncjk">Sync centers from JK List</button>
+        <button type="button" class="btn small" id="btn-syncjk" title="Re-apply the region's current setup (centers and metros from the JK List). Counts and written sections are kept.">Refresh from setup</button>
       </div>
     </div>
 
@@ -4520,14 +4530,15 @@ function subscribeAll(){
     renderArchives(); maybeLoadEditor(); renderSeedBox(); renderMetros(); if(state.view==="preview") renderPreview();
     renderSyncControl();
     markSnap("bulletins");
+    scheduleDraftAutoRefresh();
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("jkcenters").where("slot","==",slot).onSnapshot(function(snap){
     state.jk=[];
     snap.forEach(function(d){ var c=d.data(); c.id=d.id; state.jk.push(c); });
     state.jk.sort(function(a,b){ return a.name.localeCompare(b.name); });
     renderJK(); renderSeedBox(); renderSyncControl();
-    if(state.cur && jkSignature()!==state.curJkSig){ syncEditorFromJK(false); }
     markSnap("jk");
+    scheduleDraftAutoRefresh(); /* drafts follow setup; in review / approved get the banner */
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("newsitems").where("slot","==",slot).onSnapshot(function(snap){
     state.news=[];
@@ -6458,19 +6469,162 @@ $("btn-newmonth").addEventListener("click",function(){
   $("save-status").textContent="Blank "+b.monthLabel+" bulletin started — fill in the counts and Save.";
   $("save-status").className="statusline";
 });
-function syncEditorFromJK(announce){
-  if(!state.cur) return;
-  if(bulletinLocked(state.cur)){
-    if(announce){ $("save-status").textContent="This bulletin is approved and locked — centers were not synced."; $("save-status").className="statusline err"; }
-    return;
-  }
-  if(!state.jk.length){ if(announce){ $("save-status").textContent="This region's JK List is empty — add centers in the JK List tab first."; $("save-status").className="statusline err"; } return; }
-  state.cur.rows=rowsFromJK(countMaps(state.cur.rows));
-  state.curJkSig=jkSignature();
-  renderKpiGrid();
-  if(announce){ $("save-status").textContent="Centers synced from the JK List ("+state.jk.length+" centers). Counts kept where the center name matched."; $("save-status").className="statusline ok"; }
+/* ----- Refresh from setup -----
+   A bulletin keeps its own copy of each center's name and metro in
+   its rows (so an approved bulletin stays exactly as it was approved).
+   That copy is what the metro breakdown, the KPI grid and Analytics
+   read, so a later change in Setup (a center moved to another metro,
+   a center renamed, added or removed in the JK List) does not reach a
+   saved bulletin on its own. This part brings it across:
+   - setupRefresh(b) works out the bulletin's rows under the current
+     setup and lists what changed. Counts follow each center (by JK id,
+     then by name); a center that left the JK List is dropped only when
+     it has no reports this month, otherwise it stays as a plain row so
+     no count is lost; rows added by hand (not in the JK List) stay.
+     Every written section is untouched: only rows change.
+   - Draft bulletins for the current month and later follow setup
+     automatically (autoRefreshDrafts): whenever the JK List or the
+     bulletins change, such a draft whose rows are behind is rewritten
+     with the refreshed rows. Older months are history and only get
+     the banner. The draft open in
+     the editor with unsaved edits is refreshed in the editor instead
+     and left for the person to save.
+   - In-review and approved bulletins are never changed on their own.
+     The banner under the status bar says what is out of date; In
+     review gets a Refresh from setup button, Approved stays locked
+     (an admin can use Override lock, then refresh with a confirm). */
+function setupRefresh(b){
+  var rows=(b && b.rows)||[], changes=[];
+  if(!state.jk.length) return { rows:rows, changes:changes };
+  var byId={}, byName={}, jkIds={}, jkNames={};
+  rows.forEach(function(r){ if(r.jkId) byId[r.jkId]=r; var n=(r.name||"").toLowerCase(); if(!byName[n]) byName[n]=r; });
+  state.jk.forEach(function(c){ jkIds[c.id]=true; jkNames[(c.name||"").toLowerCase()]=true; });
+  var fresh=rowsFromJK(countMaps(rows));
+  state.jk.forEach(function(c){
+    var r=byId[c.id] || byName[(c.name||"").toLowerCase()];
+    var m=(c.metro||"").trim()||"Unassigned";
+    if(!r){ changes.push({kind:"added", name:c.name, to:m}); return; }
+    var rm=(r.metro||"").trim()||"Unassigned";
+    if(rm!==m) changes.push({kind:"metro", name:c.name, from:rm, to:m});
+    if((r.name||"")!==(c.name||"")) changes.push({kind:"rename", name:c.name, from:r.name});
+  });
+  var extra=[];
+  rows.forEach(function(r){
+    if((r.jkId && jkIds[r.jkId]) || jkNames[(r.name||"").toLowerCase()]) return; /* covered by the JK List */
+    if(r.fromJK){
+      if(rowTotal(r)>0){ var k=clone(r); k.fromJK=false; k.jkId=""; extra.push(k); changes.push({kind:"gone-kept", name:r.name}); }
+      else changes.push({kind:"removed", name:r.name});
+      return;
+    }
+    extra.push(clone(r)); /* a row added by hand stays */
+  });
+  return { rows:fresh.concat(extra), changes:changes };
 }
-$("btn-syncjk").addEventListener("click",function(){ syncEditorFromJK(true); });
+function setupChangeText(ch){
+  if(ch.kind==="metro") return "<strong>"+esc(ch.name)+"</strong> moved from "+esc(ch.from)+" to <strong>"+esc(ch.to)+"</strong>";
+  if(ch.kind==="rename") return "<strong>"+esc(ch.from)+"</strong> is now called <strong>"+esc(ch.name)+"</strong>";
+  if(ch.kind==="added") return "<strong>"+esc(ch.name)+"</strong> ("+esc(ch.to)+") was added to the JK List";
+  if(ch.kind==="removed") return "<strong>"+esc(ch.name)+"</strong> is no longer in the JK List (no reports this month, so it will be dropped)";
+  return "<strong>"+esc(ch.name)+"</strong> is no longer in the JK List (it has reports this month, so it stays as a hand-added row)";
+}
+function refreshFromSetup(announce, save){
+  var c=state.cur, st=$("save-status"); if(!c) return;
+  function say(msg, cls){ if(announce && st){ st.textContent=msg; st.className="statusline"+(cls? " "+cls : ""); } }
+  if(bulletinLocked(c)){ say("This bulletin is approved and locked, so it was not refreshed. An admin can turn on Override lock first.", "err"); return; }
+  if(!canEditSection("counts")){ say("Refreshing from setup changes the incident counts section, which you can't edit.", "err"); return; }
+  if(!state.jk.length){ say("This region's JK List is empty, so there is no setup to refresh from. Add centers in Setup first.", "err"); return; }
+  if(bulletinStatus(c)==="approved" && !confirm("This bulletin is approved. Refresh its centers and metros from the current setup anyway? Counts and written sections stay as they are.")) return;
+  var wasDirty=edDirty, r=setupRefresh(c);
+  c.rows=r.rows; state.curJkSig=jkSignature();
+  renderKpiGrid(); renderSetupBanner();
+  if(state.view==="preview") renderPreview();
+  if(!r.changes.length){ say("Already up to date with setup ("+state.jk.length+" centers). Nothing changed.", "ok"); return; }
+  dirtySecs.counts=true; setDirty(true);
+  var n=r.changes.length, what=n+" change"+(n===1?"":"s")+" from setup";
+  if(save && !wasDirty && state.bulletins[c.monthKey]){
+    saveBulletin().then(function(ok){ if(ok) say("Refreshed and saved: "+what+". Counts and written sections were kept.", "ok"); });
+  } else say("Refreshed: "+what+". Counts and written sections were kept. Save to keep it.", "ok");
+}
+$("btn-syncjk").addEventListener("click",function(){ refreshFromSetup(true, false); });
+function renderSetupBanner(){
+  var el=$("setup-banner"); if(!el) return;
+  var c=state.cur;
+  if(!c || state.curIsPlaceholder || !state.bulletins[c.monthKey] || !state.jk.length || !canWrite()){ el.hidden=true; el.innerHTML=""; return; }
+  var ch=setupRefresh(c).changes;
+  if(!ch.length){ el.hidden=true; el.innerHTML=""; return; }
+  var s=bulletinStatus(c), locked=bulletinLocked(c);
+  var lead= s==="approved"? "Setup has changed since this bulletin was approved."
+          : "Setup has changed since this bulletin's centers were last updated.";
+  var shown=ch.slice(0,6), more=ch.length-shown.length;
+  var html='<strong>'+lead+'</strong><ul>'+shown.map(function(x){ return "<li>"+setupChangeText(x)+"</li>"; }).join("")+
+    (more>0? "<li>and "+more+" more</li>" : "")+"</ul>";
+  var acts="";
+  if(locked){
+    acts='<span class="sbnote">Approved bulletins keep the centers and metros they were approved with. '+(isAdmin()? "To refresh it anyway, turn on Override lock above." : "An admin can unlock it to refresh.")+'</span>';
+  } else if(!canEditSection("counts")){
+    acts='<span class="sbnote">Someone who can edit incident counts can refresh it.</span>';
+  } else {
+    acts='<button type="button" class="btn small" id="btn-setup-refresh">Refresh from setup</button>'+
+      '<span class="sbnote">Updates centers and metros only. Counts and every written section stay as they are.</span>';
+  }
+  el.innerHTML=html+'<div class="sbacts">'+acts+'</div>';
+  el.classList.toggle("locked", locked);
+  el.hidden=false;
+  var b=$("btn-setup-refresh");
+  if(b) b.addEventListener("click",function(){ refreshFromSetup(true, true); });
+}
+/* Draft bulletins follow setup on their own (see above). Debounced, so
+   a metro rename that touches many centers runs once. */
+var draftRefreshTimer=null, draftRefreshBusy={};
+function followsSetup(b){
+  if(!b || bulletinStatus(b)!=="draft") return false;
+  var n=new Date(), mk=b.monthKey || (b.year&&b.month? monthKey(b.year,b.month) : "");
+  return !mk || mk>=monthKey(n.getFullYear(), n.getMonth()+1);
+}
+function scheduleDraftAutoRefresh(){
+  clearTimeout(draftRefreshTimer);
+  draftRefreshTimer=setTimeout(autoRefreshDrafts, 700);
+}
+function autoRefreshDrafts(){
+  renderSetupBanner();
+  if(!canWrite() || !canEditSection("counts") || !state.jk.length || !seedCheck || !seedCheck.ready.bulletins || !seedCheck.ready.jk) return;
+  var slot=state.slot;
+  /* The bulletin open in the editor first: a draft with unsaved edits is
+     refreshed in the editor (the person saves it); a clean draft just
+     takes the refreshed rows so the editor matches what gets stored. */
+  var c=state.cur;
+  if(c && !bulletinLocked(c) && (followsSetup(c) || !state.bulletins[c.monthKey])){
+    var rc=setupRefresh(c);
+    if(rc.changes.length){
+      c.rows=rc.rows; state.curJkSig=jkSignature();
+      if(edDirty || !state.bulletins[c.monthKey]){
+        if(state.bulletins[c.monthKey]){ dirtySecs.counts=true; setDirty(true); }
+      } else if(edBase){ edBase.rows=clone(rc.rows); }
+      renderKpiGrid();
+      if(state.view==="preview") renderPreview();
+      var st=$("save-status");
+      if(st && state.bulletins[c.monthKey]){ st.textContent="Setup changed: centers and metros refreshed ("+rc.changes.length+" change"+(rc.changes.length===1?"":"s")+")."+(edDirty? " Save to keep it." : ""); st.className="statusline ok"; }
+    }
+  }
+  Object.keys(state.bulletins).forEach(function(k){
+    var b=state.bulletins[k];
+    if(!followsSetup(b)) return;
+    if(c && c.monthKey===k && edDirty) return; /* handled in the editor above */
+    var id=slot+"_"+k;
+    if(draftRefreshBusy[id]) return;
+    var r=setupRefresh(b); if(!r.changes.length) return;
+    /* A draft still exactly as the last Space pull left it keeps that
+       status after the refresh (its fingerprint moves with it), so a
+       later Update can still bring the Space's edits in. */
+    var h=pulledHash("bulletins", id), untouched=!!h && recordContentHash(b)===h;
+    draftRefreshBusy[id]=true;
+    db.collection("bulletins").doc(id).update({ rows:r.rows, updatedAt:serverNow() }).then(function(){
+      if(untouched){ var nb=clone(b); nb.rows=r.rows; recordPulledHash("bulletins", id, nb); }
+    }).catch(function(e){ console.error("Draft refresh from setup failed", e); })
+      .then(function(){ delete draftRefreshBusy[id]; });
+  });
+  renderSetupBanner();
+}
 
 /* ----- KPI grid ----- */
 function rowTotal(r){ return r.counts.reduce(function(a,b){ return a+(+b||0); },0); }
@@ -6614,6 +6768,7 @@ function renderStatusBars(){
   var pv=$("preview-status");
   if(pv) pv.innerHTML= state.cur? stepperHtml(state.cur)+" "+statusPillHtml(state.cur)+(bulletinStatus(state.cur)==="approved"? ' <span class="locknote">🔒 Locked</span>':"") : "";
   applyLockState();
+  renderSetupBanner();
   renderDrawer(); /* the drawer's Current Month status label and the header region label ride the same paint */
 }
 function setBulletinStatus(to){
