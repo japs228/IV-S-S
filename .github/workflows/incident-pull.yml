@@ -1,0 +1,88 @@
+name: Daily incident pull
+
+# Every day at 5 AM Central: sign in to the incident portal (read only),
+# read the internal and external incident lists, and update the incident
+# counts in data/bulletins/ plus the report list in data/incidents/.
+# GitHub schedules run in UTC, so there is one schedule for each side of
+# daylight saving time and the job skips the one that is not 5 AM in
+# Chicago. It can also be started by hand from the Actions tab.
+#
+# Needs two repository secrets: PORTAL_USERNAME and PORTAL_PASSWORD
+# (Settings > Secrets and variables > Actions). Use a view-only portal
+# account if you can.
+#
+# Privacy: only date, report ID, region, center, incident type and status
+# are read. Names, phone numbers, descriptions and other personal details
+# are never read, saved, logged or uploaded as artifacts.
+
+on:
+  schedule:
+    - cron: "0 10 * * *"   # 5 AM CDT (summer)
+    - cron: "0 11 * * *"   # 5 AM CST (winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: incident-pull
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Skip the schedule that is not 5 AM Central today
+        id: gate
+        run: |
+          zone=$(TZ=America/Chicago date +%Z)
+          want="0 11 * * *"; [ "$zone" = "CDT" ] && want="0 10 * * *"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "$want" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Not 5 AM Central for this schedule ($zone); skipping."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+
+      - name: Read the portal (read only)
+        if: steps.gate.outputs.run == 'true'
+        env:
+          PORTAL_USERNAME: ${{ secrets.PORTAL_USERNAME }}
+          PORTAL_PASSWORD: ${{ secrets.PORTAL_PASSWORD }}
+        run: python ops/portal_pull.py "$RUNNER_TEMP/portal"
+
+      - name: Update bulletin counts
+        if: steps.gate.outputs.run == 'true'
+        run: python ops/apply_incidents.py "$RUNNER_TEMP/portal"
+
+      - name: Delete the downloaded rows
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/portal"
+
+      - name: Commit and push
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git add data/bulletins data/incidents data/sync-status.json
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daily incident pull from the portal"
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
