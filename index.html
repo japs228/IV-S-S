@@ -894,6 +894,75 @@
   @media (max-width:900px){ .inc-months{grid-template-columns:repeat(6,minmax(0,1fr))} }
   @media (max-width:480px){ .inc-months{grid-template-columns:repeat(4,minmax(0,1fr))} }
   @media (prefers-color-scheme: dark){ .inc-pull{background:#14233a;border-color:#2c4a72} .inc-pull .inc-last{border-top-color:#2c4a72} .inc-mo.on{background:#16283f;border-color:#5b8fd0} .inc-years button[aria-selected="true"]{background:#2c5d97;border-color:#2c5d97} .inc-mo small{color:#5fd3a5} }
+  /* Incident history PDF export (Super Admin) */
+  .rep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:6px 0 14px}
+  .rep-item{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--text);font:inherit}
+  .rep-item small{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--dim)}
+  .rep-item b{font-size:15px}
+  .rep-item span{font-size:13px;color:var(--body);line-height:1.4}
+  .rep-item:hover{border-color:var(--brand-line,#c9d9ec)}
+  .rep-item.on{border-color:#1d4a7f;box-shadow:inset 0 0 0 1px #1d4a7f;background:var(--brand-soft,#e9f1fa)}
+  @media (prefers-color-scheme: dark){ .rep-item.on{border-color:#5b8fd0;box-shadow:inset 0 0 0 1px #5b8fd0} }
+  .inc-exp{border:1px solid var(--brand-line,#c9d9ec);background:var(--brand-soft,#e9f1fa);border-radius:12px;padding:12px 14px;margin:6px 0 14px}
+  .inc-exphd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:8px}
+  .inc-exphd b{font-size:15px;color:var(--text)}
+  .inc-exphd span{font-size:13px;color:var(--dim)}
+  .inc-exp .inc-ctl{margin:4px 0 8px}
+  .inc-exp .inc-ctl input[type=checkbox]{width:16px;height:16px;min-height:0;margin:0;accent-color:#1d4a7f}
+  .inc-exp .inc-ctl label small{font-weight:600;color:var(--dim)}
+  .inc-expsrc label{color:var(--text)}
+  .inc-expflt select{font-weight:600;max-width:260px}
+  .inc-expgo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:4px}
+  .inc-expn{font-size:13px;color:var(--dim)}
+  .inc-exp .bp-msg{margin:8px 0 0;font-size:13px;color:var(--dim)}
+  .inc-exp .bp-msg.ok{color:#0b7a5c} .inc-exp .bp-msg.err{color:#b3261e}
+  @media (prefers-color-scheme: dark){ .inc-exp .bp-msg.ok{color:#5fd3a5} .inc-exp .bp-msg.err{color:#f08a8a} }
+  /* The exported pages (.doc.ihx): bulletin styles plus a few table rules. */
+  .ihx .docbody{padding-bottom:30px}
+  .ihx .ihx-blk{margin-bottom:12px}
+  .ihx .glance p{font-size:12.5px;line-height:1.45}
+  .ihx .ihx-panel{grid-template-columns:1.35fr 1fr}
+  .ihx .ihx-legend{flex-wrap:wrap}
+  .ihx .crow .nm{width:40px}
+  .ihx .ihx-sub{font-size:12.7px;font-weight:800;color:#12294a;margin:2px 0 6px}
+  .ihx .ihx-reg{font-style:normal;font-weight:500;color:#6a7991;margin-left:4px}
+  .ihx .mrow .mname{font-size:10.5px}
+  .ihx .ihx-year{font-size:13px;font-weight:800;color:#12294a;margin:6px 0 3px}
+  .ihx .ihx-year span{font-size:10.5px;font-weight:600;color:#6a7991;margin-left:6px}
+  .ihx table.ihx-t{font-size:10.5px}
+  .ihx table.ihx-t th{font-size:8.8px;letter-spacing:.6px;padding:4px 5px;white-space:nowrap}
+  .ihx table.ihx-t td{padding:4px 5px;line-height:1.3}
+  .ihx table.ihx-t .n{text-align:right;font-variant-numeric:tabular-nums}
+  .ihx table.ihx-t tr.ihx-tot td{border-top:1.5px solid #12294a;background:#f2f6fb;font-weight:800}
+  .ihx .ihx-dot{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:3px;vertical-align:0}
+  .ihx .ihx-z{color:#b6c1cf}
+  .ihx table.ihx-list td{padding:3.5px 5px}
+  .ihx .ihx-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.8px;color:#45566f}
+  .ihx .pill{font-size:8.4px;padding:2px 7px}
+  .ihx .pill.ihx-crit{background:#dc3c3d;color:#fff}
+  .ihx .pill.ihx-rec{background:#ede9fb;color:#4b3bb3}
+  .ihx .ihx-donut ul{columns:2;column-gap:10px;font-size:9.6px}
+  .ihx .ihx-donut li{break-inside:avoid;padding:1.5px 0}
+  .ihx .ihx-donut li .pc{min-width:24px}
+  .ihx .ihx-panel{grid-template-columns:1fr 1.15fr !important}
+  .ihx table.ihx-types td:first-child{white-space:nowrap}
+  .ihx .ihx-legend{font-size:9.2px;gap:3px 8px}
+  .ihx table.ihx-simple{table-layout:fixed}
+  .ihx table.ihx-simple th.ihx-ctrc{width:142px}
+  .ihx table.ihx-simple th.ihx-tyh{white-space:normal;font-size:7.4px;letter-spacing:.2px;line-height:1.2;vertical-align:bottom;text-transform:none;font-weight:700}
+  .ihx table.ihx-simple td{padding:3.5px 4px;font-size:10px}
+  .ihx table.ihx-simple td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ihx tr.ihx-grp td{background:#12294a;color:#fff;font-weight:800;font-size:10px;letter-spacing:.6px;text-transform:uppercase;padding:4px 6px}
+  .ihx tr.ihx-sub2 td{background:#f2f6fb;font-weight:700;border-bottom:1.5px solid #c9d9ec}
+  .inc-expsty{flex-direction:column;align-items:flex-start;gap:4px}
+  .inc-expsty .inc-for{align-self:flex-start}
+  .inc-expsty input[type=radio]{width:16px;height:16px;min-height:0;margin:0;accent-color:#1d4a7f}
+  .ihx .ihx-regbar{background:#12294a;color:#fff;font-weight:800;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;padding:5px 8px;border-radius:4px;margin:4px 0 2px}
+  .ihx table.ihx-yr td{padding:2.5px 4px}
+  .ihx table.ihx-yr td:first-child{font-weight:600;padding-left:14px}
+  .ihx tr.ihx-ctrg td{background:#e9f1fa;color:#12294a;text-transform:none;letter-spacing:0;font-size:10.5px;padding:4px 6px !important}
+  .ihx tr.ihx-ctrg td span{font-weight:600;color:#6a7991;margin-left:6px}
+  .ihx .ihx-note{font-size:9.5px;color:#6a7991;line-height:1.4;margin:0}
   .inc-ph{margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px dashed #d09a1e;background:#fff7e0;color:#5c4300;font-size:13.5px}
   .inc-reg{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
   .inc-reghd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
@@ -5873,7 +5942,7 @@ $("dr-home").addEventListener("click",goHome);
    It is read-only and stores nothing. Opened from the drawer; it
    lives on the no-region page like the admin home, so picking a
    region (or National, or Status by Region) leaves it. */
-var ANA={ cards:[], evCards:[], events:[], added:{}, dismissed:{}, sel:{}, showDis:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30,
+var ANA={ incExp:{ open:true, style:"simple", from:"", to:"", src:{}, list:false, f:{ center:"", type:"", status:"", crit:false } }, cards:[], evCards:[], events:[], added:{}, dismissed:{}, sel:{}, showDis:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30,
   tab:"analysis", inc:{}, incMonth:"", incShow:"all", incSel:{}, incFlash:null };
 var ANA_HATE_RE=/hate[- ]?crime|\bhate\b|bias[- ](incident|crime|motivated)|antisemit|islamophob|anti-?muslim|anti-?jewish|anti-?sikh|anti-?hindu|anti-?asian|anti-?semit|swastika|racially motivated|ethnic intimidation/i;
 var ANA_FAITH_RE=/mosque|church|synagogue|temple|jamatkhana|gurdwara|chabad|menorah|houses? of worship|places? of worship|faith[- ]based|faith communit|congregation|parish|imam\b|pastor|rabbi|worshipp?ers|\bquran\b/i;
@@ -6141,7 +6210,7 @@ function anaControlsHtml(){
     '<div class="ana-ctl"><span class="ana-scope" id="ana-scope"></span>'+
     '<label>News period <select id="ana-days"><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>'+
     '<button type="button" class="btn small" id="ana-refresh">Refresh</button></div></div>'+
-    '<div class="setuptabs ana-tabs" role="tablist" aria-label="Analytics"><button type="button" role="tab" data-ana-tab="analysis">Analysis</button><button type="button" role="tab" data-ana-tab="incidents">Incident Reporting</button><button type="button" role="tab" data-ana-tab="trends">Trends</button><button type="button" role="tab" data-ana-tab="events">Upcoming events</button></div>';
+    '<div class="setuptabs ana-tabs" role="tablist" aria-label="Analytics"><button type="button" role="tab" data-ana-tab="analysis">Analysis</button><button type="button" role="tab" data-ana-tab="incidents">Incident Reporting</button><button type="button" role="tab" data-ana-tab="trends">Trends</button><button type="button" role="tab" data-ana-tab="events">Upcoming events</button>'+(isSuperAdmin()? '<button type="button" role="tab" data-ana-tab="reports">Reports</button>' : '')+'</div>';
 }
 function paintAnalytics(){
   var host=$("ana-stage"); if(!host) return;
@@ -6155,10 +6224,16 @@ function paintAnalytics(){
   $("ana-scope").textContent= state.slot? regionBySlot(state.slot).label+" region" : "National: all regions";
   $("ana-days").value=String(ANA.days);
   $("ana-controls").querySelectorAll("[data-ana-tab]").forEach(function(b){ b.setAttribute("aria-selected", String(b.getAttribute("data-ana-tab")===ANA.tab)); });
-  var dl=$("ana-days").closest("label"); if(dl) dl.hidden= ANA.tab==="incidents" || ANA.tab==="events";
+  var dl=$("ana-days").closest("label"); if(dl) dl.hidden= ANA.tab==="incidents" || ANA.tab==="events" || ANA.tab==="reports";
   if(ANA.loading && !ANA.loaded){ host.innerHTML='<p class="ana-dim">Loading every region’s bulletins and news…</p>'; return; }
   if(!ANA.loaded){ host.innerHTML=""; return; }
   var region=ANA.region, days=ANA.days;
+  if(ANA.tab==="reports" && !isSuperAdmin()) ANA.tab="analysis";
+  if(ANA.tab==="reports"){
+    host.innerHTML=(ANA.err? '<p class="statusline err">'+esc(ANA.err)+'</p>' : '')+repTabHtml(region);
+    repWire(host);
+    return;
+  }
   if(ANA.tab==="incidents"){
     host.innerHTML=(ANA.err? '<p class="statusline err">'+esc(ANA.err)+'</p>' : '')+incTabHtml(region);
     incWire(host);
@@ -6989,7 +7064,8 @@ function incShowOk(b, r){
 }
 function incTabHtml(region){
   var months=incMonthsAvail(region);
-  var h='<section class="card inc-card"><div class="ana-cardhd"><h3>Incident reports from the portal</h3></div>'+
+  var h='<section class="card inc-card"><div class="ana-cardhd"><h3>Incident reports from the portal</h3>'+
+    '</div>'+
     '<p class="ana-dim">Every internal report the daily portal pull saved'+(region==="all"? ", by region" : " for "+esc(regionBySlot(+region).label))+'. Only the report ID, date, center, type and status are pulled: no names, phone numbers or descriptions, and nothing is ever changed in the portal. '+
     'Critical reports ('+INC_CRITICAL_TYPES.map(function(t){ return t.replace(/\b\w/g,function(c){ return c.toUpperCase(); }); }).join(", ")+') go into the bulletin on their own; add any other report, or remove one, here. The bulletin’s incident counts and metro breakdown count only the reports in it.</p>';
   h+=incPullHtml();
@@ -7106,6 +7182,430 @@ function incHistListHtml(list){
 function incMsgHtml(slot){
   var f=ANA.incFlash, mine=f && f.slot===slot;
   return '<p class="bp-msg'+(mine? ' '+f.cls : '')+'" data-inc-msg aria-live="polite">'+(mine? esc(f.text) : '')+'</p>';
+}
+/* ---------- Incident history PDF (Super Admin) ----------
+   Super Admins export the pulled portal reports as a PDF in the
+   bulletin's own look (masthead, section heads, KPI cards, bars, donut,
+   tables, Inter). The export follows the region picked in the menu
+   (one region, or every region on National) and a From/To month range,
+   and can include the report sources on the month docs (internal,
+   external and any other list the pull adds, such as REC reports).
+   Page 1 holds the summary; then month-by-month counts per year (by
+   source, category, critical and not yet closed) and counts by incident
+   type; optionally every report, by year and month. Only the report ID,
+   date, center, type, category and status are printed: the pull never
+   saves names, phone numbers, emails or descriptions, and nothing else
+   is read here. Pages are laid out in the browser (blocks and table rows
+   are never cut; a table that runs on repeats its heading) and captured
+   with the bulletin's PDF tools (captureDocs). */
+var INC_SRC_ORDER=["internal","external","rec"];
+var INC_SRC_LABEL={ internal:"Internal", external:"External", rec:"REC" };
+function incSrcLabel(k){ return INC_SRC_LABEL[k] || String(k).replace(/_/g," ").toUpperCase(); }
+function incExpSlots(region){ return region==="all"? REGIONS.map(function(r){ return r.slot; }) : [+region]; }
+/* Report lists on the month docs, standard ones first. */
+function incExpSources(region){
+  var seen={};
+  incExpSlots(region).forEach(function(sl){ var f=ANA.inc[sl]; Object.keys((f && f.months)||{}).forEach(function(k){ var m=f.months[k]; Object.keys(m).forEach(function(s){ if(Array.isArray(m[s])) seen[s]=(seen[s]||0)+m[s].length; }); }); });
+  /* Internal, External and REC are always offered (with 0 until the pull saves any). */
+  INC_SRC_ORDER.forEach(function(k){ if(!(k in seen)) seen[k]=0; });
+  var keys=Object.keys(seen).filter(function(s){ return seen[s]>0 || INC_SRC_ORDER.indexOf(s)>=0; });
+  keys.sort(function(a,b){ var i=INC_SRC_ORDER.indexOf(a), j=INC_SRC_ORDER.indexOf(b); i=i<0?99:i; j=j<0?99:j; return i-j || (a<b?-1:1); });
+  return keys.map(function(k){ return { key:k, n:seen[k]||0 }; });
+}
+function incExpOpen(r){ return !/^closed$/i.test(String(r.status||"").trim()); }
+/* The portal's own incident types, in a fixed order with a color each.
+   A report is counted under its first listed type, so the charts and
+   tables add up to the number of reports. */
+var INC_EXP_TYPES=[
+  { k:"suspicious person / suspicious vehicle / suspicious activity", label:"Suspicious activity", color:"#2a78d6" },
+  { k:"facility issue / property damage", label:"Property damage", color:"#eda100", txt:"#14213a" },
+  { k:"motor vehicle / parking lot incident", label:"Vehicle / parking lot", color:"#c9b458", txt:"#14213a" },
+  { k:"medical incident / injury", label:"Medical / injury", color:"#1baf7a", txt:"#14213a" },
+  { k:"break-in / theft", label:"Break-in / theft", color:"#eb6834", txt:"#14213a" },
+  { k:"physical altercation / abuse", label:"Physical altercation", color:"#6250d6" },
+  { k:"verbal altercation / abuse", label:"Verbal altercation", color:"#a597ee", txt:"#14213a" },
+  { k:"bullying", label:"Bullying", color:"#c2417a" },
+  { k:"external visitor", label:"External visitor", color:"#2f9e9a" },
+  { k:"fire / fire alarm / smoke detector triggered", label:"Fire / alarm", color:"#dc3c3d" },
+  { k:"animal / insect control", label:"Animal / insect", color:"#8a6d3b" },
+  { k:"specialized incident", label:"Specialized incident", color:"#12294a" }
+];
+var INC_EXP_OTHER={ k:"other", label:"Other", color:"#9aa7b8", txt:"#14213a" };
+function incExpCat(r){
+  var t=String(((r.types||[])[0])||"").trim().toLowerCase();
+  for(var i=0;i<INC_EXP_TYPES.length;i++){ if(INC_EXP_TYPES[i].k===t) return i; }
+  return INC_EXP_TYPES.length;
+}
+function incExpCatAt(j){ return INC_EXP_TYPES[j] || INC_EXP_OTHER; }
+function incExpNT(){ return INC_EXP_TYPES.length+1; }
+function incExpZeros(){ var a=[]; for(var i=0;i<incExpNT();i++) a.push(0); return a; }
+function incExpCtr(r){ return r.center || String(r.portalCenter||"").replace(/\s*\(.*?\)\s*$/,"") || "Unlisted center"; }
+function incExpTypeName(t){ t=String(t||"").trim()||"Other"; return t.charAt(0).toUpperCase()+t.slice(1); }
+/* Filters picked on the export panel: center, category, incident type, status and critical only. */
+function incExpMatch(r, f){
+  if(!f) return true;
+  if(f.center && incExpCtr(r)!==f.center) return false;
+  if(f.type && incExpCatAt(incExpCat(r)).k!==f.type) return false;
+  if(f.status){ var st=String(r.status||"").trim(); if(f.status==="notclosed"? !incExpOpen(r) : st.toLowerCase()!==f.status.toLowerCase()) return false; }
+  if(f.crit && !incIsCritical(r)) return false;
+  return true;
+}
+function incExpFilterText(f){
+  if(!f) return "";
+  var b=[];
+  if(f.center) b.push(f.center);
+  if(f.type) b.push(INC_EXP_TYPES.concat([INC_EXP_OTHER]).filter(function(t){ return t.k===f.type; }).map(function(t){ return t.label; })[0]||f.type);
+  if(f.status) b.push(f.status==="notclosed"? "Not closed" : f.status);
+  if(f.crit) b.push("Critical only");
+  return b.join(" · ");
+}
+function incExpCollect(region, from, to, srcs, flt){
+  var recs=[];
+  incExpSlots(region).forEach(function(sl){
+    var f=ANA.inc[sl]; if(!f || !f.months) return;
+    Object.keys(f.months).forEach(function(mk){
+      if(mk<from || mk>to) return;
+      srcs.forEach(function(s){ (f.months[mk][s]||[]).forEach(function(r){ if(r && r.id!=null && incExpMatch(r, flt)) recs.push({ r:r, slot:sl, mk:mk, src:s }); }); });
+    });
+  });
+  recs.sort(function(a,b){ return a.mk<b.mk? -1 : a.mk>b.mk? 1 : String(a.r.date||"")<String(b.r.date||"")? -1 : String(a.r.date||"")>String(b.r.date||"")? 1 : a.slot-b.slot || (String(a.r.id)<String(b.r.id)? -1 : 1); });
+  return recs;
+}
+function incExpTally(){ return { n:0, src:{}, cat:incExpZeros(), crit:0, open:0 }; }
+function incExpAdd(t, x){ t.n++; t.src[x.src]=(t.src[x.src]||0)+1; t.cat[incExpCat(x.r)]++; if(incIsCritical(x.r)) t.crit++; if(incExpOpen(x.r)) t.open++; }
+function incExpFmt(n){ return Number(n||0).toLocaleString("en-US"); }
+function incExpMonthsBetween(from, to){ var out=[], p=from.split("-"), y=+p[0], m=+p[1]; while(monthKey(y,m)<=to){ out.push(monthKey(y,m)); m++; if(m>12){ m=1; y++; } } return out; }
+/* The document: page heads, footer and the blocks that fill the pages.
+   A block is {html} (kept whole) or {title, cls, head, rows} (a table
+   that may run on to the next page, repeating its title and header). */
+function incExpDoc(o){
+  var region=o.region, srcs=o.srcs, recs=incExpCollect(region, o.from, o.to, srcs, o.f), ftxt=incExpFilterText(o.f);
+  var scope= region==="all"? "All regions" : regionBySlot(+region).label+" Region";
+  var span=incMonthName(o.from)+" – "+incMonthName(o.to);
+  var today=new Date(), made=MONTHS[today.getMonth()]+" "+today.getDate()+", "+today.getFullYear();
+  var all=incExpTally(), byM={}, byY={}, byReg={}, byType={}, byCtr={}, years=[];
+  incExpMonthsBetween(o.from, o.to).forEach(function(mk){ var y=mk.slice(0,4); if(!byY[y]){ byY[y]=incExpTally(); years.push(y); } byM[mk]=incExpTally(); });
+  recs.forEach(function(x){
+    var y=x.mk.slice(0,4);
+    incExpAdd(all, x); incExpAdd(byM[x.mk], x); incExpAdd(byY[y], x);
+    if(!byReg[x.slot]) byReg[x.slot]=incExpTally(); incExpAdd(byReg[x.slot], x);
+    var c=x.r.center || String(x.r.portalCenter||"").replace(/\s*\(.*?\)\s*$/,"") || "Unlisted center";
+    var ck=(region==="all"? x.slot+"|" : "")+c; if(!byCtr[ck]) byCtr[ck]={ name:c, slot:x.slot, n:0, cat:incExpZeros() }; byCtr[ck].n++; byCtr[ck].cat[incExpCat(x.r)]++;
+    if(!byCtr[ck].y) byCtr[ck].y={}; if(!byCtr[ck].y[y]) byCtr[ck].y[y]={ n:0, cat:incExpZeros() }; byCtr[ck].y[y].n++; byCtr[ck].y[y].cat[incExpCat(x.r)]++;
+  });
+  var sec=0;
+  function head(t, right){ sec++; return '<div class="sechead"><span class="num">'+(sec<10?"0":"")+sec+'</span><h2>'+t+'</h2><span class="rule"></span>'+(right? '<span class="right">'+right+'</span>' : '')+'</div>'; }
+  var blocks=[];
+  var simple=o.style==="simple" || o.style==="yearly", yearly=o.style==="yearly";
+  if(yearly){
+    /* By center and year: each center's reports by incident type for each year, with its total. */
+    var ylab=function(y){ var last=o.to.slice(0,4)===y && o.to.slice(5)!=="12", first=o.from.slice(0,4)===y && o.from.slice(5)!=="01";
+      return y+(first? " (from "+MSHORT[+o.from.slice(5)-1]+")" : "")+(last? " (to "+MSHORT[+o.to.slice(5)-1]+")" : ""); };
+    var ysl=srcs.map(function(s){ return incExpFmt(all.src[s]||0)+" "+incSrcLabel(s); }).join(", ");
+    blocks.push({ html:'<div class="glance"><div class="lab">SUMMARY</div><p>'+(ftxt? '<strong>Filtered to '+esc(ftxt)+'.</strong> ' : '')+'<strong>'+incExpFmt(all.n)+' '+(all.n===1? "report" : "reports")+'</strong> at '+incExpFmt(Object.keys(byCtr).length)+' centers for '+esc(scope)+', '+years.map(function(y){ return esc(ylab(y))+': '+incExpFmt(byY[y].n); }).join(" · ")+' ('+esc(ysl)+').</p></div>' });
+    var ycols=all.cat.map(function(v,j){ return j; }).filter(function(j){ return j<INC_EXP_TYPES.length || all.cat[j]; });
+    var yHead='<tr><th class="ihx-ctrc">Center / year</th>'+ycols.map(function(j){ var c=incExpCatAt(j); return '<th class="n ihx-tyh"><i class="ihx-dot" style="background:'+c.color+'"></i><br>'+esc(c.label)+'</th>'; }).join("")+'<th class="n ihx-tyh">Total</th></tr>';
+    var ytd=function(v){ return '<td class="n">'+(v? incExpFmt(v) : '<span class="ihx-z">–</span>')+'</td>'; };
+    var yline=function(label, cat, n, cls){ return '<tr'+(cls? ' class="'+cls+'"' : '')+'><td>'+label+'</td>'+ycols.map(function(j){ return ytd(cat[j]); }).join("")+'<td class="n"><strong>'+incExpFmt(n)+'</strong></td></tr>'; };
+    var yList=Object.keys(byCtr).map(function(k){ return byCtr[k]; }).sort(function(a,b){ return a.slot-b.slot || (a.name<b.name?-1:1); });
+    var regs= region==="all"? REGIONS.map(function(r){ return r.slot; }) : [+region];
+    var firstT=true;
+    regs.forEach(function(sl){
+      var cs=yList.filter(function(c){ return c.slot===sl; }); if(!cs.length) return;
+      var units=cs.map(function(c){
+        var u='<tr class="ihx-grp ihx-ctrg"><td colspan="'+(ycols.length+2)+'">'+esc(c.name)+' <span>'+incExpFmt(c.n)+' '+(c.n===1? "report" : "reports")+'</span></td></tr>';
+        years.forEach(function(y){ var t=(c.y||{})[y]||{ n:0, cat:incExpZeros() }; u+=yline(esc(ylab(y)), t.cat, t.n); });
+        return u+yline(years.length+'-year total', c.cat, c.n, "ihx-sub2");
+      });
+      blocks.push({ title:(firstT? head("Incidents by type at each center, by year", esc(span)) : "")+'<div class="ihx-year">'+esc(region==="all"? regionBySlot(sl).label+" Region" : scope)+' <span>'+cs.length+' '+(cs.length===1? "center" : "centers")+'</span></div>', cls:"ihx-t ihx-simple ihx-yr", head:yHead, rows:units });
+      firstT=false;
+    });
+    var yrows=years.map(function(y){ return yline(esc(ylab(y)), byY[y].cat, byY[y].n); });
+    yrows.push(yline("All years", all.cat, all.n, "ihx-tot"));
+    if(all.n) blocks.push({ title:'<div class="ihx-year">'+esc(scope)+' total <span>every center</span></div>', cls:"ihx-t ihx-simple ihx-yr", head:yHead, rows:yrows, keep:yrows.length });
+    blocks.push({ html:'<p class="ihx-note">Types are as named in the portal; a report with more than one type is counted under the first one listed. Centers are as listed in JK setup; a portal center not on the list keeps the portal’s name. Years cover the months picked; a partial year says which months it covers.</p>' });
+  }
+  if(simple && !yearly){
+    /* Simple: one table of centers by incident type, with totals, for the dates picked. */
+    var sl=srcs.map(function(s){ return incExpFmt(all.src[s]||0)+" "+incSrcLabel(s); }).join(", ");
+    blocks.push({ html:'<div class="glance"><div class="lab">SUMMARY</div><p>'+(ftxt? '<strong>Filtered to '+esc(ftxt)+'.</strong> ' : '')+'<strong>'+incExpFmt(all.n)+' '+(all.n===1? "report" : "reports")+'</strong> for '+esc(scope)+' from '+esc(span)+' ('+esc(sl)+'). '+incExpFmt(all.crit)+' critical, '+incExpFmt(all.open)+' not yet closed.</p></div>' });
+    var cols=all.cat.map(function(v,j){ return j; }).filter(function(j){ return j<INC_EXP_TYPES.length || all.cat[j]; });
+    var sHead='<tr><th class="ihx-ctrc">Center</th>'+cols.map(function(j){ var c=incExpCatAt(j); return '<th class="n ihx-tyh"><i class="ihx-dot" style="background:'+c.color+'"></i><br>'+esc(c.label)+'</th>'; }).join("")+'<th class="n ihx-tyh">Total</th></tr>';
+    var td=function(v){ return '<td class="n">'+(v? incExpFmt(v) : '<span class="ihx-z">–</span>')+'</td>'; };
+    var line=function(label, cat, n, cls){ return '<tr'+(cls? ' class="'+cls+'"' : '')+'><td>'+label+'</td>'+cols.map(function(j){ return td(cat[j]); }).join("")+'<td class="n"><strong>'+incExpFmt(n)+'</strong></td></tr>'; };
+    var ctrList=Object.keys(byCtr).map(function(k){ return byCtr[k]; }).sort(function(a,b){ return a.slot-b.slot || b.n-a.n || (a.name<b.name?-1:1); });
+    var rows=[];
+    if(region==="all"){
+      REGIONS.forEach(function(r){
+        var cs=ctrList.filter(function(c){ return c.slot===r.slot; }); if(!cs.length) return;
+        rows.push('<tr class="ihx-grp"><td colspan="'+(cols.length+2)+'">'+esc(r.label)+'</td></tr>');
+        cs.forEach(function(c){ rows.push(line('<strong>'+esc(c.name)+'</strong>', c.cat, c.n)); });
+        rows.push(line(esc(r.label)+' total', byReg[r.slot].cat, byReg[r.slot].n, "ihx-sub2"));
+      });
+    } else ctrList.forEach(function(c){ rows.push(line('<strong>'+esc(c.name)+'</strong>', c.cat, c.n)); });
+    rows.push(line(region==="all"? "All regions total" : "Total", all.cat, all.n, "ihx-tot"));
+    if(all.n) blocks.push({ title:head("Reports by center and incident type", esc(span)), cls:"ihx-t ihx-simple", head:sHead, rows:rows });
+    blocks.push({ html:'<p class="ihx-note">Types are as named in the portal; a report with more than one type is counted under the first one listed, so each row adds up to its total. Critical reports are physical altercation / abuse, break-in / theft and specialized incidents.</p>' });
+  }
+  if(!simple){
+  /* At a glance */
+  var busiest=Object.keys(byM).sort(function(a,b){ return byM[b].n-byM[a].n || (a<b?1:-1); })[0];
+  var srcBits=srcs.map(function(s){ return incExpFmt(all.src[s]||0)+" "+incSrcLabel(s).replace(/^(Internal|External)$/, function(w){ return w.toLowerCase(); }); });
+  var lead= srcBits.length>1? srcBits.slice(0,-1).join(", ")+" and "+srcBits[srcBits.length-1] : srcBits[0];
+  var topCat=all.cat.map(function(v,j){ return j; }).sort(function(a,b){ return all.cat[b]-all.cat[a]; })[0];
+  var glance= all.n? '<strong>'+incExpFmt(all.n)+' '+(all.n===1? "report" : "reports")+'</strong> in the portal for '+esc(scope.toLowerCase()==="all regions"? "all regions" : scope)+' from '+esc(span)+' ('+esc(lead)+'). '+
+      (busiest && byM[busiest].n? 'The busiest month was '+esc(incMonthName(busiest))+' with '+incExpFmt(byM[busiest].n)+'. ' : '')+
+      (all.cat[topCat]? esc(incExpCatAt(topCat).label)+' was the most reported type ('+Math.round(all.cat[topCat]/all.n*100)+'%). ' : '')+
+      incExpFmt(all.crit)+' '+(all.crit===1? "report was" : "reports were")+' critical and '+incExpFmt(all.open)+' '+(all.open===1? "is" : "are")+' not yet closed.'
+    : 'No reports were pulled for '+esc(scope)+' from '+esc(span)+'.';
+  if(ftxt) glance='<strong>Filtered to '+esc(ftxt)+'.</strong> '+glance;
+  blocks.push({ html:'<div class="glance"><div class="lab">AT A GLANCE</div><p>'+glance+'</p></div>' });
+  /* KPI cards: total, each source (up to three), critical, not closed: five cards. */
+  var kp=[{ n:all.n, l:"Reports in the range", dark:true }];
+  srcs.slice(0,3).forEach(function(s, i){ kp.push({ n:all.src[s]||0, l:incSrcLabel(s)+" reports", bar:["#1d4a7f","#2f9e9a","#6250d6"][i] }); });
+  kp.push({ n:all.crit, l:"Critical reports", bar:"#dc3c3d" });
+  if(kp.length<5) kp.push({ n:all.open, l:"Not yet closed", bar:"#e0a24a" });
+  /* Every source picked gets a card: with more than three, "not yet closed" makes way. */
+  blocks.push({ html:head("Summary", "Source: regional incident portal")+'<div class="kpis" style="grid-template-columns:repeat('+kp.length+',1fr)">'+kp.slice(0,5).map(function(k){
+    return '<div class="kpi'+(k.dark? " dark" : "")+'">'+(k.dark? "" : '<span class="bar" style="background:'+k.bar+'"></span>')+'<div><div class="big">'+incExpFmt(k.n)+'</div><div class="lab">'+esc(k.l)+'</div></div></div>';
+  }).join("")+'</div>' });
+  /* Bars by year (stacked by category) and the category donut. */
+  if(all.n){
+    var maxY=Math.max.apply(null, years.map(function(y){ return byY[y].n; }))||1;
+    var bars=years.map(function(y){
+      var t=byY[y], segs=t.cat.map(function(v,j){ if(!v) return ""; var c=incExpCatAt(j), w=v/maxY*100; return '<div class="seg" style="width:'+w.toFixed(2)+'%;background:'+c.color+';color:'+(c.txt||"#fff")+'">'+(w>=9? incExpFmt(v) : "")+'</div>'; }).join("");
+      return '<div class="crow"><div class="nm">'+y+'</div><div class="track">'+segs+'</div><div class="tot" style="width:40px">'+incExpFmt(t.n)+'</div></div>';
+    }).join("");
+    var C=314.159, off=0, circles="";
+    all.cat.forEach(function(v,j){ if(v>0){ var len=Math.round(v/all.n*C*10)/10, dash=Math.max(len-2,0.5); circles+='<circle cx="59" cy="59" r="50" fill="none" stroke="'+incExpCatAt(j).color+'" stroke-width="19" stroke-dasharray="'+dash.toFixed(1)+' '+(C-dash).toFixed(1)+'" stroke-dashoffset="'+(off===0?"0":(-off).toFixed(1))+'" transform="rotate(-90 59 59)"/>'; off+=len; } });
+    var dl=all.cat.map(function(v,j){ if(j===INC_EXP_TYPES.length && !v) return ""; var c=incExpCatAt(j); return '<li><i style="background:'+c.color+'"></i><span class="nm">'+esc(c.label)+'</span><strong>'+incExpFmt(v)+'</strong><span class="pc">'+Math.round(v/all.n*100)+'%</span></li>'; }).join("");
+    var legend=all.cat.map(function(v,j){ return j; }).filter(function(j){ return j<INC_EXP_TYPES.length || all.cat[j]; }).map(function(j){ var c=incExpCatAt(j); return '<span><i style="background:'+c.color+'"></i>'+esc(c.label)+'</span>'; }).join("");
+    blocks.push({ html:'<div class="chartpanel ihx-panel"><div><h3>Reports by year and incident type</h3><div class="sub">Number of reports, '+esc(span)+(years.length && (o.from.slice(5)!=="01" || o.to.slice(5)!=="12")? ' (first and last years may be partial)' : '')+'</div><div class="legend ihx-legend">'+legend+'</div>'+bars+'</div>'+
+      '<div><h3>What was reported</h3><div class="sub">Share of all '+incExpFmt(all.n)+' reports by incident type</div><div class="donutrow ihx-donut"><svg width="118" height="118" viewBox="0 0 118 118" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
+      '<text x="59" y="58" text-anchor="middle" font-size="'+(all.n>=10000? 20 : all.n>=1000? 24 : 30)+'" font-weight="800" fill="#12294a" font-family="Inter, sans-serif">'+incExpFmt(all.n)+'</text><text x="59" y="74" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.5" fill="#5b6a85">REPORTS</text></svg><ul>'+dl+'</ul></div></div></div>' });
+  }
+  /* By region (National) or the centers with the most reports. */
+  if(region==="all" && all.n){
+    blocks.push({ title:head("By region"), cls:"ihx-t", keep:REGIONS.length+1,
+      head:'<tr><th>Region</th>'+srcs.map(function(s){ return '<th class="n">'+esc(incSrcLabel(s))+'</th>'; }).join("")+'<th class="n">Critical</th><th class="n">Not closed</th><th class="n">Total</th></tr>',
+      rows:REGIONS.filter(function(r){ return byReg[r.slot]; }).map(function(r){ var t=byReg[r.slot]; return '<tr><td><strong>'+esc(r.label)+'</strong></td>'+srcs.map(function(s){ return '<td class="n">'+incExpFmt(t.src[s]||0)+'</td>'; }).join("")+'<td class="n">'+incExpFmt(t.crit)+'</td><td class="n">'+incExpFmt(t.open)+'</td><td class="n"><strong>'+incExpFmt(t.n)+'</strong></td></tr>'; }) });
+  }
+  var ctrs=Object.keys(byCtr).map(function(k){ return byCtr[k]; }).sort(function(a,b){ return b.n-a.n || (a.name<b.name?-1:1); }).slice(0,10);
+  if(ctrs.length){
+    var maxC=ctrs[0].n||1;
+    blocks.push({ html:'<div class="ihx-sub">Centers with the most reports</div>'+ctrs.map(function(c){
+      return '<div class="mrow"><div class="mtop"><span class="mname"><i style="background:#1d4a7f"></i><span>'+esc(c.name)+(region==="all"? ' <em class="ihx-reg">'+esc(regionBySlot(c.slot).label)+'</em>' : '')+'</span></span><span class="mstat">'+incExpFmt(c.n)+' · '+Math.round(c.n/all.n*100)+'%</span></div><div class="mtrack"><div style="width:'+(c.n/maxC*100).toFixed(1)+'%;background:#1d4a7f"></div></div></div>';
+    }).join("") });
+  }
+  /* Month by month, one table per year. */
+  var mHead='<tr><th>Month</th>'+srcs.map(function(s){ return '<th class="n">'+esc(incSrcLabel(s))+'</th>'; }).join("")+
+    '<th class="n">Critical</th><th class="n">Not closed</th><th class="n">Total</th></tr>';
+  function mRow(label, t, strong){
+    var td=function(v){ return '<td class="n">'+(v? incExpFmt(v) : '<span class="ihx-z">–</span>')+'</td>'; };
+    return '<tr'+(strong? ' class="ihx-tot"' : '')+'><td>'+label+'</td>'+srcs.map(function(s){ return td(t.src[s]||0); }).join("")+td(t.crit)+td(t.open)+'<td class="n"><strong>'+incExpFmt(t.n)+'</strong></td></tr>';
+  }
+  var mmHead=head("Month by month", "Reports by source, by the month they happened");
+  var mmDone=false;
+  years.forEach(function(y, i){
+    /* With filters on, months and years with nothing to show are left out. */
+    if(ftxt && !byY[y].n) return;
+    var ms=Object.keys(byM).filter(function(k){ return k.slice(0,4)===y && (!ftxt || byM[k].n); }).sort();
+    blocks.push({ title:(!mmDone? mmHead : "")+'<div class="ihx-year">'+y+' <span>'+incExpFmt(byY[y].n)+' '+(byY[y].n===1? "report" : "reports")+'</span></div>', cls:"ihx-t ihx-mm", head:mHead,
+      rows:ms.map(function(k){ return mRow(MONTHS[+k.slice(5)-1], byM[k]); }).concat([mRow(y+" total", byY[y], true)]), keep:3 });
+    mmDone=true;
+  });
+  /* Incident types by month, one table per year: every portal type is listed, with zeros. */
+  var tHead='<tr><th>Incident type</th>'+MSHORT.map(function(m){ return '<th class="n">'+m+'</th>'; }).join("")+'<th class="n">Total</th></tr>';
+  var tHeadDone=false;
+  years.forEach(function(y){
+    if(ftxt && !byY[y].n) return;
+    var rows=[];
+    for(var j=0;j<incExpNT();j++){
+      if(j===INC_EXP_TYPES.length && !byY[y].cat[j]) continue;
+      var c=incExpCatAt(j), crit=INC_CRITICAL_TYPES.indexOf(c.k)>=0;
+      rows.push('<tr><td><i class="ihx-dot" style="background:'+c.color+'"></i>'+esc(c.label)+(crit? ' <span class="pill ihx-crit">Critical</span>' : '')+'</td>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){
+        var t=byM[monthKey(+y,m)]; if(!t) return '<td class="n"></td>'; var v=t.cat[j]; return '<td class="n">'+(v? incExpFmt(v) : '<span class="ihx-z">–</span>')+'</td>'; }).join("")+'<td class="n"><strong>'+incExpFmt(byY[y].cat[j])+'</strong></td></tr>');
+    }
+    rows.push('<tr class="ihx-tot"><td>All types</td>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){ var t=byM[monthKey(+y,m)]; return '<td class="n">'+(t? incExpFmt(t.n) : '')+'</td>'; }).join("")+'<td class="n"><strong>'+incExpFmt(byY[y].n)+'</strong></td></tr>');
+    blocks.push({ title:(!tHeadDone? head("Incident types by month", "Every incident type in the portal") : "")+'<div class="ihx-year">'+y+' <span>'+incExpFmt(byY[y].n)+' '+(byY[y].n===1? "report" : "reports")+'</span></div>', cls:"ihx-t ihx-types", head:tHead, rows:rows, keep:4 });
+    tHeadDone=true;
+  });
+  blocks.push({ html:'<p class="ihx-note">Types are as named in the portal; a report with more than one type is counted under the first one listed, so every table adds up to the number of reports. Critical reports are physical altercation / abuse, break-in / theft and specialized incidents. Not closed counts every report whose portal status is not Closed (Open, Pending, In Progress).</p>' });
+  }
+  /* Every report, by year and month, first to last. */
+  if(o.list && recs.length){
+    var lHead='<tr><th style="width:56px">Date</th><th style="width:86px">Report</th>'+(region==="all"? '<th style="width:82px">Region</th>' : '')+'<th>Center</th><th>Type</th><th style="width:64px">Source</th><th style="width:72px">Status</th></tr>';
+    var mks=Object.keys(byM).filter(function(k){ return byM[k].n; }).sort(), first=true;
+    mks.forEach(function(mk){
+      var rs=recs.filter(function(x){ return x.mk===mk; });
+      blocks.push({ title:(first? head("Every report", "Report ID, date, center, type and status only") : "")+'<div class="ihx-year">'+esc(incMonthName(mk))+' <span>'+incExpFmt(rs.length)+' '+(rs.length===1? "report" : "reports")+'</span></div>', cls:"ihx-t ihx-list", head:lHead, keep:2,
+        rows:rs.map(function(x){
+          var r=x.r, crit=incIsCritical(r), st=String(r.status||"");
+          var srcPill= x.src==="internal"? '<span class="pill int">Internal</span>' : x.src==="external"? '<span class="pill ext">External</span>' : '<span class="pill ihx-rec">'+esc(incSrcLabel(x.src))+'</span>';
+          return '<tr><td>'+esc(incDate(r.date))+'</td><td class="ihx-id">'+esc(r.id)+'</td>'+(region==="all"? '<td>'+esc(regionBySlot(x.slot).label)+'</td>' : '')+
+            '<td><strong>'+esc(r.center || r.portalCenter || "Unlisted center")+'</strong></td><td>'+(crit? '<span class="pill ihx-crit">Critical</span> ' : '')+esc((r.types||[]).join(", ") || "Other")+'</td><td>'+srcPill+'</td><td>'+(/^closed$/i.test(st)? esc(st) : '<span class="pill open">'+esc(st||"Open")+'</span>')+'</td></tr>';
+        }) });
+      first=false;
+    });
+  }
+  var kTitle=(region==="all"? "National" : esc(regionBySlot(+region).label)+" Region")+" · Safety &amp; Security";
+  var title= yearly? "Incidents by Center and Year" : simple? "Incident Report by Center" : "Incident History";
+  return {
+    first:'<header class="mast"><div class="k">'+kTitle+'</div><h1 class="disp">'+title+' <span class="part">· '+esc(span)+'</span></h1>'+
+      '<p>Prepared for National &amp; Regional Leadership · '+esc(srcs.map(incSrcLabel).join(", "))+' reports from the regional incident portal'+(ftxt? ' · Filtered: '+esc(ftxt) : '')+' · Exported '+esc(made)+' · Confidential – internal distribution only</p></header>',
+    cont:'<header class="mast2"><div class="t disp">'+esc(scope)+(simple? ' Incident Report' : ' Incident History')+' · '+esc(span)+'</div><div class="s">Portal incident reports</div></header>',
+    foot:'<footer class="docfoot"><span>Confidential – internal distribution only. No names, phone numbers or descriptions are included.</span><span>'+esc(scope)+(simple? ' Incident Report' : ' Incident History')+' · '+esc(span)+'</span></footer>',
+    blocks:blocks, total:all.n, scope:scope
+  };
+}
+/* Lay the blocks out on Letter pages in an off-screen stage. */
+function incExpPaginate(d){
+  var stage=document.createElement("div");
+  stage.className="pdfstage"; stage.setAttribute("aria-hidden","true");
+  stage.style.cssText="position:fixed;left:-10000px;top:0;width:816px;background:#ffffff;";
+  var st=document.createElement("style"); st.textContent=PDF_STAGE_CSS; stage.appendChild(st);
+  document.body.appendChild(stage);
+  var pages=[], body=null, foot=null, LIM=PDF_PAGE_H;
+  function page(){
+    /* Full pages leave the layout so each measure only lays out the page being filled. */
+    if(pages.length) pages[pages.length-1].style.display="none";
+    var a=document.createElement("article"); a.className="doc ihx";
+    a.innerHTML=(pages.length? d.cont : d.first)+'<div class="docbody">'+d.foot+'</div>';
+    stage.appendChild(a); pages.push(a);
+    body=a.querySelector(".docbody"); foot=body.querySelector(".docfoot");
+    return a;
+  }
+  function over(){ return pages[pages.length-1].scrollHeight>LIM; }
+  function fresh(){ return body.children.length===1; }
+  function put(html){ var w=document.createElement("div"); w.className="ihx-blk"; w.innerHTML=html; body.insertBefore(w, foot); return w; }
+  page();
+  d.blocks.forEach(function(b){
+    if(b.html!=null){
+      var w=put(b.html);
+      if(over() && !fresh()){ body.removeChild(w); page(); put(b.html); }
+      return;
+    }
+    var rows=b.rows.slice(), cont=false;
+    while(rows.length){
+      var t=b.title;
+      if(cont){
+        var h2=(/<h2>([^<]*)<\/h2>/.exec(t)||[])[1]||"";
+        t=t.replace(/<div class="sechead">[\s\S]*?<\/div>/,"");
+        t= /ihx-year/.test(t)? t.replace(/(<div class="ihx-year">[^<]*?)\s*(<span>|<\/div>)/, "$1 (continued) $2") : '<div class="ihx-year">'+h2+' (continued)</div>';
+      }
+      var w2=put(t+'<table class="crit '+(b.cls||"")+'"><thead>'+b.head+'</thead><tbody></tbody></table>');
+      var tb=w2.querySelector("tbody"), placed=[], n=0, need=Math.min(b.keep||1, rows.length);
+      while(rows.length){
+        /* A row may be several <tr>s that stay together (a center and its years). */
+        var tr=document.createElement("tbody"); tr.innerHTML=rows[0]; var added=Array.prototype.slice.call(tr.children);
+        added.forEach(function(x){ tb.appendChild(x); });
+        if(over()){ added.forEach(function(x){ tb.removeChild(x); }); break; }
+        placed.push(rows.shift()); n++;
+      }
+      if(n<need && !fresh()){
+        /* Too little fits here: give the rows back and start the table on a new page. */
+        rows=placed.concat(rows);
+        body.removeChild(w2); page(); continue;
+      }
+      if(!n){ body.removeChild(w2); /* a single row taller than a page: never happens with these rows */ rows.shift(); continue; }
+      cont=true;
+      if(rows.length) page();
+    }
+  });
+  pages.forEach(function(a){ a.style.display=""; });
+  return { stage:stage, pages:pages };
+}
+function incExportPdf(o, onStep){
+  if(!isSuperAdmin()) return Promise.reject(new Error("Only a Super Admin can export the incident history."));
+  if(!window.html2canvas || !(window.jspdf && window.jspdf.jsPDF)) return Promise.reject(new Error("The PDF tools are unavailable."));
+  var d=incExpDoc(o), lay=incExpPaginate(d);
+  if(lay.stage.parentNode) lay.stage.parentNode.removeChild(lay.stage); /* the laid-out pages are copied from here */
+  if(onStep) onStep(0, lay.pages.length);
+  return captureDocs(lay.pages, onStep).then(function(blob){
+    if(lay.stage.parentNode) lay.stage.parentNode.removeChild(lay.stage);
+    return { blob:blob, pages:lay.pages.length, name:(o.style==="yearly"? "Incidents_by_Center_and_Year_" : o.style==="simple"? "Incident_Report_" : "Incident_History_")+d.scope.replace(/[^A-Za-z0-9]+/g,"_")+"_"+o.from+"_to_"+o.to+(incExpFilterText(o.f)? "_filtered" : "")+".pdf" };
+  }, function(e){ if(lay.stage.parentNode) lay.stage.parentNode.removeChild(lay.stage); throw e; });
+}
+/* ---------- Analytics > Reports (Super Admin) ----------
+   A list of PDF reports, each a card; picking one shows its options and
+   a Download PDF button. To add a report, add an entry to REPORTS with
+   its id, title and description, and give it a builder (the incident
+   reports use incExportPdf with their own style). */
+var REPORTS=[
+  { id:"simple", group:"Incidents", title:"Incident report by center", desc:"Centers by incident type, with totals, for the dates and filters you pick. One page for most regions." },
+  { id:"yearly", group:"Incidents", title:"Incidents by center and year", desc:"Total incidents by type at each center (JK), year by year, for the last three years. Opens on the last three years; change the dates to cover more or less.", years:3 },
+  { id:"full", group:"Incidents", title:"Incident history, in depth", desc:"Summary, KPI cards, charts by year and type, region and center leaders, month-by-month counts and incident types by month." }
+];
+function repById(id){ return REPORTS.filter(function(r){ return r.id===id; })[0] || REPORTS[0]; }
+function repTabHtml(region){
+  var E=ANA.incExp, months=incMonthsAvail(region);
+  var h='<section class="card rep-card"><div class="ana-cardhd"><h3>Reports</h3></div>'+
+    '<p class="ana-dim">PDF reports in the bulletin’s look, for '+esc(region==="all"? "all regions" : regionBySlot(+region).label+" region")+' (follows the region menu). Pick a report, set its dates and filters, then download. Reports show the report ID, date, center, type and status only: no names, phone numbers or descriptions.</p>'+
+    '<div class="rep-list" role="radiogroup" aria-label="Report">'+REPORTS.map(function(r){
+      return '<button type="button" class="rep-item'+(E.style===r.id? " on" : "")+'" role="radio" aria-checked="'+(E.style===r.id)+'" data-rep="'+r.id+'"><small>'+esc(r.group)+'</small><b>'+esc(r.title)+'</b><span>'+esc(r.desc)+'</span></button>';
+    }).join("")+'</div>';
+  if(!months.length) return h+'<p class="ana-dim"><strong>No incident reports pulled yet'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+'.</strong> They appear after the daily portal pull.</p></section>';
+  return h+incExpPanelHtml(region, months)+'</section>';
+}
+function repWire(host){
+  host.querySelectorAll("[data-rep]").forEach(function(b){ b.addEventListener("click",function(){
+    var E=ANA.incExp, r=repById(b.getAttribute("data-rep")), ms=incMonthsAvail(ANA.region);
+    E.style=r.id;
+    /* A report with a set span (the last three years) opens on it: January of the first year to the latest month. */
+    if(r.years && ms.length){ var last=ms[ms.length-1], f=(+last.slice(0,4)-r.years+1)+"-01"; E.to=last; E.from=ms.filter(function(k){ return k>=f; })[0]||ms[0]; }
+    paintAnalytics();
+  }); });
+  incExpWire(host);
+}
+/* The options panel of an incident report on the Reports tab. */
+function incExpPanelHtml(region, months){
+  var E=ANA.incExp, srcs=incExpSources(region);
+  if(!E.from || months.indexOf(E.from)<0) E.from=months[0];
+  if(!E.to || months.indexOf(E.to)<0) E.to=months[months.length-1];
+  if(E.from>E.to){ var t=E.from; E.from=E.to; E.to=t; }
+  var opt=function(sel){ return months.map(function(k){ return '<option value="'+k+'"'+(k===sel? ' selected' : '')+'>'+esc(incMonthName(k))+'</option>'; }).join(""); };
+  var pick=srcs.filter(function(s){ return E.src[s.key]!==false; }).map(function(s){ return s.key; });
+  var F=E.f, base=incExpCollect(region, E.from, E.to, pick), n=base.filter(function(x){ return incExpMatch(x.r, F); }).length;
+  var ctrs={}; base.forEach(function(x){ ctrs[incExpCtr(x.r)]=1; });
+  if(F.center) ctrs[F.center]=1;
+  var sel=function(id, label, cur, opts){ return '<label>'+label+' <select id="'+id+'">'+opts.map(function(o){ return '<option value="'+esc(o[0])+'"'+(o[0]===cur? ' selected' : '')+'>'+esc(o[1])+'</option>'; }).join("")+'</select></label>'; };
+  var anyF=!!incExpFilterText(F);
+  var filters='<div class="inc-ctl inc-expflt"><span class="inc-for">Filter</span>'+
+    sel("inc-exp-center","Center",F.center,[["","All centers"]].concat(Object.keys(ctrs).sort().map(function(c){ return [c,c]; })))+
+    sel("inc-exp-type","Incident type",F.type,[["","All types"]].concat(INC_EXP_TYPES.concat([INC_EXP_OTHER]).map(function(t){ return [t.k,t.label]; })))+
+    sel("inc-exp-status","Status",F.status,[["","Any status"],["notclosed","Not closed"],["Open","Open"],["Pending","Pending"],["In Progress","In Progress"],["Closed","Closed"]])+
+    '<label><input type="checkbox" id="inc-exp-crit"'+(F.crit? ' checked' : '')+'> Critical only</label>'+
+    (anyF? '<button type="button" class="btn small" id="inc-exp-clear">Clear filters</button>' : '')+'</div>';
+  return '<div class="inc-exp" id="inc-exp"><div class="inc-exphd"><b>'+esc(repById(E.style).title)+' · options</b><span>'+esc(region==="all"? "All regions" : regionBySlot(+region).label+" region")+' · follows the region menu</span></div>'+
+    '<div class="inc-ctl"><label>From <select id="inc-exp-from">'+opt(E.from)+'</select></label><label>To <select id="inc-exp-to">'+opt(E.to)+'</select></label></div>'+
+    '<div class="inc-ctl inc-expsrc"><span class="inc-for">Reports</span>'+srcs.map(function(s){ return '<label><input type="checkbox" data-inc-exp-src="'+esc(s.key)+'"'+(E.src[s.key]!==false? ' checked' : '')+'> '+esc(incSrcLabel(s.key))+' <small>'+incExpFmt(s.n)+'</small></label>'; }).join("")+'</div>'+
+    filters+
+    '<div class="inc-ctl"><label><input type="checkbox" id="inc-exp-list"'+(E.list? ' checked' : '')+'> Also list every report (ID, date, center, type, status)'+(E.list || n? ' <small>about '+Math.max(1, Math.ceil(n/34))+' more '+(Math.ceil(n/34)===1? "page" : "pages")+'</small>' : '')+'</label></div>'+
+    '<div class="inc-expgo"><button type="button" class="btn primary" id="inc-exp-go"'+(n? '' : ' disabled')+'>Download PDF</button>'+
+    '<span class="inc-expn">'+incExpFmt(n)+' '+(n===1? "report" : "reports")+' from '+esc(incMonthName(E.from))+' to '+esc(incMonthName(E.to))+(anyF? ' match the filters' : '')+'</span></div>'+
+    '<p class="bp-msg" id="inc-exp-msg" aria-live="polite"></p></div>';
+}
+function incExpWire(host){
+  var E=ANA.incExp;
+  if(!$("inc-exp")) return;
+  $("inc-exp-from").addEventListener("change",function(){ E.from=this.value; if(E.from>E.to) E.to=E.from; paintAnalytics(); });
+  $("inc-exp-to").addEventListener("change",function(){ E.to=this.value; if(E.to<E.from) E.from=E.to; paintAnalytics(); });
+  host.querySelectorAll("[data-inc-exp-src]").forEach(function(c){ c.addEventListener("change",function(){ E.src[c.getAttribute("data-inc-exp-src")]=c.checked; paintAnalytics(); }); });
+  $("inc-exp-list").addEventListener("change",function(){ E.list=this.checked; paintAnalytics(); });
+  [["inc-exp-center","center"],["inc-exp-type","type"],["inc-exp-status","status"]].forEach(function(p){ $(p[0]).addEventListener("change",function(){ E.f[p[1]]=this.value; paintAnalytics(); }); });
+  $("inc-exp-crit").addEventListener("change",function(){ E.f.crit=this.checked; paintAnalytics(); });
+  if($("inc-exp-clear")) $("inc-exp-clear").addEventListener("click",function(){ E.f={ center:"", type:"", status:"", crit:false }; paintAnalytics(); });
+  $("inc-exp-go").addEventListener("click",function(){
+    var btn=this, msg=$("inc-exp-msg"), srcs=incExpSources(ANA.region).map(function(s){ return s.key; }).filter(function(k){ return E.src[k]!==false; });
+    if(!srcs.length){ msg.className="bp-msg err"; msg.textContent="Pick at least one kind of report."; return; }
+    btn.disabled=true; msg.className="bp-msg"; msg.textContent="Laying out the pages…";
+    setTimeout(function(){
+      incExportPdf({ region:ANA.region, from:E.from, to:E.to, srcs:srcs, list:E.list, f:E.f, style:E.style }, function(i, n){ msg.textContent= i? "Preparing page "+i+" of "+n+"…" : "Preparing "+n+" "+(n===1? "page" : "pages")+"…"; })
+        .then(function(res){ saveBlobAs(res.blob, res.name); msg.className="bp-msg ok"; msg.textContent="Downloaded "+res.name+" ("+res.pages+" "+(res.pages===1? "page" : "pages")+")."; })
+        .catch(function(e){ console.error(e); msg.className="bp-msg err"; msg.textContent="Couldn’t make the PDF: "+(e.message||e)+"."; })
+        .then(function(){ btn.disabled=false; });
+    }, 30);
+  });
 }
 function incWire(host){
   host.querySelectorAll("[data-inc-mo]").forEach(function(b){ b.addEventListener("click",function(){ ANA.incMonth=b.getAttribute("data-inc-mo"); ANA.incSel={}; ANA.incFlash=null; paintAnalytics(); }); });
@@ -7427,7 +7927,10 @@ function incLoadRegion(slot){
   return db.collection("incidents").where("slot","==",slot).get().then(function(snap){
     var o={ months:{}, placeholder:false }, n=0;
     snap.forEach(function(d){ var x=d.data(); if(!x || !x.monthKey) return; n++;
-      o.months[x.monthKey]={ internal:x.internal||[], external:x.external||[] }; if(x.placeholder) o.placeholder=true; });
+      var m={ internal:x.internal||[], external:x.external||[] };
+      /* Any other list of reports on the doc (REC reports, ...) is kept for the history export. */
+      Object.keys(x).forEach(function(k){ var v=x[k]; if(!m[k] && Array.isArray(v) && v.length && v[0] && typeof v[0]==="object" && v[0].id!=null) m[k]=v; });
+      o.months[x.monthKey]=m; if(x.placeholder) o.placeholder=true; });
     return n? o : null;
   }).catch(function(e){ console.error(e); return null; });
 }
@@ -8926,7 +9429,7 @@ function pdfSlices(canvas, plan){
     return pc.toDataURL("image/jpeg",0.92);
   });
 }
-function captureDocs(docs){
+function captureDocs(docs, onPage){
   var stage=document.createElement("div");
   stage.className="pdfstage";
   stage.setAttribute("aria-hidden","true");
@@ -8938,7 +9441,7 @@ function captureDocs(docs){
   Array.prototype.forEach.call(docs,function(docEl){
     var cl=docEl.cloneNode(true);
     cl.removeAttribute("id");
-    stage.appendChild(cl); clones.push(cl);
+    clones.push(cl);
   });
   document.body.appendChild(stage);
   function cleanup(){ if(stage.parentNode) stage.parentNode.removeChild(stage); }
@@ -8948,8 +9451,13 @@ function captureDocs(docs){
   var nPages=0;
   clones.forEach(function(cl){
     chain=chain.then(function(){
+      /* One page in the stage at a time: html2canvas copies the whole
+         document for every capture, so long exports stay quick. */
+      stage.appendChild(cl);
       var plan=pdfPagePlan(cl);
       return html2canvas(cl,{scale:2, backgroundColor:"#ffffff", logging:false, windowWidth:1280}).then(function(canvas){
+        stage.removeChild(cl);
+        if(onPage) onPage(clones.indexOf(cl)+1, clones.length);
         pdfSlices(canvas, plan).forEach(function(img){
           if(nPages>0) pdf.addPage("letter","portrait");
           pdf.addImage(img,"JPEG",0,0,612,792);
