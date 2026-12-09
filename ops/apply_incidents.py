@@ -182,6 +182,18 @@ def main(in_dir, today):
         sys.exit("internal.json is missing or has no rows; nothing changed")
     external = load(os.path.join(in_dir, "external.json"), {"rows": []}) or {"rows": []}
     rec = load(os.path.join(in_dir, "rec.json"), {"rows": []}) or {"rows": []}
+    # Every report is counted once. A report ID can show up in more than
+    # one list (the portal lists some reports as both internal and
+    # external): the internal list wins, then external, then REC, and a
+    # repeated ID inside one list is kept once.
+    _seen = set()
+    for data in (internal, external, rec):
+        kept = []
+        for r in data.get("rows", []):
+            if len(r) >= 2 and r[1] not in _seen:
+                _seen.add(r[1])
+                kept.append(r)
+        data["rows"] = kept
     # The REC list has no Region column: find each report's region from
     # its Jamatkhana, using the JK Lists and center aliases.
     _al = load(os.path.join(ROOT, "ops", "center-aliases.json"), {})
