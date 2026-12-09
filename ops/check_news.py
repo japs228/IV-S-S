@@ -48,6 +48,8 @@ for path in sorted(glob.glob(os.path.join("data", "news-items", "*.json"))):
         if u: urls.setdefault(u, where)
         if strict and not re.match(r"^\d{4}-\d{2}-\d{2}$", str(it.get("addedAt"))):
             errors.append(f"{where}: addedAt must be YYYY-MM-DD")
+        if "faith" in it and it["faith"] is not True:
+            errors.append(f"{where}: faith must be true or left out")
         nc = it.get("nearCenters")
         if nc is not None and not (isinstance(nc, list) and all(
                 isinstance(c, dict) and isinstance(c.get("id"), int) and isinstance(c.get("miles"), (int, float))

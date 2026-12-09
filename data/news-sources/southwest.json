@@ -1,27 +1,11 @@
 [
   {
     "groupLabel": "",
-    "id": 3,
-    "kind": "page",
-    "name": "FBI Press Releases (national)",
-    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
-    "url": "https://www.fbi.gov/news/press-releases/RSS"
-  },
-  {
-    "groupLabel": "",
     "id": 8,
     "kind": "page",
     "name": "CISA – Protecting Houses of Worship",
     "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
     "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
-  },
-  {
-    "groupLabel": "",
-    "id": 19,
-    "kind": "page",
-    "name": "CISA Cybersecurity Advisories",
-    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "",
@@ -41,19 +25,12 @@
   },
   {
     "groupLabel": "",
-    "id": 36,
-    "kind": "page",
-    "name": "NWS – National Weather Service Alerts API",
-    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
-    "url": "https://api.weather.gov/alerts/active?point="
-  },
-  {
-    "groupLabel": "",
     "id": 44,
     "kind": "page",
     "name": "Google News – faith incidents by city/ZIP",
     "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
-    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National",
@@ -62,14 +39,6 @@
     "name": "FBI — National Press Releases (RSS)",
     "note": "FBI national press releases — populates Agency Alerts on Refresh.",
     "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "National",
-    "id": 117,
-    "kind": "feed-agency",
-    "name": "CISA — All Advisories (RSS)",
-    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "National",
@@ -121,27 +90,11 @@
   },
   {
     "groupLabel": "FBI — Houston division",
-    "id": 124,
-    "kind": "feed-agency",
-    "name": "FBI Houston Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves Greater Houston, Beaumont, College Station, Katy, Sugar Land, Spring, The Woodlands, Clear Lake and Corpus Christi centers.",
-    "url": "https://www.fbi.gov/contact-us/field-offices/houston/news/press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "FBI — Houston division",
     "id": 125,
     "kind": "x",
     "name": "FBI Houston Field Office on X",
     "note": "@FBIHouston — official X account",
     "url": "https://x.com/FBIHouston"
-  },
-  {
-    "groupLabel": "FBI — San Antonio division",
-    "id": 126,
-    "kind": "feed-agency",
-    "name": "FBI San Antonio Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Austin and San Antonio centers.",
-    "url": "https://www.fbi.gov/contact-us/field-offices/sanantonio/news/press-releases/rss.xml"
   },
   {
     "groupLabel": "FBI — San Antonio division",
@@ -230,5 +183,166 @@
     "name": "City of San Antonio on X",
     "note": "@COSAGOV — official X account",
     "url": "https://x.com/COSAGOV"
+  },
+  {
+    "groupLabel": "National",
+    "id": 317,
+    "kind": "feed-national",
+    "name": "Google News — Muslim / Ismaili community incidents",
+    "note": "Faith-based: incidents and threats involving Muslim and Ismaili communities nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28Ismaili%20OR%20Jamatkhana%20OR%20mosque%20OR%20Muslim%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20%22hate%20crime%22%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "National",
+    "id": 318,
+    "kind": "feed-national",
+    "name": "Google News — houses of worship incidents",
+    "note": "Faith-based: attacks, threats and vandalism at houses of worship nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Houston, TX",
+    "id": 319,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Houston",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Houston, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Houston%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Houston, TX",
+    "id": 320,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Houston",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Houston, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Houston%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Sugar Land, TX",
+    "id": 321,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Sugar Land",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Sugar Land, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Sugar%20Land%22%20TX%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Sugar Land, TX",
+    "id": 322,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Sugar Land",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Sugar Land, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Sugar%20Land%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Austin, TX",
+    "id": 323,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Austin",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Austin, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Austin%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Austin, TX",
+    "id": 324,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Austin",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Austin, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Austin%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — San Antonio, TX",
+    "id": 325,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near San Antonio",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around San Antonio, TX.",
+    "url": "https://news.google.com/rss/search?q=%22San%20Antonio%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — San Antonio, TX",
+    "id": 326,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near San Antonio",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around San Antonio, TX.",
+    "url": "https://news.google.com/rss/search?q=%22San%20Antonio%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Corpus Christi, TX",
+    "id": 327,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Corpus Christi",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Corpus Christi, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Corpus%20Christi%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Corpus Christi, TX",
+    "id": 328,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Corpus Christi",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Corpus Christi, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Corpus%20Christi%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — College Station, TX",
+    "id": 329,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near College Station",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around College Station, TX.",
+    "url": "https://news.google.com/rss/search?q=%22College%20Station%22%20TX%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — College Station, TX",
+    "id": 330,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near College Station",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around College Station, TX.",
+    "url": "https://news.google.com/rss/search?q=%22College%20Station%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Port Arthur, TX",
+    "id": 331,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Port Arthur",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Port Arthur, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Port%20Arthur%22%20TX%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Port Arthur, TX",
+    "id": 332,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Port Arthur",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Port Arthur, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Port%20Arthur%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Houston division",
+    "id": 333,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Houston",
+    "note": "FBI Houston field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Houston%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — San Antonio division",
+    "id": 334,
+    "kind": "feed-agency",
+    "name": "Google News — FBI San Antonio",
+    "note": "FBI San Antonio field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Antonio%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 335,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — TX",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=TX"
   }
 ]

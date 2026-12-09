@@ -13,11 +13,39 @@ triage every item before it goes into a bulletin.
 - `data/jkcenters/<region>.json`: the centers (`id`, `name`, `address`,
   `city`, `state`, `zip`, `metro`) for each of the 7 regions: central,
   florida, midwest, northeast, southeast, southwest, west.
-- `data/news-sources/<region>.json`: the region's trusted sources (agency
-  RSS feeds, FBI field offices, city/police/emergency-management X accounts,
-  pages). Use them as search hints and preferred sources.
+- `data/news-sources/<region>.json`: the region's sources, all tested
+  Dec 2026. `feed-local` entries are Google News searches per metro (faith
+  incidents, and major safety events); `feed-agency` entries are FBI
+  field-office news searches; `feed-weather` entries are NWS active alerts
+  per state; `faith: true` marks faith-focused sources. If you can fetch a
+  feed URL, read it; if not, run the same query with web search. X accounts
+  can't be read automatically: treat them as hints only.
 - `data/news-items/<region>.json`: what is already in the feed. Never edit or
   remove an existing item. Only append.
+
+## Focus: faith first, plus major safety
+
+The bulletin is read by non-technical executives who need the big-picture
+safety and security view for each region. Faith-based security is the
+priority:
+
+1. **Faith-related items always come first.** These are incidents, threats,
+   hate crimes, vandalism, arson, protests or security news involving a
+   house of worship or a faith community (mosque, Jamatkhana, church,
+   synagogue, temple, gurdwara; Muslim, Ismaili, Jewish, Christian, Hindu,
+   Sikh and other communities), near a center or anywhere in the U.S. Mark
+   each one `"faith": true`.
+2. **Other items are kept only when they are high impact for a center**:
+   severe weather warnings that cover a center, evacuations or
+   shelter-in-place orders, civil unrest or large protests near a center,
+   mass-casualty incidents, bomb threats, terrorism alerts (DHS NTAS), and
+   FBI or DHS notices relevant to faith-based or public venues.
+3. **Drop routine crime that has no faith connection**, such as ordinary
+   robberies, traffic incidents and court sentencing, along with technical
+   cyber advisories.
+
+Write summaries in plain language for an executive: what happened, where,
+and why it matters for the centers.
 
 ## What to look for (per region)
 
@@ -65,6 +93,7 @@ city or ZIP is within **50 miles** of a center.
   "status": "new",
   "usedMonthLabel": "",
   "nearCenters": [{"id": 12, "name": "Sugar Land", "miles": 2}],
+  "faith": true,
   "addedAt": "2026-12-08"
 }
 ```
@@ -75,6 +104,7 @@ city or ZIP is within **50 miles** of a center.
 - `dateLabel`: the date of the event or publication as `Mon D, YYYY`
   (`Dec 8, 2026`). For an event, the event date.
 - `sourceName`: the site's host name, as in the existing items.
+- `faith`: `true` for faith-related items; leave it out otherwise.
 - `addedAt`: today's date (UTC), `YYYY-MM-DD`.
 - Skip an item when its `sourceUrl` or the same title is already in that
   region's file.

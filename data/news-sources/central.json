@@ -1,27 +1,11 @@
 [
   {
     "groupLabel": "",
-    "id": 2,
-    "kind": "page",
-    "name": "FBI Press Releases (national)",
-    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
-    "url": "https://www.fbi.gov/news/press-releases/RSS"
-  },
-  {
-    "groupLabel": "",
     "id": 11,
     "kind": "page",
     "name": "CISA – Protecting Houses of Worship",
     "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
     "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
-  },
-  {
-    "groupLabel": "",
-    "id": 18,
-    "kind": "page",
-    "name": "CISA Cybersecurity Advisories",
-    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "",
@@ -41,19 +25,12 @@
   },
   {
     "groupLabel": "",
-    "id": 37,
-    "kind": "page",
-    "name": "NWS – National Weather Service Alerts API",
-    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
-    "url": "https://api.weather.gov/alerts/active?point="
-  },
-  {
-    "groupLabel": "",
     "id": 48,
     "kind": "page",
     "name": "Google News – faith incidents by city/ZIP",
     "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
-    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National",
@@ -62,14 +39,6 @@
     "name": "FBI — National Press Releases (RSS)",
     "note": "FBI national press releases — populates Agency Alerts on Refresh.",
     "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "National",
-    "id": 51,
-    "kind": "feed-agency",
-    "name": "CISA — All Advisories (RSS)",
-    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "National",
@@ -121,27 +90,11 @@
   },
   {
     "groupLabel": "FBI — Dallas division",
-    "id": 58,
-    "kind": "feed-agency",
-    "name": "FBI Dallas Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves Dallas HQ, Plano, Mid-Cities, Tri-Cities, Tyler, Lewisville and Carrollton centers.",
-    "url": "https://www.fbi.gov/contact-us/field-offices/dallas/news/press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "FBI — Dallas division",
     "id": 59,
     "kind": "x",
     "name": "FBI Dallas Field Office on X",
     "note": "@fbidallas — official X account",
     "url": "https://x.com/fbidallas"
-  },
-  {
-    "groupLabel": "FBI — Albuquerque division",
-    "id": 60,
-    "kind": "feed-agency",
-    "name": "FBI Albuquerque Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Albuquerque center (all of New Mexico).",
-    "url": "https://www.fbi.gov/contact-us/field-offices/albuquerque/news/press-releases/rss.xml"
   },
   {
     "groupLabel": "FBI — Albuquerque division",
@@ -153,14 +106,6 @@
   },
   {
     "groupLabel": "FBI — Denver division",
-    "id": 62,
-    "kind": "feed-agency",
-    "name": "FBI Denver Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Denver center (Colorado).",
-    "url": "https://www.fbi.gov/contact-us/field-offices/denver/news/press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "FBI — Denver division",
     "id": 63,
     "kind": "x",
     "name": "FBI Denver Field Office on X",
@@ -169,27 +114,11 @@
   },
   {
     "groupLabel": "FBI — Little Rock division",
-    "id": 64,
-    "kind": "feed-agency",
-    "name": "FBI Little Rock Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Little Rock center (all of Arkansas).",
-    "url": "https://www.fbi.gov/contact-us/field-offices/littlerock/news/press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "FBI — Little Rock division",
     "id": 65,
     "kind": "x",
     "name": "FBI Little Rock Field Office on X",
     "note": "@FBILittleRock — official X account",
     "url": "https://x.com/FBILittleRock"
-  },
-  {
-    "groupLabel": "FBI — Oklahoma City division",
-    "id": 66,
-    "kind": "feed-agency",
-    "name": "FBI Oklahoma City Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Oklahoma center (all of Oklahoma).",
-    "url": "https://www.fbi.gov/contact-us/field-offices/oklahomacity/news/press-releases/rss.xml"
   },
   {
     "groupLabel": "FBI — Oklahoma City division",
@@ -270,5 +199,239 @@
     "name": "Oklahoma City Police Department on X",
     "note": "@OKCPD — official X account",
     "url": "https://x.com/OKCPD"
+  },
+  {
+    "groupLabel": "National",
+    "id": 176,
+    "kind": "feed-national",
+    "name": "Google News — Muslim / Ismaili community incidents",
+    "note": "Faith-based: incidents and threats involving Muslim and Ismaili communities nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28Ismaili%20OR%20Jamatkhana%20OR%20mosque%20OR%20Muslim%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20%22hate%20crime%22%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "National",
+    "id": 177,
+    "kind": "feed-national",
+    "name": "Google News — houses of worship incidents",
+    "note": "Faith-based: attacks, threats and vandalism at houses of worship nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Dallas, TX",
+    "id": 178,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Dallas",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Dallas, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Dallas%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Dallas, TX",
+    "id": 179,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Dallas",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Dallas, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Dallas%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Plano, TX",
+    "id": 180,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Plano",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Plano, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Plano%22%20TX%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Plano, TX",
+    "id": 181,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Plano",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Plano, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Plano%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Tyler, TX",
+    "id": 182,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Tyler",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Tyler, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Tyler%22%20TX%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Tyler, TX",
+    "id": 183,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Tyler",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Tyler, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Tyler%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Waco, TX",
+    "id": 184,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Waco",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Waco, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Waco%22%20TX%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Waco, TX",
+    "id": 185,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Waco",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Waco, TX.",
+    "url": "https://news.google.com/rss/search?q=%22Waco%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Albuquerque, NM",
+    "id": 186,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Albuquerque",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Albuquerque, NM.",
+    "url": "https://news.google.com/rss/search?q=%22Albuquerque%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Albuquerque, NM",
+    "id": 187,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Albuquerque",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Albuquerque, NM.",
+    "url": "https://news.google.com/rss/search?q=%22Albuquerque%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Denver, CO",
+    "id": 188,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Denver",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Denver, CO.",
+    "url": "https://news.google.com/rss/search?q=%22Denver%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Denver, CO",
+    "id": 189,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Denver",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Denver, CO.",
+    "url": "https://news.google.com/rss/search?q=%22Denver%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Little Rock, AR",
+    "id": 190,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Little Rock",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Little Rock, AR.",
+    "url": "https://news.google.com/rss/search?q=%22Little%20Rock%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Little Rock, AR",
+    "id": 191,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Little Rock",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Little Rock, AR.",
+    "url": "https://news.google.com/rss/search?q=%22Little%20Rock%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Oklahoma City, OK",
+    "id": 192,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Oklahoma City",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Oklahoma City, OK.",
+    "url": "https://news.google.com/rss/search?q=%22Oklahoma%20City%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Oklahoma City, OK",
+    "id": 193,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Oklahoma City",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Oklahoma City, OK.",
+    "url": "https://news.google.com/rss/search?q=%22Oklahoma%20City%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Dallas division",
+    "id": 194,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Dallas",
+    "note": "FBI Dallas field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Dallas%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Albuquerque division",
+    "id": 195,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Albuquerque",
+    "note": "FBI Albuquerque field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Albuquerque%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Denver division",
+    "id": 196,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Denver",
+    "note": "FBI Denver field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Denver%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Little Rock division",
+    "id": 197,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Little Rock",
+    "note": "FBI Little Rock field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Little%20Rock%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Oklahoma City division",
+    "id": 198,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Oklahoma City",
+    "note": "FBI Oklahoma City field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Oklahoma%20City%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 199,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — TX",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=TX"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 200,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — NM",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=NM"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 201,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — CO",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=CO"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 202,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — AR",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=AR"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 203,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — OK",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=OK"
   }
 ]

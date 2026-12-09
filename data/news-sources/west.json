@@ -1,27 +1,11 @@
 [
   {
     "groupLabel": "",
-    "id": 4,
-    "kind": "page",
-    "name": "FBI Press Releases (national)",
-    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
-    "url": "https://www.fbi.gov/news/press-releases/RSS"
-  },
-  {
-    "groupLabel": "",
     "id": 14,
     "kind": "page",
     "name": "CISA – Protecting Houses of Worship",
     "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
     "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
-  },
-  {
-    "groupLabel": "",
-    "id": 20,
-    "kind": "page",
-    "name": "CISA Cybersecurity Advisories",
-    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "",
@@ -41,19 +25,12 @@
   },
   {
     "groupLabel": "",
-    "id": 41,
-    "kind": "page",
-    "name": "NWS – National Weather Service Alerts API",
-    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
-    "url": "https://api.weather.gov/alerts/active?point="
-  },
-  {
-    "groupLabel": "",
     "id": 49,
     "kind": "page",
     "name": "Google News – faith incidents by city/ZIP",
     "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
-    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National",
@@ -62,14 +39,6 @@
     "name": "FBI — National Press Releases (RSS)",
     "note": "FBI national press releases — populates Agency Alerts on Refresh.",
     "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "National",
-    "id": 139,
-    "kind": "feed-agency",
-    "name": "CISA — All Advisories (RSS)",
-    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "National",
@@ -118,5 +87,348 @@
     "name": "FEMA on X",
     "note": "@fema — official X account",
     "url": "https://x.com/fema"
+  },
+  {
+    "groupLabel": "National",
+    "id": 336,
+    "kind": "feed-national",
+    "name": "Google News — Muslim / Ismaili community incidents",
+    "note": "Faith-based: incidents and threats involving Muslim and Ismaili communities nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28Ismaili%20OR%20Jamatkhana%20OR%20mosque%20OR%20Muslim%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20%22hate%20crime%22%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "National",
+    "id": 337,
+    "kind": "feed-national",
+    "name": "Google News — houses of worship incidents",
+    "note": "Faith-based: attacks, threats and vandalism at houses of worship nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Los Angeles, CA",
+    "id": 338,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Los Angeles",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Los Angeles, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Los%20Angeles%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Los Angeles, CA",
+    "id": 339,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Los Angeles",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Los Angeles, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Los%20Angeles%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Orange County, CA",
+    "id": 340,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Orange County",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Orange County, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Orange%20County%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Orange County, CA",
+    "id": 341,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Orange County",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Orange County, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Orange%20County%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — San Diego, CA",
+    "id": 342,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near San Diego",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around San Diego, CA.",
+    "url": "https://news.google.com/rss/search?q=%22San%20Diego%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — San Diego, CA",
+    "id": 343,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near San Diego",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around San Diego, CA.",
+    "url": "https://news.google.com/rss/search?q=%22San%20Diego%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — San Jose, CA",
+    "id": 344,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near San Jose",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around San Jose, CA.",
+    "url": "https://news.google.com/rss/search?q=%22San%20Jose%22%20CA%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — San Jose, CA",
+    "id": 345,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near San Jose",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around San Jose, CA.",
+    "url": "https://news.google.com/rss/search?q=%22San%20Jose%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Oakland, CA",
+    "id": 346,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Oakland",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Oakland, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Oakland%22%20CA%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Oakland, CA",
+    "id": 347,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Oakland",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Oakland, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Oakland%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Marin County, CA",
+    "id": 348,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Marin County",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Marin County, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Marin%20County%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Marin County, CA",
+    "id": 349,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Marin County",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Marin County, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Marin%20County%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Sacramento, CA",
+    "id": 350,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Sacramento",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Sacramento, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Sacramento%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Sacramento, CA",
+    "id": 351,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Sacramento",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Sacramento, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Sacramento%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Bakersfield, CA",
+    "id": 352,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Bakersfield",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Bakersfield, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Bakersfield%22%20CA%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Bakersfield, CA",
+    "id": 353,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Bakersfield",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Bakersfield, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Bakersfield%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Visalia, CA",
+    "id": 354,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Visalia",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Visalia, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Visalia%22%20CA%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Visalia, CA",
+    "id": 355,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Visalia",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Visalia, CA.",
+    "url": "https://news.google.com/rss/search?q=%22Visalia%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Seattle, WA",
+    "id": 356,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Seattle",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Seattle, WA.",
+    "url": "https://news.google.com/rss/search?q=%22Seattle%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Seattle, WA",
+    "id": 357,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Seattle",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Seattle, WA.",
+    "url": "https://news.google.com/rss/search?q=%22Seattle%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Portland, OR",
+    "id": 358,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Portland",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Portland, OR.",
+    "url": "https://news.google.com/rss/search?q=%22Portland%22%20OR%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Portland, OR",
+    "id": 359,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Portland",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Portland, OR.",
+    "url": "https://news.google.com/rss/search?q=%22Portland%22%20OR%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Las Vegas, NV",
+    "id": 360,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Las Vegas",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Las Vegas, NV.",
+    "url": "https://news.google.com/rss/search?q=%22Las%20Vegas%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Las Vegas, NV",
+    "id": 361,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Las Vegas",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Las Vegas, NV.",
+    "url": "https://news.google.com/rss/search?q=%22Las%20Vegas%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Phoenix, AZ",
+    "id": 362,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Phoenix",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Phoenix, AZ.",
+    "url": "https://news.google.com/rss/search?q=%22Phoenix%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Phoenix, AZ",
+    "id": 363,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Phoenix",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Phoenix, AZ.",
+    "url": "https://news.google.com/rss/search?q=%22Phoenix%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — San Francisco division",
+    "id": 364,
+    "kind": "feed-agency",
+    "name": "Google News — FBI San Francisco",
+    "note": "FBI San Francisco field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Francisco%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Sacramento division",
+    "id": 365,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Sacramento",
+    "note": "FBI Sacramento field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Sacramento%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Los Angeles division",
+    "id": 366,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Los Angeles",
+    "note": "FBI Los Angeles field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Los%20Angeles%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — San Diego division",
+    "id": 367,
+    "kind": "feed-agency",
+    "name": "Google News — FBI San Diego",
+    "note": "FBI San Diego field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Diego%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Seattle division",
+    "id": 368,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Seattle",
+    "note": "FBI Seattle field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Seattle%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Portland division",
+    "id": 369,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Portland",
+    "note": "FBI Portland field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Portland%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Las Vegas division",
+    "id": 370,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Las Vegas",
+    "note": "FBI Las Vegas field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Las%20Vegas%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Phoenix division",
+    "id": 371,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Phoenix",
+    "note": "FBI Phoenix field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Phoenix%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 372,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — CA",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=CA"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 373,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — WA",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=WA"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 374,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — OR",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=OR"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 375,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — NV",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=NV"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 376,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — AZ",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=AZ"
   }
 ]

@@ -1,27 +1,11 @@
 [
   {
     "groupLabel": "",
-    "id": 7,
-    "kind": "page",
-    "name": "FBI Press Releases (national)",
-    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
-    "url": "https://www.fbi.gov/news/press-releases/RSS"
-  },
-  {
-    "groupLabel": "",
     "id": 9,
     "kind": "page",
     "name": "CISA – Protecting Houses of Worship",
     "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
     "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
-  },
-  {
-    "groupLabel": "",
-    "id": 21,
-    "kind": "page",
-    "name": "CISA Cybersecurity Advisories",
-    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "",
@@ -41,19 +25,12 @@
   },
   {
     "groupLabel": "",
-    "id": 38,
-    "kind": "page",
-    "name": "NWS – National Weather Service Alerts API",
-    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
-    "url": "https://api.weather.gov/alerts/active?point="
-  },
-  {
-    "groupLabel": "",
     "id": 46,
     "kind": "page",
     "name": "Google News – faith incidents by city/ZIP",
     "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
-    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National",
@@ -62,14 +39,6 @@
     "name": "FBI — National Press Releases (RSS)",
     "note": "FBI national press releases — populates Agency Alerts on Refresh.",
     "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "National",
-    "id": 86,
-    "kind": "feed-agency",
-    "name": "CISA — All Advisories (RSS)",
-    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "National",
@@ -118,5 +87,347 @@
     "name": "FEMA on X",
     "note": "@fema — official X account",
     "url": "https://x.com/fema"
+  },
+  {
+    "groupLabel": "National",
+    "id": 250,
+    "kind": "feed-national",
+    "name": "Google News — Muslim / Ismaili community incidents",
+    "note": "Faith-based: incidents and threats involving Muslim and Ismaili communities nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28Ismaili%20OR%20Jamatkhana%20OR%20mosque%20OR%20Muslim%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20%22hate%20crime%22%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "National",
+    "id": 251,
+    "kind": "feed-national",
+    "name": "Google News — houses of worship incidents",
+    "note": "Faith-based: attacks, threats and vandalism at houses of worship nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — New York City, NY",
+    "id": 252,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near New York City",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around New York City, NY.",
+    "url": "https://news.google.com/rss/search?q=%22New%20York%20City%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — New York City, NY",
+    "id": 253,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near New York City",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around New York City, NY.",
+    "url": "https://news.google.com/rss/search?q=%22New%20York%20City%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Long Island, NY",
+    "id": 254,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Long Island",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Long Island, NY.",
+    "url": "https://news.google.com/rss/search?q=%22Long%20Island%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Long Island, NY",
+    "id": 255,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Long Island",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Long Island, NY.",
+    "url": "https://news.google.com/rss/search?q=%22Long%20Island%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Albany, NY",
+    "id": 256,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Albany",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Albany, NY.",
+    "url": "https://news.google.com/rss/search?q=%22Albany%22%20NY%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Albany, NY",
+    "id": 257,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Albany",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Albany, NY.",
+    "url": "https://news.google.com/rss/search?q=%22Albany%22%20NY%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Rochester, NY",
+    "id": 258,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Rochester",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Rochester, NY.",
+    "url": "https://news.google.com/rss/search?q=%22Rochester%22%20NY%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Rochester, NY",
+    "id": 259,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Rochester",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Rochester, NY.",
+    "url": "https://news.google.com/rss/search?q=%22Rochester%22%20NY%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Poughkeepsie, NY",
+    "id": 260,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Poughkeepsie",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Poughkeepsie, NY.",
+    "url": "https://news.google.com/rss/search?q=%22Poughkeepsie%22%20NY%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Poughkeepsie, NY",
+    "id": 261,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Poughkeepsie",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Poughkeepsie, NY.",
+    "url": "https://news.google.com/rss/search?q=%22Poughkeepsie%22%20NY%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Boston, MA",
+    "id": 262,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Boston",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Boston, MA.",
+    "url": "https://news.google.com/rss/search?q=%22Boston%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Boston, MA",
+    "id": 263,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Boston",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Boston, MA.",
+    "url": "https://news.google.com/rss/search?q=%22Boston%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Edison, NJ",
+    "id": 264,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Edison",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Edison, NJ.",
+    "url": "https://news.google.com/rss/search?q=%22Edison%22%20NJ%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Edison, NJ",
+    "id": 265,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Edison",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Edison, NJ.",
+    "url": "https://news.google.com/rss/search?q=%22Edison%22%20NJ%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Philadelphia, PA",
+    "id": 266,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Philadelphia",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Philadelphia, PA.",
+    "url": "https://news.google.com/rss/search?q=%22Philadelphia%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Philadelphia, PA",
+    "id": 267,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Philadelphia",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Philadelphia, PA.",
+    "url": "https://news.google.com/rss/search?q=%22Philadelphia%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Lancaster, PA",
+    "id": 268,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Lancaster",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Lancaster, PA.",
+    "url": "https://news.google.com/rss/search?q=%22Lancaster%22%20PA%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Lancaster, PA",
+    "id": 269,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Lancaster",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Lancaster, PA.",
+    "url": "https://news.google.com/rss/search?q=%22Lancaster%22%20PA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Westport, CT",
+    "id": 270,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Westport",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Westport, CT.",
+    "url": "https://news.google.com/rss/search?q=%22Westport%22%20CT%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Westport, CT",
+    "id": 271,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Westport",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Westport, CT.",
+    "url": "https://news.google.com/rss/search?q=%22Westport%22%20CT%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Fairfax, VA",
+    "id": 272,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Fairfax",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Fairfax, VA.",
+    "url": "https://news.google.com/rss/search?q=%22Fairfax%22%20VA%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Fairfax, VA",
+    "id": 273,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Fairfax",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Fairfax, VA.",
+    "url": "https://news.google.com/rss/search?q=%22Fairfax%22%20VA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Richmond, VA",
+    "id": 274,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Richmond",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Richmond, VA.",
+    "url": "https://news.google.com/rss/search?q=%22Richmond%22%20VA%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Richmond, VA",
+    "id": 275,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Richmond",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Richmond, VA.",
+    "url": "https://news.google.com/rss/search?q=%22Richmond%22%20VA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — New York division",
+    "id": 276,
+    "kind": "feed-agency",
+    "name": "Google News — FBI New York",
+    "note": "FBI New York field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20New%20York%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Albany division",
+    "id": 277,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Albany",
+    "note": "FBI Albany field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Albany%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Buffalo division",
+    "id": 278,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Buffalo",
+    "note": "FBI Buffalo field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Buffalo%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Boston division",
+    "id": 279,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Boston",
+    "note": "FBI Boston field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Boston%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Newark division",
+    "id": 280,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Newark",
+    "note": "FBI Newark field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Newark%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Philadelphia division",
+    "id": 281,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Philadelphia",
+    "note": "FBI Philadelphia field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Philadelphia%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — New Haven division",
+    "id": 282,
+    "kind": "feed-agency",
+    "name": "Google News — FBI New Haven",
+    "note": "FBI New Haven field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20New%20Haven%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Washington Field Office division",
+    "id": 283,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Washington Field Office",
+    "note": "FBI Washington Field Office field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Washington%20Field%20Office%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Richmond division",
+    "id": 284,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Richmond",
+    "note": "FBI Richmond field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Richmond%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 285,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — NY",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=NY"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 286,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — MA",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=MA"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 287,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — NJ",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=NJ"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 288,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — PA",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=PA"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 289,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — CT",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=CT"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 290,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — VA",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=VA"
   }
 ]

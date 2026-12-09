@@ -1,27 +1,11 @@
 [
   {
     "groupLabel": "",
-    "id": 5,
-    "kind": "page",
-    "name": "FBI Press Releases (national)",
-    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
-    "url": "https://www.fbi.gov/news/press-releases/RSS"
-  },
-  {
-    "groupLabel": "",
     "id": 10,
     "kind": "page",
     "name": "CISA – Protecting Houses of Worship",
     "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
     "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
-  },
-  {
-    "groupLabel": "",
-    "id": 15,
-    "kind": "page",
-    "name": "CISA Cybersecurity Advisories",
-    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "",
@@ -41,19 +25,12 @@
   },
   {
     "groupLabel": "",
-    "id": 40,
-    "kind": "page",
-    "name": "NWS – National Weather Service Alerts API",
-    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
-    "url": "https://api.weather.gov/alerts/active?point="
-  },
-  {
-    "groupLabel": "",
     "id": 43,
     "kind": "page",
     "name": "Google News – faith incidents by city/ZIP",
     "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
-    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National",
@@ -62,14 +39,6 @@
     "name": "FBI — National Press Releases (RSS)",
     "note": "FBI national press releases — populates Agency Alerts on Refresh.",
     "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "National",
-    "id": 94,
-    "kind": "feed-agency",
-    "name": "CISA — All Advisories (RSS)",
-    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "National",
@@ -121,27 +90,11 @@
   },
   {
     "groupLabel": "FBI — Atlanta division",
-    "id": 101,
-    "kind": "feed-agency",
-    "name": "FBI Atlanta Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves all five Georgia centers.",
-    "url": "https://www.fbi.gov/contact-us/field-offices/atlanta/news/press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "FBI — Atlanta division",
     "id": 102,
     "kind": "x",
     "name": "FBI Atlanta Field Office on X",
     "note": "@fbiatlanta — official X account",
     "url": "https://x.com/fbiatlanta"
-  },
-  {
-    "groupLabel": "FBI — Birmingham division",
-    "id": 103,
-    "kind": "feed-agency",
-    "name": "FBI Birmingham Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Birmingham center (northern Alabama).",
-    "url": "https://www.fbi.gov/contact-us/field-offices/birmingham/news/press-releases/rss.xml"
   },
   {
     "groupLabel": "FBI — Birmingham division",
@@ -153,27 +106,11 @@
   },
   {
     "groupLabel": "FBI — Nashville division",
-    "id": 105,
-    "kind": "feed-agency",
-    "name": "FBI Nashville Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves all four Tennessee centers — Chattanooga, Knoxville, Memphis and Nashville (one division for the whole state).",
-    "url": "https://www.fbi.gov/contact-us/field-offices/nashville/news/press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "FBI — Nashville division",
     "id": 106,
     "kind": "x",
     "name": "FBI Nashville Field Office on X",
     "note": "@fbi_nashville — official X account",
     "url": "https://x.com/fbi_nashville"
-  },
-  {
-    "groupLabel": "FBI — Columbia division",
-    "id": 107,
-    "kind": "feed-agency",
-    "name": "FBI Columbia Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Spartanburg center (South Carolina).",
-    "url": "https://www.fbi.gov/contact-us/field-offices/columbia/news/press-releases/rss.xml"
   },
   {
     "groupLabel": "FBI — Columbia division",
@@ -238,5 +175,222 @@
     "name": "City of Knoxville on X",
     "note": "@CityKnoxvilleTN — official X account",
     "url": "https://x.com/CityKnoxvilleTN"
+  },
+  {
+    "groupLabel": "National",
+    "id": 291,
+    "kind": "feed-national",
+    "name": "Google News — Muslim / Ismaili community incidents",
+    "note": "Faith-based: incidents and threats involving Muslim and Ismaili communities nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28Ismaili%20OR%20Jamatkhana%20OR%20mosque%20OR%20Muslim%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20%22hate%20crime%22%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "National",
+    "id": 292,
+    "kind": "feed-national",
+    "name": "Google News — houses of worship incidents",
+    "note": "Faith-based: attacks, threats and vandalism at houses of worship nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Atlanta, GA",
+    "id": 293,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Atlanta",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Atlanta, GA.",
+    "url": "https://news.google.com/rss/search?q=%22Atlanta%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Atlanta, GA",
+    "id": 294,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Atlanta",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Atlanta, GA.",
+    "url": "https://news.google.com/rss/search?q=%22Atlanta%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Birmingham, AL",
+    "id": 295,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Birmingham",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Birmingham, AL.",
+    "url": "https://news.google.com/rss/search?q=%22Birmingham%22%20AL%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Birmingham, AL",
+    "id": 296,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Birmingham",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Birmingham, AL.",
+    "url": "https://news.google.com/rss/search?q=%22Birmingham%22%20AL%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Nashville, TN",
+    "id": 297,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Nashville",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Nashville, TN.",
+    "url": "https://news.google.com/rss/search?q=%22Nashville%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Nashville, TN",
+    "id": 298,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Nashville",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Nashville, TN.",
+    "url": "https://news.google.com/rss/search?q=%22Nashville%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Chattanooga, TN",
+    "id": 299,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Chattanooga",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Chattanooga, TN.",
+    "url": "https://news.google.com/rss/search?q=%22Chattanooga%22%20TN%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Chattanooga, TN",
+    "id": 300,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Chattanooga",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Chattanooga, TN.",
+    "url": "https://news.google.com/rss/search?q=%22Chattanooga%22%20TN%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Memphis, TN",
+    "id": 301,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Memphis",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Memphis, TN.",
+    "url": "https://news.google.com/rss/search?q=%22Memphis%22%20TN%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Memphis, TN",
+    "id": 302,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Memphis",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Memphis, TN.",
+    "url": "https://news.google.com/rss/search?q=%22Memphis%22%20TN%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Knoxville, TN",
+    "id": 303,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Knoxville",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Knoxville, TN.",
+    "url": "https://news.google.com/rss/search?q=%22Knoxville%22%20TN%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Knoxville, TN",
+    "id": 304,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Knoxville",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Knoxville, TN.",
+    "url": "https://news.google.com/rss/search?q=%22Knoxville%22%20TN%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Faith & safety — Spartanburg, SC",
+    "id": 305,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Spartanburg",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Spartanburg, SC.",
+    "url": "https://news.google.com/rss/search?q=%22Spartanburg%22%20SC%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Spartanburg, SC",
+    "id": 306,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Spartanburg",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Spartanburg, SC.",
+    "url": "https://news.google.com/rss/search?q=%22Spartanburg%22%20SC%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Atlanta division",
+    "id": 307,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Atlanta",
+    "note": "FBI Atlanta field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Atlanta%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Birmingham division",
+    "id": 308,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Birmingham",
+    "note": "FBI Birmingham field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Birmingham%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Nashville division",
+    "id": 309,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Nashville",
+    "note": "FBI Nashville field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Nashville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Columbia division",
+    "id": 310,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Columbia",
+    "note": "FBI Columbia field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Columbia%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Memphis division",
+    "id": 311,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Memphis",
+    "note": "FBI Memphis field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Memphis%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "FBI — Knoxville division",
+    "id": 312,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Knoxville",
+    "note": "FBI Knoxville field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Knoxville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 313,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — GA",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=GA"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 314,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — AL",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=AL"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 315,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — TN",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=TN"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 316,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — SC",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=SC"
   }
 ]
