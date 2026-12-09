@@ -128,6 +128,21 @@
   .urow .uinfo{flex:1;min-width:0;font-size:14px}
   .urow .uinfo span{color:var(--dim);font-size:13px}
   .urow select{max-width:150px}
+  /* Admin home: bulletin status by region */
+  #home-status h3{margin:0 0 2px}
+  #home-status .homesub{color:var(--dim);font-size:13.5px;margin:0 0 10px}
+  #home-status .homesum{font-size:13.5px;margin:0 0 8px;color:var(--dim)}
+  #home-status .homesum strong{color:var(--text)}
+  .hrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line,#e3e6ea)}
+  .hrow:last-child{border-bottom:0}
+  .hrow .hname{flex:1;min-width:0;font-size:15px;font-weight:700}
+  .hrow .hname span{display:block;font-weight:400;color:var(--dim);font-size:12.5px;margin-top:1px;white-space:nowrap}
+  @media (max-width:520px){ .hrow{gap:8px} .hrow .statuspill{min-width:0} }
+  /* Role-gated drawer entries (Status by Region, Setup, Roles & Users) carry
+     the hidden attribute; display:flex above would otherwise override it. */
+  .drawer-item[hidden]{display:none !important}
+  .hrow .statuspill{flex:none;min-width:96px;text-align:center}
+  .statuspill.none{background:transparent;color:var(--dim);border:1px dashed var(--border)}
   .btn{border:1px solid var(--border);background:var(--surface);color:var(--body);border-radius:8px;padding:6px 14px;font-weight:600;font-size:14px}
   .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
   .btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
@@ -733,6 +748,7 @@
       <label for="dr-region">Region</label>
       <select id="dr-region" aria-label="Select region"></select>
     </div>
+    <button type="button" class="drawer-item" id="dr-home" hidden><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg><span class="drawer-txt"><span class="drawer-label">Status by Region</span><span class="drawer-sub">This month's bulletins</span></span></button>
     <button type="button" class="drawer-item" id="dr-live"><svg class="dic dic-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.9 5.9a8.6 8.6 0 0 0 0 12.2"/><path d="M18.1 5.9a8.6 8.6 0 0 1 0 12.2"/></svg><span class="drawer-txt"><span class="drawer-label">Live Bulletin</span><span class="drawer-sub" id="dr-live-month"></span></span><span class="statusword" id="dr-live-status" hidden></span></button>
     <button type="button" class="drawer-item" id="dr-prev"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M7 14.5h6"/></svg><span class="drawer-txt"><span class="drawer-label">Previous Month Bulletin</span><span class="drawer-sub" id="dr-prev-month"></span></span><span class="statusword" id="dr-prev-status" hidden></span></button>
     <button type="button" class="drawer-item" id="dr-archives"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13.5h4"/></svg><span class="drawer-txt"><span class="drawer-label">Archived Bulletin</span></span></button>
@@ -764,7 +780,16 @@
 
   <!-- ===== NO REGION SELECTED (empty state) ===== -->
   <section class="panel" id="panel-noregion" hidden>
-    <div class="card" style="text-align:center;padding:34px 20px">
+    <!-- Admin home: every region's bulletin for this month (the one
+         going out now, covering last month) with its status.
+         renderHome() paints it; admins only. -->
+    <div class="card" id="home-status" hidden>
+      <h3 id="home-title">Bulletin status by region</h3>
+      <p class="homesub" id="home-sub"></p>
+      <p class="homesum" id="home-sum"></p>
+      <div id="home-list"></div>
+    </div>
+    <div class="card" id="noregion-pick" style="text-align:center;padding:34px 20px">
       <h3 style="margin-top:0">Select a region</h3>
       <p style="color:var(--dim);font-size:14.5px;margin:0 auto 14px;max-width:46ch">Choose a region from the menu to load its bulletin, news feed and JK list. National is in the same list.</p>
       <button type="button" class="btn primary" id="btn-pick-region">Open the menu</button>
@@ -791,6 +816,7 @@
       <div class="rowflex" style="align-items:end">
         <div><label class="fl" for="pu-email">Email</label><input type="email" id="pu-email" autocomplete="off" /></div>
         <div><label class="fl" for="pu-role">Role</label><select id="pu-role"><option value="reader">Reader</option><option value="editor">Editor</option><option value="admin">Admin</option></select></div>
+        <div><label class="fl" for="pu-region">Region</label><select id="pu-region"></select></div>
         <div><button type="button" class="btn primary" id="pu-add">Assign role</button></div>
       </div>
       <div id="pending-list" style="margin-top:8px"></div>
@@ -3408,7 +3434,17 @@ $("btn-signout-wait").addEventListener("click",function(){ auth.signOut(); });
    Roles gate the UI here AND the write paths below (requireWrite);
    firestore.rules in this repo carries the same model for server-side
    enforcement once it is deployed in the Firebase Console. */
-var currentUser=null, myRole=null, roleUnsub=null;
+var currentUser=null, myRole=null, myRegion=null, roleUnsub=null, landedRegion=false;
+/* Regional users: a Reader or Editor whose role doc carries a region
+   (slot 1-7) sees only that region — the app opens straight onto it,
+   the region dropdown offers only it, and National is not offered.
+   No region (or any admin tier) means every region, as before.
+   firestore.rules enforces the same limit on the region data. */
+function lockedRegion(){
+  if(isAdmin()) return null;
+  var r=+myRegion;
+  return (r>=1 && r<=REGIONS.length)? r : null;
+}
 /* Role tiers (Part E): superadmin > admin > editor > reader.
    isAdmin() is the admin TIER (admin or superadmin) — it gates the
    Users page, bulletin approval and the lock override. The finer
@@ -3426,6 +3462,10 @@ function requireWrite(){
 }
 function enterApp(){
   showScreen("app");
+  var lr=lockedRegion();
+  if(lr && NAT.active) setNational(false);
+  if(lr && state.slot!==lr){ state.slot=lr; state.cur=null; state.curIsPlaceholder=false; }
+  if(lr && !landedRegion){ landedRegion=true; state.view="preview"; } /* a regional user lands on their region's bulletin */
   subscribeAll();
   checkSyncStatus();
   applyRoleUI();
@@ -3449,6 +3489,7 @@ function resolveRole(user){
   roleUnsub=db.collection("userroles").doc(user.uid).onSnapshot(function(snap){
     var d=snap.exists? snap.data() : null;
     myRole=(d && d.role)? d.role : null;
+    myRegion=(d && d.region)? +d.region : null;
     if(myRole) enterApp();
     else { showScreen("waiting"); $("wait-msg").textContent="Your account does not have access yet."; refreshClaimVisibility(); }
     applyRoleUI();
@@ -3535,10 +3576,16 @@ $("btn-users").addEventListener("click",function(){
    waiting screen — never gets a hamburger at all. */
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
-  el.textContent= NAT.active? "National — compiled view" : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : "Select a region";
+  el.textContent= NAT.active? "National — compiled view" : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : isAdmin()? "All regions" : "Select a region";
 }
 function renderDrawer(){
-  var rp=$("dr-region"); if(rp) rp.value= NAT.active? "national" : (state.slot? String(state.slot) : ""); /* the dropdown always opens on the current selection (placeholder before any pick) */
+  var rp=$("dr-region");
+  if(rp){
+    var lr=lockedRegion();
+    [].forEach.call(rp.options,function(o){ var off= !!lr && o.value!==String(lr); o.hidden=off; o.disabled=off; });
+    rp.value= NAT.active? "national" : (state.slot? String(state.slot) : "");
+  }
+  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active) hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
   /* Live + Previous Month carry their month as a small sub-label and
      their status as a pill; Archived Bulletin deliberately carries
      neither — its months appear only on the archives page it opens. */
@@ -3854,8 +3901,19 @@ $("btn-claim-super").addEventListener("click",function(){
     });
   }).catch(function(e){ st.textContent="Claim failed: "+e.message; });
 });
+/* Region choices for Reader / Editor rows: "All regions" (no limit)
+   or one region, which makes the person a regional user (see
+   lockedRegion). Admin tiers always see every region. */
+function regionOptionsHtml(cur){
+  cur=cur? String(cur) : "";
+  return '<option value=""'+(cur===""?" selected":"")+'>All regions</option>'+REGIONS.map(function(r){
+    return '<option value="'+r.slot+'"'+(cur===String(r.slot)?" selected":"")+'>'+esc(r.label)+' only</option>';
+  }).join("");
+}
+var usersRoles={};
 function renderUsersPanel(users, roles){
   var host=$("users-list"); if(!host) return;
+  usersRoles=roles||{};
   /* Role options depend on the viewer's tier (Part E): a Super Admin
      can assign anything; an Admin's dropdowns cap at Editor — Admin
      and Super Admin are not theirs to grant. */
@@ -3878,10 +3936,14 @@ function renderUsersPanel(users, roles){
                       : ' <span style="color:var(--dim);font-size:12.5px">· No role — waiting</span>';
     return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+roleNote+'<br><span>'+esc(u.email||"")+'</span></div>'+
       '<select data-role-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'" aria-label="Role for '+esc(u.email||u.uid)+'"'+dis+'>'+opts+'</select>'+
+      ((role==="reader" || role==="editor")? '<select data-region-for="'+esc(u.uid)+'" aria-label="Region for '+esc(u.email||u.uid)+'"'+dis+'>'+regionOptionsHtml(roles[u.uid] && roles[u.uid].region)+'</select>' : '')+
       '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'"'+dis+'>Remove access</button></div>';
   }).join("") : '<p style="color:var(--dim)">No one has signed in yet.</p>';
   host.querySelectorAll("[data-role-for]").forEach(function(sel){
     sel.addEventListener("change",function(){ setUserRole(sel.getAttribute("data-role-for"), sel.value, sel.getAttribute("data-cur-role")||""); });
+  });
+  host.querySelectorAll("[data-region-for]").forEach(function(sel){
+    sel.addEventListener("change",function(){ setUserRegion(sel.getAttribute("data-region-for"), sel.value); });
   });
   host.querySelectorAll("[data-remove-for]").forEach(function(b){
     b.addEventListener("click",function(){ setUserRole(b.getAttribute("data-remove-for"), "", b.getAttribute("data-cur-role")||""); });
@@ -3896,7 +3958,7 @@ function renderUsersPanel(users, roles){
     if([...pu.options].some(function(o){ return o.value===cur; })) pu.value=cur;
   }
 }
-function setUserRole(uid, role, prevRole){
+function setUserRole(uid, role, prevRole, region){
   if(!isAdmin()) return;
   if(currentUser && uid===currentUser.uid) return; /* self-protection, enforced in code too */
   if(!isSuperAdmin()){
@@ -3911,12 +3973,29 @@ function setUserRole(uid, role, prevRole){
   else{
     p=db.collection("userdirectory").doc(uid).get().then(function(s){
       var d=s.exists? (s.data()||{}) : {};
-      return ref.set({ email:d.email||"", displayName:d.displayName||"", role:role, updatedAt:serverNow() });
+      /* A regional limit carries over a Reader <-> Editor change; it is
+         dropped for the admin tiers, which always see every region. */
+      var keep=(role==="reader" || role==="editor")? ((usersRoles[uid] && usersRoles[uid].region) || null) : null;
+      if(region!==undefined) keep=region;
+      return ref.set({ email:d.email||"", displayName:d.displayName||"", role:role, region:keep, updatedAt:serverNow() });
     });
   }
   p.then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
    .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
 }
+function setUserRegion(uid, value){
+  if(!isAdmin()) return;
+  if(currentUser && uid===currentUser.uid) return;
+  var cur=usersRoles[uid]||{};
+  if(cur.role!=="reader" && cur.role!=="editor") return; /* only Readers and Editors can be limited to a region */
+  var region= value? +value : null;
+  db.collection("userroles").doc(uid).update({ region:region, updatedAt:serverNow() })
+    .then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
+    .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
+}
+(function initPendingRegion(){
+  var sel=$("pu-region"); if(sel) sel.innerHTML=regionOptionsHtml("");
+})();
 /* ----- Pre-assigned roles by email (Part B) -----
    "pendingroles" holds one doc per email (doc id = the lowercased
    email): {email, role, updatedAt, assignedBy}. It is NOT an account
@@ -3929,7 +4008,7 @@ var directoryUsers=[];
 function renderPendingList(pending){
   var host=$("pending-list"); if(!host) return;
   host.innerHTML= pending.length? '<h4 style="margin:8px 0 4px">Waiting for first sign-in</h4>'+pending.map(function(p){
-    return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">Role on first sign-in: '+esc(p.role||"reader")+'</span></div>'+
+    return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">Role on first sign-in: '+esc(p.role||"reader")+(p.region? ' · '+esc(regionBySlot(+p.region).label)+' only' : '')+'</span></div>'+
       '<button type="button" class="btn small danger" data-pending-remove="'+esc(p.email)+'">Remove</button></div>';
   }).join("") : "";
   host.querySelectorAll("[data-pending-remove]").forEach(function(b){
@@ -3945,6 +4024,7 @@ $("pu-add").addEventListener("click",function(){
   if(!isAdmin()) return;
   var st=$("pending-status");
   var email=($("pu-email").value||"").trim().toLowerCase(), role=$("pu-role").value;
+  var region=(role==="reader" || role==="editor") && $("pu-region").value? +$("pu-region").value : null;
   if(!email || email.indexOf("@")<1){ st.textContent="Enter a valid email address."; return; }
   if((role==="admin" || role==="superadmin") && !isSuperAdmin()){ st.textContent="Only a Super Admin can assign the "+roleLabel(role)+" role."; return; }
   /* Already signed in before? Then they are in the directory and
@@ -3952,12 +4032,12 @@ $("pu-add").addEventListener("click",function(){
   var known=(directoryUsers||[]).filter(function(u){ return String(u.email||"").toLowerCase()===email; })[0];
   if(known){
     if(currentUser && known.uid===currentUser.uid){ st.textContent="That is your own email — your role cannot be changed here."; return; }
-    setUserRole(known.uid, role);
+    setUserRole(known.uid, role, undefined, region);
     st.textContent=email+" is already in the directory — role set directly.";
     $("pu-email").value="";
     return;
   }
-  db.collection("pendingroles").doc(email).set({ email:email, role:role, updatedAt:serverNow(), assignedBy:(currentUser && currentUser.email)||"" })
+  db.collection("pendingroles").doc(email).set({ email:email, role:role, region:region, updatedAt:serverNow(), assignedBy:(currentUser && currentUser.email)||"" })
     .then(function(){ st.textContent="Saved — "+email+" will get the "+role+" role on first sign-in."; $("pu-email").value=""; loadUsersPanel(); })
     .catch(function(e){ st.textContent="Save failed: "+e.message; });
 });
@@ -3971,7 +4051,7 @@ function claimPendingRole(user){
       var d=ps.data()||{};
       if(!d.role) return;
       return db.collection("userroles").doc(user.uid).set({
-        email:user.email||"", displayName:user.displayName||"", role:d.role, updatedAt:serverNow()
+        email:user.email||"", displayName:user.displayName||"", role:d.role, region:d.region||null, updatedAt:serverNow()
       }).then(function(){
         db.collection("pendingroles").doc(email).delete().catch(function(){});
       });
@@ -3982,7 +4062,9 @@ auth.onAuthStateChanged(function(user){
   if(!user){
     clearSubs();
     if(roleUnsub){ roleUnsub(); roleUnsub=null; }
-    currentUser=null; myRole=null;
+    currentUser=null; myRole=null; myRegion=null; landedRegion=false;
+    stopHome();
+    state.slot=null; state.cur=null;
     showScreen("auth");
     return;
   }
@@ -4922,6 +5004,8 @@ function seedRegion(){
    regional panels for the compiled view and back. renderDrawer()
    keeps the dropdown showing the current selection. */
 function switchRegion(slot){
+  var lr=lockedRegion();
+  if(lr && slot!==lr) return; /* a regional user stays in their own region */
   if(NAT.active) setNational(false);
   state.slot=slot; state.cur=null;
   subscribeAll();
@@ -4950,7 +5034,88 @@ function applyRegionGate(){
     placeJK();
   }
   syncTopbar();
+  renderHome();
 }
+/* ================= Home: bulletin status by region (admins) =================
+   With no region open, an admin's main page lists all seven regions
+   and the status of each region's bulletin for THIS month — the one
+   going out now, which reports last month (monthKey = the current
+   month; see coversLabel). Status is the bulletin lifecycle
+   (Draft / Review pending / Approved); a region with no bulletin for
+   the month yet shows "Not started". The list is live (onSnapshot),
+   so an approval elsewhere shows up without a reload. Other roles
+   keep the plain "Select a region" page. */
+var homeUnsub=null, homeMk=null, homeDocs=null, homeErr="";
+function homeMonthKey(){ var n=new Date(); return monthKey(n.getFullYear(), n.getMonth()+1); }
+function stopHome(){ if(homeUnsub){ try{ homeUnsub(); }catch(e){} } homeUnsub=null; homeMk=null; homeDocs=null; homeErr=""; }
+function renderHome(){
+  var card=$("home-status"), pick=$("noregion-pick");
+  var show= !!currentUser && isAdmin() && !state.slot && !NAT.active;
+  if(card) card.hidden=!show;
+  if(pick) pick.hidden=show;
+  if(!show){ stopHome(); return; }
+  var mk=homeMonthKey();
+  if(homeMk!==mk){
+    stopHome();
+    homeMk=mk;
+    homeUnsub=db.collection("bulletins").where("monthKey","==",mk).onSnapshot(function(snap){
+      homeDocs={}; homeErr="";
+      snap.forEach(function(d){ var b=d.data(); if(b && b.slot) homeDocs[b.slot]=b; });
+      paintHome();
+    }, function(e){ homeErr=e.message||String(e); paintHome(); });
+  }
+  paintHome();
+}
+function homeUpdated(b){
+  var t=b && b.updatedAt, d=null;
+  if(t && typeof t.toDate==="function") d=t.toDate();
+  else if(typeof t==="string" || typeof t==="number") d=new Date(t);
+  if(!d || isNaN(d)) return "";
+  return "Last updated "+MSHORT[d.getMonth()]+" "+d.getDate()+(d.getFullYear()!==new Date().getFullYear()? ", "+d.getFullYear() : "");
+}
+function paintHome(){
+  var list=$("home-list"); if(!list || !homeMk) return;
+  var p=homeMk.split("-"), y=+p[0], m=+p[1];
+  var covers=coversLabel({year:y, month:m});
+  $("home-title").textContent=MONTHS[m-1]+" "+y+" bulletins by region";
+  $("home-sub").textContent="Going out this month, covering "+covers+". Open a region to review or approve its bulletin.";
+  if(homeErr){ $("home-sum").textContent=""; list.innerHTML='<p class="statusline err">Could not load bulletin status: '+esc(homeErr)+'</p>'; return; }
+  if(!homeDocs){ $("home-sum").textContent=""; list.innerHTML='<p style="color:var(--dim)">Loading\u2026</p>'; return; }
+  var n={approved:0, inreview:0, draft:0, none:0};
+  list.innerHTML=REGIONS.map(function(r){
+    var b=homeDocs[r.slot], s=b? bulletinStatus(b) : "none";
+    n[s]++;
+    var label= b? statusWord(b) : "Not started";
+    var sub= b? homeUpdated(b) : "No "+MONTHS[m-1]+" bulletin yet";
+    return '<div class="hrow"><div class="hname">'+esc(r.label)+(sub? '<span>'+esc(sub)+'</span>' : '')+'</div>'+
+      '<span class="statuspill '+s+'">'+esc(label)+'</span>'+
+      '<button type="button" class="btn small" data-home-open="'+r.slot+'">Open</button></div>';
+  }).join("");
+  var parts=[];
+  if(n.approved) parts.push("<strong>"+n.approved+"</strong> approved");
+  if(n.inreview) parts.push("<strong>"+n.inreview+"</strong> review pending");
+  if(n.draft) parts.push("<strong>"+n.draft+"</strong> draft");
+  if(n.none) parts.push("<strong>"+n.none+"</strong> not started");
+  $("home-sum").innerHTML=parts.join(" · ")+" — of "+REGIONS.length+" regions";
+  list.querySelectorAll("[data-home-open]").forEach(function(btn){
+    btn.addEventListener("click",function(){ openRegionFromHome(+btn.getAttribute("data-home-open")); });
+  });
+}
+function openRegionFromHome(slot){
+  if(homeDocs && homeDocs[slot]) state.pendingOpenMk=homeMk; /* open this month's bulletin, not just the newest on file */
+  switchRegion(slot);
+  setView("preview");
+}
+function goHome(){
+  if(!isAdmin()) return;
+  closeDrawer();
+  if(NAT.active) setNational(false);
+  state.slot=null; state.cur=null; state.curIsPlaceholder=false; state.pendingOpenMk=null;
+  subscribeAll();
+  renderDrawer();
+  applyRegionGate();
+}
+$("dr-home").addEventListener("click",goHome);
 (function initRegionPicker(){
   var sel=$("dr-region"); if(!sel) return;
   var ph=document.createElement("option");
@@ -5124,6 +5289,11 @@ function placeholderUntouched(b){
 }
 function maybeLoadEditor(){
   var keys=Object.keys(state.bulletins).sort();
+  if(state.pendingOpenMk && state.bulletins[state.pendingOpenMk]){
+    var want=state.bulletins[state.pendingOpenMk];
+    state.pendingOpenMk=null;
+    if(!state.cur || state.curIsPlaceholder){ loadIntoEditor(want); state.curIsPlaceholder=false; if(state.view==="preview") renderPreview(); return; }
+  }
   if(keys.length){
     /* The first snapshot for a freshly opened region is usually empty, so
        the editor starts on an auto-created blank placeholder for the
@@ -5874,6 +6044,7 @@ function natTotals(b){
   return { tot:tot, grand:tot.reduce(function(a,x){ return a+x; },0) };
 }
 function setNational(on){
+  if(on && lockedRegion()) return; /* National compiles every region: not for a regional user */
   NAT.active=!!on;
   document.body.classList.toggle("nat-active", NAT.active);
   var vb=document.querySelector(".views");
