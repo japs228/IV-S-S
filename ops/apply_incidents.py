@@ -15,7 +15,8 @@ of the 7 regions:
    bulletins: the one reporting last month (monthKey = this month) and
    the one reporting this month so far (monthKey = next month, created
    blank if it does not exist yet). Only these fields change: the
-   center x category counts, reportingPeriod, sources, and the trend
+   center x category counts (of the reports that start out in the
+   bulletin: the critical ones, see CRITICAL_TYPES), reportingPeriod, sources, and the trend
    values and its first stat. Written sections (at a glance, insights,
    critical incidents, patterns, actions, news) are left alone.
 3. If anything changed, stamps data/sync-status.json so the app's
@@ -52,6 +53,17 @@ TYPE_TO_COL = {
     "medical incident / injury": 2,
 }
 PRIORITY = [4, 3, 0, 1, 2]
+# Which reports a bulletin's counts start with. Keep in step with
+# INC_CRITICAL_TYPES / INC_DEFAULT_ALL in index.html: critical reports
+# are in the bulletin on their own, other reports only once someone adds
+# them on the Analytics page's Incident reports tab (those hand-made
+# choices live in the app, which rebuilds the counts from them).
+CRITICAL_TYPES = {"physical altercation / abuse", "break-in / theft", "specialized incident"}
+DEFAULT_ALL = False
+
+
+def starts_included(types):
+    return DEFAULT_ALL or any(t.lower() in CRITICAL_TYPES for t in types)
 COL_LABEL = ["Suspicious activity", "Property", "Medical", "Theft / vandalism", "Assault"]
 # Types that are real reports but sit outside the five grid columns.
 OUTSIDE_GRID = {"external visitor", "specialized incident", "animal / insect control",
@@ -254,7 +266,7 @@ def main(in_dir, today):
             extra = {}
             for r in month_rows:
                 col = COL_LABEL.index(r["category"]) if r["category"] else None
-                if col is None:
+                if col is None or not starts_included(r["types"]):
                     continue
                 target = next((c for c in rows if r["jkId"] and c["jkId"] == r["jkId"]), None)
                 if target is None:

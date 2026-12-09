@@ -89,7 +89,7 @@ service cloud.firestore {
       return myRole() == 'editor' ? get(rolePath()).data.get('sections', null) : null;
     }
     function bulletinFieldsFor(secs) {
-      return secs.concat(secs.hasAny(['counts']) ? ['rows'] : [])
+      return secs.concat(secs.hasAny(['counts']) ? ['rows', 'incPicks'] : [])
                  .concat(['updatedAt', 'updatedBy', 'secMeta', 'status']);
     }
     function sectionsAllow() {
