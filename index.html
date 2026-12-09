@@ -186,7 +186,7 @@
   .nx-col .nx-src.new{color:#6250d6;font-weight:700}
   .nx-col .nx-src.carried{color:#0e7953}
   .nx-col .nx-items{padding:8px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .nx-it{display:grid;grid-template-columns:70px 1fr auto;gap:6px;align-items:start}
+  .nx-it{display:grid;grid-template-columns:54px 1fr auto;gap:6px;align-items:start}
   .nx-it input{width:100%;min-width:0}
   .nx-it .nx-del{border:0;background:none;color:var(--dim);font-size:16px;line-height:1;padding:6px 4px;cursor:pointer}
   .nx-it .nx-del:hover{color:#c2410c}
@@ -351,7 +351,7 @@
   .calcol .items{padding:8px 12px}
   .calcol .it{display:flex;gap:7px;font-size:10px;margin-bottom:2px;line-height:1.3}
   .calcol .it:last-child{margin-bottom:0}
-  .calcol .it strong{color:#12294a;min-width:33px;font-weight:700}
+  .calcol .it strong{color:#12294a;min-width:22px;font-weight:700}
   .srcs{font-size:8.3px;color:#8090a7;margin:10px 0 0;line-height:1.45}
   .srcs strong{color:#45566f}
   .emptybox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 18px}
@@ -1102,7 +1102,7 @@
     </div>
     <div class="card" id="sec-patterns" data-navlabel="Patterns"><h3>Patterns this month (one per line)</h3><p class="draft-hint">Patterns across internal incident reports, outside incidents (near our centers or affecting faith communities) and what is happening in the region's news. Start a line with a short lead and " – " to bold it.</p><textarea id="ed-patterns" rows="4"></textarea><div class="draft-row no-print"><button type="button" class="btn small" id="btn-draft-patterns">Draft from incidents &amp; news</button></div><div class="draftbox" id="draft-patterns" hidden></div></div>
     <div class="card" id="sec-actions" data-navlabel="Actions"><h3>Recommended actions</h3><div id="ed-actions"></div><button type="button" class="btn small" data-add="actions">+ Add action</button></div>
-    <div class="card" id="sec-next" data-navlabel="Next 30–90 days"><h3>Next 30–90 days</h3><p class="nx-hint" id="ed-next-hint">Three months, starting with this bulletin's month. The first two carry over from last month's bulletin for this region, so usually only the newest month needs filling in.</p><div id="ed-next"></div></div>
+    <div class="card" id="sec-next" data-navlabel="Next 30–90 days"><h3>Next 30–90 days</h3><p class="nx-hint" id="ed-next-hint">Three months, starting with this bulletin's month. The first two carry over from last month's bulletin for this region, so usually only the newest month needs filling in. Day is just the number (e.g. 12); leave it blank when there's no set day.</p><div id="ed-next"></div></div>
     <div class="card" id="sec-sources" data-navlabel="Sources"><h3>Sources line</h3><textarea id="ed-sources" rows="3"></textarea></div>
     <div class="savebar no-print" id="savebar">
       <span class="savedot" aria-hidden="true"></span>
@@ -6698,6 +6698,14 @@ function nxGroupMk(g, b){
   var ym=name.match(/(20\d\d)/), y=ym? +ym[1] : (mi+1<b.month? b.year+1 : b.year);
   return monthKey(y, mi+1);
 }
+/* The date column holds only the day number ("12"); the month is the
+   column's heading. "Feb 12" -> "12", "Feb" / "Dec" -> "". */
+function nxDay(d){
+  var t=String(d||"").trim(); if(!t) return "";
+  var m=t.match(/(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?/);
+  if(m) return m[2]? m[1]+"–"+m[2] : m[1];
+  return /^[A-Za-z]{3,9}\.?$/.test(t)? "" : t;
+}
 function nxHasItems(g){ return !!g && (g.items||[]).some(function(it){ return String(it[0]||"").trim() || String(it[1]||"").trim(); }); }
 /* The bulletin's months as they would stand with carry-over applied
    (nothing is changed). depth limits the walk back through months
@@ -6709,9 +6717,9 @@ function nxColumns(b, depth){
   var prevCols= (prev && depth<3)? nxColumns(prev, depth+1).cols : [];
   var cols=win.map(function(w){
     var g=own.filter(function(x){ return nxGroupMk(x,b)===w.mk; })[0];
-    if(g) return { mk:w.mk, month:w.label, items:clone(g.items||[]), from:g.from||"" };
+    if(g) return { mk:w.mk, month:w.label, items:(g.items||[]).map(function(it){ return [nxDay(it[0]), it[1]||""]; }), from:g.from||"" };
     var pc=prevCols.filter(function(x){ return x.mk===w.mk; })[0];
-    if(pc && nxHasItems(pc)) return { mk:w.mk, month:w.label, items:clone(pc.items), from:prev.monthLabel||"", carried:true };
+    if(pc && nxHasItems(pc)) return { mk:w.mk, month:w.label, items:pc.items.map(function(it){ return [nxDay(it[0]), it[1]||""]; }), from:prev.monthLabel||"", carried:true };
     return { mk:w.mk, month:w.label, items:[], from:"" };
   });
   var extra=own.filter(function(x){ var k=nxGroupMk(x,b); return !win.some(function(w){ return w.mk===k; }) && nxHasItems(x); });
@@ -6724,7 +6732,7 @@ function nxApply(c){
   c.next=r.cols.map(function(x){ var o={ mk:x.mk, month:x.month, items:x.items }; if(x.from) o.from=x.from; return o; }).concat(r.extra);
 }
 function nxRowHtml(gi, ii, it){
-  return '<div class="nx-it"><input type="text" placeholder="Date" aria-label="Date" value="'+esc(it[0]||"")+'" data-nx="'+gi+'" data-nxi="'+ii+'" data-nxf="0" />'+
+  return '<div class="nx-it"><input type="text" inputmode="numeric" maxlength="5" placeholder="Day" aria-label="Day of the month (leave blank if no set day)" value="'+esc(it[0]||"")+'" data-nx="'+gi+'" data-nxi="'+ii+'" data-nxf="0" />'+
     '<input type="text" placeholder="What’s planned" aria-label="What’s planned" value="'+esc(it[1]||"")+'" data-nx="'+gi+'" data-nxi="'+ii+'" data-nxf="1" />'+
     '<button type="button" class="nx-del" title="Remove" aria-label="Remove" data-nxdel="'+gi+'" data-nxi="'+ii+'">×</button></div>';
 }
@@ -6762,7 +6770,7 @@ function renderNextEditor(){
   host.querySelectorAll("[data-nxadd]").forEach(function(b){
     b.addEventListener("click",function(){
       var gi=+b.getAttribute("data-nxadd"), g=state.cur.next[gi];
-      g.items=g.items||[]; g.items.push([(g.month||"").slice(0,3),""]);
+      g.items=g.items||[]; g.items.push(["",""]);
       markSecDirty(b); renderNextEditor();
       var ins=$("ed-next").querySelectorAll('[data-nx="'+gi+'"][data-nxf="1"]'); if(ins.length) ins[ins.length-1].focus();
     });
@@ -7225,7 +7233,7 @@ function renderPreview(){
   var calColors=["#1d4f86","#2f9e9a","#6250d6"];
   var cal=(c.next||[]).map(function(g,i){
     return '<div class="calcol"><div class="h" style="background:'+calColors[i%3]+'">'+esc(g.month)+'</div><div class="items">'+
-      (g.items||[]).filter(function(it){ return String(it[0]||"").trim() || String(it[1]||"").trim(); }).map(function(it){ return '<div class="it"><strong>'+esc(it[0])+'</strong><span>'+esc(it[1])+'</span></div>'; }).join("")+'</div></div>';
+      (g.items||[]).filter(function(it){ return String(it[0]||"").trim() || String(it[1]||"").trim(); }).map(function(it){ return '<div class="it"><strong>'+esc(g.mk? nxDay(it[0]) : it[0])+'</strong><span>'+esc(it[1])+'</span></div>'; }).join("")+'</div></div>';
   }).join("");
   var page2=
   '<article class="doc" aria-label="'+esc(reg.label)+' bulletin page 2"><header class="mast2"><div class="t disp">'+esc(reg.label)+' Region Security Bulletin · '+esc(c.monthLabel)+'</div><div class="s">Noteworthy U.S. incidents &amp; next steps</div></header>'+
