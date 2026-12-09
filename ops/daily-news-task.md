@@ -35,12 +35,25 @@ priority:
    synagogue, temple, gurdwara; Muslim, Ismaili, Jewish, Christian, Hindu,
    Sikh and other communities), near a center or anywhere in the U.S. Mark
    each one `"faith": true`.
-2. **Other items are kept only when they are high impact for a center**:
+2. **Flag hate crimes and reports.** Mark `"hateCrime": true` on any item
+   about a hate crime or bias incident (faith-based or not) near a center or
+   of national significance. Mark `"report": true` on reports, studies,
+   surveys and statistics about hate crimes or faith-based safety, such as
+   FBI hate crime statistics, CAIR, ADL, academic or government studies. File
+   these under `national` unless they are specific to the region. An item can
+   carry several flags.
+3. **Capture local news from each metro's own outlets.** The `Local news
+   outlets` sources list the newspaper and TV stations per metro (e.g.
+   Houston Chronicle, KHOU, KPRC, ABC13 for Houston). Keep notable local
+   safety incidents within 20 miles of a center from these outlets, such as
+   shootings, threats, unrest, arson and police activity that affects the
+   area around a center.
+4. **Other items are kept only when they are high impact for a center**:
    severe weather warnings that cover a center, evacuations or
    shelter-in-place orders, civil unrest or large protests near a center,
    mass-casualty incidents, bomb threats, terrorism alerts (DHS NTAS), and
    FBI or DHS notices relevant to faith-based or public venues.
-3. **Drop routine crime that has no faith connection**, such as ordinary
+5. **Drop routine crime that has no faith connection and no impact on a center**, such as ordinary
    robberies, traffic incidents and court sentencing, along with technical
    cyber advisories.
 
@@ -94,6 +107,7 @@ city or ZIP is within **50 miles** of a center.
   "usedMonthLabel": "",
   "nearCenters": [{"id": 12, "name": "Sugar Land", "miles": 2}],
   "faith": true,
+  "hateCrime": true,
   "addedAt": "2026-12-08"
 }
 ```
@@ -104,7 +118,8 @@ city or ZIP is within **50 miles** of a center.
 - `dateLabel`: the date of the event or publication as `Mon D, YYYY`
   (`Dec 8, 2026`). For an event, the event date.
 - `sourceName`: the site's host name, as in the existing items.
-- `faith`: `true` for faith-related items; leave it out otherwise.
+- `faith`, `hateCrime`, `report`: `true` when the flag applies (see Focus);
+  leave them out otherwise.
 - `addedAt`: today's date (UTC), `YYYY-MM-DD`.
 - Skip an item when its `sourceUrl` or the same title is already in that
   region's file.

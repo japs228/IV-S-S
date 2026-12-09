@@ -273,7 +273,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Broward County",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Broward County, FL.",
-    "url": "https://news.google.com/rss/search?q=%22Broward%20County%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Broward%20County%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Miami, FL",
@@ -290,7 +291,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Miami",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Miami, FL.",
-    "url": "https://news.google.com/rss/search?q=%22Miami%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Miami%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Orlando, FL",
@@ -307,7 +309,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Orlando",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Orlando, FL.",
-    "url": "https://news.google.com/rss/search?q=%22Orlando%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Orlando%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Ocala, FL",
@@ -324,7 +327,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Ocala",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Ocala, FL.",
-    "url": "https://news.google.com/rss/search?q=%22Ocala%22%20FL%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Ocala%22%20FL%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Tampa, FL",
@@ -341,7 +345,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Tampa",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Tampa, FL.",
-    "url": "https://news.google.com/rss/search?q=%22Tampa%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Tampa%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Miami division",
@@ -349,7 +354,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Miami",
     "note": "FBI Miami field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Miami%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Miami%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Tampa division",
@@ -357,7 +363,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Tampa",
     "note": "FBI Tampa field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Tampa%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Tampa%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Jacksonville division",
@@ -365,7 +372,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Jacksonville",
     "note": "FBI Jacksonville field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Jacksonville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Jacksonville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National Weather Service",
@@ -374,5 +382,61 @@
     "name": "NWS active alerts — FL",
     "note": "Official watches and warnings; keep only alerts covering or near a center.",
     "url": "https://api.weather.gov/alerts/active?area=FL"
+  },
+  {
+    "groupLabel": "National",
+    "id": 387,
+    "kind": "feed-national",
+    "name": "Google News — hate crime & faith-safety reports and studies",
+    "note": "Reports, studies and statistics on hate crimes and faith-based safety (flag as report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crime%22%20OR%20%22hate%20crimes%22%20OR%20antisemitism%20OR%20Islamophobia%20OR%20%22anti-Muslim%22%20OR%20%22religious%20bias%22%29%20%28report%20OR%20study%20OR%20survey%20OR%20statistics%20OR%20data%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 388,
+    "kind": "feed-national",
+    "name": "Google News — CAIR / ADL / FBI hate crime statistics",
+    "note": "Civil-rights and FBI hate-crime reporting (flag as report or hate crime).",
+    "url": "https://news.google.com/rss/search?q=%28CAIR%20OR%20%22Anti-Defamation%20League%22%20OR%20%22FBI%20hate%20crime%20statistics%22%20OR%20%22Southern%20Poverty%20Law%20Center%22%29%20%28hate%20OR%20bias%20OR%20threat%20OR%20report%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Broward County, FL",
+    "id": 389,
+    "kind": "feed-local",
+    "name": "Local news outlets — Broward County",
+    "note": "Local newspaper and TV coverage (sun-sentinel.com, local10.com, wsvn.com, nbcmiami.com): safety incidents, hate crimes and faith-community news around Broward County, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Asun-sentinel.com%20OR%20site%3Alocal10.com%20OR%20site%3Awsvn.com%20OR%20site%3Anbcmiami.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Miami, FL",
+    "id": 390,
+    "kind": "feed-local",
+    "name": "Local news outlets — Miami",
+    "note": "Local newspaper and TV coverage (miamiherald.com, local10.com, wsvn.com, nbcmiami.com): safety incidents, hate crimes and faith-community news around Miami, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Amiamiherald.com%20OR%20site%3Alocal10.com%20OR%20site%3Awsvn.com%20OR%20site%3Anbcmiami.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Orlando, FL",
+    "id": 391,
+    "kind": "feed-local",
+    "name": "Local news outlets — Orlando",
+    "note": "Local newspaper and TV coverage (orlandosentinel.com, wesh.com, clickorlando.com, wftv.com): safety incidents, hate crimes and faith-community news around Orlando, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aorlandosentinel.com%20OR%20site%3Awesh.com%20OR%20site%3Aclickorlando.com%20OR%20site%3Awftv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Ocala, FL",
+    "id": 392,
+    "kind": "feed-local",
+    "name": "Local news outlets — Ocala",
+    "note": "Local newspaper and TV coverage (ocala.com, wcjb.com): safety incidents, hate crimes and faith-community news around Ocala, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aocala.com%20OR%20site%3Awcjb.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Tampa, FL",
+    "id": 393,
+    "kind": "feed-local",
+    "name": "Local news outlets — Tampa",
+    "note": "Local newspaper and TV coverage (tampabay.com, wfla.com, fox13news.com, baynews9.com): safety incidents, hate crimes and faith-community news around Tampa, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Atampabay.com%20OR%20site%3Awfla.com%20OR%20site%3Afox13news.com%20OR%20site%3Abaynews9.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
   }
 ]

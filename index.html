@@ -594,6 +594,8 @@
   .nitem:hover p{-webkit-line-clamp:unset}
   .nitem .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
   .faithtag{display:inline-block;background:#f3e8ff;color:#6b21a8;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px}
+  .faithtag.hate{background:#fee2e2;color:#991b1b}
+  .faithtag.report{background:#e0f2fe;color:#075985}
   .neartag{display:inline-block;background:var(--ok-soft);color:#0b7a5c;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px}
   .nitem .moveto{flex-direction:column;align-items:stretch;gap:5px;margin:0;min-width:170px}
   .nitem .moveto .ghostdanger{min-height:1.7rem;padding:0 8px;font-size:12.5px}
@@ -1722,7 +1724,9 @@ var SEED_SOURCES={
    the NWS "point=" link was incomplete, and CISA's cyber advisories are too
    technical for this audience — those are retired. Added: faith-focused
    Google News searches per metro (faith first, per the bulletin's focus),
-   FBI field-office news searches, and two national faith-incident searches.
+   each metro's local newspaper and TV outlets, FBI field-office news
+   searches, national faith-incident searches, and hate-crime / faith-safety
+   reports and studies.
    SOURCES_REV is bumped whenever this list changes so topUpSources() brings
    regions that already have sources in the database up to date once. */
 var SOURCES_REV=2;
@@ -1749,6 +1753,22 @@ var NATIONAL_FAITH_SOURCES=[
   "name": "Google News — houses of worship incidents",
   "url": "https://news.google.com/rss/search?q=%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
   "note": "Faith-based: attacks, threats and vandalism at houses of worship nationwide."
+ },
+ {
+  "group": "National",
+  "kind": "RSS FEED",
+  "category": "national",
+  "name": "Google News — hate crime & faith-safety reports and studies",
+  "url": "https://news.google.com/rss/search?q=%28%22hate%20crime%22%20OR%20%22hate%20crimes%22%20OR%20antisemitism%20OR%20Islamophobia%20OR%20%22anti-Muslim%22%20OR%20%22religious%20bias%22%29%20%28report%20OR%20study%20OR%20survey%20OR%20statistics%20OR%20data%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en",
+  "note": "Reports, studies and statistics on hate crimes and faith-based safety (flag as report)."
+ },
+ {
+  "group": "National",
+  "kind": "RSS FEED",
+  "category": "national",
+  "name": "Google News — CAIR / ADL / FBI hate crime statistics",
+  "url": "https://news.google.com/rss/search?q=%28CAIR%20OR%20%22Anti-Defamation%20League%22%20OR%20%22FBI%20hate%20crime%20statistics%22%20OR%20%22Southern%20Poverty%20Law%20Center%22%29%20%28hate%20OR%20bias%20OR%20threat%20OR%20report%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en",
+  "note": "Civil-rights and FBI hate-crime reporting (flag as report or hate crime)."
  }
 ];
 var SOURCE_ADDITIONS={
@@ -1856,6 +1876,70 @@ var SOURCE_ADDITIONS={
    "name": "Google News — FBI Oklahoma City",
    "url": "https://news.google.com/rss/search?q=%22FBI%20Oklahoma%20City%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "note": "FBI Oklahoma City field office news (the FBI's own field-office RSS feeds stopped updating in 2022)."
+  },
+  {
+   "group": "Local news — Dallas, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Dallas",
+   "url": "https://news.google.com/rss/search?q=%28site%3Adallasnews.com%20OR%20site%3Awfaa.com%20OR%20site%3Anbcdfw.com%20OR%20site%3Afox4news.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (dallasnews.com, wfaa.com, nbcdfw.com, fox4news.com): safety incidents, hate crimes and faith-community news around Dallas, TX."
+  },
+  {
+   "group": "Local news — Plano, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Plano",
+   "url": "https://news.google.com/rss/search?q=%28site%3Adallasnews.com%20OR%20site%3Awfaa.com%20OR%20site%3Anbcdfw.com%20OR%20site%3Afox4news.com%29%20%22Plano%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (dallasnews.com, wfaa.com, nbcdfw.com, fox4news.com): safety incidents, hate crimes and faith-community news around Plano, TX."
+  },
+  {
+   "group": "Local news — Tyler, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Tyler",
+   "url": "https://news.google.com/rss/search?q=%28site%3Atylerpaper.com%20OR%20site%3Akltv.com%20OR%20site%3Acbs19.tv%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (tylerpaper.com, kltv.com, cbs19.tv): safety incidents, hate crimes and faith-community news around Tyler, TX."
+  },
+  {
+   "group": "Local news — Waco, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Waco",
+   "url": "https://news.google.com/rss/search?q=%28site%3Awacotrib.com%20OR%20site%3Akwtx.com%20OR%20site%3Akcentv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (wacotrib.com, kwtx.com, kcentv.com): safety incidents, hate crimes and faith-community news around Waco, TX."
+  },
+  {
+   "group": "Local news — Albuquerque, NM",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Albuquerque",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aabqjournal.com%20OR%20site%3Akoat.com%20OR%20site%3Akob.com%20OR%20site%3Akrqe.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (abqjournal.com, koat.com, kob.com, krqe.com): safety incidents, hate crimes and faith-community news around Albuquerque, NM."
+  },
+  {
+   "group": "Local news — Denver, CO",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Denver",
+   "url": "https://news.google.com/rss/search?q=%28site%3Adenverpost.com%20OR%20site%3A9news.com%20OR%20site%3Adenver7.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (denverpost.com, 9news.com, denver7.com): safety incidents, hate crimes and faith-community news around Denver, CO."
+  },
+  {
+   "group": "Local news — Little Rock, AR",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Little Rock",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aarkansasonline.com%20OR%20site%3Athv11.com%20OR%20site%3Akark.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (arkansasonline.com, thv11.com, kark.com): safety incidents, hate crimes and faith-community news around Little Rock, AR."
+  },
+  {
+   "group": "Local news — Oklahoma City, OK",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Oklahoma City",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aoklahoman.com%20OR%20site%3Akoco.com%20OR%20site%3Akfor.com%20OR%20site%3Anews9.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (oklahoman.com, koco.com, kfor.com, news9.com): safety incidents, hate crimes and faith-community news around Oklahoma City, OK."
   }
  ],
  "florida": [
@@ -1922,6 +2006,46 @@ var SOURCE_ADDITIONS={
    "name": "Google News — FBI Jacksonville",
    "url": "https://news.google.com/rss/search?q=%22FBI%20Jacksonville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "note": "FBI Jacksonville field office news (the FBI's own field-office RSS feeds stopped updating in 2022)."
+  },
+  {
+   "group": "Local news — Broward County, FL",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Broward County",
+   "url": "https://news.google.com/rss/search?q=%28site%3Asun-sentinel.com%20OR%20site%3Alocal10.com%20OR%20site%3Awsvn.com%20OR%20site%3Anbcmiami.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (sun-sentinel.com, local10.com, wsvn.com, nbcmiami.com): safety incidents, hate crimes and faith-community news around Broward County, FL."
+  },
+  {
+   "group": "Local news — Miami, FL",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Miami",
+   "url": "https://news.google.com/rss/search?q=%28site%3Amiamiherald.com%20OR%20site%3Alocal10.com%20OR%20site%3Awsvn.com%20OR%20site%3Anbcmiami.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (miamiherald.com, local10.com, wsvn.com, nbcmiami.com): safety incidents, hate crimes and faith-community news around Miami, FL."
+  },
+  {
+   "group": "Local news — Orlando, FL",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Orlando",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aorlandosentinel.com%20OR%20site%3Awesh.com%20OR%20site%3Aclickorlando.com%20OR%20site%3Awftv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (orlandosentinel.com, wesh.com, clickorlando.com, wftv.com): safety incidents, hate crimes and faith-community news around Orlando, FL."
+  },
+  {
+   "group": "Local news — Ocala, FL",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Ocala",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aocala.com%20OR%20site%3Awcjb.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (ocala.com, wcjb.com): safety incidents, hate crimes and faith-community news around Ocala, FL."
+  },
+  {
+   "group": "Local news — Tampa, FL",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Tampa",
+   "url": "https://news.google.com/rss/search?q=%28site%3Atampabay.com%20OR%20site%3Awfla.com%20OR%20site%3Afox13news.com%20OR%20site%3Abaynews9.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (tampabay.com, wfla.com, fox13news.com, baynews9.com): safety incidents, hate crimes and faith-community news around Tampa, FL."
   }
  ],
  "midwest": [
@@ -2036,6 +2160,70 @@ var SOURCE_ADDITIONS={
    "name": "Google News — FBI Kansas City",
    "url": "https://news.google.com/rss/search?q=%22FBI%20Kansas%20City%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "note": "FBI Kansas City field office news (the FBI's own field-office RSS feeds stopped updating in 2022)."
+  },
+  {
+   "group": "Local news — Chicago, IL",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Chicago",
+   "url": "https://news.google.com/rss/search?q=%28site%3Achicagotribune.com%20OR%20site%3Asuntimes.com%20OR%20site%3Anbcchicago.com%20OR%20site%3Awgntv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (chicagotribune.com, suntimes.com, nbcchicago.com, wgntv.com): safety incidents, hate crimes and faith-community news around Chicago, IL."
+  },
+  {
+   "group": "Local news — Naperville, IL",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Naperville",
+   "url": "https://news.google.com/rss/search?q=%28site%3Achicagotribune.com%20OR%20site%3Adailyherald.com%20OR%20site%3Anbcchicago.com%29%20%22Naperville%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (chicagotribune.com, dailyherald.com, nbcchicago.com): safety incidents, hate crimes and faith-community news around Naperville, IL."
+  },
+  {
+   "group": "Local news — Minneapolis, MN",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Minneapolis",
+   "url": "https://news.google.com/rss/search?q=%28site%3Astartribune.com%20OR%20site%3Akare11.com%20OR%20site%3Akstp.com%20OR%20site%3Afox9.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (startribune.com, kare11.com, kstp.com, fox9.com): safety incidents, hate crimes and faith-community news around Minneapolis, MN."
+  },
+  {
+   "group": "Local news — Milwaukee, WI",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Milwaukee",
+   "url": "https://news.google.com/rss/search?q=%28site%3Ajsonline.com%20OR%20site%3Atmj4.com%20OR%20site%3Awisn.com%20OR%20site%3Afox6now.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (jsonline.com, tmj4.com, wisn.com, fox6now.com): safety incidents, hate crimes and faith-community news around Milwaukee, WI."
+  },
+  {
+   "group": "Local news — Detroit, MI",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Detroit",
+   "url": "https://news.google.com/rss/search?q=%28site%3Afreep.com%20OR%20site%3Adetroitnews.com%20OR%20site%3Aclickondetroit.com%20OR%20site%3Awxyz.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (freep.com, detroitnews.com, clickondetroit.com, wxyz.com): safety incidents, hate crimes and faith-community news around Detroit, MI."
+  },
+  {
+   "group": "Local news — Lansing, MI",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Lansing",
+   "url": "https://news.google.com/rss/search?q=%28site%3Alansingstatejournal.com%20OR%20site%3Awlns.com%20OR%20site%3Awilx.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (lansingstatejournal.com, wlns.com, wilx.com): safety incidents, hate crimes and faith-community news around Lansing, MI."
+  },
+  {
+   "group": "Local news — Cleveland, OH",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Cleveland",
+   "url": "https://news.google.com/rss/search?q=%28site%3Acleveland.com%20OR%20site%3Awkyc.com%20OR%20site%3Anews5cleveland.com%20OR%20site%3Afox8.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (cleveland.com, wkyc.com, news5cleveland.com, fox8.com): safety incidents, hate crimes and faith-community news around Cleveland, OH."
+  },
+  {
+   "group": "Local news — Kansas City, KS",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Kansas City",
+   "url": "https://news.google.com/rss/search?q=%28site%3Akansascity.com%20OR%20site%3Akshb.com%20OR%20site%3Akctv5.com%20OR%20site%3Afox4kc.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (kansascity.com, kshb.com, kctv5.com, fox4kc.com): safety incidents, hate crimes and faith-community news around Kansas City, KS."
   }
  ],
  "northeast": [
@@ -2206,6 +2394,102 @@ var SOURCE_ADDITIONS={
    "name": "Google News — FBI Richmond",
    "url": "https://news.google.com/rss/search?q=%22FBI%20Richmond%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "note": "FBI Richmond field office news (the FBI's own field-office RSS feeds stopped updating in 2022)."
+  },
+  {
+   "group": "Local news — New York City, NY",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — New York City",
+   "url": "https://news.google.com/rss/search?q=%28site%3Anypost.com%20OR%20site%3Any1.com%20OR%20site%3Aabc7ny.com%20OR%20site%3Anbcnewyork.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (nypost.com, ny1.com, abc7ny.com, nbcnewyork.com): safety incidents, hate crimes and faith-community news around New York City, NY."
+  },
+  {
+   "group": "Local news — Long Island, NY",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Long Island",
+   "url": "https://news.google.com/rss/search?q=%28site%3Anewsday.com%20OR%20site%3Anews12.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (newsday.com, news12.com): safety incidents, hate crimes and faith-community news around Long Island, NY."
+  },
+  {
+   "group": "Local news — Albany, NY",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Albany",
+   "url": "https://news.google.com/rss/search?q=%28site%3Atimesunion.com%20OR%20site%3Awnyt.com%20OR%20site%3Anews10.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (timesunion.com, wnyt.com, news10.com): safety incidents, hate crimes and faith-community news around Albany, NY."
+  },
+  {
+   "group": "Local news — Rochester, NY",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Rochester",
+   "url": "https://news.google.com/rss/search?q=%28site%3Ademocratandchronicle.com%20OR%20site%3Awhec.com%20OR%20site%3A13wham.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (democratandchronicle.com, whec.com, 13wham.com): safety incidents, hate crimes and faith-community news around Rochester, NY."
+  },
+  {
+   "group": "Local news — Poughkeepsie, NY",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Poughkeepsie",
+   "url": "https://news.google.com/rss/search?q=%28site%3Apoughkeepsiejournal.com%20OR%20site%3Anews12.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (poughkeepsiejournal.com, news12.com): safety incidents, hate crimes and faith-community news around Poughkeepsie, NY."
+  },
+  {
+   "group": "Local news — Boston, MA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Boston",
+   "url": "https://news.google.com/rss/search?q=%28site%3Abostonglobe.com%20OR%20site%3Awcvb.com%20OR%20site%3Anbcboston.com%20OR%20site%3Aboston25news.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (bostonglobe.com, wcvb.com, nbcboston.com, boston25news.com): safety incidents, hate crimes and faith-community news around Boston, MA."
+  },
+  {
+   "group": "Local news — Edison, NJ",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Edison",
+   "url": "https://news.google.com/rss/search?q=%28site%3Amycentraljersey.com%20OR%20site%3Anj.com%29%20%22Edison%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (mycentraljersey.com, nj.com): safety incidents, hate crimes and faith-community news around Edison, NJ."
+  },
+  {
+   "group": "Local news — Philadelphia, PA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Philadelphia",
+   "url": "https://news.google.com/rss/search?q=%28site%3Ainquirer.com%20OR%20site%3A6abc.com%20OR%20site%3Anbcphiladelphia.com%20OR%20site%3Afox29.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (inquirer.com, 6abc.com, nbcphiladelphia.com, fox29.com): safety incidents, hate crimes and faith-community news around Philadelphia, PA."
+  },
+  {
+   "group": "Local news — Lancaster, PA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Lancaster",
+   "url": "https://news.google.com/rss/search?q=%28site%3Alancasteronline.com%20OR%20site%3Awgal.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (lancasteronline.com, wgal.com): safety incidents, hate crimes and faith-community news around Lancaster, PA."
+  },
+  {
+   "group": "Local news — Westport, CT",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Westport",
+   "url": "https://news.google.com/rss/search?q=%28site%3Actpost.com%20OR%20site%3Awestport-news.com%20OR%20site%3Anbcconnecticut.com%29%20%22Westport%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (ctpost.com, westport-news.com, nbcconnecticut.com): safety incidents, hate crimes and faith-community news around Westport, CT."
+  },
+  {
+   "group": "Local news — Fairfax, VA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Fairfax",
+   "url": "https://news.google.com/rss/search?q=%28site%3Awtop.com%20OR%20site%3Afox5dc.com%20OR%20site%3Anbcwashington.com%20OR%20site%3Affxnow.com%29%20%22Fairfax%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (wtop.com, fox5dc.com, nbcwashington.com, ffxnow.com): safety incidents, hate crimes and faith-community news around Fairfax, VA."
+  },
+  {
+   "group": "Local news — Richmond, VA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Richmond",
+   "url": "https://news.google.com/rss/search?q=%28site%3Arichmond.com%20OR%20site%3Awtvr.com%20OR%20site%3Anbc12.com%20OR%20site%3A8news.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (richmond.com, wtvr.com, nbc12.com, 8news.com): safety incidents, hate crimes and faith-community news around Richmond, VA."
   }
  ],
  "southeast": [
@@ -2312,6 +2596,62 @@ var SOURCE_ADDITIONS={
    "name": "Google News — FBI Knoxville",
    "url": "https://news.google.com/rss/search?q=%22FBI%20Knoxville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "note": "FBI Knoxville field office news (the FBI's own field-office RSS feeds stopped updating in 2022)."
+  },
+  {
+   "group": "Local news — Atlanta, GA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Atlanta",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aajc.com%20OR%20site%3A11alive.com%20OR%20site%3Awsbtv.com%20OR%20site%3Afox5atlanta.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (ajc.com, 11alive.com, wsbtv.com, fox5atlanta.com): safety incidents, hate crimes and faith-community news around Atlanta, GA."
+  },
+  {
+   "group": "Local news — Birmingham, AL",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Birmingham",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aal.com%20OR%20site%3Awbrc.com%20OR%20site%3Awvtm13.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (al.com, wbrc.com, wvtm13.com): safety incidents, hate crimes and faith-community news around Birmingham, AL."
+  },
+  {
+   "group": "Local news — Nashville, TN",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Nashville",
+   "url": "https://news.google.com/rss/search?q=%28site%3Atennessean.com%20OR%20site%3Awsmv.com%20OR%20site%3Anewschannel5.com%20OR%20site%3Awkrn.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (tennessean.com, wsmv.com, newschannel5.com, wkrn.com): safety incidents, hate crimes and faith-community news around Nashville, TN."
+  },
+  {
+   "group": "Local news — Chattanooga, TN",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Chattanooga",
+   "url": "https://news.google.com/rss/search?q=%28site%3Atimesfreepress.com%20OR%20site%3Awrcbtv.com%20OR%20site%3Anewschannel9.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (timesfreepress.com, wrcbtv.com, newschannel9.com): safety incidents, hate crimes and faith-community news around Chattanooga, TN."
+  },
+  {
+   "group": "Local news — Memphis, TN",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Memphis",
+   "url": "https://news.google.com/rss/search?q=%28site%3Acommercialappeal.com%20OR%20site%3Aactionnews5.com%20OR%20site%3Awreg.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (commercialappeal.com, actionnews5.com, wreg.com): safety incidents, hate crimes and faith-community news around Memphis, TN."
+  },
+  {
+   "group": "Local news — Knoxville, TN",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Knoxville",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aknoxnews.com%20OR%20site%3Awbir.com%20OR%20site%3Awate.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (knoxnews.com, wbir.com, wate.com): safety incidents, hate crimes and faith-community news around Knoxville, TN."
+  },
+  {
+   "group": "Local news — Spartanburg, SC",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Spartanburg",
+   "url": "https://news.google.com/rss/search?q=%28site%3Agoupstate.com%20OR%20site%3Awyff4.com%20OR%20site%3Afoxcarolina.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (goupstate.com, wyff4.com, foxcarolina.com): safety incidents, hate crimes and faith-community news around Spartanburg, SC."
   }
  ],
  "southwest": [
@@ -2386,6 +2726,62 @@ var SOURCE_ADDITIONS={
    "name": "Google News — FBI San Antonio",
    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Antonio%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "note": "FBI San Antonio field office news (the FBI's own field-office RSS feeds stopped updating in 2022)."
+  },
+  {
+   "group": "Local news — Houston, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Houston",
+   "url": "https://news.google.com/rss/search?q=%28site%3Ahoustonchronicle.com%20OR%20site%3Akhou.com%20OR%20site%3Aclick2houston.com%20OR%20site%3Aabc13.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (houstonchronicle.com, khou.com, click2houston.com, abc13.com): safety incidents, hate crimes and faith-community news around Houston, TX."
+  },
+  {
+   "group": "Local news — Sugar Land, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Sugar Land",
+   "url": "https://news.google.com/rss/search?q=%28site%3Ahoustonchronicle.com%20OR%20site%3Akhou.com%20OR%20site%3Aclick2houston.com%20OR%20site%3Aabc13.com%29%20%22Sugar%20Land%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (houstonchronicle.com, khou.com, click2houston.com, abc13.com): safety incidents, hate crimes and faith-community news around Sugar Land, TX."
+  },
+  {
+   "group": "Local news — Austin, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Austin",
+   "url": "https://news.google.com/rss/search?q=%28site%3Astatesman.com%20OR%20site%3Akvue.com%20OR%20site%3Akxan.com%20OR%20site%3Afox7austin.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (statesman.com, kvue.com, kxan.com, fox7austin.com): safety incidents, hate crimes and faith-community news around Austin, TX."
+  },
+  {
+   "group": "Local news — San Antonio, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — San Antonio",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aexpressnews.com%20OR%20site%3Aksat.com%20OR%20site%3Akens5.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (expressnews.com, ksat.com, kens5.com): safety incidents, hate crimes and faith-community news around San Antonio, TX."
+  },
+  {
+   "group": "Local news — Corpus Christi, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Corpus Christi",
+   "url": "https://news.google.com/rss/search?q=%28site%3Acaller.com%20OR%20site%3Akiiitv.com%20OR%20site%3Akristv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (caller.com, kiiitv.com, kristv.com): safety incidents, hate crimes and faith-community news around Corpus Christi, TX."
+  },
+  {
+   "group": "Local news — College Station, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — College Station",
+   "url": "https://news.google.com/rss/search?q=%28site%3Atheeagle.com%20OR%20site%3Akbtx.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (theeagle.com, kbtx.com): safety incidents, hate crimes and faith-community news around College Station, TX."
+  },
+  {
+   "group": "Local news — Port Arthur, TX",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Port Arthur",
+   "url": "https://news.google.com/rss/search?q=%28site%3Abeaumontenterprise.com%20OR%20site%3A12newsnow.com%20OR%20site%3Akfdm.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (beaumontenterprise.com, 12newsnow.com, kfdm.com): safety incidents, hate crimes and faith-community news around Port Arthur, TX."
   }
  ],
  "west": [
@@ -2556,6 +2952,110 @@ var SOURCE_ADDITIONS={
    "name": "Google News — FBI Phoenix",
    "url": "https://news.google.com/rss/search?q=%22FBI%20Phoenix%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
    "note": "FBI Phoenix field office news (the FBI's own field-office RSS feeds stopped updating in 2022)."
+  },
+  {
+   "group": "Local news — Los Angeles, CA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Los Angeles",
+   "url": "https://news.google.com/rss/search?q=%28site%3Alatimes.com%20OR%20site%3Aktla.com%20OR%20site%3Aabc7.com%20OR%20site%3Anbclosangeles.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (latimes.com, ktla.com, abc7.com, nbclosangeles.com): safety incidents, hate crimes and faith-community news around Los Angeles, CA."
+  },
+  {
+   "group": "Local news — Orange County, CA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Orange County",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aocregister.com%20OR%20site%3Alatimes.com%20OR%20site%3Aabc7.com%29%20%22Orange%20County%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (ocregister.com, latimes.com, abc7.com): safety incidents, hate crimes and faith-community news around Orange County, CA."
+  },
+  {
+   "group": "Local news — San Diego, CA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — San Diego",
+   "url": "https://news.google.com/rss/search?q=%28site%3Asandiegouniontribune.com%20OR%20site%3Anbcsandiego.com%20OR%20site%3A10news.com%20OR%20site%3Afox5sandiego.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (sandiegouniontribune.com, nbcsandiego.com, 10news.com, fox5sandiego.com): safety incidents, hate crimes and faith-community news around San Diego, CA."
+  },
+  {
+   "group": "Local news — San Jose, CA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — San Jose",
+   "url": "https://news.google.com/rss/search?q=%28site%3Amercurynews.com%20OR%20site%3Anbcbayarea.com%20OR%20site%3Akron4.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (mercurynews.com, nbcbayarea.com, kron4.com): safety incidents, hate crimes and faith-community news around San Jose, CA."
+  },
+  {
+   "group": "Local news — Oakland, CA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Oakland",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aeastbaytimes.com%20OR%20site%3Asfchronicle.com%20OR%20site%3Aktvu.com%20OR%20site%3Aabc7news.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (eastbaytimes.com, sfchronicle.com, ktvu.com, abc7news.com): safety incidents, hate crimes and faith-community news around Oakland, CA."
+  },
+  {
+   "group": "Local news — Marin County, CA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Marin County",
+   "url": "https://news.google.com/rss/search?q=%28site%3Amarinij.com%20OR%20site%3Asfchronicle.com%29%20%22Marin%20County%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (marinij.com, sfchronicle.com): safety incidents, hate crimes and faith-community news around Marin County, CA."
+  },
+  {
+   "group": "Local news — Sacramento, CA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Sacramento",
+   "url": "https://news.google.com/rss/search?q=%28site%3Asacbee.com%20OR%20site%3Akcra.com%20OR%20site%3Aabc10.com%20OR%20site%3Afox40.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (sacbee.com, kcra.com, abc10.com, fox40.com): safety incidents, hate crimes and faith-community news around Sacramento, CA."
+  },
+  {
+   "group": "Local news — Bakersfield, CA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Bakersfield",
+   "url": "https://news.google.com/rss/search?q=%28site%3Abakersfield.com%20OR%20site%3Akget.com%20OR%20site%3Aturnto23.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (bakersfield.com, kget.com, turnto23.com): safety incidents, hate crimes and faith-community news around Bakersfield, CA."
+  },
+  {
+   "group": "Local news — Visalia, CA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Visalia",
+   "url": "https://news.google.com/rss/search?q=%28site%3Avisaliatimesdelta.com%20OR%20site%3Ayourcentralvalley.com%20OR%20site%3Aabc30.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (visaliatimesdelta.com, yourcentralvalley.com, abc30.com): safety incidents, hate crimes and faith-community news around Visalia, CA."
+  },
+  {
+   "group": "Local news — Seattle, WA",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Seattle",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aseattletimes.com%20OR%20site%3Aking5.com%20OR%20site%3Akomonews.com%20OR%20site%3Akiro7.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (seattletimes.com, king5.com, komonews.com, kiro7.com): safety incidents, hate crimes and faith-community news around Seattle, WA."
+  },
+  {
+   "group": "Local news — Portland, OR",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Portland",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aoregonlive.com%20OR%20site%3Akgw.com%20OR%20site%3Akoin.com%20OR%20site%3Akptv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (oregonlive.com, kgw.com, koin.com, kptv.com): safety incidents, hate crimes and faith-community news around Portland, OR."
+  },
+  {
+   "group": "Local news — Las Vegas, NV",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Las Vegas",
+   "url": "https://news.google.com/rss/search?q=%28site%3Areviewjournal.com%20OR%20site%3Aktnv.com%20OR%20site%3Anews3lv.com%20OR%20site%3Afox5vegas.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (reviewjournal.com, ktnv.com, news3lv.com, fox5vegas.com): safety incidents, hate crimes and faith-community news around Las Vegas, NV."
+  },
+  {
+   "group": "Local news — Phoenix, AZ",
+   "kind": "RSS FEED",
+   "category": "local",
+   "name": "Local news outlets — Phoenix",
+   "url": "https://news.google.com/rss/search?q=%28site%3Aazcentral.com%20OR%20site%3Aabc15.com%20OR%20site%3A12news.com%20OR%20site%3Afox10phoenix.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Local newspaper and TV coverage (azcentral.com, abc15.com, 12news.com, fox10phoenix.com): safety incidents, hate crimes and faith-community news around Phoenix, AZ."
   }
  ]
 };
@@ -3737,6 +4237,8 @@ function fileNewsToApp(e){
     if(e.nearCenters[0] && e.nearCenters[0].name){ o.nearCenter=e.nearCenters[0].name; o.distanceMi=e.nearCenters[0].miles; }
   }
   if(e.faith) o.faith=true;
+  if(e.hateCrime) o.hateCrime=true;
+  if(e.report) o.report=true;
   return o;
 }
 /* The region's news file in this repo, refreshed daily by the Claude
@@ -6002,7 +6504,9 @@ function newsItemHtml(n,archiveKeys,isDismissed){
       esc(near.center? near.center+(near.mi!=null? " · "+near.mi+" mi" : "")+(near.metro? " · "+near.metro : "") : near.metro+" metro")+'</span> ' : "";
   return '<article class="nitem'+(b.mo==="—"?" undated":"")+'"><div class="bdg">'+(b.mo==="—"? '<div class="mo">NO</div><div class="dy sm">DATE</div>' : '<div class="mo">'+esc(b.mo)+'</div><div class="dy">'+esc(b.dy)+'</div>')+'</div><div class="nbody">'+
     '<h4>'+(n.url? '<a href="'+esc(n.url)+'" target="_blank" rel="noreferrer">'+esc(n.title)+'</a>' : esc(n.title))+'</h4>'+
-    '<div class="meta">'+(n.faith? '<span class="faithtag" title="Involves a house of worship or faith community">Faith-related</span> ' : "")+nearHtml+(og? '<span class="otag">'+esc(og.label)+'</span> ':"")+esc(n.source||"")+(n.dateISO?' · '+esc(n.dateISO):"")+'</div>'+
+    '<div class="meta">'+(n.faith? '<span class="faithtag" title="Involves a house of worship or faith community">Faith-related</span> ' : "")+
+      (n.hateCrime? '<span class="faithtag hate" title="Hate crime or bias incident">Hate crime</span> ' : "")+
+      (n.report? '<span class="faithtag report" title="Report, study or statistics">Report / study</span> ' : "")+nearHtml+(og? '<span class="otag">'+esc(og.label)+'</span> ':"")+esc(n.source||"")+(n.dateISO?' · '+esc(n.dateISO):"")+'</div>'+
     '<p>'+esc(n.summary||"")+'</p></div>'+actions+'</article>';
 }
 function wireNewsItems(host){

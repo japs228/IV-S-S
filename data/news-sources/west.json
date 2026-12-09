@@ -121,7 +121,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Los Angeles",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Los Angeles, CA.",
-    "url": "https://news.google.com/rss/search?q=%22Los%20Angeles%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Los%20Angeles%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Orange County, CA",
@@ -138,7 +139,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Orange County",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Orange County, CA.",
-    "url": "https://news.google.com/rss/search?q=%22Orange%20County%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Orange%20County%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — San Diego, CA",
@@ -155,7 +157,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near San Diego",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around San Diego, CA.",
-    "url": "https://news.google.com/rss/search?q=%22San%20Diego%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22San%20Diego%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — San Jose, CA",
@@ -172,7 +175,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near San Jose",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around San Jose, CA.",
-    "url": "https://news.google.com/rss/search?q=%22San%20Jose%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22San%20Jose%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Oakland, CA",
@@ -189,7 +193,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Oakland",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Oakland, CA.",
-    "url": "https://news.google.com/rss/search?q=%22Oakland%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Oakland%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Marin County, CA",
@@ -206,7 +211,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Marin County",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Marin County, CA.",
-    "url": "https://news.google.com/rss/search?q=%22Marin%20County%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Marin%20County%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Sacramento, CA",
@@ -223,7 +229,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Sacramento",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Sacramento, CA.",
-    "url": "https://news.google.com/rss/search?q=%22Sacramento%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Sacramento%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Bakersfield, CA",
@@ -240,7 +247,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Bakersfield",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Bakersfield, CA.",
-    "url": "https://news.google.com/rss/search?q=%22Bakersfield%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Bakersfield%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Visalia, CA",
@@ -257,7 +265,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Visalia",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Visalia, CA.",
-    "url": "https://news.google.com/rss/search?q=%22Visalia%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Visalia%22%20CA%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Seattle, WA",
@@ -274,7 +283,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Seattle",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Seattle, WA.",
-    "url": "https://news.google.com/rss/search?q=%22Seattle%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Seattle%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Portland, OR",
@@ -291,7 +301,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Portland",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Portland, OR.",
-    "url": "https://news.google.com/rss/search?q=%22Portland%22%20OR%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Portland%22%20OR%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Las Vegas, NV",
@@ -308,7 +319,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Las Vegas",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Las Vegas, NV.",
-    "url": "https://news.google.com/rss/search?q=%22Las%20Vegas%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Las%20Vegas%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Phoenix, AZ",
@@ -325,7 +337,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Phoenix",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Phoenix, AZ.",
-    "url": "https://news.google.com/rss/search?q=%22Phoenix%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Phoenix%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — San Francisco division",
@@ -333,7 +346,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI San Francisco",
     "note": "FBI San Francisco field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Francisco%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Francisco%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Sacramento division",
@@ -341,7 +355,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Sacramento",
     "note": "FBI Sacramento field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Sacramento%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Sacramento%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Los Angeles division",
@@ -349,7 +364,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Los Angeles",
     "note": "FBI Los Angeles field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Los%20Angeles%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Los%20Angeles%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — San Diego division",
@@ -357,7 +373,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI San Diego",
     "note": "FBI San Diego field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Diego%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Diego%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Seattle division",
@@ -365,7 +382,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Seattle",
     "note": "FBI Seattle field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Seattle%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Seattle%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Portland division",
@@ -373,7 +391,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Portland",
     "note": "FBI Portland field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Portland%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Portland%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Las Vegas division",
@@ -381,7 +400,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Las Vegas",
     "note": "FBI Las Vegas field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Las%20Vegas%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Las%20Vegas%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Phoenix division",
@@ -389,7 +409,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Phoenix",
     "note": "FBI Phoenix field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Phoenix%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Phoenix%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National Weather Service",
@@ -430,5 +451,125 @@
     "name": "NWS active alerts — AZ",
     "note": "Official watches and warnings; keep only alerts covering or near a center.",
     "url": "https://api.weather.gov/alerts/active?area=AZ"
+  },
+  {
+    "groupLabel": "National",
+    "id": 436,
+    "kind": "feed-national",
+    "name": "Google News — hate crime & faith-safety reports and studies",
+    "note": "Reports, studies and statistics on hate crimes and faith-based safety (flag as report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crime%22%20OR%20%22hate%20crimes%22%20OR%20antisemitism%20OR%20Islamophobia%20OR%20%22anti-Muslim%22%20OR%20%22religious%20bias%22%29%20%28report%20OR%20study%20OR%20survey%20OR%20statistics%20OR%20data%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 437,
+    "kind": "feed-national",
+    "name": "Google News — CAIR / ADL / FBI hate crime statistics",
+    "note": "Civil-rights and FBI hate-crime reporting (flag as report or hate crime).",
+    "url": "https://news.google.com/rss/search?q=%28CAIR%20OR%20%22Anti-Defamation%20League%22%20OR%20%22FBI%20hate%20crime%20statistics%22%20OR%20%22Southern%20Poverty%20Law%20Center%22%29%20%28hate%20OR%20bias%20OR%20threat%20OR%20report%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Los Angeles, CA",
+    "id": 438,
+    "kind": "feed-local",
+    "name": "Local news outlets — Los Angeles",
+    "note": "Local newspaper and TV coverage (latimes.com, ktla.com, abc7.com, nbclosangeles.com): safety incidents, hate crimes and faith-community news around Los Angeles, CA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Alatimes.com%20OR%20site%3Aktla.com%20OR%20site%3Aabc7.com%20OR%20site%3Anbclosangeles.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Orange County, CA",
+    "id": 439,
+    "kind": "feed-local",
+    "name": "Local news outlets — Orange County",
+    "note": "Local newspaper and TV coverage (ocregister.com, latimes.com, abc7.com): safety incidents, hate crimes and faith-community news around Orange County, CA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aocregister.com%20OR%20site%3Alatimes.com%20OR%20site%3Aabc7.com%29%20%22Orange%20County%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — San Diego, CA",
+    "id": 440,
+    "kind": "feed-local",
+    "name": "Local news outlets — San Diego",
+    "note": "Local newspaper and TV coverage (sandiegouniontribune.com, nbcsandiego.com, 10news.com, fox5sandiego.com): safety incidents, hate crimes and faith-community news around San Diego, CA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Asandiegouniontribune.com%20OR%20site%3Anbcsandiego.com%20OR%20site%3A10news.com%20OR%20site%3Afox5sandiego.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — San Jose, CA",
+    "id": 441,
+    "kind": "feed-local",
+    "name": "Local news outlets — San Jose",
+    "note": "Local newspaper and TV coverage (mercurynews.com, nbcbayarea.com, kron4.com): safety incidents, hate crimes and faith-community news around San Jose, CA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Amercurynews.com%20OR%20site%3Anbcbayarea.com%20OR%20site%3Akron4.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Oakland, CA",
+    "id": 442,
+    "kind": "feed-local",
+    "name": "Local news outlets — Oakland",
+    "note": "Local newspaper and TV coverage (eastbaytimes.com, sfchronicle.com, ktvu.com, abc7news.com): safety incidents, hate crimes and faith-community news around Oakland, CA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aeastbaytimes.com%20OR%20site%3Asfchronicle.com%20OR%20site%3Aktvu.com%20OR%20site%3Aabc7news.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Marin County, CA",
+    "id": 443,
+    "kind": "feed-local",
+    "name": "Local news outlets — Marin County",
+    "note": "Local newspaper and TV coverage (marinij.com, sfchronicle.com): safety incidents, hate crimes and faith-community news around Marin County, CA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Amarinij.com%20OR%20site%3Asfchronicle.com%29%20%22Marin%20County%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Sacramento, CA",
+    "id": 444,
+    "kind": "feed-local",
+    "name": "Local news outlets — Sacramento",
+    "note": "Local newspaper and TV coverage (sacbee.com, kcra.com, abc10.com, fox40.com): safety incidents, hate crimes and faith-community news around Sacramento, CA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Asacbee.com%20OR%20site%3Akcra.com%20OR%20site%3Aabc10.com%20OR%20site%3Afox40.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Bakersfield, CA",
+    "id": 445,
+    "kind": "feed-local",
+    "name": "Local news outlets — Bakersfield",
+    "note": "Local newspaper and TV coverage (bakersfield.com, kget.com, turnto23.com): safety incidents, hate crimes and faith-community news around Bakersfield, CA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Abakersfield.com%20OR%20site%3Akget.com%20OR%20site%3Aturnto23.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Visalia, CA",
+    "id": 446,
+    "kind": "feed-local",
+    "name": "Local news outlets — Visalia",
+    "note": "Local newspaper and TV coverage (visaliatimesdelta.com, yourcentralvalley.com, abc30.com): safety incidents, hate crimes and faith-community news around Visalia, CA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Avisaliatimesdelta.com%20OR%20site%3Ayourcentralvalley.com%20OR%20site%3Aabc30.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Seattle, WA",
+    "id": 447,
+    "kind": "feed-local",
+    "name": "Local news outlets — Seattle",
+    "note": "Local newspaper and TV coverage (seattletimes.com, king5.com, komonews.com, kiro7.com): safety incidents, hate crimes and faith-community news around Seattle, WA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aseattletimes.com%20OR%20site%3Aking5.com%20OR%20site%3Akomonews.com%20OR%20site%3Akiro7.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Portland, OR",
+    "id": 448,
+    "kind": "feed-local",
+    "name": "Local news outlets — Portland",
+    "note": "Local newspaper and TV coverage (oregonlive.com, kgw.com, koin.com, kptv.com): safety incidents, hate crimes and faith-community news around Portland, OR.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aoregonlive.com%20OR%20site%3Akgw.com%20OR%20site%3Akoin.com%20OR%20site%3Akptv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Las Vegas, NV",
+    "id": 449,
+    "kind": "feed-local",
+    "name": "Local news outlets — Las Vegas",
+    "note": "Local newspaper and TV coverage (reviewjournal.com, ktnv.com, news3lv.com, fox5vegas.com): safety incidents, hate crimes and faith-community news around Las Vegas, NV.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Areviewjournal.com%20OR%20site%3Aktnv.com%20OR%20site%3Anews3lv.com%20OR%20site%3Afox5vegas.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Phoenix, AZ",
+    "id": 450,
+    "kind": "feed-local",
+    "name": "Local news outlets — Phoenix",
+    "note": "Local newspaper and TV coverage (azcentral.com, abc15.com, 12news.com, fox10phoenix.com): safety incidents, hate crimes and faith-community news around Phoenix, AZ.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aazcentral.com%20OR%20site%3Aabc15.com%20OR%20site%3A12news.com%20OR%20site%3Afox10phoenix.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
   }
 ]

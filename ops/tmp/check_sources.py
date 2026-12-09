@@ -5,7 +5,9 @@ now = datetime.datetime.now(datetime.timezone.utc)
 srcs = []
 for f in sorted(glob.glob("data/news-sources/*.json")):
     r = os.path.basename(f)[:-5]
-    for s in json.load(open(f)): srcs.append({"set": "current", "region": r, "kind": s["kind"], "name": s["name"], "url": s["url"]})
+    for s in json.load(open(f)):
+        if not (s["name"].startswith("Local news outlets") or "report" in s["name"] or "CAIR" in s["name"]): continue
+        srcs.append({"set": "current", "region": r, "kind": s["kind"], "name": s["name"], "url": s["url"]})
 for s in json.load(open("ops/tmp/candidates.json")): srcs.append(dict(s, set="candidate"))
 seen = {}
 uniq = []
@@ -47,6 +49,6 @@ def check(s):
     except urllib.error.HTTPError as e: res["status"] = e.code; res["note"] = "http error"
     except Exception as e: res["note"] = type(e).__name__ + ": " + str(e)[:120]
     return dict(s, **res)
-with ThreadPoolExecutor(12) as ex: out = list(ex.map(check, uniq))
+with ThreadPoolExecutor(3) as ex: out = list(ex.map(check, uniq))
 json.dump(out, open("source-report.json", "w"), indent=1)
 print("REPORT_START"); print(json.dumps(out)); print("REPORT_END")

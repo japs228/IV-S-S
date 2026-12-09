@@ -217,7 +217,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Houston",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Houston, TX.",
-    "url": "https://news.google.com/rss/search?q=%22Houston%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Houston%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Sugar Land, TX",
@@ -234,7 +235,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Sugar Land",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Sugar Land, TX.",
-    "url": "https://news.google.com/rss/search?q=%22Sugar%20Land%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Sugar%20Land%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Austin, TX",
@@ -251,7 +253,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Austin",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Austin, TX.",
-    "url": "https://news.google.com/rss/search?q=%22Austin%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Austin%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — San Antonio, TX",
@@ -268,7 +271,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near San Antonio",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around San Antonio, TX.",
-    "url": "https://news.google.com/rss/search?q=%22San%20Antonio%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22San%20Antonio%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Corpus Christi, TX",
@@ -285,7 +289,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Corpus Christi",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Corpus Christi, TX.",
-    "url": "https://news.google.com/rss/search?q=%22Corpus%20Christi%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Corpus%20Christi%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — College Station, TX",
@@ -302,7 +307,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near College Station",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around College Station, TX.",
-    "url": "https://news.google.com/rss/search?q=%22College%20Station%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22College%20Station%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Port Arthur, TX",
@@ -319,7 +325,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Port Arthur",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Port Arthur, TX.",
-    "url": "https://news.google.com/rss/search?q=%22Port%20Arthur%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Port%20Arthur%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Houston division",
@@ -327,7 +334,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Houston",
     "note": "FBI Houston field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Houston%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Houston%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — San Antonio division",
@@ -335,7 +343,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI San Antonio",
     "note": "FBI San Antonio field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Antonio%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20San%20Antonio%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National Weather Service",
@@ -344,5 +353,77 @@
     "name": "NWS active alerts — TX",
     "note": "Official watches and warnings; keep only alerts covering or near a center.",
     "url": "https://api.weather.gov/alerts/active?area=TX"
+  },
+  {
+    "groupLabel": "National",
+    "id": 427,
+    "kind": "feed-national",
+    "name": "Google News — hate crime & faith-safety reports and studies",
+    "note": "Reports, studies and statistics on hate crimes and faith-based safety (flag as report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crime%22%20OR%20%22hate%20crimes%22%20OR%20antisemitism%20OR%20Islamophobia%20OR%20%22anti-Muslim%22%20OR%20%22religious%20bias%22%29%20%28report%20OR%20study%20OR%20survey%20OR%20statistics%20OR%20data%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 428,
+    "kind": "feed-national",
+    "name": "Google News — CAIR / ADL / FBI hate crime statistics",
+    "note": "Civil-rights and FBI hate-crime reporting (flag as report or hate crime).",
+    "url": "https://news.google.com/rss/search?q=%28CAIR%20OR%20%22Anti-Defamation%20League%22%20OR%20%22FBI%20hate%20crime%20statistics%22%20OR%20%22Southern%20Poverty%20Law%20Center%22%29%20%28hate%20OR%20bias%20OR%20threat%20OR%20report%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Houston, TX",
+    "id": 429,
+    "kind": "feed-local",
+    "name": "Local news outlets — Houston",
+    "note": "Local newspaper and TV coverage (houstonchronicle.com, khou.com, click2houston.com, abc13.com): safety incidents, hate crimes and faith-community news around Houston, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Ahoustonchronicle.com%20OR%20site%3Akhou.com%20OR%20site%3Aclick2houston.com%20OR%20site%3Aabc13.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Sugar Land, TX",
+    "id": 430,
+    "kind": "feed-local",
+    "name": "Local news outlets — Sugar Land",
+    "note": "Local newspaper and TV coverage (houstonchronicle.com, khou.com, click2houston.com, abc13.com): safety incidents, hate crimes and faith-community news around Sugar Land, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Ahoustonchronicle.com%20OR%20site%3Akhou.com%20OR%20site%3Aclick2houston.com%20OR%20site%3Aabc13.com%29%20%22Sugar%20Land%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Austin, TX",
+    "id": 431,
+    "kind": "feed-local",
+    "name": "Local news outlets — Austin",
+    "note": "Local newspaper and TV coverage (statesman.com, kvue.com, kxan.com, fox7austin.com): safety incidents, hate crimes and faith-community news around Austin, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Astatesman.com%20OR%20site%3Akvue.com%20OR%20site%3Akxan.com%20OR%20site%3Afox7austin.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — San Antonio, TX",
+    "id": 432,
+    "kind": "feed-local",
+    "name": "Local news outlets — San Antonio",
+    "note": "Local newspaper and TV coverage (expressnews.com, ksat.com, kens5.com): safety incidents, hate crimes and faith-community news around San Antonio, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aexpressnews.com%20OR%20site%3Aksat.com%20OR%20site%3Akens5.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Corpus Christi, TX",
+    "id": 433,
+    "kind": "feed-local",
+    "name": "Local news outlets — Corpus Christi",
+    "note": "Local newspaper and TV coverage (caller.com, kiiitv.com, kristv.com): safety incidents, hate crimes and faith-community news around Corpus Christi, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Acaller.com%20OR%20site%3Akiiitv.com%20OR%20site%3Akristv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — College Station, TX",
+    "id": 434,
+    "kind": "feed-local",
+    "name": "Local news outlets — College Station",
+    "note": "Local newspaper and TV coverage (theeagle.com, kbtx.com): safety incidents, hate crimes and faith-community news around College Station, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Atheeagle.com%20OR%20site%3Akbtx.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Port Arthur, TX",
+    "id": 435,
+    "kind": "feed-local",
+    "name": "Local news outlets — Port Arthur",
+    "note": "Local newspaper and TV coverage (beaumontenterprise.com, 12newsnow.com, kfdm.com): safety incidents, hate crimes and faith-community news around Port Arthur, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Abeaumontenterprise.com%20OR%20site%3A12newsnow.com%20OR%20site%3Akfdm.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
   }
 ]

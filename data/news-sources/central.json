@@ -233,7 +233,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Dallas",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Dallas, TX.",
-    "url": "https://news.google.com/rss/search?q=%22Dallas%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Dallas%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Plano, TX",
@@ -250,7 +251,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Plano",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Plano, TX.",
-    "url": "https://news.google.com/rss/search?q=%22Plano%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Plano%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Tyler, TX",
@@ -267,7 +269,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Tyler",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Tyler, TX.",
-    "url": "https://news.google.com/rss/search?q=%22Tyler%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Tyler%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Waco, TX",
@@ -284,7 +287,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Waco",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Waco, TX.",
-    "url": "https://news.google.com/rss/search?q=%22Waco%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Waco%22%20TX%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Albuquerque, NM",
@@ -301,7 +305,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Albuquerque",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Albuquerque, NM.",
-    "url": "https://news.google.com/rss/search?q=%22Albuquerque%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Albuquerque%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Denver, CO",
@@ -318,7 +323,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Denver",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Denver, CO.",
-    "url": "https://news.google.com/rss/search?q=%22Denver%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Denver%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Little Rock, AR",
@@ -335,7 +341,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Little Rock",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Little Rock, AR.",
-    "url": "https://news.google.com/rss/search?q=%22Little%20Rock%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Little%20Rock%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Oklahoma City, OK",
@@ -352,7 +359,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Oklahoma City",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Oklahoma City, OK.",
-    "url": "https://news.google.com/rss/search?q=%22Oklahoma%20City%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Oklahoma%20City%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Dallas division",
@@ -360,7 +368,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Dallas",
     "note": "FBI Dallas field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Dallas%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Dallas%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Albuquerque division",
@@ -368,7 +377,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Albuquerque",
     "note": "FBI Albuquerque field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Albuquerque%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Albuquerque%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Denver division",
@@ -376,7 +386,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Denver",
     "note": "FBI Denver field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Denver%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Denver%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Little Rock division",
@@ -384,7 +395,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Little Rock",
     "note": "FBI Little Rock field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Little%20Rock%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Little%20Rock%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Oklahoma City division",
@@ -392,7 +404,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Oklahoma City",
     "note": "FBI Oklahoma City field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Oklahoma%20City%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Oklahoma%20City%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National Weather Service",
@@ -433,5 +446,85 @@
     "name": "NWS active alerts — OK",
     "note": "Official watches and warnings; keep only alerts covering or near a center.",
     "url": "https://api.weather.gov/alerts/active?area=OK"
+  },
+  {
+    "groupLabel": "National",
+    "id": 377,
+    "kind": "feed-national",
+    "name": "Google News — hate crime & faith-safety reports and studies",
+    "note": "Reports, studies and statistics on hate crimes and faith-based safety (flag as report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crime%22%20OR%20%22hate%20crimes%22%20OR%20antisemitism%20OR%20Islamophobia%20OR%20%22anti-Muslim%22%20OR%20%22religious%20bias%22%29%20%28report%20OR%20study%20OR%20survey%20OR%20statistics%20OR%20data%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 378,
+    "kind": "feed-national",
+    "name": "Google News — CAIR / ADL / FBI hate crime statistics",
+    "note": "Civil-rights and FBI hate-crime reporting (flag as report or hate crime).",
+    "url": "https://news.google.com/rss/search?q=%28CAIR%20OR%20%22Anti-Defamation%20League%22%20OR%20%22FBI%20hate%20crime%20statistics%22%20OR%20%22Southern%20Poverty%20Law%20Center%22%29%20%28hate%20OR%20bias%20OR%20threat%20OR%20report%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Dallas, TX",
+    "id": 379,
+    "kind": "feed-local",
+    "name": "Local news outlets — Dallas",
+    "note": "Local newspaper and TV coverage (dallasnews.com, wfaa.com, nbcdfw.com, fox4news.com): safety incidents, hate crimes and faith-community news around Dallas, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Adallasnews.com%20OR%20site%3Awfaa.com%20OR%20site%3Anbcdfw.com%20OR%20site%3Afox4news.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Plano, TX",
+    "id": 380,
+    "kind": "feed-local",
+    "name": "Local news outlets — Plano",
+    "note": "Local newspaper and TV coverage (dallasnews.com, wfaa.com, nbcdfw.com, fox4news.com): safety incidents, hate crimes and faith-community news around Plano, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Adallasnews.com%20OR%20site%3Awfaa.com%20OR%20site%3Anbcdfw.com%20OR%20site%3Afox4news.com%29%20%22Plano%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Tyler, TX",
+    "id": 381,
+    "kind": "feed-local",
+    "name": "Local news outlets — Tyler",
+    "note": "Local newspaper and TV coverage (tylerpaper.com, kltv.com, cbs19.tv): safety incidents, hate crimes and faith-community news around Tyler, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Atylerpaper.com%20OR%20site%3Akltv.com%20OR%20site%3Acbs19.tv%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Waco, TX",
+    "id": 382,
+    "kind": "feed-local",
+    "name": "Local news outlets — Waco",
+    "note": "Local newspaper and TV coverage (wacotrib.com, kwtx.com, kcentv.com): safety incidents, hate crimes and faith-community news around Waco, TX.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Awacotrib.com%20OR%20site%3Akwtx.com%20OR%20site%3Akcentv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Albuquerque, NM",
+    "id": 383,
+    "kind": "feed-local",
+    "name": "Local news outlets — Albuquerque",
+    "note": "Local newspaper and TV coverage (abqjournal.com, koat.com, kob.com, krqe.com): safety incidents, hate crimes and faith-community news around Albuquerque, NM.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aabqjournal.com%20OR%20site%3Akoat.com%20OR%20site%3Akob.com%20OR%20site%3Akrqe.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Denver, CO",
+    "id": 384,
+    "kind": "feed-local",
+    "name": "Local news outlets — Denver",
+    "note": "Local newspaper and TV coverage (denverpost.com, 9news.com, denver7.com): safety incidents, hate crimes and faith-community news around Denver, CO.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Adenverpost.com%20OR%20site%3A9news.com%20OR%20site%3Adenver7.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Little Rock, AR",
+    "id": 385,
+    "kind": "feed-local",
+    "name": "Local news outlets — Little Rock",
+    "note": "Local newspaper and TV coverage (arkansasonline.com, thv11.com, kark.com): safety incidents, hate crimes and faith-community news around Little Rock, AR.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aarkansasonline.com%20OR%20site%3Athv11.com%20OR%20site%3Akark.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Oklahoma City, OK",
+    "id": 386,
+    "kind": "feed-local",
+    "name": "Local news outlets — Oklahoma City",
+    "note": "Local newspaper and TV coverage (oklahoman.com, koco.com, kfor.com, news9.com): safety incidents, hate crimes and faith-community news around Oklahoma City, OK.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aoklahoman.com%20OR%20site%3Akoco.com%20OR%20site%3Akfor.com%20OR%20site%3Anews9.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
   }
 ]

@@ -209,7 +209,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Atlanta",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Atlanta, GA.",
-    "url": "https://news.google.com/rss/search?q=%22Atlanta%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Atlanta%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Birmingham, AL",
@@ -226,7 +227,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Birmingham",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Birmingham, AL.",
-    "url": "https://news.google.com/rss/search?q=%22Birmingham%22%20AL%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Birmingham%22%20AL%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Nashville, TN",
@@ -243,7 +245,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Nashville",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Nashville, TN.",
-    "url": "https://news.google.com/rss/search?q=%22Nashville%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Nashville%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Chattanooga, TN",
@@ -260,7 +263,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Chattanooga",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Chattanooga, TN.",
-    "url": "https://news.google.com/rss/search?q=%22Chattanooga%22%20TN%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Chattanooga%22%20TN%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Memphis, TN",
@@ -277,7 +281,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Memphis",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Memphis, TN.",
-    "url": "https://news.google.com/rss/search?q=%22Memphis%22%20TN%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Memphis%22%20TN%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Knoxville, TN",
@@ -294,7 +299,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Knoxville",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Knoxville, TN.",
-    "url": "https://news.google.com/rss/search?q=%22Knoxville%22%20TN%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Knoxville%22%20TN%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "Faith & safety — Spartanburg, SC",
@@ -311,7 +317,8 @@
     "kind": "feed-local",
     "name": "Google News — major safety events near Spartanburg",
     "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Spartanburg, SC.",
-    "url": "https://news.google.com/rss/search?q=%22Spartanburg%22%20SC%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22Spartanburg%22%20SC%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Atlanta division",
@@ -319,7 +326,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Atlanta",
     "note": "FBI Atlanta field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Atlanta%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Atlanta%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Birmingham division",
@@ -327,7 +335,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Birmingham",
     "note": "FBI Birmingham field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Birmingham%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Birmingham%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Nashville division",
@@ -335,7 +344,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Nashville",
     "note": "FBI Nashville field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Nashville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Nashville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Columbia division",
@@ -343,7 +353,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Columbia",
     "note": "FBI Columbia field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Columbia%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Columbia%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Memphis division",
@@ -351,7 +362,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Memphis",
     "note": "FBI Memphis field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Memphis%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Memphis%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "FBI — Knoxville division",
@@ -359,7 +371,8 @@
     "kind": "feed-agency",
     "name": "Google News — FBI Knoxville",
     "note": "FBI Knoxville field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
-    "url": "https://news.google.com/rss/search?q=%22FBI%20Knoxville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Knoxville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National Weather Service",
@@ -392,5 +405,77 @@
     "name": "NWS active alerts — SC",
     "note": "Official watches and warnings; keep only alerts covering or near a center.",
     "url": "https://api.weather.gov/alerts/active?area=SC"
+  },
+  {
+    "groupLabel": "National",
+    "id": 418,
+    "kind": "feed-national",
+    "name": "Google News — hate crime & faith-safety reports and studies",
+    "note": "Reports, studies and statistics on hate crimes and faith-based safety (flag as report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crime%22%20OR%20%22hate%20crimes%22%20OR%20antisemitism%20OR%20Islamophobia%20OR%20%22anti-Muslim%22%20OR%20%22religious%20bias%22%29%20%28report%20OR%20study%20OR%20survey%20OR%20statistics%20OR%20data%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 419,
+    "kind": "feed-national",
+    "name": "Google News — CAIR / ADL / FBI hate crime statistics",
+    "note": "Civil-rights and FBI hate-crime reporting (flag as report or hate crime).",
+    "url": "https://news.google.com/rss/search?q=%28CAIR%20OR%20%22Anti-Defamation%20League%22%20OR%20%22FBI%20hate%20crime%20statistics%22%20OR%20%22Southern%20Poverty%20Law%20Center%22%29%20%28hate%20OR%20bias%20OR%20threat%20OR%20report%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Atlanta, GA",
+    "id": 420,
+    "kind": "feed-local",
+    "name": "Local news outlets — Atlanta",
+    "note": "Local newspaper and TV coverage (ajc.com, 11alive.com, wsbtv.com, fox5atlanta.com): safety incidents, hate crimes and faith-community news around Atlanta, GA.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aajc.com%20OR%20site%3A11alive.com%20OR%20site%3Awsbtv.com%20OR%20site%3Afox5atlanta.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Birmingham, AL",
+    "id": 421,
+    "kind": "feed-local",
+    "name": "Local news outlets — Birmingham",
+    "note": "Local newspaper and TV coverage (al.com, wbrc.com, wvtm13.com): safety incidents, hate crimes and faith-community news around Birmingham, AL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aal.com%20OR%20site%3Awbrc.com%20OR%20site%3Awvtm13.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Nashville, TN",
+    "id": 422,
+    "kind": "feed-local",
+    "name": "Local news outlets — Nashville",
+    "note": "Local newspaper and TV coverage (tennessean.com, wsmv.com, newschannel5.com, wkrn.com): safety incidents, hate crimes and faith-community news around Nashville, TN.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Atennessean.com%20OR%20site%3Awsmv.com%20OR%20site%3Anewschannel5.com%20OR%20site%3Awkrn.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Chattanooga, TN",
+    "id": 423,
+    "kind": "feed-local",
+    "name": "Local news outlets — Chattanooga",
+    "note": "Local newspaper and TV coverage (timesfreepress.com, wrcbtv.com, newschannel9.com): safety incidents, hate crimes and faith-community news around Chattanooga, TN.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Atimesfreepress.com%20OR%20site%3Awrcbtv.com%20OR%20site%3Anewschannel9.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Memphis, TN",
+    "id": 424,
+    "kind": "feed-local",
+    "name": "Local news outlets — Memphis",
+    "note": "Local newspaper and TV coverage (commercialappeal.com, actionnews5.com, wreg.com): safety incidents, hate crimes and faith-community news around Memphis, TN.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Acommercialappeal.com%20OR%20site%3Aactionnews5.com%20OR%20site%3Awreg.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Knoxville, TN",
+    "id": 425,
+    "kind": "feed-local",
+    "name": "Local news outlets — Knoxville",
+    "note": "Local newspaper and TV coverage (knoxnews.com, wbir.com, wate.com): safety incidents, hate crimes and faith-community news around Knoxville, TN.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aknoxnews.com%20OR%20site%3Awbir.com%20OR%20site%3Awate.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Spartanburg, SC",
+    "id": 426,
+    "kind": "feed-local",
+    "name": "Local news outlets — Spartanburg",
+    "note": "Local newspaper and TV coverage (goupstate.com, wyff4.com, foxcarolina.com): safety incidents, hate crimes and faith-community news around Spartanburg, SC.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Agoupstate.com%20OR%20site%3Awyff4.com%20OR%20site%3Afoxcarolina.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
   }
 ]
