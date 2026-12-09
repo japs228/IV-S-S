@@ -49,14 +49,17 @@ saved by region and month to the app's private Firestore database
 time and whether it was automatic or manual) using the
 `FIREBASE_SERVICE_ACCOUNT` secret. It is never committed to this public repo.
 Every incident number on a bulletin comes from that history: the app
-works out the center × category counts, the KPI cards, the charts and the
+works out the center × category counts (Suspicious activity, Property,
+Medical, Theft / vandalism, Assault, and Others for every other portal
+type), the KPI cards, the charts and the
 metro breakdown from the reports in the bulletin (critical reports on
 their own, others once added on Analytics › Incident Reporting), the
 trend watch from the portal's full internal totals for the reporting
 month and the month before, the reporting period (a bulletin dated month
 M reports month M-1, "to date" while that month is running), and the
 most critical reports table (one row per critical report in the
-bulletin, with its current portal status). Approved bulletins and months
+bulletin, with its current portal status). The month's REC reports are listed in their
+own block on page 1, outside the counts. Approved bulletins and months
 before the Current Month Bulletin keep their numbers. Nothing is
 committed to this repo by the pull. Portal center names are mapped in `ops/center-aliases.json`.
 
