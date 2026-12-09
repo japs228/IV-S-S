@@ -36,6 +36,7 @@ def main(in_dir):
     firebase_admin.initialize_app(credentials.Certificate(json.loads(key)))
     db = firestore.client()
     batch, n, docs = db.batch(), 0, 0
+    written = set()
     for region, slot in SLOTS.items():
         path = os.path.join(in_dir, region + ".json")
         if not os.path.exists(path):
@@ -49,11 +50,30 @@ def main(in_dir):
                 "rec": month.get("rec", []),
                 "summary": month.get("summary", {}), "updatedAt": firestore.SERVER_TIMESTAMP,
             })
+            written.add(f"{slot}_{mkey}")
             n += 1
             docs += 1
             if n >= 400:
                 batch.commit()
                 batch, n = db.batch(), 0
+    # Each pull rewrites whole month docs, so re-running never adds a
+    # report twice. A month doc from an earlier pull that this pull did not
+    # produce (its reports moved or were removed in the portal) is
+    # emptied, so no stale report is left behind and counted.
+    cleared = 0
+    for snap in db.collection("incidents").select([]).stream():
+        if snap.id not in written:
+            batch.set(snap.reference, {"internal": [], "external": [], "rec": [],
+                                       "summary": {"internal": 0, "external": 0, "rec": 0,
+                                                   "byCategory": [0, 0, 0, 0, 0]},
+                                       "updatedAt": firestore.SERVER_TIMESTAMP}, merge=True)
+            cleared += 1
+            n += 1
+            if n >= 400:
+                batch.commit()
+                batch, n = db.batch(), 0
+    if cleared:
+        print(f"firestore: {cleared} month docs emptied (no longer in the portal)")
     status_path = os.path.join(in_dir, "pull-status.json")
     if os.path.exists(status_path):
         with open(status_path) as f:
