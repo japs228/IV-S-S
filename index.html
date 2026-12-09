@@ -7199,6 +7199,17 @@ function incHistoryViewRaw(b, hist){
     if(hit){ listed[id]=1; var st=String(hit.r.status||"").trim(); if(st && st!==x.status){ x.status=st; ch.critical=true; } }
     crit.push(x);
   });
+  /* A row written by hand with no Report ID still covers a report when
+     its date ("Nov 23") and center match (Houston ~ Houston Headquarters). */
+  function sameCenter(a, b2){ a=String(a||"").toLowerCase().trim(); b2=String(b2||"").toLowerCase().trim(); return !!a && !!b2 && (a===b2 || a.indexOf(b2)===0 || b2.indexOf(a)===0); }
+  crit.forEach(function(row){
+    if(incReportIdsIn(row.incident).some(function(k){ return idx[k]; })) return;
+    var dm=/^\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})\b/.exec(String(row.incident||"")); if(!dm) return;
+    inB.forEach(function(r){
+      var d=anaDate(r.date); if(!d || listed[r.id]) return;
+      if(MSHORT[d.getMonth()].toLowerCase()===dm[1].toLowerCase() && d.getDate()===+dm[2] && (sameCenter(row.center, incReportCenter(r)) || sameCenter(row.center, r.portalCenter))) listed[r.id]=1;
+    });
+  });
   inB.forEach(function(r){
     if(!incIsCritical(r) || listed[r.id]) return;
     var d=anaDate(r.date), ctr=incReportCenter(r);
