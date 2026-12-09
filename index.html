@@ -309,7 +309,17 @@
   .chartpanel{border:1px solid #dfe5ee;border-radius:10px;padding:16px 12px 14px;display:grid;grid-template-columns:1.51fr 1fr;gap:26px}
   .chartpanel h3{font-size:12.7px;font-weight:800;line-height:1.25;margin:0 0 2px;color:#12294a}
   .chartpanel .sub{font-size:10px;color:#6a7991;line-height:1.3;margin-bottom:6px}
-  .legend{display:flex;flex-wrap:nowrap;gap:4px 10px;font-size:10px;font-weight:400;color:#45566f;margin-bottom:10px}
+  /* Six categories in two even lines of three */
+  .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px;font-size:10px;font-weight:400;color:#45566f;margin-bottom:10px}
+  .legend span{white-space:nowrap}
+  .recblock{margin-top:12px;border-top:1px solid #e3e8f0;padding-top:8px}
+  .recblock h3{display:flex;align-items:center;gap:6px}
+  .recblock .recn{font-size:10px;font-weight:700;background:#eef1f5;color:#12294a;border-radius:9px;padding:1px 7px}
+  .recblock ul{list-style:none;margin:4px 0 0;padding:0;font-size:10.5px;color:#26354d}
+  .recblock li{display:flex;gap:8px;padding:2px 0;line-height:1.4}
+  .recblock li b{min-width:40px;color:#12294a}
+  .recblock li span{flex:1}
+  .recblock li em{font-style:normal;color:#5b6a85}
   .legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
   .crow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
   .crow .nm{width:96px;text-align:right;font-size:11px;font-weight:500;color:#1c2a44;flex-shrink:0}
@@ -852,6 +862,9 @@
   .ana-addnote.ok,.ana-addmsg.ok{color:#0b7a5c}
   .ana-addmsg{margin:0;width:100%;font-size:12.5px;color:var(--dim)}
   .draft-hint{font-size:13px;color:var(--dim);margin:0 0 8px}
+  .inc-note{font-size:13px;margin:0 0 8px;padding:7px 10px;border-radius:6px;background:#eef4fb;color:#1d3557}
+  .inc-note.warn{background:#fff4e0;color:#7a4b00}
+  @media (prefers-color-scheme: dark){ .inc-note{background:#1d2a3d;color:#cfe0f5} .inc-note.warn{background:#3a2c12;color:#f3d39b} }
   .draft-row{margin-top:8px}
   .draftbox{margin-top:10px;border:1px solid var(--border);border-left:4px solid #2f9e9a;border-radius:10px;padding:12px 14px;background:var(--surface)}
   .draftbox h4{margin:0 0 4px;font-size:14px}
@@ -1440,13 +1453,14 @@
 
     <div class="card" id="sec-counts" data-navlabel="Incident counts">
       <h3>Incident counts — centers × categories</h3>
-      <p style="font-size:13px;color:var(--dim);margin:0 0 8px">Center names and metros come from this region's JK List. Type the counts; totals, shares and the metro split update on their own.</p>
+      <p style="font-size:13px;color:var(--dim);margin:0 0 8px">Center names and metros come from this region's JK List. Once the portal reports for the month are pulled, the counts follow them; until then, type them here. Totals, shares and the metro split update on their own.</p>
+      <p class="inc-note" id="inc-counts-note" hidden></p>
       <div class="scrollx"><table class="grid" id="kpi-grid"></table></div>
       <div id="kpi-summary" style="margin-top:10px;font-size:14px"></div>
       <button type="button" class="btn small" id="btn-addrow" style="margin-top:8px">+ Add a center row (not in JK List)</button>
     </div>
 
-    <div class="card" id="sec-glance" data-navlabel="At a glance"><h3>At a glance</h3><p class="draft-hint">Three or four sentences on the whole bulletin: any direct threats to our centers, what drove internal reports and where, and the outside events that matter with the priorities they point to.</p><textarea id="ed-glance" rows="4"></textarea><div class="draft-row no-print"><button type="button" class="btn small" id="btn-draft-glance">Draft from incidents &amp; news</button></div><div class="draftbox" id="draft-glance" hidden></div></div>
+    <div class="card" id="sec-glance" data-navlabel="At a glance"><h3>At a glance</h3><p class="draft-hint">Three or four sentences on the whole bulletin: any direct threats to our centers, what drove internal reports and where, and the outside events that matter with the priorities they point to.</p><p class="inc-note warn" id="inc-stale-note" hidden></p><textarea id="ed-glance" rows="4"></textarea><div class="draft-row no-print"><button type="button" class="btn small" id="btn-draft-glance">Draft from incidents &amp; news</button></div><div class="draftbox" id="draft-glance" hidden></div></div>
     <div class="card" id="sec-insights" data-navlabel="Insights"><h3>Insight cards</h3><p class="cd-hint">Each card prints as it looks here. Click any text to edit it; the dots at the bottom pick the card's color.</p><div id="ed-insights"></div></div>
     <div class="card" id="sec-critical" data-navlabel="Critical reports"><h3>Most critical reports</h3><div id="ed-critical"></div><button type="button" class="btn small" data-add="critical">+ Add critical report</button></div>
     <div class="card" id="sec-stories" data-navlabel="Stories"><h3>Noteworthy incidents (page 2 stories)</h3><div id="ed-stories"></div><button type="button" class="btn small" data-add="stories">+ Add story</button></div>
@@ -2051,8 +2065,13 @@ var REGIONS=[
 var CATS=[
   {label:"Suspicious activity",color:"#2a78d6",txt:"#ffffff"},{label:"Property",color:"#eda100",txt:"#14213a"},
   {label:"Medical",color:"#1baf7a",txt:"#14213a"},{label:"Theft / vandalism",color:"#eb6834",txt:"#14213a"},
-  {label:"Assault",color:"#6250d6",txt:"#ffffff"}
+  {label:"Assault",color:"#6250d6",txt:"#ffffff"},
+  /* Every report whose portal types sit outside the five above
+     (external visitor, specialized incident, fire alarm, animal control,
+     other). Older bulletins stored five counts; a missing sixth reads 0. */
+  {label:"Others",color:"#8a94a6",txt:"#ffffff"}
 ];
+function zeroCounts(){ return CATS.map(function(){ return 0; }); }
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var MSHORT=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var NEWS_CATS=[
@@ -2069,9 +2088,12 @@ function periodLabel(y,m,kind){
   if(kind==="second") return s+" 16–"+last+", "+y;
   return s+" 1–"+last+", "+y;
 }
+/* A bulletin dated y-m reports the month before (the January 2027
+   bulletin reports December 2026). */
+function bulletinPeriod(y,m,kind){ return periodLabel(m===1? y-1 : y, m===1? 12 : m-1, kind||"full"); }
 function blankBulletin(slot,y,m){
   return { slot:slot, monthKey:monthKey(y,m), year:y, month:m, periodKind:"full",
-    monthLabel:MONTHS[m-1]+" "+y, period:periodLabel(y,m,"full"),
+    monthLabel:MONTHS[m-1]+" "+y, period:bulletinPeriod(y,m,"full"),
     rows:[], glance:"", insights:[], critical:[], stories:[], chips:[],
     trend:{title:"",sub:"",l1:"",v1:"",l2:"",v2:"",chg:"",stats:[]},
     patterns:[], actions:[], next:[], sources:"" };
@@ -2088,13 +2110,13 @@ var SEED_SW_BULLETIN={ slot:5, monthKey:"2026-10", year:2026, month:10, periodKi
     {name:"Austin South",metro:"Austin",counts:[0,0,5,0,0]},
     {name:"Darkhana",metro:"Greater Houston",counts:[0,0,5,0,0]},
     {name:"Spring",metro:"Greater Houston",counts:[3,0,2,0,0]},
-    {name:"Beaumont",metro:"Greater Houston",counts:[0,0,0,0,0]},
-    {name:"College Station",metro:"Greater Houston",counts:[0,0,0,0,0]},
-    {name:"Katy",metro:"Greater Houston",counts:[0,0,0,0,0]},
-    {name:"Houston",metro:"Greater Houston",counts:[0,0,0,0,0]},
-    {name:"The Woodlands",metro:"Greater Houston",counts:[0,0,0,0,0]},
-    {name:"San Antonio",metro:"Austin",counts:[0,0,0,0,0]},
-    {name:"Corpus Christi",metro:"Austin",counts:[0,0,0,0,0]}
+    {name:"Beaumont",metro:"Greater Houston",counts:zeroCounts()},
+    {name:"College Station",metro:"Greater Houston",counts:zeroCounts()},
+    {name:"Katy",metro:"Greater Houston",counts:zeroCounts()},
+    {name:"Houston",metro:"Greater Houston",counts:zeroCounts()},
+    {name:"The Woodlands",metro:"Greater Houston",counts:zeroCounts()},
+    {name:"San Antonio",metro:"Austin",counts:zeroCounts()},
+    {name:"Corpus Christi",metro:"Austin",counts:zeroCounts()}
   ],
   glance:"No direct threats against our region's centers in October. Internal reports were driven by **medical calls** and concentrated at **Austin Downtown** and **Clear Lake**. Externally, the Round Top church standoff and the foiled Aurora, IL temple plot reinforce two priorities: **after-hours security** and **online threat reporting**.",
   insights:[
@@ -4938,6 +4960,8 @@ $("btn-sync-update").addEventListener("click",function(){
   if(!requireWrite()) return;
   var btn=$("btn-sync-update"), st=$("sync-status");
   btn.disabled=true; st.textContent="Checking…";
+  /* Re-read the incident history too, so the bulletin's numbers take the latest pull. */
+  if(state.slot){ var hsl=state.slot; incHistory(hsl, true).then(function(){ if(state.slot===hsl) scheduleDraftAutoRefresh(); }); }
   fetchSyncStatus().then(function(f){
     syncFile=f; syncChecked=true; syncLoadFailed=false; lastPullSkips=0; lastPullLocked=0;
     var slot=state.slot, reg=regionBySlot(slot);
@@ -4994,6 +5018,9 @@ function subscribeAll(){
   var slot=state.slot;
   if(!slot){ state.bulletins={}; state.jk=[]; state.news=[]; state.sources=[]; return; } /* no region picked yet: nothing to subscribe to */
   seedCheck={ slot:slot, done:false, ready:{bulletins:false, jk:false, news:false, sources:false} };
+  /* The region's incident history: the bulletins' incident numbers are
+     worked out from it (incHistoryView). */
+  incHistory(slot).then(function(){ if(state.slot!==slot) return; scheduleDraftAutoRefresh(); if(state.view==="preview") renderPreview(); });
   unsubs.push(db.collection("bulletins").where("slot","==",slot).onSnapshot(function(snap){
     state.bulletins={};
     snap.forEach(function(d){ var b=d.data(); state.bulletins[b.monthKey]=b; });
@@ -5683,7 +5710,7 @@ function spaceBulletinToApp(slot, entry){
   var p=entry.payload||{};
   var parts=String(entry.monthKey).split("-"), y=+parts[0]||2026, m=+parts[1]||1;
   var rows=(p.centers||[]).map(function(c){
-    var r={ name:c.name||"", metro:c.metro||"", counts:(c.counts||[0,0,0,0,0]).slice(0,5) };
+    var r={ name:c.name||"", metro:c.metro||"", counts:(c.counts||zeroCounts()).slice(0,CATS.length) };
     while(r.counts.length<5) r.counts.push(0);
     if(c.jkId){ r.fromJK=true; r.jkId=String(c.jkId); } else { r.fromJK=false; r.jkId=""; }
     return r;
@@ -5734,7 +5761,7 @@ function spaceBulletinToApp(slot, entry){
   }).filter(function(g){ return g.items.length; });
   var bulletinOut={ slot:slot, monthKey:entry.monthKey, year:y, month:m, periodKind:"full",
     monthLabel:entry.monthLabel || p.monthLabel || (MONTHS[m-1]+" "+y),
-    period:p.reportingPeriod || periodLabel(y,m,"full"),
+    period:p.reportingPeriod || bulletinPeriod(y,m,"full"),
     rows:rows, glance:p.atAGlance||"", insights:insights, critical:critical, stories:stories, chips:chips,
     trend:trend, patterns:(p.patterns||[]).filter(function(s){ return (s||"").trim(); }),
     actions:(p.actions||[]).map(function(a){ return { title:a.text||"", owner:a.owner||"", due:a.due||"" }; }),
@@ -6006,8 +6033,9 @@ function loadAnalytics(force){
   var pDis=db.collection("regionmeta").doc("analytics").get().then(function(d){ return (d.exists && (d.data()||{}).dismissed) || {}; }).catch(function(){ return {}; });
   Promise.all([pBulletins, pStored, pFiles, pEvents, pDis, pInc, pPull]).then(function(res){
     ANA.pull=res[6];
-    ANA.bulletins=res[0];
-    ANA.inc={}; REGIONS.forEach(function(r, i){ if(res[5][i]) ANA.inc[r.slot]=res[5][i]; });
+    ANA.inc={}; REGIONS.forEach(function(r, i){ if(res[5][i]){ ANA.inc[r.slot]=res[5][i]; INC_HIST[r.slot]={ at:Date.now(), p:Promise.resolve(res[5][i]), data:res[5][i] }; } });
+    /* Bulletins that follow the incident history are read with its numbers. */
+    ANA.bulletins=res[0].map(function(b){ var v=incHistoryView(b, ANA.inc[b.slot]); return v? v.b : b; });
     ANA.dismissed=res[4]; ANA.sel={};
     ANA.events=res[3];
     /* One list per region: the file items, with the app's own copy
@@ -6086,10 +6114,10 @@ function anaWeekly(list, test, weeks){
   return out;
 }
 function anaBulletinTotals(b){
-  var tot=[0,0,0,0,0], grand=0, centers={};
+  var tot=zeroCounts(), grand=0, centers={};
   (b.rows||[]).forEach(function(r){
     var n=0;
-    (r.counts||[]).forEach(function(v,j){ if(j<5){ tot[j]+=+v||0; n+=+v||0; } });
+    (r.counts||[]).forEach(function(v,j){ if(j<CATS.length){ tot[j]+=+v||0; n+=+v||0; } });
     grand+=n;
     if(n>0) centers[r.name]=n;
   });
@@ -6104,7 +6132,7 @@ function anaIncidentMonths(region){
     var p=String(b.monthKey).split("-"), y=+p[0], m=+p[1]-1;
     if(m<1){ m=12; y--; }
     var k=monthKey(y,m), t=anaBulletinTotals(b);
-    var e=byMonth[k]||(byMonth[k]={ key:k, y:y, m:m, tot:[0,0,0,0,0], grand:0, regions:{}, centers:{}, open:0 });
+    var e=byMonth[k]||(byMonth[k]={ key:k, y:y, m:m, tot:zeroCounts(), grand:0, regions:{}, centers:{}, open:0 });
     t.tot.forEach(function(v,j){ e.tot[j]+=v; });
     e.grand+=t.grand; e.open+=t.open;
     e.regions[b.slot]={ grand:t.grand, tot:t.tot, open:t.open };
@@ -6952,9 +6980,8 @@ function anaAddToRegion(slot, mk, entry){
    category counts (rows) are rebuilt from the included reports, so the
    KPI cards, the center chart, the category donut, the metro breakdown,
    the National view and the Analysis and Trends tabs all count only those.
-   Reports whose types sit outside the five chart categories (fire
-   alarms, external visitors, ...) can be added but add nothing to the
-   charts. Approved bulletins are locked and are never changed; a draft
+   Reports whose types sit outside the five portal groups (fire
+   alarms, external visitors, ...) count under Others. Approved bulletins are locked and are never changed; a draft
    whose counts are behind (new reports pulled since) is brought up to
    date when this tab shows it. */
 var INC_CRITICAL_TYPES=["physical altercation / abuse","break-in / theft","specialized incident"];
@@ -6967,7 +6994,20 @@ function incBulletinLabel(mk){
   return t? t.label+" ("+t.sub+")" : incMonthName(mk)+" bulletin";
 }
 function incPick(b, id){ return (b && b.incPicks && b.incPicks[id]) || null; }
-function incIncluded(b, r){ var p=incPick(b, r.id); return p? !!p.in : (INC_DEFAULT_ALL || incIsCritical(r)); }
+/* A report named by its Report ID in the bulletin's Most critical
+   reports table is in the bulletin too (someone put it there by hand),
+   unless it was removed on the Incident Reporting tab. */
+function incCritIds(b){
+  var o={};
+  ((b && b.critical)||[]).forEach(function(row){ incReportIdsIn(row.incident).forEach(function(id){ o[id]=1; }); });
+  return o;
+}
+function incReportIdsIn(text){
+  var re=/\bReport(?:\s+ID)?\s*[:#]?\s*([A-Za-z0-9]*\d[A-Za-z0-9]*)/gi, m, out=[];
+  while((m=re.exec(String(text||"")))) out.push(m[1]);
+  return out;
+}
+function incIncluded(b, r){ var p=incPick(b, r.id); return p? !!p.in : (INC_DEFAULT_ALL || incIsCritical(r) || !!incCritIds(b)[r.id]); }
 /* The month's internal reports for a region, newest first. */
 function incList(slot, rKey){
   var f=ANA.inc[slot], m=f && f.months && f.months[rKey];
@@ -6989,15 +7029,15 @@ function incRowMatch(rows, r){
    gets its own Unassigned row (fromInc), as the daily pull does. */
 function incRowsFor(b, list, baseRows){
   var rows=clone(baseRows||[]).filter(function(x){ return !x.fromInc; });
-  rows.forEach(function(x){ x.counts=[0,0,0,0,0]; });
+  rows.forEach(function(x){ x.counts=zeroCounts(); });
   (list||[]).forEach(function(r){
     if(!incIncluded(b, r)) return;
     var col=CATS.map(function(c){ return c.label; }).indexOf(r.category);
-    if(col<0) return;
+    if(col<0) col=CATS.length-1; /* outside the five portal groups: Others */
     var row=incRowMatch(rows, r);
     if(!row){
       var nm=String(r.center || r.portalCenter || "Unknown").replace(/\s*\(.*?\)\s*$/,"").trim() || "Unknown";
-      row={ name:nm, metro:"Unassigned", counts:[0,0,0,0,0], fromJK:false, jkId:"", fromInc:true };
+      row={ name:nm, metro:"Unassigned", counts:zeroCounts(), fromJK:false, jkId:"", fromInc:true };
       rows.push(row);
     }
     row.counts[col]++;
@@ -7052,9 +7092,227 @@ function incAutoSync(rKey){
       .then(function(){ delete INC_SYNC_BUSY[id]; });
   });
 }
+/* ---------- Bulletin numbers come from the incident history ----------
+   Every incident number a bulletin shows is worked out from the reports
+   the daily portal pull saved (incidents/<slot>_<YYYY-MM>), for the
+   month the bulletin REPORTS (a bulletin dated month M reports month
+   M-1, so the January 2027 bulletin reports December 2026):
+   - rows (center x category counts): the reports in the bulletin
+     (critical ones on their own, others once added on Analytics >
+     Incident Reporting; see incIncluded), so the KPI cards, the center
+     chart, the donut and the metro breakdown all follow them.
+   - trend watch: the portal's full count of internal reports in the
+     reporting month and the month before (every report, in or out of
+     the bulletin), with the change.
+   - reporting period: the reporting month, "to date" while it is still
+     running (a half-month period chosen in the editor is kept).
+   - most critical reports: each critical report in the bulletin gets a
+     row (added once, then editable); a row that names a Report ID takes
+     the report's current portal status, and a row for a report taken
+     out of the bulletin is dropped.
+   - the sources line, while it is still the generated one.
+   The bulletin keeps the portal's five groups plus Others: a report whose
+   types sit outside the five (fire alarm, external visitor, ...) counts
+   under Others. REC reports of the month are listed in their own block.
+   Only bulletins that are not approved and are the Current Month
+   bulletin or later follow the history; approved and older bulletins
+   are history and keep their numbers. */
+var INC_HIST={}; /* slot -> {at, p (promise), data} */
+function incHistory(slot, fresh){
+  var h=INC_HIST[slot];
+  if(h && !fresh && Date.now()-h.at<5*60000) return h.p;
+  var p=incLoadRegion(slot).then(function(d){ INC_HIST[slot].data=d; return d; });
+  INC_HIST[slot]={ at:Date.now(), p:p, data:h? h.data : null };
+  return p;
+}
+function incReportKey(b){
+  var mk=(b && b.monthKey) || (b && b.year && b.month? monthKey(+b.year,+b.month) : "");
+  if(!mk) return "";
+  var p=mk.split("-"), y=+p[0], m=+p[1]-1; if(m<1){ m=12; y--; }
+  return monthKey(y,m);
+}
+function incPrevKey(k){ var p=k.split("-"), y=+p[0], m=+p[1]-1; if(m<1){ m=12; y--; } return monthKey(y,m); }
+function incFollows(b){
+  if(!b || b.templatePdf || bulletinStatus(b)==="approved") return false;
+  var mk=b.monthKey || (b.year && b.month? monthKey(+b.year,+b.month) : "");
+  return !!mk && mk>=bpMonths()[0].mk;
+}
+function incReportCenter(r){ return String(r.center || r.portalCenter || "Unknown").replace(/\s*\(.*?\)\s*$/,"").trim() || "Unknown"; }
+function incTypesText(r){ return (r.types||[]).join(", ") || r.category || "Incident"; }
+/* The bulletin as the incident history says it should read, or null
+   when it does not follow the history (approved, older, no pull yet).
+   Returns {b (a copy with rows, trend, period, critical and sources
+   set from the history), rKey, total, other, changed:{counts,trend,
+   critical,sources,period}}. */
+function incHistoryView(b, hist){
+  /* A fault here must never stop the bulletin from opening: fall back to what it stored. */
+  try{ return incHistoryViewRaw(b, hist); }catch(e){ console.error("Incident history view failed", e); return null; }
+}
+function incHistoryViewRaw(b, hist){
+  if(!hist || !hist.months || !incFollows(b)) return null;
+  var rKey=incReportKey(b); if(!rKey) return null;
+  var pKey=incPrevKey(rKey), mo=hist.months[rKey]||{}, pmo=hist.months[pKey]||{};
+  var list=Array.isArray(mo.internal)? mo.internal : [], prev=Array.isArray(pmo.internal)? pmo.internal : [];
+  var out=clone(b), ch={};
+  /* 1. Counts */
+  out.rows=incRowsFor(b, list, b.rows);
+  if(!incCountsSame(out.rows, b.rows)) ch.counts=true;
+  var inB=list.filter(function(r){ return incIncluded(b, r); });
+  var other=inB.filter(function(r){ return CATS.map(function(c){ return c.label; }).indexOf(r.category)<0; });
+  /* 2. Reporting period */
+  var p=rKey.split("-"), ry=+p[0], rm=+p[1], now=new Date(), live=rKey===monthKey(now.getFullYear(), now.getMonth()+1);
+  var py=+pKey.slice(0,4), pm=+pKey.slice(5,7);
+  if(!b.periodKind || b.periodKind==="full"){
+    out.periodKind="full";
+    out.period= live? MSHORT[rm-1]+" 1–"+now.getDate()+", "+ry+" (to date)" : periodLabel(ry,rm,"full");
+  } else out.period=periodLabel(ry,rm,b.periodKind);
+  if(out.period!==b.period) ch.period=true;
+  /* 3. Trend watch: the month's most important safety point (incTrendPoints) */
+  var t=clone(b.trend||{}), pts=incTrendPoints(hist, rKey, live, now.getDate()), top=pts[0];
+  var nt={ title:top.title, sub:top.sub, l1:top.l1, v1:String(top.v1), l2:top.l2, v2:String(top.v2), chg:top.chg||"", cmp:top.cmp };
+  Object.keys(nt).forEach(function(k){ if(String(t[k]==null? "" : t[k])!==nt[k]){ t[k]=nt[k]; ch.trend=true; } });
+  /* Stat lines: the next two points, then any line written by hand that
+     still talks about this month (lines about an earlier month go). */
+  var auto=pts.slice(1,3).map(function(x){ return { big:x.big, text:x.text, auto:1 }; });
+  var rmName=MONTHS[rm-1];
+  var kept=(Array.isArray(t.stats)? t.stats : []).filter(function(x){
+    if(x.auto) return false;
+    var s2=(x.big||"")+" "+(x.text||x.caption||"");
+    return s2.indexOf(rmName)>=0 || !MONTHS.some(function(mn){ return s2.indexOf(mn)>=0; }); /* drop lines about another month */
+  });
+  var stats=auto.concat(kept).slice(0,3);
+  if(JSON.stringify(stats)!==JSON.stringify(t.stats||[])){ t.stats=stats; ch.trend=true; }
+  out.trend=t;
+  /* 4. Most critical reports */
+  var idx={};
+  [mo, pmo].forEach(function(m){ ["internal","external","rec"].forEach(function(k){ (m[k]||[]).forEach(function(r){ if(r && r.id!=null && !idx[r.id]) idx[r.id]={ r:r, internal:k==="internal" }; }); }); });
+  var listed={}, crit=[];
+  (b.critical||[]).forEach(function(row){
+    var id=incReportIdsIn(row.incident).filter(function(k){ return idx[k]; })[0], hit=id && idx[id], pk=id && incPick(b, id);
+    if(hit && pk && !pk.in){ ch.critical=true; return; } /* removed from the bulletin on Incident Reporting */
+    var x=clone(row);
+    if(hit){ listed[id]=1; var st=String(hit.r.status||"").trim(); if(st && st!==x.status){ x.status=st; ch.critical=true; } }
+    crit.push(x);
+  });
+  inB.forEach(function(r){
+    if(!incIsCritical(r) || listed[r.id]) return;
+    var d=anaDate(r.date), ctr=incReportCenter(r);
+    crit.push({ source:"Internal", category:r.category || incTypesText(r), center:ctr,
+      incident:(d? anaShortDate(d)+" — " : "")+incTypesText(r)+" at "+ctr+" (Report ID "+r.id+")",
+      next:"Regional lead to confirm follow-up", status:String(r.status||"Open") });
+    ch.critical=true;
+  });
+  out.critical=crit;
+  /* 5. Sources line, while it is the generated one */
+  var src=String(b.sources||"").trim();
+  if(!src || /^regional incident portal \(/i.test(src)){
+    var end=out.period.replace(" (to date)","").split("–")[1]||"";
+    var s="regional incident portal ("+MSHORT[pm-1]+" 1, "+py+" – "+MSHORT[rm-1]+" "+end.trim()+") — "+MONTHS[rm-1]+" reports in detail; "+
+      MONTHS[pm-1]+" totals for trend comparison. Figures are as reported in the portal"+(live? ", month to date." : ".");
+    if(s!==src){ out.sources=s; ch.sources=true; }
+  }
+  /* REC reports of the reported month, newest first: shown in their own
+     block on page 1 (they are not internal reports, so they stay out of
+     the counts and the trend). */
+  var rec=(Array.isArray(mo.rec)? mo.rec : []).slice().sort(function(x,y){ return String(y.date||"").localeCompare(String(x.date||"")); });
+  return { b:out, rKey:rKey, total:list.length, other:other, rec:rec, changed:ch, any:Object.keys(ch).length>0 };
+}
+/* ---------- Trend watch: the month's most important safety point ----------
+   Each bulletin's Trend watch box highlights what matters most for
+   safety in the month it reports, worked out from the incident history,
+   so it changes from month to month. Candidates, most serious first:
+   - critical reports (physical altercation / abuse, break-in / theft,
+     specialized incident) against the 3-month average;
+   - a category clearly above its 3-month average (assaults, theft and
+     suspicious activity weigh more than medical or property);
+   - a center with repeat reports;
+   - reports still open from the month;
+   - otherwise the month's internal total against the month before.
+   The top point fills the box (two bars, the change and a caption); the
+   next two become its stat lines. While the month is still running,
+   every comparison covers the same days (Dec 1-9 against Nov 1-9 ...). */
+var INC_CAT_WEIGHT=[15,5,5,15,20,0]; /* Suspicious, Property, Medical, Theft, Assault, Others */
+function incCatOf(r){ var i=CATS.map(function(c){ return c.label; }).indexOf(r.category); return i<0? CATS.length-1 : i; }
+function incTrendPoints(hist, rKey, live, day){
+  function mk(k, n){ var p=k.split("-"), y=+p[0], m=+p[1]+n; while(m<1){ m+=12; y--; } while(m>12){ m-=12; y++; } return monthKey(y,m); }
+  function list(k){ var m=hist.months[k]; var l=(m && Array.isArray(m.internal))? m.internal : []; return live? l.filter(function(r){ return +String(r.date||"").slice(8,10)<=day; }) : l; }
+  var cur=list(rKey), past=[mk(rKey,-1), mk(rKey,-2), mk(rKey,-3)].map(list);
+  function avg(f){ return Math.round(past.reduce(function(a,l){ return a+l.filter(f).length; },0)/3*10)/10; }
+  function pct(a,b){ if(!(b>0)) return a>0? "New" : ""; var p=Math.round((a-b)/b*100); return (p>0? "+" : "")+p+"%"; }
+  var rName=MONTHS[+rKey.slice(5,7)-1], p1=MONTHS[+mk(rKey,-1).slice(5,7)-1];
+  var avgLab="3-month avg"+(live? " (days 1–"+day+")" : ""), curLab=MSHORT[+rKey.slice(5,7)-1]+" "+rKey.slice(0,4)+(live? " (1–"+day+")" : "");
+  var pts=[];
+  /* Critical reports */
+  var crit=cur.filter(incIsCritical), cb=avg(incIsCritical);
+  if(crit.length){
+    var where=crit.map(incReportCenter).filter(function(v,i,a){ return a.indexOf(v)===i; });
+    pts.push({ score:100+crit.length*10+Math.max(0,crit.length-cb)*5, title:"Critical reports", sub:draftList(where.slice(0,3))+" · regional incident portal",
+      l1:avgLab, v1:cb, l2:curLab, v2:crit.length, chg:pct(crit.length,cb), cmp:"vs average",
+      big:String(crit.length), text:draftPlural(crit.length,"critical report","critical reports")+" in "+rName+" (altercation, break-in or specialized), against an average of "+cb+" a month." });
+  }
+  /* Categories above their average */
+  CATS.forEach(function(c, j){
+    var f=function(r){ return incCatOf(r)===j; }, n=cur.filter(f).length, b=avg(f);
+    if(n<2 || n-b<1) return;
+    var at=cur.filter(f).map(incReportCenter), top={}; at.forEach(function(x){ top[x]=(top[x]||0)+1; });
+    var lead=Object.keys(top).sort(function(a,b2){ return top[b2]-top[a]; }).slice(0,2);
+    pts.push({ score:50+(n-b)*8+INC_CAT_WEIGHT[j], title:c.label+" reports up", sub:draftList(lead)+" · regional incident portal",
+      l1:avgLab, v1:b, l2:curLab, v2:n, chg:pct(n,b), cmp:"vs average",
+      big:String(n), text:c.label.toLowerCase()+" reports in "+rName+", up from an average of "+b+" a month; most at "+draftList(lead)+"." });
+  });
+  /* Repeat center */
+  var byC={}; cur.forEach(function(r){ var k=incReportCenter(r); byC[k]=(byC[k]||0)+1; });
+  Object.keys(byC).forEach(function(k){
+    var n=byC[k]; if(n<2) return;
+    var f=function(r){ return incReportCenter(r)===k; }, b=avg(f);
+    pts.push({ score:40+n*5+Math.max(0,n-b)*4, title:"Repeat reports at "+k, sub:"One center, several reports · regional incident portal",
+      l1:avgLab, v1:b, l2:curLab, v2:n, chg:pct(n,b), cmp:"vs average",
+      big:String(n), text:"reports at "+k+" in "+rName+" (average "+b+" a month)." });
+  });
+  /* Still open */
+  var open=cur.filter(function(r){ return /open|progress|pending/i.test(r.status||""); }).length;
+  if(open>=(live? 5 : 3) && cur.length){ /* a running month's newest reports are naturally still open */
+    pts.push({ score:30+open*3, title:"Reports still open", sub:"Follow-up and closure · regional incident portal",
+      l1:"Closed", v1:cur.length-open, l2:"Open", v2:open, chg:Math.round(open/cur.length*100)+"%", cmp:"still open",
+      big:open+" of "+cur.length, text:rName+" reports are still open in the portal; regional leads to confirm follow-up." });
+  }
+  /* Seasonal: this month against the same month last year */
+  var ly=list(mk(rKey,-12)), hasLy=!!hist.months[mk(rKey,-12)];
+  if(hasLy && Math.abs(cur.length-ly.length)>=3){
+    var up=cur.length>ly.length;
+    pts.push({ score:25+Math.abs(cur.length-ly.length)*3, title:(up? "More" : "Fewer")+" reports than last "+rName, sub:"Same month last year \u00b7 regional incident portal",
+      l1:MSHORT[+rKey.slice(5,7)-1]+" "+mk(rKey,-12).slice(0,4)+(live? " (1\u2013"+day+")" : ""), v1:ly.length, l2:curLab, v2:cur.length, chg:pct(cur.length,ly.length), cmp:"vs last year",
+      big:pct(cur.length,ly.length)||String(cur.length), text:"internal reports against "+rName+" last year ("+ly.length+" then, "+cur.length+" now)." });
+  }
+  /* Total against the month before (always there) */
+  var prev=past[0].length;
+  pts.push({ score:10+(prev? Math.abs(cur.length-prev)/prev*20 : 0), title:"Internal incident reports", sub:"regional incident portal",
+    l1: live? MSHORT[+mk(rKey,-1).slice(5,7)-1]+" "+mk(rKey,-1).slice(0,4)+" (1–"+day+")" : p1+" "+mk(rKey,-1).slice(0,4), v1:prev, l2:curLab, v2:cur.length, chg:pct(cur.length,prev), cmp:"same period",
+    big:pct(cur.length,prev)||String(cur.length), text:(cur.length<prev? "drop" : cur.length>prev? "rise" : "no change")+" in internal reports from "+p1+" ("+prev+") to "+rName+" ("+cur.length+")"+(live? " so far." : ".") });
+  pts.sort(function(a,b){ return b.score-a.score; });
+  return pts;
+}
+/* Copy the history's numbers onto a bulletin object in place. */
+function incAssign(target, view){
+  ["rows","trend","period","periodKind","critical","sources"].forEach(function(k){ if(view.b[k]!==undefined) target[k]=clone(view.b[k]); });
+}
+/* Written sections that still talk about another month: At a glance,
+   insight cards and patterns that name the month before the reporting
+   month but never the reporting month itself (copied from last
+   month's bulletin, for example). The editor and preview say so. */
+function incStaleText(b){
+  var rKey=incReportKey(b); if(!rKey) return [];
+  var rm=MONTHS[+rKey.slice(5,7)-1], pm=MONTHS[+incPrevKey(rKey).slice(5,7)-1], out=[];
+  function stale(s){ s=String(s||""); return s.indexOf(pm)>=0 && s.indexOf(rm)<0; }
+  if(stale(b.glance)) out.push("At a glance");
+  if((b.insights||[]).some(function(x){ return stale((x.title||"")+" "+(x.text||"")); })) out.push("Insight cards");
+  if((b.patterns||[]).some(function(x){ return stale(typeof x==="string"? x : JSON.stringify(x)); })) out.push("Patterns");
+  if(((b.trend||{}).stats||[]).some(function(x){ return stale((x.big||"")+" "+(x.text||x.caption||"")); })) out.push("Trend watch stat lines");
+  return out;
+}
 function incTotals(rows){
-  var tot=[0,0,0,0,0], metros={}, grand=0;
-  (rows||[]).forEach(function(x){ var n=0; (x.counts||[]).forEach(function(v,j){ if(j<5){ tot[j]+=+v||0; n+=+v||0; } }); grand+=n; if(n){ var m=x.metro||"Unassigned"; metros[m]=(metros[m]||0)+n; } });
+  var tot=zeroCounts(), metros={}, grand=0;
+  (rows||[]).forEach(function(x){ var n=0; (x.counts||[]).forEach(function(v,j){ if(j<CATS.length){ tot[j]+=+v||0; n+=+v||0; } }); grand+=n; if(n){ var m=x.metro||"Unassigned"; metros[m]=(metros[m]||0)+n; } });
   return { tot:tot, metros:metros, grand:grand };
 }
 function incDate(iso){ var d=anaDate(iso); return d? anaShortDate(d) : (iso||""); }
@@ -7144,7 +7402,7 @@ function incRegionHtml(slot, rKey, mk, list){
     '<span class="bp-note">'+(inN? "✓ "+inN+" of "+list.length+" in the "+esc(incBulletinLabel(mk)) : "None of the "+list.length+" reports are in the "+esc(incBulletinLabel(mk)))+'</span>'+
     (history? '<span class="inc-lock">History only: there is no bulletin for this month</span>' : locked? '<span class="inc-lock">Approved and locked: changes are off</span>' : '')+'</div>'+
     '<p class="inc-sum">Bulletin counts: <strong>'+t.grand+' '+(t.grand===1? "report" : "reports")+'</strong>'+(cats? ' · '+esc(cats) : '')+(mets? ' · Metros: '+esc(mets) : '')+
-      (autoN? ' · '+autoN+' added automatically as critical' : '')+(inN>t.grand? ' · '+(inN-t.grand)+' outside the five chart categories' : '')+'</p>';
+      (autoN? ' · '+autoN+' added automatically as critical' : '')+'</p>';
   if(canWrite() && !locked && shown.length){
     h+='<div class="selbar" data-inc-bulk="'+slot+'" data-keys="'+esc(keys.join(" "))+'">'+
       '<label class="selall"><input type="checkbox" data-inc-selall'+(nSel && nSel===keys.length? ' checked' : '')+'> Select all</label>'+
@@ -7852,7 +8110,7 @@ document.querySelectorAll("[data-view]").forEach(function(b){
     if(state.cur.monthKey && state.cur.monthKey!==monthKey(y,m)) delete state.cur.templatePdf;
     state.cur.year=y; state.cur.month=m; state.cur.periodKind=kind;
     state.cur.monthKey=monthKey(y,m); state.cur.monthLabel=MONTHS[m-1]+" "+y;
-    state.cur.period=periodLabel(y,m,kind);
+    state.cur.period=bulletinPeriod(y,m,kind);
     $("ed-monthlabel").textContent="This bulletin will save as: "+state.cur.monthLabel+" · Reporting period "+state.cur.period;
   }
   ms.addEventListener("change",changed); ys.addEventListener("change",changed); $("ed-period").addEventListener("change",changed);
@@ -7864,7 +8122,7 @@ function rowsFromJK(counts){
     /* counts follow the center: matched by JK List id first (survives a
        center rename), then by name (bulletins saved before ids were kept) */
     var prev=byId[c.id] || byName[(c.name||"").toLowerCase()];
-    return { name:c.name, metro:c.metro||"Unassigned", counts: prev? prev.slice() : [0,0,0,0,0], fromJK:true, jkId:c.id };
+    return { name:c.name, metro:c.metro||"Unassigned", counts: prev? prev.slice() : zeroCounts(), fromJK:true, jkId:c.id };
   });
 }
 function countMaps(rows){
@@ -7943,8 +8201,8 @@ function draftGather(){
     var d={ reg:reg, rMonth:MONTHS[rm-1], rKey:monthKey(ry,rm), start:start, end:end };
     /* 1. Internal: this bulletin's counts, and the bulletin before for comparison. */
     function totals(rows){
-      var tot=[0,0,0,0,0], grand=0, centers=[];
-      (rows||[]).forEach(function(r){ var n=0; (r.counts||[]).forEach(function(v,j){ if(j<5){ tot[j]+=+v||0; n+=+v||0; } }); grand+=n; if(n) centers.push({ name:r.name, n:n, counts:r.counts }); });
+      var tot=zeroCounts(), grand=0, centers=[];
+      (rows||[]).forEach(function(r){ var n=0; (r.counts||[]).forEach(function(v,j){ if(j<CATS.length){ tot[j]+=+v||0; n+=+v||0; } }); grand+=n; if(n) centers.push({ name:r.name, n:n, counts:r.counts }); });
       centers.sort(function(a,b){ return b.n-a.n; });
       return { tot:tot, grand:grand, centers:centers };
     }
@@ -8115,6 +8373,9 @@ $("btn-draft-glance").addEventListener("click",function(){ draftOpen("glance"); 
 $("btn-draft-patterns").addEventListener("click",function(){ draftOpen("patterns"); });
 
 function loadIntoEditor(b){
+  /* A bulletin that follows the incident history opens with its numbers
+     (autoIncidentSync stores them). */
+  var hv=incHistoryView(b, (INC_HIST[state.slot]||{}).data); if(hv) b=hv.b;
   edBase=clone(b); /* the copy Discard changes goes back to */
   state.cur=clone(b); state.curJkSig=jkSignature(); state.curIsPlaceholder=false;
   $("ed-month").value=state.cur.month; $("ed-year").value=state.cur.year; $("ed-period").value=state.cur.periodKind||"full";
@@ -8125,7 +8386,7 @@ function loadIntoEditor(b){
   $("ed-trend-l1").value=t.l1||""; $("ed-trend-v1").value=t.v1||""; $("ed-trend-l2").value=t.l2||""; $("ed-trend-v2").value=t.v2||""; $("ed-trend-chg").value=t.chg||"";
   draftClose("glance"); draftClose("patterns");
   $("ed-sources").value=state.cur.sources||"";
-  nxApply(state.cur); renderKpiGrid(); renderRepeatables(); renderCardEditors(); renderNextEditor();
+  nxApply(state.cur); renderKpiGrid(); renderRepeatables(); renderCardEditors(); renderNextEditor(); renderIncNotes();
   overrideLock=false; /* the override never carries across bulletins */
   renderStatusBars();
   if(typeof setDirty==="function"){ setDirty(false); var st=$("save-status"); st.textContent="All changes saved."; st.className="statusline"; }
@@ -8177,9 +8438,9 @@ $("btn-newmonth").addEventListener("click",function(){
   if(edDirty){ guardLeave(function(){ $("btn-newmonth").click(); }); return; }
   var y=+$("ed-year").value, m=+$("ed-month").value;
   var b=blankBulletin(state.slot,y,m);
-  b.periodKind=$("ed-period").value; b.period=periodLabel(y,m,b.periodKind);
+  b.periodKind=$("ed-period").value; b.period=bulletinPeriod(y,m,b.periodKind);
   if(state.jk.length) b.rows=rowsFromJK({});
-  else if(state.cur) b.rows=state.cur.rows.map(function(r){ return {name:r.name,metro:r.metro,counts:[0,0,0,0,0],fromJK:!!r.fromJK,jkId:r.jkId||""}; });
+  else if(state.cur) b.rows=state.cur.rows.map(function(r){ return {name:r.name,metro:r.metro,counts:zeroCounts(),fromJK:!!r.fromJK,jkId:r.jkId||""}; });
   loadIntoEditor(b);
   $("save-status").textContent="Blank "+b.monthLabel+" bulletin started — fill in the counts and Save.";
   $("save-status").className="statusline";
@@ -8296,7 +8557,7 @@ function scheduleDraftAutoRefresh(){
 }
 function autoRefreshDrafts(){
   renderSetupBanner();
-  if(!canWrite() || !canEditSection("counts") || !state.jk.length || !seedCheck || !seedCheck.ready.bulletins || !seedCheck.ready.jk) return;
+  if(!canWrite() || !canEditSection("counts") || !state.jk.length || !seedCheck || !seedCheck.ready.bulletins || !seedCheck.ready.jk){ autoIncidentSync(); return; }
   var slot=state.slot;
   /* The bulletin open in the editor first: a draft with unsaved edits is
      refreshed in the editor (the person saves it); a clean draft just
@@ -8333,6 +8594,89 @@ function autoRefreshDrafts(){
       .then(function(){ delete draftRefreshBusy[id]; });
   });
   renderSetupBanner();
+  autoIncidentSync();
+}
+
+/* Bulletins that follow the incident history are kept in step with it
+   (see incHistoryView): the bulletin open in the editor takes the
+   numbers at once (with unsaved edits it is left for the person to
+   save), and every other such bulletin of the region is rewritten when
+   its stored numbers are behind. Only someone who can edit the whole
+   bulletin writes; everyone else still sees the history's numbers in
+   the preview. */
+var incSyncBusy={};
+function autoIncidentSync(){
+  var slot=state.slot, hist=(INC_HIST[slot]||{}).data;
+  renderIncNotes();
+  if(!hist || !canWrite() || sectionLimit() || !seedCheck || !seedCheck.ready.bulletins) return;
+  var c=state.cur;
+  if(c && !state.curIsPlaceholder && state.bulletins[c.monthKey]){
+    if(edDirty) collectEditor();
+    var v=incHistoryView(c, hist);
+    if(v && v.any){
+      incAssign(c, v);
+      if(edDirty){ Object.keys(v.changed).forEach(function(k){ if(k==="counts" || k==="trend" || k==="critical" || k==="sources") dirtySecs[k]=true; }); setDirty(true); }
+      else if(edBase) incAssign(edBase, v);
+      incFillEditor();
+    }
+  }
+  Object.keys(state.bulletins).forEach(function(k){
+    var b=state.bulletins[k], id=slot+"_"+k;
+    if(c && c.monthKey===k && edDirty) return; /* the person saves it */
+    if(incSyncBusy[id]) return;
+    var v=incHistoryView(b, hist); if(!v || !v.any) return;
+    var h=pulledHash("bulletins", id), untouched=!!h && recordContentHash(b)===h;
+    var upd={ updatedAt:serverNow() };
+    ["rows","trend","period","periodKind","critical","sources"].forEach(function(f){ if(v.b[f]!==undefined) upd[f]=v.b[f]; });
+    incSyncBusy[id]=true;
+    db.collection("bulletins").doc(id).update(upd).then(function(){
+      if(untouched){ var nb=clone(b); incAssign(nb, v); recordPulledHash("bulletins", id, nb); }
+    }).catch(function(e){ console.error("Incident numbers sync failed", e); })
+      .then(function(){ delete incSyncBusy[id]; });
+  });
+}
+/* Put the bulletin's history numbers into the editor's inputs. */
+function incFillEditor(){
+  var c=state.cur; if(!c) return;
+  var t=c.trend||{};
+  $("ed-trend-title").value=t.title||""; $("ed-trend-sub").value=t.sub||"";
+  $("ed-trend-l1").value=t.l1||""; $("ed-trend-v1").value=t.v1||""; $("ed-trend-l2").value=t.l2||""; $("ed-trend-v2").value=t.v2||""; $("ed-trend-chg").value=t.chg||"";
+  $("ed-sources").value=c.sources||"";
+  $("ed-monthlabel").textContent="Editing the "+c.monthLabel+" bulletin · covers "+coversLabel(c)+" data · reporting period "+c.period;
+  renderKpiGrid(); renderRepeatables();
+  if(state.view==="preview") renderPreview();
+}
+/* Notes in the editor: where the counts come from, and written
+   sections that still talk about another month. */
+function renderIncNotes(){
+  var c=state.cur, hist=(INC_HIST[state.slot]||{}).data;
+  var v= c && !state.curIsPlaceholder? incHistoryView(c, hist) : null;
+  var n=$("inc-counts-note");
+  if(n){
+    if(v){
+      var list=((hist.months[v.rKey]||{}).internal)||[], inN=list.filter(function(r){ return incIncluded(c, r); }).length;
+      n.hidden=false;
+      n.innerHTML='These counts come from the incident history: the <strong>'+inN+'</strong> of '+list.length+' '+esc(incMonthName(v.rKey))+' portal reports in this bulletin (critical reports on their own, others once added). Add or remove reports on <strong>Analytics › Incident Reporting</strong>; Trend watch picks the month’s most important safety point from the history (critical reports, rising categories, repeat centers, open reports, last year) on its own.';
+    } else { n.hidden=true; n.innerHTML=""; }
+  }
+  var g=$("inc-stale-note");
+  if(g){
+    var st= c && incFollows(c)? incStaleText(c) : [];
+    if(st.length){
+      var rKey=incReportKey(c);
+      g.hidden=false;
+      g.innerHTML='<strong>'+esc(st.join(", "))+'</strong> '+(st.length===1? "talks" : "talk")+' about '+esc(MONTHS[+incPrevKey(rKey).slice(5,7)-1])+', but this bulletin reports <strong>'+esc(incMonthName(rKey))+'</strong>. Use Draft from incidents &amp; news to rewrite '+(st.length===1? "it" : "them")+' from this month’s reports.';
+    } else { g.hidden=true; g.innerHTML=""; }
+  }
+  incLockGrid(!!v);
+}
+/* While the history drives the counts and trend numbers, they are not
+   typed by hand (a typed number would be replaced on the next pull). */
+function incLockGrid(on){
+  var t=$("kpi-grid");
+  if(t) t.querySelectorAll("input[type=number]").forEach(function(inp){ if(on) inp.disabled=true; });
+  var add=$("btn-addrow"); if(add) add.hidden=on;
+  ["ed-trend-title","ed-trend-sub","ed-trend-l1","ed-trend-v1","ed-trend-l2","ed-trend-v2","ed-trend-chg"].forEach(function(id){ var el=$(id); if(el) el.readOnly=on; });
 }
 
 /* ----- KPI grid ----- */
@@ -8349,7 +8693,7 @@ function renderKpiGrid(){
     return "<tr><td>"+nameCell+"</td><td>"+metroCell+"</td>"+cells+"<td><strong>"+rowTotal(r)+"</strong></td>"+
       '<td><button type="button" class="btn small danger" data-delrow="'+i+'">✕</button></td></tr>';
   }).join("");
-  var tot=[0,0,0,0,0]; state.cur.rows.forEach(function(r){ r.counts.forEach(function(v,j){ tot[j]+=+v||0; }); });
+  var tot=zeroCounts(); state.cur.rows.forEach(function(r){ r.counts.forEach(function(v,j){ tot[j]+=+v||0; }); });
   var grand=tot.reduce(function(a,b){ return a+b; },0);
   var foot="<tfoot><tr><td colspan='2'><strong>Totals</strong></td>"+tot.map(function(v){ return "<td><strong>"+v+"</strong></td>"; }).join("")+"<td><strong>"+grand+"</strong></td><td></td></tr></tfoot>";
   t.innerHTML=head+"<tbody>"+body+"</tbody>"+foot;
@@ -8366,19 +8710,20 @@ function renderKpiGrid(){
     if(confirm("Remove this center row from the bulletin? (The JK List is not changed.)")){ state.cur.rows.splice(+b.getAttribute("data-delrow"),1); renderKpiGrid(); }
   }); });
   renderKpiSummary(tot,grand);
+  incLockGrid(!!(state.cur && !state.curIsPlaceholder && incHistoryView(state.cur, (INC_HIST[state.slot]||{}).data)));
 }
 function renderKpiGridSoft(){
   /* update totals without rebuilding inputs (keeps focus while typing) */
   var t=$("kpi-grid"); if(!state.cur) return;
-  var tot=[0,0,0,0,0];
+  var tot=zeroCounts();
   state.cur.rows.forEach(function(r,i){
     r.counts.forEach(function(v,j){ tot[j]+=+v||0; });
     var tr=t.querySelectorAll("tbody tr")[i];
-    if(tr) tr.children[7].innerHTML="<strong>"+rowTotal(r)+"</strong>";
+    if(tr) tr.children[2+CATS.length].innerHTML="<strong>"+rowTotal(r)+"</strong>";
   });
   var grand=tot.reduce(function(a,b){ return a+b; },0);
   var ftr=t.querySelector("tfoot tr");
-  if(ftr){ tot.forEach(function(v,j){ ftr.children[1+j].innerHTML="<strong>"+v+"</strong>"; }); ftr.children[6].innerHTML="<strong>"+grand+"</strong>"; }
+  if(ftr){ tot.forEach(function(v,j){ ftr.children[1+j].innerHTML="<strong>"+v+"</strong>"; }); ftr.children[1+CATS.length].innerHTML="<strong>"+grand+"</strong>"; }
   renderKpiSummary(tot,grand);
 }
 function renderKpiSummary(tot,grand){
@@ -8391,7 +8736,7 @@ function renderKpiSummary(tot,grand){
 }
 $("btn-addrow").addEventListener("click",function(){
   if(!state.cur) return;
-  state.cur.rows.push({name:"New center",metro:"",counts:[0,0,0,0,0],fromJK:false});
+  state.cur.rows.push({name:"New center",metro:"",counts:zeroCounts(),fromJK:false});
   renderKpiGrid();
 });
 
@@ -8534,6 +8879,7 @@ function applyLockState(){
     el.disabled=locked;
   });
   applySectionAccess();
+  renderIncNotes(); /* counts that follow the incident history stay read-only */
 }
 
 /* ----- Repeatable sections ----- */
@@ -9114,7 +9460,7 @@ function renderPreview(){
     if(dlPrint) dlPrint.hidden=false;
     if(dlPdf) dlPdf.hidden=true;
     if(pNote) pNote.textContent="Original PDF template document. Download saves the PDF file itself \u2014 only the bulletin pages. Email shares that PDF \u2014 on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.";
-    var rowsPdf=c.rows||[]; var totPdf=[0,0,0,0,0]; rowsPdf.forEach(function(r){ r.counts.forEach(function(v,j){ totPdf[j]+=+v||0; }); });
+    var rowsPdf=c.rows||[]; var totPdf=zeroCounts(); rowsPdf.forEach(function(r){ r.counts.forEach(function(v,j){ totPdf[j]+=+v||0; }); });
     var grandPdf=totPdf.reduce(function(a,b){ return a+b; },0);
     var repPdf=rowsPdf.filter(function(r){ return rowTotal(r)>0; }).length;
     var ebPdf=$("btn-email-bulletin");
@@ -9131,31 +9477,47 @@ function renderPreview(){
   if(dlPrint) dlPrint.hidden=false;
   if(dlPdf) dlPdf.hidden=true;
   if(pNote) pNote.textContent="US Letter preview. Download saves a PDF of just the bulletin; when there is more news than fits, it continues onto extra pages. Email shares that PDF \u2014 on a phone, pick Mail to send it with the PDF attached; on a computer it opens your mail app, so attach the downloaded PDF before sending.";
+  /* Every incident number below comes from the incident history (see
+     incHistoryView); a bulletin that does not follow it (approved, older
+     months, no pull yet) shows what it stored. */
+  var hv=incHistoryView(c, (INC_HIST[state.slot]||{}).data);
+  if(hv) c=hv.b;
+  var rKeyP=incReportKey(c), rMonthLabel=rKeyP? incMonthName(rKeyP) : c.monthLabel;
   var rows=c.rows||[];
-  var tot=[0,0,0,0,0]; rows.forEach(function(r){ r.counts.forEach(function(v,j){ tot[j]+=+v||0; }); });
+  var tot=zeroCounts(); rows.forEach(function(r){ r.counts.forEach(function(v,j){ tot[j]+=+v||0; }); });
   var grand=tot.reduce(function(a,b){ return a+b; },0);
   var maxRow=Math.max(1, Math.max.apply(null, rows.map(rowTotal).concat([0])));
   /* KPI cards */
   var li=0; tot.forEach(function(v,j){ if(v>tot[li]) li=j; });
   var suspCenters=rows.filter(function(r){ return r.counts[0]>0; }).length;
   var reportingCenters=rows.filter(function(r){ return rowTotal(r)>0; }).length;
-  var topRow=rows.slice().sort(function(a,b){ return rowTotal(b)-rowTotal(a); })[0];
+  var topRow=grand? rows.slice().sort(function(a,b){ return rowTotal(b)-rowTotal(a); })[0] : null; /* no reports: no "most reports" center */
   var assaultCenters=rows.filter(function(r){ return r.counts[4]>0; }).map(function(r){ return r.name; });
   var kpis=
     '<div class="kpi dark"><span class="bar" style="background:#8fd3d0"></span><div><div class="big">'+grand+'</div><div class="lab">Total reports, '+reportingCenters+' centers</div></div></div>'+
-    '<div class="kpi"><span class="bar" style="background:'+CATS[li].color+'"></span><div><div class="big">'+tot[li]+(grand?' <small>· '+Math.round(tot[li]/grand*100)+'%</small>':'')+'</div><div class="lab">'+esc(CATS[li].label)+' – largest category</div></div></div>'+
+    '<div class="kpi"><span class="bar" style="background:'+CATS[li].color+'"></span><div><div class="big">'+tot[li]+(grand?' <small>· '+Math.round(tot[li]/grand*100)+'%</small>':'')+'</div><div class="lab">'+(grand? esc(CATS[li].label)+' – largest category' : 'No category yet')+'</div></div></div>'+
     '<div class="kpi"><span class="bar" style="background:'+CATS[0].color+'"></span><div><div class="big">'+tot[0]+'</div><div class="lab">Suspicious activity, '+suspCenters+' centers</div></div></div>'+
     '<div class="kpi"><span class="bar" style="background:#12294a"></span><div><div class="big">'+(topRow?rowTotal(topRow):0)+'</div><div class="lab">'+(topRow?esc(topRow.name):"—")+' – most reports</div></div></div>'+
     '<div class="kpi"><span class="bar" style="background:#6250d6"></span><div><div class="big">'+tot[4]+'</div><div class="lab">Assaults'+(assaultCenters.length?' ('+esc(assaultCenters.join(", "))+')':'')+'</div></div></div>';
   /* Center bars */
   var bars=rows.filter(function(r){ return rowTotal(r)>0; }).map(function(r){
-    var segs=""; for(var j=0;j<5;j++){ var n=+r.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxRow*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
+    var segs=""; for(var j=0;j<CATS.length;j++){ var n=+r.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxRow*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
     return '<div class="crow"><span class="nm">'+esc(r.name)+'</span><div class="track">'+segs+'</div><span class="tot">'+rowTotal(r)+'</span></div>';
   }).join("");
   /* Centers with no reports never appear in the bulletin view (the
      Editor grid keeps every row); when no center reported at all, say
      so instead of leaving an empty chart. */
-  if(!bars) bars='<div class="sub">No incident reports recorded this month.</div>';
+  if(!bars) bars='<div class="sub">No incident reports in this bulletin for '+esc(rMonthLabel)+'.</div>';
+  /* REC reports for the month, from the incident history. */
+  var recBlock="";
+  if(hv){
+    var recs=hv.rec||[], shown=recs.slice(0,4);
+    recBlock='<div class="recblock"><h3>REC reports <span class="recn">'+recs.length+'</span></h3>'+
+      (recs.length? '<ul>'+shown.map(function(r){ var d=anaDate(r.date);
+        return '<li><b>'+esc(d? anaShortDate(d) : (r.date||""))+'</b><span>'+esc(incReportCenter(r))+' \u2014 '+esc(incTypesText(r))+'</span><em>'+esc(r.status||"")+'</em></li>'; }).join("")+'</ul>'+
+        (recs.length>shown.length? '<div class="sub">+'+(recs.length-shown.length)+' more REC reports in '+esc(rMonthLabel)+'.</div>' : '')
+        : '<div class="sub">No REC reports in '+esc(rMonthLabel)+'.</div>')+'</div>';
+  }
   /* Donut */
   var C=314.159, off=0, circles="";
   tot.forEach(function(v,j){
@@ -9216,7 +9578,7 @@ function renderPreview(){
   /* The critical reports sit directly under the KPI summary cards —
      ahead of the charts and the insight cards — as in the Space. */
   var critBlock='<div style="margin-top:16px"><div class="sechead"><span class="num">!</span><h2>Most critical reports this month</h2><span class="rule"></span></div>'+
-  '<table class="crit"><thead><tr><th>Source</th><th>Category</th><th>Center</th><th>Incident</th><th>Next step</th><th>Status</th></tr></thead><tbody>'+crit+'</tbody></table></div>';
+  '<table class="crit"><thead><tr><th>Source</th><th>Category</th><th>Center</th><th>Incident</th><th>Next step</th><th>Status</th></tr></thead><tbody>'+(crit || '<tr><td colspan="6" style="color:#5b6a85">No critical reports in this bulletin for '+esc(rMonthLabel)+'.</td></tr>')+'</tbody></table></div>';
   var page1=
   '<article class="doc" aria-label="'+esc(reg.label)+' bulletin page 1"><header class="mast"><div class="k">'+esc(reg.label)+' Region · Safety &amp; Security</div>'+
   '<h1 class="disp">Monthly Security Bulletin <span class="part">· '+esc(c.monthLabel)+'</span></h1>'+
@@ -9225,7 +9587,7 @@ function renderPreview(){
   '<div class="sechead"><span class="num">01</span><h2>Internal incident reports</h2><span class="rule"></span><span class="right">Source: regional incident portal</span></div>'+
   '<div class="kpis">'+kpis+'</div>'+
   critBlock+
-  '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(c.monthLabel)+'</div><div class="legend">'+legend+'</div><div id="center-bars">'+bars+'</div></div>'+
+  '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(rMonthLabel)+'</div><div class="legend">'+legend+'</div><div id="center-bars">'+bars+'</div>'+recBlock+'</div>'+
   '<div><h3>What was reported</h3><div class="sub">Share of all '+grand+' reports by category</div><div class="donutrow">'+
   '<svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="'+esc(donutLabel)+'" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
   '<text x="59" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#12294a" font-family="Inter, sans-serif">'+grand+'</text><text x="59" y="74" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.5" fill="#5b6a85">REPORTS</text></svg>'+
@@ -9261,7 +9623,7 @@ function renderPreview(){
   var trend='<div class="trendbox"><h3>'+esc(t.title||"Trend watch")+'</h3><div class="sub">'+esc(t.sub||"")+'</div><div class="tbars">'+
     '<div class="tcol"><div class="v">'+esc(t.v1||"")+'</div><div class="b" style="height:'+Math.round(v1/tmax*32)+'px;background:#9aa9c2"></div></div>'+
     '<div class="tcol"><div class="v">'+esc(t.v2||"")+'</div><div class="b" style="height:'+Math.round(v2/tmax*32)+'px;background:#d9573b"></div></div>'+
-    '<div class="tchg"><div class="v">'+esc(t.chg||"")+'</div><div class="c">same period</div></div></div>'+
+    '<div class="tchg"><div class="v">'+esc(t.chg||"")+'</div><div class="c">'+esc(t.cmp||"same period")+'</div></div></div>'+
     '<div class="tlabels"><div>'+esc(t.l1||"")+'</div><div>'+esc(t.l2||"")+'</div><div style="flex:0 0 74px"></div></div>'+
     '<div style="margin-top:6px">'+(t.stats||[]).map(function(s){ return '<div class="tstat"><strong>'+esc(s.big)+'</strong><span>'+esc(s.text).replace(/\*\*([^*]+)\*\*/g,'<strong style="font-size:10.5px;color:#1c2a44;min-width:0;font-family:inherit">$1</strong>')+'</span></div>'; }).join("")+'</div></div>';
   var patterns='<div class="patterns"><h3>Patterns this month</h3><ol>'+(c.patterns||[]).map(function(p,i){
@@ -9561,8 +9923,8 @@ function natPrevKey(mk){
   return monthKey(y,m);
 }
 function natTotals(b){
-  var tot=[0,0,0,0,0];
-  (b.rows||[]).forEach(function(r){ (r.counts||[]).forEach(function(v,j){ if(j<5) tot[j]+=+v||0; }); });
+  var tot=zeroCounts();
+  (b.rows||[]).forEach(function(r){ (r.counts||[]).forEach(function(v,j){ if(j<CATS.length) tot[j]+=+v||0; }); });
   return { tot:tot, grand:tot.reduce(function(a,x){ return a+x; },0) };
 }
 function setNational(on){
@@ -9592,11 +9954,14 @@ function loadNational(){
   if(NAT.loading) return;
   NAT.loading=true;
   $("national-stage").innerHTML='<p style="color:var(--dim);padding:8px 2px">Loading bulletins from all seven regions\u2026</p>';
-  db.collection("bulletins").get().then(function(snap){
+  Promise.all([db.collection("bulletins").get()].concat(REGIONS.map(function(r){ return incHistory(r.slot); }))).then(function(res){
+    var snap=res[0], hist={};
+    REGIONS.forEach(function(r, i){ hist[r.slot]=res[i+1]; });
     NAT.loading=false; NAT.docs={};
     snap.forEach(function(d){
       var b=d.data();
       if(!b || !b.monthKey || !b.slot) return;
+      var v=incHistoryView(b, hist[b.slot]); if(v) b=v.b; /* the region's numbers from the incident history */
       (NAT.docs[b.monthKey]=NAT.docs[b.monthKey]||{})[b.slot]=b;
     });
     buildNatMonths();
@@ -9643,7 +10008,7 @@ function compileNational(mk){
   var prevBy=(NAT.docs||{})[natPrevKey(mk)]||{};
   var regions=REGIONS.map(function(r){
     var b=bySlot[r.slot]||null, pb=prevBy[r.slot]||null;
-    var t=b? natTotals(b) : { tot:[0,0,0,0,0], grand:0 };
+    var t=b? natTotals(b) : { tot:zeroCounts(), grand:0 };
     var crit=b? (b.critical||[]) : [];
     return { reg:r, b:b, has:!!b, tot:t.tot, grand:t.grand,
       prevGrand: pb? natTotals(pb).grand : null,
@@ -9651,7 +10016,7 @@ function compileNational(mk){
       openCrit: crit.filter(function(cr){ return (cr.status||"").toLowerCase().indexOf("open")>=0; }).length };
   });
   var present=regions.filter(function(x){ return x.has; });
-  var tot=[0,0,0,0,0], grand=0;
+  var tot=zeroCounts(), grand=0;
   present.forEach(function(x){ x.tot.forEach(function(v,j){ tot[j]+=v; }); grand+=x.grand; });
   var critAll=[];
   present.forEach(function(x){ (x.b.critical||[]).forEach(function(cr){
@@ -9663,8 +10028,8 @@ function compileNational(mk){
   present.forEach(function(x){ (x.b.rows||[]).forEach(function(r){
     var n=rowTotal(r); if(n<=0) return;
     var c=cmap[r.name];
-    if(!c){ c={ name:r.name, region:x.reg.label, n:0, counts:[0,0,0,0,0] }; cmap[r.name]=c; centers.push(c); }
-    c.n+=n; (r.counts||[]).forEach(function(v,j){ if(j<5) c.counts[j]+=+v||0; });
+    if(!c){ c={ name:r.name, region:x.reg.label, n:0, counts:zeroCounts() }; cmap[r.name]=c; centers.push(c); }
+    c.n+=n; (r.counts||[]).forEach(function(v,j){ if(j<CATS.length) c.counts[j]+=+v||0; });
   }); });
   centers.sort(function(a,b){ return b.n-a.n; });
   var issues=NAT_ISSUES.map(function(iss){
@@ -9715,7 +10080,7 @@ function renderNational(){
   /* Top centers nationally, same stacked bars as the regional Preview. */
   var maxC=Math.max(1, data.centerMax);
   var bars=data.topCenters.map(function(c){
-    var segs=""; for(var j=0;j<5;j++){ var n=+c.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxC*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
+    var segs=""; for(var j=0;j<CATS.length;j++){ var n=+c.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxC*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
     return '<div class="crow"><span class="nm">'+esc(c.name)+' <span style="color:#5b6a85">· '+esc(c.region)+'</span></span><div class="track">'+segs+'</div><span class="tot">'+c.n+'</span></div>';
   }).join("");
   if(!bars) bars='<div class="sub">No incident reports recorded this month.</div>';
@@ -10849,7 +11214,7 @@ function jkRowsFor(slot){
   return db.collection("jkcenters").where("slot","==",slot).get().then(function(snap){
     var list=[]; snap.forEach(function(d){ var c=d.data(); c.id=d.id; list.push(c); });
     list.sort(function(a,b){ return (a.name||"").localeCompare(b.name||""); });
-    return list.map(function(c){ return { name:c.name, metro:c.metro||"Unassigned", counts:[0,0,0,0,0], fromJK:true, jkId:c.id }; });
+    return list.map(function(c){ return { name:c.name, metro:c.metro||"Unassigned", counts:zeroCounts(), fromJK:true, jkId:c.id }; });
   }).catch(function(){ return []; });
 }
 function shareNewsToRegion(reg, n, mk, origin, all){
