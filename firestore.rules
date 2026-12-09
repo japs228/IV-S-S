@@ -12,7 +12,7 @@ rules_version = '2';
 // the Firestore API directly, whatever the app shows them.
 //
 // The model (mirrors the app):
-//   userroles/{uid}      {email, displayName, role} — role is one of
+//   userroles/{uid}      {email, displayName, role, region} — role is one of
 //                        "superadmin" | "admin" | "editor" | "reader"
 //                        (Part E tiers: superadmin > admin > editor >
 //                        reader). A signed-in user with NO role doc
@@ -20,6 +20,10 @@ rules_version = '2';
 //                        assign any role; an Admin can assign only
 //                        Reader/Editor and cannot modify or remove
 //                        an Admin's or a Super Admin's access.
+//                        Optional region (slot 1-7) on a Reader/Editor
+//                        makes them a regional user: they can read and
+//                        write only that region's data. No region, or
+//                        any admin tier, means every region.
 //   userdirectory/{uid}  {uid, email, displayName, lastSeen} — each
 //                        user upserts their own doc on sign-in so
 //                        admins can see who has ever signed in.
@@ -62,6 +66,15 @@ service cloud.firestore {
     function isWriter() {
       return hasRole() && (myRole() == 'editor' || myRole() == 'admin' || myRole() == 'superadmin');
     }
+    // Regional users: the role doc's optional region limits which
+    // region's data a Reader/Editor can reach. Admin tiers and users
+    // with no region reach every region.
+    function myRegion() {
+      return get(rolePath()).data.get('region', null);
+    }
+    function canSeeSlot(slot) {
+      return isAdminTier() || myRegion() == null || myRegion() == slot;
+    }
     function bootstrapOpen() {
       return !exists(/databases/$(database)/documents/appmeta/bootstrap);
     }
@@ -92,7 +105,9 @@ service cloud.firestore {
         || (signedIn() && request.auth.uid == uid
             && exists(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower()))
             && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.role
-               == request.resource.data.role);
+               == request.resource.data.role
+            && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('region', null)
+               == request.resource.data.get('region', null));
       // Update: a Super Admin may change anything. An Admin may
       // change only docs that are currently Reader/Editor (or
       // role-less) and only to Reader/Editor — never an Admin's or
@@ -148,26 +163,32 @@ service cloud.firestore {
     }
 
     // Shared bulletin data: role doc required to read; editor or
-    // admin required to write.
+    // admin required to write; a regional user reaches only their
+    // own region's docs (by the doc's slot field, or for regionmeta
+    // by its "slot_N" id).
     match /bulletins/{doc} {
-      allow read: if hasRole();
-      allow write: if isWriter();
+      allow read: if hasRole() && canSeeSlot(resource.data.get('slot', null));
+      allow create, update: if isWriter() && canSeeSlot(request.resource.data.get('slot', null));
+      allow delete: if isWriter() && canSeeSlot(resource.data.get('slot', null));
     }
     match /jkcenters/{doc} {
-      allow read: if hasRole();
-      allow write: if isWriter();
+      allow read: if hasRole() && canSeeSlot(resource.data.get('slot', null));
+      allow create, update: if isWriter() && canSeeSlot(request.resource.data.get('slot', null));
+      allow delete: if isWriter() && canSeeSlot(resource.data.get('slot', null));
     }
     match /newsitems/{doc} {
-      allow read: if hasRole();
-      allow write: if isWriter();
+      allow read: if hasRole() && canSeeSlot(resource.data.get('slot', null));
+      allow create, update: if isWriter() && canSeeSlot(request.resource.data.get('slot', null));
+      allow delete: if isWriter() && canSeeSlot(resource.data.get('slot', null));
     }
     match /newssources/{doc} {
-      allow read: if hasRole();
-      allow write: if isWriter();
+      allow read: if hasRole() && canSeeSlot(resource.data.get('slot', null));
+      allow create, update: if isWriter() && canSeeSlot(request.resource.data.get('slot', null));
+      allow delete: if isWriter() && canSeeSlot(resource.data.get('slot', null));
     }
     match /regionmeta/{doc} {
-      allow read: if hasRole();
-      allow write: if isWriter();
+      allow read: if hasRole() && (isAdminTier() || myRegion() == null || doc == 'slot_' + string(myRegion()));
+      allow write: if isWriter() && (isAdminTier() || myRegion() == null || doc == 'slot_' + string(myRegion()));
     }
 
     // Everything else is denied (Firestore's default, stated plainly).
