@@ -1,0 +1,12 @@
+name: source-check (temporary)
+on:
+  push:
+    branches: [claude/project-thread-yp6q2w]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ops/tmp/check_sources.py
+      - uses: actions/upload-artifact@v4
+        with: { name: source-report, path: source-report.json }
