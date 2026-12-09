@@ -974,7 +974,7 @@
   <!-- ===== NEWS ===== -->
   <section class="panel" id="panel-news" hidden>
     <h2 style="margin:0;font-size:19px" class="disp" id="news-title">News feed</h2>
-    <p style="margin:6px 0 0;color:var(--dim);max-width:72ch">Every item lands here first. <strong>Add</strong> it to the bulletin you're editing, pick another month, or dismiss it. Filter by category or by the metro it's near. 2026 items only.</p>
+    <p style="margin:6px 0 0;color:var(--dim);max-width:72ch">Every item lands here first. <strong>Add</strong> it to the bulletin you're editing, pick another month, or dismiss it. National news is added to every region's bulletin at once; local news stays in this region unless you press <strong>Add to all regions</strong>. Filter by category or by the metro it's near. 2026 items only.</p>
     <div class="newsctl">
       <label for="news-month">News month</label>
       <select id="news-month"></select>
@@ -982,6 +982,7 @@
       <span style="font-size:13px;color:var(--dim)">Lists news by the month the incident happened, or the story is dated.</span>
     </div>
     <p class="statusline" id="refresh-status"></p>
+    <p class="statusline" id="share-status" role="status"></p>
     <p style="margin:10px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--dim)">Pending review — <span id="totals-scope">all months</span> · tap a category to filter</p>
     <div class="totals" role="group" aria-label="Pending review totals" id="news-totals"></div>
     <div class="metrochips" role="group" aria-label="Filter by metro" id="news-metros"></div>
@@ -4428,6 +4429,12 @@ function topUpNewsItems(reg, slot){
     var batch=db.batch();
     missing.slice(i,i+400).forEach(function(it){
       var o=clone(it); o.slot=slot;
+      /* A national story another region already shared into one of this
+         region's bulletins arrives as used, not as pending review. */
+      if(o.status==="pending"){
+        var hit=Object.keys(state.bulletins).filter(function(k){ return bulletinHasNews(state.bulletins[k], o.title); })[0];
+        if(hit){ o.status="used"; o.usedMonth=state.bulletins[hit].monthLabel||hit; o.sharedAll=true; }
+      }
       batch.set(db.collection("newsitems").doc("seed_"+it.seedId), stamp(o));
     });
     commits.push(batch.commit());
@@ -6618,14 +6625,20 @@ function newsItemHtml(n,archiveKeys,isDismissed){
   } else if(isDismissed){
     actions='<div class="moveto"><button type="button" class="btn small" data-restore="'+n.id+'">Restore to pending review</button></div>';
   } else if(n.status==="used"){
-    actions='<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin</span></div>';
+    actions='<div class="moveto"><span class="movedtag">✓ In the '+esc(n.usedMonth||"")+' bulletin'+(n.sharedAll?' · all regions':'')+'</span></div>';
   } else {
     /* One click adds the item to the bulletin open in the editor; any
        other month is in the dropdown (which now always starts on its
        placeholder, so picking the open month there works too). */
     var curKey=state.cur && state.cur.monthKey, curLab=state.cur && state.cur.monthLabel;
+    /* National items go to every region's bulletin on the primary
+       button (with a "this region only" way out); any other item stays
+       in this region unless "Add to all regions" is pressed. */
+    var nat=isNationalNews(n);
     actions='<div class="moveto">'+
-      (curKey? '<button type="button" class="btn small primary" data-moveto="'+n.id+'" data-mk="'+curKey+'">Add to '+esc(curLab)+'</button>' : '')+
+      (curKey? '<button type="button" class="btn small primary" data-moveto="'+n.id+'" data-mk="'+curKey+'"'+(nat?' data-all="1" title="National news: added to the '+esc(curLab)+' bulletin of every region"':'')+'>Add to '+esc(curLab)+(nat?' · all regions':'')+'</button>' : '')+
+      (curKey? (nat? '<button type="button" class="btn small" data-moveto="'+n.id+'" data-mk="'+curKey+'" title="Add to this region\u2019s bulletin only">This region only</button>'
+                    : '<button type="button" class="btn small" data-moveto="'+n.id+'" data-mk="'+curKey+'" data-all="1" title="Also add it to the '+esc(curLab)+' bulletin of every other region">Add to all regions</button>') : '')+
       '<select id="mv-'+n.id+'" data-move="'+n.id+'" aria-label="Add to another month\u2019s bulletin"><option value="" selected>'+(curKey?'Other month…':'Add to month…')+'</option>'+moveOpts.replace(/ selected/g,"")+'</select>'+
       '<button type="button" class="btn small ghostdanger" data-dismiss="'+n.id+'">Dismiss</button></div>';
     if(!archiveKeys.length) actions+='<p style="font-size:12.5px;color:var(--dim);margin:4px 0 0">No saved bulletins yet for this region — save one in the Editor and it will appear in this dropdown.</p>';
@@ -6642,10 +6655,14 @@ function newsItemHtml(n,archiveKeys,isDismissed){
 function wireNewsItems(host){
   if(!host) return;
   host.querySelectorAll("[data-moveto]").forEach(function(b){
-    b.addEventListener("click",function(){ moveNewsItem(b.getAttribute("data-moveto"), b.getAttribute("data-mk")); });
+    b.addEventListener("click",function(){ moveNewsItem(b.getAttribute("data-moveto"), b.getAttribute("data-mk"), b.getAttribute("data-all")==="1"); });
   });
   host.querySelectorAll("[data-move]").forEach(function(sel){
-    sel.addEventListener("change",function(){ if(sel.value) moveNewsItem(sel.getAttribute("data-move"), sel.value); });
+    sel.addEventListener("change",function(){
+      if(!sel.value) return;
+      var it=state.news.filter(function(x){ return x.id===sel.getAttribute("data-move"); })[0];
+      moveNewsItem(sel.getAttribute("data-move"), sel.value, isNationalNews(it));
+    });
   });
   host.querySelectorAll("[data-dismiss]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -6660,7 +6677,80 @@ function wireNewsItems(host){
     });
   });
 }
-function moveNewsItem(itemId,mk){
+/* ----- National news across regions -----
+   An item is national when it sits in the News feed's "National News"
+   section (category "national": the daily news task files faith and
+   security news from across the U.S. there). Adding a national item to
+   a bulletin adds it to the same month's bulletin in every region;
+   other items stay in their own region unless "Add to all regions" is
+   pressed. Each region's bulletin is updated in its own transaction, an
+   approved (locked) bulletin is skipped and named in the status line,
+   and a region with no bulletin for that month gets a blank one with
+   its JK List rows. The same story in another region's own feed is
+   marked used, so nobody triages it twice. */
+function isNationalNews(n){ return !!n && n.category==="national"; }
+function addNewsToBulletin(b, n, origin){
+  if(n.category==="national" || n.category==="local"){
+    var bd=badgeFor(n);
+    b.stories=b.stories||[];
+    if(b.stories.some(function(s){ return s.title===n.title; })) return false;
+    var newStory={mo:bd.mo,dy:bd.dy,navy:false,title:n.title,risk:"",riskClass:"info",tags:[n.source||""],body:n.summary||"",why:""};
+    if(origin) newStory.origin=origin;
+    b.stories.push(newStory);
+  } else {
+    b.chips=b.chips||[];
+    if(b.chips.some(function(s){ return s.h===n.title; })) return false;
+    var newChip={h:n.title,p:n.summary||""};
+    if(origin) newChip.origin=origin;
+    b.chips.push(newChip);
+  }
+  return true;
+}
+function bulletinHasNews(b, title){
+  if(!b || !title) return false;
+  return (b.stories||[]).some(function(s){ return s.title===title; }) || (b.chips||[]).some(function(c){ return c.h===title; });
+}
+function jkRowsFor(slot){
+  return db.collection("jkcenters").where("slot","==",slot).get().then(function(snap){
+    var list=[]; snap.forEach(function(d){ var c=d.data(); c.id=d.id; list.push(c); });
+    list.sort(function(a,b){ return (a.name||"").localeCompare(b.name||""); });
+    return list.map(function(c){ return { name:c.name, metro:c.metro||"Unassigned", counts:[0,0,0,0,0], fromJK:true, jkId:c.id }; });
+  }).catch(function(){ return []; });
+}
+function shareNewsToRegion(reg, n, mk, origin){
+  var ref=db.collection("bulletins").doc(reg.slot+"_"+mk), monthLabel="";
+  return jkRowsFor(reg.slot).then(function(rows){
+    return db.runTransaction(function(tx){
+      return tx.get(ref).then(function(doc){
+        var b;
+        if(doc.exists){
+          b=doc.data();
+          if(bulletinStatus(b)==="approved") return "locked";
+        } else {
+          var parts=mk.split("-"); b=blankBulletin(reg.slot,+parts[0],+parts[1]); b.rows=rows;
+        }
+        monthLabel=b.monthLabel;
+        if(!addNewsToBulletin(b, n, origin)) return "already";
+        b.updatedAt=serverNow();
+        tx.set(ref, b);
+        return "added";
+      });
+    });
+  }).then(function(res){
+    if(res==="locked") return {region:reg.label, result:res};
+    /* The same story waiting in that region's own feed is now covered. */
+    return db.collection("newsitems").where("slot","==",reg.slot).where("title","==",n.title).get().then(function(snap){
+      var batch=db.batch(), any=false;
+      snap.forEach(function(d){ if((d.data()||{}).status==="pending"){ any=true; batch.update(d.ref,{status:"used", usedMonth:monthLabel, sharedAll:true, updatedAt:serverNow()}); } });
+      return any? batch.commit() : null;
+    }).catch(function(e){ console.error(e); }).then(function(){ return {region:reg.label, result:res}; });
+  }).catch(function(e){ console.error(e); return {region:reg.label, result:"error", msg:e.message}; });
+}
+function shareStatus(msg, cls){
+  var el=$("share-status"); if(!el) return;
+  el.textContent=msg||""; el.className="statusline"+(cls?" "+cls:"");
+}
+function moveNewsItem(itemId,mk,allRegions){
   if(!canWrite()) return;
   var n=state.news.filter(function(x){ return x.id===itemId; })[0]; if(!n) return;
   var target=state.bulletins[mk];
@@ -6681,28 +6771,29 @@ function moveNewsItem(itemId,mk){
     b.updatedAt=serverNow();
     p=db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
   } else { b=clone(b); p=Promise.resolve(); }
+  var snapN=clone(n);
+  if(allRegions) shareStatus("Adding “"+n.title+"” to the "+b.monthLabel+" bulletin in every region…");
   p.then(function(){
-    if(n.category==="national" || n.category==="local"){
-      var bd=badgeFor(n);
-      b.stories=b.stories||[];
-      if(!b.stories.some(function(s){ return s.title===n.title; })){
-        var newStory={mo:bd.mo,dy:bd.dy,navy:false,title:n.title,risk:"",riskClass:"info",tags:[n.source||""],body:n.summary||"",why:""};
-        if(origin) newStory.origin=origin;
-        b.stories.push(newStory);
-      }
-    } else {
-      b.chips=b.chips||[];
-      if(!b.chips.some(function(s){ return s.h===n.title; })){
-        var newChip={h:n.title,p:n.summary||""};
-        if(origin) newChip.origin=origin;
-        b.chips.push(newChip);
-      }
-    }
+    addNewsToBulletin(b, n, origin);
     b.updatedAt=serverNow();
     return db.collection("bulletins").doc(state.slot+"_"+mk).set(b);
   }).then(function(){
-    return db.collection("newsitems").doc(itemId).update({status:"used",usedMonth:b.monthLabel, updatedAt:serverNow()});
-  }).catch(function(e){ alert("Move failed: "+e.message); });
+    var upd={status:"used",usedMonth:b.monthLabel, updatedAt:serverNow()};
+    if(allRegions) upd.sharedAll=true;
+    return db.collection("newsitems").doc(itemId).update(upd);
+  }).then(function(){
+    if(!allRegions) return;
+    var here=regionBySlot(state.slot);
+    var others=REGIONS.filter(function(r){ return r.slot!==state.slot; });
+    return Promise.all(others.map(function(r){ return shareNewsToRegion(r, snapN, mk, origin); })).then(function(res){
+      var locked=res.filter(function(x){ return x.result==="locked"; }).map(function(x){ return x.region; });
+      var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
+      var msg="Added to the "+b.monthLabel+" bulletin for "+(locked.length||failed.length? here.label+" and "+(others.length-locked.length-failed.length)+" other regions." : "all "+REGIONS.length+" regions.");
+      if(locked.length) msg+=" Skipped (approved and locked): "+locked.join(", ")+".";
+      if(failed.length) msg+=" Couldn't update: "+failed.join(", ")+". Try again from that region's feed.";
+      shareStatus(msg, failed.length? "err" : "ok");
+    });
+  }).catch(function(e){ shareStatus(""); alert("Move failed: "+e.message); });
 }
 $("news-month").addEventListener("change",function(){ state.newsMonthTouched=true; state.newsMonth=$("news-month").value; renderNews(); });
 $("ni-add").addEventListener("click",function(){
