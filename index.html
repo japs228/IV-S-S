@@ -1108,6 +1108,45 @@
   .ana-wbar{fill:#9dc8f7}
   .ana-wbar.cur{fill:#257de0}
   .ana-tablewrap{overflow-x:auto}
+  .hist .ana-cardhd{align-items:flex-start}
+  .hist-seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface2)}
+  .hist-seg button{border:0;background:none;color:var(--dim);font:700 12.5px 'Inter',sans-serif;padding:6px 12px;cursor:pointer}
+  .hist-seg button[aria-pressed="true"]{background:#1d4a7f;color:#fff}
+  .hist-sub{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+  .hist-h{margin:4px 0 8px;font-size:14px;color:var(--text)}
+  .hist-h2{margin:22px 0 2px;font-size:16px;color:var(--text)}
+  .hist-flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:10px}
+  .hist-f{position:relative;border:1px solid var(--border);border-left:4px solid #8090a7;border-radius:10px;padding:11px 13px;background:var(--surface)}
+  .hist-f.up{border-left-color:#dc3c3d} .hist-f.down{border-left-color:#1baf7a} .hist-f.season{border-left-color:#2a78d6} .hist-f.center{border-left-color:#f18a59} .hist-f.peer{border-left-color:#6250d6}
+  .hist-f .ana-wr{position:absolute;top:12px;right:13px;font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+  .hist-f h4{margin:6px 0 0;font-size:15px;color:var(--text);line-height:1.3}
+  .hist-f p{margin:4px 0 0;font-size:13.5px;color:var(--body);line-height:1.45}
+  .hist-f p.hist-why{color:var(--text)}
+  .hist-chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:800;background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+  .hist-chip.up{background:#fdeeea;border-color:#f3b8a8;color:#9c2a12} .hist-chip.down{background:#e8f7f1;border-color:#a9dfc8;color:#0b6a4b}
+  .hist-chip.season{background:#e8f0fc;border-color:#b5cdf2;color:#174a8c} .hist-chip.center{background:#fff0e8;border-color:#f5c6aa;color:#9a3f12} .hist-chip.peer{background:#efebfb;border-color:#cbc1f1;color:#40319a}
+  .hist-bar{fill:#9dc8f7} .hist-bar.partial{fill-opacity:.45}
+  .hist-line{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round}
+  .hist-sbar{fill:#9dc8f7} .hist-sbar.hi{fill:#257de0}
+  .hist-dot{fill:var(--text);stroke:var(--surface);stroke-width:2}
+  .ana-ax.hist-now{fill:var(--text);font-weight:800}
+  .hist-key-bar{background:#9dc8f7} .hist-key-line{height:2px !important;width:14px !important;border-radius:1px !important;background:var(--text);vertical-align:3px !important}
+  .hist-key-dot{background:var(--text);border-radius:50% !important}
+  .hist-spark{width:96px;height:22px;display:block;margin-left:auto}
+  .hist-spark rect{fill:#9dc8f7} .hist-spark rect.hi{fill:#dc3c3d}
+  .hist-table td,.hist-table th{white-space:nowrap}
+  .hist-table tbody th{font-weight:700;text-align:left;white-space:normal;min-width:140px}
+  .hist-table tr.is-up th{box-shadow:inset 3px 0 0 #dc3c3d}
+  .hist-rg{text-align:left !important;color:var(--dim) !important}
+  .hist-tag{display:inline-block;border-radius:999px;padding:0 7px;font-size:11px;font-weight:800;margin-left:4px}
+  .hist-tag.up{background:#fdeeea;color:#9c2a12} .hist-tag.down{background:#e8f7f1;color:#0b6a4b} .hist-tag.peer{background:#efebfb;color:#40319a}
+  .hist-more{margin-top:8px;font-size:13px}
+  .hist-sum{margin-top:12px}
+  @media (prefers-color-scheme: dark){
+    .hist-chip.up,.hist-tag.up{background:#3a1d17;border-color:#6b2d20;color:#f6a48f} .hist-chip.down,.hist-tag.down{background:#123528;border-color:#1f6b4c;color:#5fd3a5}
+    .hist-chip.season{background:#152a45;border-color:#2b4f80;color:#9cc4f5} .hist-chip.center{background:#3a2414;border-color:#6b4020;color:#f5b58a} .hist-chip.peer,.hist-tag.peer{background:#241e45;border-color:#43397f;color:#b9adf5}
+    .hist-bar,.hist-sbar,.hist-key-bar,.hist-spark rect{fill:#3d6fa8;background:#3d6fa8} .hist-sbar.hi{fill:#7db3e8} .hist-seg button[aria-pressed="true"]{background:#2b5a94}
+  }
   .ana-table{min-width:680px}
   .ana-table td{font-weight:700;font-variant-numeric:tabular-nums}
   .ana-table small{font-weight:700;font-size:11px;margin-left:3px}
@@ -6178,11 +6217,14 @@ function paintAnalytics(){
     return;
   }
   if(ANA.tab==="trends"){
+    html+=histHtml(region);
+    html+='<h3 class="hist-h2">In the bulletins</h3><p class="ana-dim">The charts below count only the reports that went into each region\u2019s bulletins.</p>';
     html+='<div class="ana-grid">'+anaIncidentChartHtml(months, region)+anaTypeHtml(lc)+'</div>';
     html+=anaNewsChartsHtml(news);
     if(region==="all") html+=anaRegionTableHtml(days, watch);
   } else {
     html+=anaWatchHtml(watch, region);
+    html+=histSummaryHtml(region);
     html+=anaTilesHtml(news, lc, days);
   }
   var undated=news.filter(function(c){ return !c.date; }).length;
@@ -6191,6 +6233,7 @@ function paintAnalytics(){
     'Hate-crime, faith and threat topics are picked up from each story’s wording, so treat them as pointers to read, not final figures.</p>';
   host.innerHTML=html;
   anaWire(host);
+  histWire(host);
 }
 function anaWatchHtml(watch, region){
   var counts={act:0, rising:0, watch:0}; watch.forEach(function(w){ counts[w.level]++; });
@@ -6325,6 +6368,433 @@ function anaRegionTableHtml(days, watch){
     }).join("")+'<td>'+(x.flags? '<span class="ana-lv rising"><i aria-hidden="true">!</i>'+x.flags+'</span>' : '<span class="ana-dim">—</span>')+'</td></tr>';
   });
   return h+'</tbody></table></div></section>';
+}
+/* ---------- Incident history: trends by region and center ----------
+   The Trends tab opens with what the full portal history says (every
+   report the daily pull saved, April 2021 on, read from
+   incidents/<slot>_<YYYY-MM>), for the region picked in the menu
+   (National: all regions). Unlike the bulletin charts below it, this
+   counts every report in the portal, not only those put in a bulletin.
+   - Plain-language findings, each with why it matters, that can be
+     added to a bulletin as an insight card (Trends and alerts).
+   - Year over year (last 12 complete months against the 12 before),
+     recent months against the same months a year earlier, and last
+     month against what is usual for that time of year.
+   - Seasonality: the usual shape of a year, from every complete month
+     on file, scaled to the current level.
+   - Incident types and centers against their own baseline (the 12
+     months before the last 3) and, for centers, against their peers
+     in the same region.
+   A "stand out" test is a simple Poisson check: observed against
+   expected, at least 2 standard deviations and a few reports above,
+   so a center that goes from 0 to 1 is not flagged. It reads only and
+   stores nothing (adding a finding to a bulletin goes through the
+   usual add-to-bulletin picker). */
+var HIST={ kind:"internal", showAllCenters:false };
+var HIST_KINDS=[["internal","Internal"],["external","External"],["rec","REC"],["all","All lists"]];
+var HIST_KIND_WORD={ internal:"internal reports", external:"external reports", rec:"REC reports", all:"reports" };
+var HIST_TONE={ up:{ chip:"Rising", tone:3 }, down:{ chip:"Easing", tone:1 }, season:{ chip:"Seasonal", tone:0 }, center:{ chip:"Center to watch", tone:2 }, flat:{ chip:"Steady", tone:0 }, peer:{ chip:"Stands out", tone:4 } };
+var HIST_ADVICE=[
+  [/suspicious/i, "Brief greeters and volunteers on what to report, and check lighting and cameras at entrances and the parking lot."],
+  [/physical|verbal|bully|altercation|abuse/i, "Check de-escalation coverage and volunteer staffing at the busiest times."],
+  [/break-in|theft/i, "Check locks, alarms and the after-hours walk-through."],
+  [/medical|injury/i, "Check first-aid kits and AEDs, and that trained volunteers are on duty."],
+  [/vehicle|parking/i, "Look at parking-lot supervision and traffic flow at arrival and departure."],
+  [/facility|property/i, "Do a facility walk-through and close out open maintenance items."],
+  [/fire|alarm|smoke/i, "Check alarm maintenance and run an evacuation drill."],
+  [/visitor/i, "Review the visitor greeting and sign-in routine."]
+];
+function histAdvice(type){ for(var i=0;i<HIST_ADVICE.length;i++) if(HIST_ADVICE[i][0].test(type)) return HIST_ADVICE[i][1]; return "Review recent reports of this type with the region's team to see what they have in common."; }
+var HIST_SHORT=[[/^suspicious/i,"Suspicious activity"],[/^facility/i,"Facility and property damage"],[/^motor vehicle/i,"Parking lot and vehicle"],[/^medical/i,"Medical and injury"],[/^verbal/i,"Verbal altercation"],[/^physical/i,"Physical altercation"],[/^break-in/i,"Break-in and theft"],[/^fire/i,"Fire alarm"]];
+function histShort(t){ for(var i=0;i<HIST_SHORT.length;i++) if(HIST_SHORT[i][0].test(t)) return HIST_SHORT[i][1]; return String(t).split(" / ")[0]; }
+function histCenter(r){ return String(r.center||r.portalCenter||"").trim(); }
+function histTypeName(t){ var s=String(t||"").trim(); return s? s.charAt(0).toUpperCase()+s.slice(1) : "Not given"; }
+function histMonthIdx(y, m){ return y*12+(m-1); }
+function histIdxName(i, short){ var y=Math.floor(i/12), m=i%12; return (short? MSHORT[m] : MONTHS[m])+" "+y; }
+function histRange(a, b){ var ya=Math.floor(a/12), yb=Math.floor(b/12); return ya===yb? MSHORT[a%12]+"–"+MSHORT[b%12]+" "+yb : histIdxName(a, true)+" to "+histIdxName(b, true); }
+function histSum(arr, a, b){ var s=0; for(var i=Math.max(0,a); i<=b && i<arr.length; i++) s+=arr[i]; return s; }
+function histZ(obs, exp){ return (obs-exp)/Math.sqrt(Math.max(exp,1)); }
+function histPctText(cur, prev){ if(!prev) return cur? "new" : "no change"; var p=Math.round((cur-prev)/prev*100); return p===0? "no change" : (p>0? "+" : "−")+Math.abs(p)+"%"; }
+function histPlural(n, one, many){ return n+" "+(n===1? one : (many||one+"s")); }
+/* Every report in scope, once, with its month index. */
+function histCollect(region, kind){
+  var out=[], seen={}, kinds= kind==="all"? ["internal","external","rec"] : [kind];
+  REGIONS.forEach(function(r){
+    if(region!=="all" && r.slot!==+region) return;
+    var f=ANA.inc[r.slot]; if(!f || !f.months) return;
+    Object.keys(f.months).forEach(function(mk){
+      var mo=f.months[mk];
+      kinds.forEach(function(k){
+        (mo[k]||[]).forEach(function(x){
+          var id=k+"|"+(x.id||"")+"|"+r.slot; if(x.id && seen[id]) return; seen[id]=1;
+          var d=String(x.date||mk).slice(0,10), y=+d.slice(0,4), m=+d.slice(5,7);
+          if(!y || !m){ var p=mk.split("-"); y=+p[0]; m=+p[1]; }
+          out.push({ i:histMonthIdx(y,m), slot:r.slot, center:histCenter(x), types:(x.types&&x.types.length? x.types : ["Not given"]).map(histTypeName), kind:k, critical:incIsCritical(x) });
+        });
+      });
+    });
+  });
+  return out;
+}
+function histSeries(list, i0, n, test){
+  var s=[]; for(var i=0;i<n;i++) s.push(0);
+  list.forEach(function(r){ var j=r.i-i0; if(j>=0 && j<n && (!test || test(r))) s[j]++; });
+  return s;
+}
+/* The whole analysis for one scope. null when nothing has been pulled. */
+function histAnalyze(region, kind){
+  var list=histCollect(region, kind);
+  if(!list.length) return null;
+  var now=anaToday(), cur=histMonthIdx(now.getFullYear(), now.getMonth()+1);
+  var i0=Math.min.apply(null, list.map(function(r){ return r.i; }));
+  list=list.filter(function(r){ return r.i<=cur; });
+  var n=cur-i0+1, lf=n-2; /* index of the last complete month */
+  var A={ region:region, kind:kind, list:list, i0:i0, n:n, lf:lf, cur:cur, total:list.length };
+  A.series=histSeries(list, i0, n);
+  A.full=lf+1; /* complete months on file */
+  A.L12=histSum(A.series, lf-11, lf); A.P12= lf>=23? histSum(A.series, lf-23, lf-12) : null;
+  A.L3=histSum(A.series, lf-2, lf); A.LY3= lf>=14? histSum(A.series, lf-14, lf-12) : null;
+  A.last=lf>=0? A.series[lf] : null; A.lastLY= lf>=12? A.series[lf-12] : null;
+  A.avg12= A.L12/Math.min(12, Math.max(1, lf+1));
+  /* rolling 12-month average */
+  A.roll=A.series.map(function(v, i){ return i>=11 && i<=lf? histSum(A.series, i-11, i)/12 : null; });
+  /* Seasonality: each complete month against the 12 months centered on it. */
+  var ratios=[[],[],[],[],[],[],[],[],[],[],[],[]];
+  for(var i=6;i<=lf-5;i++){
+    var base=histSum(A.series, i-6, i+5)/12;
+    if(base>=1) ratios[(i0+i)%12].push(A.series[i]/base);
+  }
+  A.seasonOk= ratios.every(function(r){ return r.length>=2; });
+  if(A.seasonOk){
+    var idx=ratios.map(function(r){ return r.reduce(function(a,b){ return a+b; },0)/r.length; });
+    var mean=idx.reduce(function(a,b){ return a+b; },0)/12;
+    A.season=idx.map(function(v){ return v/mean; });
+  }
+  /* Types */
+  var types={};
+  list.forEach(function(r){ r.types.forEach(function(t){ (types[t]=types[t]||[]).push(r); }); });
+  A.types=Object.keys(types).map(function(t){ return histItem(A, t, types[t]); }).sort(function(a,b){ return b.L12-a.L12 || b.all-a.all; });
+  /* Centers (blank center names are left out; external reports often have none) */
+  var centers={};
+  list.forEach(function(r){ if(!r.center) return; var k=r.slot+"|"+r.center; (centers[k]=centers[k]||[]).push(r); });
+  A.centers=Object.keys(centers).map(function(k){ var it=histItem(A, k.split("|").slice(1).join("|"), centers[k]); it.slot=+k.split("|")[0]; it.key=k; return it; });
+  REGIONS.forEach(function(rg){
+    var mine=A.centers.filter(function(c){ return c.slot===rg.slot && c.all>0; });
+    if(mine.length<3) return;
+    var v=mine.map(function(c){ return c.L12; }).sort(function(a,b){ return a-b; }), med=v[Math.floor((v.length-1)/2)];
+    mine.forEach(function(c){ c.peerMed=med; c.peerN=mine.length; c.peer= c.L12>=8 && c.L12>=Math.max(1,med)*2.5; });
+  });
+  A.centers.sort(function(a,b){ return (b.flag?1:0)-(a.flag?1:0) || (b.peer?1:0)-(a.peer?1:0) || b.L12-a.L12 || b.all-a.all; });
+  /* Regions (National) */
+  if(region==="all") A.regions=REGIONS.map(function(rg){ var it=histItem(A, rg.label, list.filter(function(r){ return r.slot===rg.slot; })); it.slot=rg.slot;
+    it.flagged=A.centers.filter(function(c){ return c.slot===rg.slot && (c.flag || c.peer); }).length; return it; });
+  /* Critical (assaults, break-ins, specialized) */
+  A.crit=histItem(A, "Critical", list.filter(function(r){ return r.critical; }));
+  A.findings=histFindings(A);
+  return A;
+}
+/* Counts for one type, center or region, and whether it stands out
+   against its own baseline (the 12 months before the last 3). */
+function histItem(A, name, rs){
+  var s=histSeries(rs, A.i0, A.n), lf=A.lf;
+  var it={ name:name, s:s, all:rs.length, L12:histSum(s, lf-11, lf), P12: lf>=23? histSum(s, lf-23, lf-12) : null, L3:histSum(s, lf-2, lf), last:lf>=0? s[lf] : 0 };
+  var bm=Math.min(12, Math.max(0, lf-2)); /* baseline months available */
+  it.base= bm? histSum(s, lf-2-bm, lf-3)/bm : null;
+  it.exp3= it.base!=null? it.base*3 : null;
+  it.z= it.exp3!=null? histZ(it.L3, it.exp3) : 0;
+  it.flag= bm>=6 && it.L3>=5 && it.L3>=it.exp3+3 && it.z>=2.5;
+  it.newly= bm>=6 && it.base===0 && it.L3>=4;
+  if(it.newly) it.flag=true;
+  it.drop= bm>=6 && it.exp3>=6 && it.L3<=it.exp3/2 && histZ(it.L3, it.exp3)<=-2;
+  return it;
+}
+function histFindings(A){
+  var F=[], word=HIST_KIND_WORD[A.kind], lf=A.lf, i0=A.i0;
+  var scope= A.region==="all"? "across all regions" : "in "+regionBySlot(+A.region).label;
+  var L12r=histRange(i0+lf-11, i0+lf), P12r= A.P12!=null? histRange(i0+lf-23, i0+lf-12) : "";
+  function add(o){ o.slot= o.slot!==undefined? o.slot : (A.region==="all"? null : +A.region); F.push(o); }
+  /* 1. The year */
+  if(A.P12!=null && A.P12>0){
+    var p=Math.round((A.L12-A.P12)/A.P12*100);
+    if(Math.abs(p)>=8 && Math.abs(A.L12-A.P12)>=5)
+      add({ tone:p>0? "up" : "down", rank:p>0? 2 : 6, title:(p>0? "Reports up " : "Reports down ")+Math.abs(p)+"% on a year ago",
+        text:A.L12+" "+word+" "+scope+" in the last 12 months ("+L12r+"), against "+A.P12+" the 12 months before.",
+        why: p>0? "A rise that holds over a full year is a real change, not one busy month. Look at the types and centers below to see what is driving it." :
+          "A full year lower is a lasting improvement. Keep doing what has worked and share it with other centers." });
+    else add({ tone:"flat", rank:9, title:"About the same as a year ago",
+      text:A.L12+" "+word+" "+scope+" in the last 12 months, against "+A.P12+" the 12 months before ("+histPctText(A.L12, A.P12)+").",
+      why:"The overall level is steady, so month-to-month swings are mostly normal variation. The types and centers below show where it is shifting." });
+  }
+  /* 2. The last 3 months against the same months a year ago */
+  if(A.LY3!=null && A.LY3>0){
+    var p3=Math.round((A.L3-A.LY3)/A.LY3*100), z3=histZ(A.L3, A.LY3);
+    if(Math.abs(p3)>=20 && Math.abs(z3)>=1.5)
+      add({ tone:p3>0? "up" : "down", rank:p3>0? 1 : 7, title:histRange(i0+lf-2, i0+lf)+(p3>0? " busier" : " quieter")+" than a year ago",
+        text:A.L3+" "+word+" in the last 3 months, "+Math.abs(p3)+"% "+(p3>0? "more" : "fewer")+" than the "+A.LY3+" in the same months last year.",
+        why: p3>0? "Comparing with the same months last year takes the season out, so this is a recent change worth acting on now." :
+          "The same season last year was busier, so this is a genuine easing, not just the time of year." });
+  }
+  /* 3. Last month against what is usual for the time of year */
+  if(A.season && A.last!=null && A.full>=12){
+    var mo=(i0+lf)%12, exp=A.season[mo]*A.avg12, zl=histZ(A.last, exp);
+    if(Math.abs(zl)>=2 && Math.abs(A.last-exp)>=4)
+      add({ tone:zl>0? "up" : "down", rank:zl>0? 3 : 8, title:MONTHS[mo]+" was "+(zl>0? "busier" : "quieter")+" than usual",
+        text:A.last+" "+word+" in "+MONTHS[mo]+"; at this year's level a typical "+MONTHS[mo]+" has about "+Math.round(exp)+".",
+        why: zl>0? "One unusual month can be a blip, but check whether it came from one center or one type of incident." : "A quiet month. Nothing to act on, but useful context for the bulletin." });
+  }
+  /* 4. The season ahead */
+  if(A.season){
+    var nx=[(A.cur)%12, (A.cur+1)%12, (A.cur+2)%12], up=[], down=[];
+    nx.forEach(function(m){ if(A.season[m]>=1.12) up.push(m); else if(A.season[m]<=0.88) down.push(m); });
+    var hi=A.season.indexOf(Math.max.apply(null, A.season)), lo=A.season.indexOf(Math.min.apply(null, A.season));
+    var nm=function(a){ return draftList(a.map(function(m){ return MONTHS[m]; })); };
+    if(up.length)
+      add({ tone:"season", rank:4, title:"Busier season ahead: "+nm(up),
+        text:"Over the years on file, "+nm(up)+" usually "+(up.length>1? "run" : "runs")+" about "+Math.round((A.season[up[0]]-1)*100)+"% above an average month. The busiest month is usually "+MONTHS[hi]+".",
+        why:"Plan volunteer coverage and reminders for the coming weeks before the numbers go up." });
+    else if(down.length)
+      add({ tone:"season", rank:10, title:"Usually a quieter stretch: "+nm(down),
+        text:nm(down)+" usually "+(down.length>1? "run" : "runs")+" about "+Math.round((1-A.season[down[0]])*100)+"% below an average month. The busiest month is usually "+MONTHS[hi]+"; the quietest is "+MONTHS[lo]+".",
+        why:"A quieter season is a good time for drills, walk-throughs and training before "+MONTHS[hi]+"." });
+  }
+  /* 5. Types that are rising or easing */
+  A.types.filter(function(t){ return t.flag && t.name!=="Not given"; }).sort(function(a,b){ return b.z-a.z; }).slice(0,2).forEach(function(t){
+    add({ tone:"up", rank:1.8, title:histShort(t.name)+" reports are rising",
+      text:t.L3+" "+t.name.toLowerCase()+" reports in the last 3 months; the 12 months before averaged "+(Math.round(t.base*10)/10)+" a month, so about "+Math.round(t.exp3)+" would be usual.",
+      why:histAdvice(t.name) });
+  });
+  A.types.filter(function(t){ return t.drop && t.name!=="Not given"; }).slice(0,1).forEach(function(t){
+    add({ tone:"down", rank:8.5, title:histShort(t.name)+" reports are easing",
+      text:t.L3+" "+t.name.toLowerCase()+" reports in the last 3 months, against about "+Math.round(t.exp3)+" if the year before had held.", why:"Worth noting what changed, so it can be kept up." });
+  });
+  /* 6. Critical share */
+  if(A.P12 && A.crit.P12!=null && A.L12>=20){
+    var s1=A.crit.L12/A.L12, s0=A.crit.P12/A.P12;
+    if(Math.abs(s1-s0)>=0.05 && Math.abs(A.crit.L12-A.crit.P12)>=4)
+      add({ tone:s1>s0? "up" : "down", rank:s1>s0? 1.5 : 7.5, title:"Serious incidents: "+Math.round(s1*100)+"% of reports, "+(s1>s0? "up" : "down")+" from "+Math.round(s0*100)+"%",
+        text:A.crit.L12+" physical altercations, break-ins and specialized incidents in the last 12 months, against "+A.crit.P12+" the year before.",
+        why: s1>s0? "A growing share of serious reports matters more than the total. Review response plans and de-escalation coverage." : "Fewer of the reports are serious ones, which is the trend that matters most." });
+  }
+  /* 7. Centers against their own baseline */
+  A.centers.filter(function(c){ return c.flag; }).sort(function(a,b){ return b.z-a.z; }).slice(0, A.region==="all"? 2 : 3).forEach(function(c){
+    var reg=regionBySlot(c.slot).label;
+    add({ tone:"center", rank:2.2, slot:c.slot, title:c.name+": more reports than usual",
+      text: c.newly? c.L3+" "+word+" in the last 3 months, after none in the 12 months before ("+reg+")." :
+        c.L3+" "+word+" in the last 3 months, against about "+Math.round(c.exp3)+" usual for this center ("+reg+").",
+      why:"A center rising against its own history points to something local. Ask the center's team what changed." });
+  });
+  /* 8. Centers against their peers */
+  A.centers.filter(function(c){ return c.peer && !c.flag; }).sort(function(a,b){ return b.L12/b.peerMed-a.L12/a.peerMed; }).slice(0, A.region==="all"? 1 : 2).forEach(function(c){
+    var reg=regionBySlot(c.slot).label, x=c.peerMed? Math.round(c.L12/c.peerMed*10)/10 : null;
+    add({ tone:"peer", rank:5, slot:c.slot, title:c.name+" reports far more than its peers",
+      text:c.L12+" "+word+" in 12 months"+(x? ", about "+x+"× the typical "+reg+" center ("+c.peerMed+")" : "")+".",
+      why:"Size and activity explain some of this, but it is the place where extra support goes furthest." });
+  });
+  /* 9. Regions (National) */
+  if(A.regions){
+    A.regions.filter(function(r){ return r.flag; }).sort(function(a,b){ return b.z-a.z; }).slice(0,2).forEach(function(r){
+      add({ tone:"up", rank:1.2, slot:r.slot, title:r.name+" is busier than usual lately",
+        text:r.L3+" "+word+" in the last 3 months, against about "+Math.round(r.exp3)+" if the 12 months before had held.",
+        why:"Open the region in the menu to see which centers and types are behind it, and consider a note in the region\u2019s bulletin." });
+    });
+    var rr=A.regions.filter(function(r){ return r.P12 && r.P12>=10; }).map(function(r){ r.p=(r.L12-r.P12)/r.P12; return r; }).sort(function(a,b){ return b.p-a.p; });
+    if(rr.length && rr[0].p>=0.2 && rr[0].L12-rr[0].P12>=8 && !rr[0].flag)
+      add({ tone:"up", rank:2.8, slot:rr[0].slot, title:rr[0].name+" region is rising fastest",
+        text:rr[0].L12+" "+word+" in the last 12 months, up "+Math.round(rr[0].p*100)+"% from "+rr[0].P12+".",
+        why:"Open the region in the menu to see which centers and types are behind it." });
+  }
+  F.sort(function(a,b){ return a.rank-b.rank; });
+  return F;
+}
+
+/* ---------- Drawing ---------- */
+function histSpark(s, from, to, hi){
+  var a=s.slice(Math.max(0,from), to+1), W=96, H=22, max=Math.max.apply(null, a.concat([1])), step=W/a.length, bw=Math.max(1.5, step-1.2);
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="hist-spark" aria-hidden="true">'+a.map(function(v, i){
+    var h=v? Math.max(1.5, (H-2)*v/max) : 0; return h? '<rect x="'+(i*step).toFixed(1)+'" y="'+(H-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="0.8" class="'+(i>=a.length-3 && hi? "hi" : "")+'"/>' : "";
+  }).join("")+'</svg>';
+}
+function histChg(cur, prev){
+  if(prev==null) return '<span class="ana-dim">—</span>';
+  if(cur===prev) return '<span class="ana-chg">no change</span>';
+  return '<span class="ana-chg '+(cur>prev? "up" : "down")+'">'+(cur>prev? "▲ " : "▼ ")+histPctText(cur, prev).replace(/^[+−]/,"")+'</span>';
+}
+function histVsUsual(it){
+  if(it.exp3==null) return '<span class="ana-dim">—</span>';
+  var t=it.L3+' <span class="ana-dim">vs ~'+(Math.round(it.exp3*10)/10)+'</span>';
+  if(it.newly) return t+' <span class="hist-tag up">New</span>';
+  if(it.flag) return t+' <span class="hist-tag up">Above usual</span>';
+  if(it.drop) return t+' <span class="hist-tag down">Below usual</span>';
+  return t;
+}
+function histHtml(region){
+  var kind=HIST.kind;
+  var anyPulled=REGIONS.some(function(r){ return !!ANA.inc[r.slot]; });
+  var seg='<div class="hist-seg" role="group" aria-label="Which reports">'+HIST_KINDS.map(function(k){ return '<button type="button" data-hist-kind="'+k[0]+'" aria-pressed="'+(k[0]===kind)+'">'+k[1]+'</button>'; }).join("")+'</div>';
+  var h='<section class="card hist"><div class="ana-cardhd"><div><h3>What the incident history shows</h3><p class="ana-dim">Every '+(kind==="all"? "" : esc(HIST_KINDS.filter(function(k){ return k[0]===kind; })[0][1].toLowerCase())+" ")+'report in the portal'+(region==="all"? ", all regions" : ", "+esc(regionBySlot(+region).label))+', not only the ones in a bulletin. Months are when the incident happened.</p></div>'+seg+'</div>';
+  if(!anyPulled) return h+'<p class="ana-dim">No portal history yet. It appears after the daily incident pull has run.</p></section>';
+  var A=histAnalyze(region, kind);
+  if(!A || !A.total) return h+'<p class="ana-dim">No '+esc(HIST_KIND_WORD[kind])+' on file for this scope.</p></section>';
+  ANA.hist=A;
+  var lf=A.lf, i0=A.i0, lastName=histIdxName(i0+lf);
+  /* tiles */
+  var flagged=A.centers.filter(function(c){ return c.flag; }).length;
+  var tiles=[
+    { big:A.L12, lab:"Last 12 months ("+histRange(i0+lf-11, i0+lf)+")", d: A.P12!=null? anaDelta(A.L12, A.P12)+'<span class="hist-sub">vs the 12 months before</span>' : '<span class="ana-delta">Less than 2 years on file</span>' },
+    { big:A.last, lab:lastName, d: A.lastLY!=null? anaDelta(A.last, A.lastLY)+'<span class="hist-sub">vs '+esc(histIdxName(i0+lf-12))+'</span>' : '' },
+    { big:A.L3, lab:"Last 3 months ("+histRange(i0+lf-2, i0+lf)+")", d: A.LY3!=null? anaDelta(A.L3, A.LY3)+'<span class="hist-sub">vs the same months last year</span>' : '' },
+    { big:flagged, lab:"Centers above their usual", d:'<span class="hist-sub">last 3 months against the 12 before</span>' }
+  ];
+  h+='<div class="ana-tiles">'+tiles.map(function(x){ return '<div class="ana-tile"><div class="ana-big">'+x.big+'</div><div class="ana-lab">'+esc(x.lab)+'</div>'+x.d+'</div>'; }).join("")+'</div>';
+  /* findings */
+  ANA.histCards=[];
+  if(A.findings.length){
+    h+='<h4 class="hist-h">In plain terms</h4><div class="hist-flist">'+A.findings.map(function(f, i){
+      var t=HIST_TONE[f.tone];
+      ANA.histCards[i]=f;
+      return '<article class="hist-f '+f.tone+'"><span class="hist-chip '+f.tone+'">'+esc(t.chip)+'</span>'+(A.region==="all" && f.slot? '<span class="ana-wr">'+esc(regionBySlot(f.slot).label)+'</span>' : '')+
+        '<h4>'+esc(f.title)+'</h4><p>'+esc(f.text)+'</p><p class="hist-why"><strong>Why it matters:</strong> '+esc(f.why)+'</p>'+histAddHtml(f)+'</article>';
+    }).join("")+'</div>';
+  } else h+='<p class="ana-dim">Nothing stands out: the numbers are in line with the history.</p>';
+  h+='</section>';
+  /* long-run chart + seasonality */
+  h+='<div class="ana-grid">'+histMonthlyChart(A)+histSeasonChart(A)+'</div>';
+  /* types */
+  h+=histTypesTable(A);
+  /* regions (National) and centers */
+  if(A.regions) h+=histRegionsTable(A);
+  h+=histCentersTable(A);
+  return h;
+}
+function histMonthlyChart(A){
+  var s=A.series, n=A.n, i0=A.i0;
+  var h='<section class="card ana-chart"><h3>Reports per month since '+esc(histIdxName(i0))+'</h3><p class="ana-dim">Bars are months; the line is the 12-month average, which shows the direction without the month-to-month noise.</p>';
+  h+='<div class="ana-legend"><span><i class="hist-key-bar"></i>Reports in the month</span><span><i class="hist-key-line"></i>12-month average</span></div>';
+  var W=620, H=220, L=34, R=8, T=12, B=26, pw=W-L-R, ph=H-T-B;
+  var max=anaNice(Math.max.apply(null, s.concat([1])));
+  var step=pw/n, bw=Math.max(1.5, step*0.7), g="", nt= max%5===0? 5 : 4;
+  for(var k=0;k<=nt;k++){ var y=T+ph-ph*k/nt; g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" class="ana-gl"/><text x="'+(L-6)+'" y="'+(y+4)+'" class="ana-ax" text-anchor="end">'+Math.round(max*k/nt)+'</text>'; }
+  var bars="", line="", hits="";
+  s.forEach(function(v, i){
+    var x=L+step*i+(step-bw)/2, hh=ph*v/max, mi=(i0+i)%12, partial=i>A.lf;
+    if(v) bars+='<path d="'+anaTopRounded(x, T+ph-hh, bw, hh, Math.min(3, bw/2))+'" class="hist-bar'+(partial? " partial" : "")+'"/>';
+    if(mi===0 || i===0) bars+='<text x="'+(L+step*i)+'" y="'+(H-8)+'" class="ana-ax">'+Math.floor((i0+i)/12)+'</text>'+(i? '<line x1="'+(L+step*i)+'" x2="'+(L+step*i)+'" y1="'+T+'" y2="'+(T+ph)+'" class="ana-gl" stroke-dasharray="2 3"/>' : '');
+    var tip=histIdxName(i0+i)+(partial? " (so far)" : "")+": "+v+" reports"+(A.roll[i]!=null? " · 12-month average "+(Math.round(A.roll[i]*10)/10) : "");
+    hits+='<rect x="'+(L+step*i)+'" y="'+T+'" width="'+step+'" height="'+ph+'" fill="transparent" class="ana-hit" data-tip="'+esc(tip)+'"/>';
+  });
+  var pts=[]; A.roll.forEach(function(v, i){ if(v!=null) pts.push((L+step*i+step/2).toFixed(1)+","+(T+ph-ph*v/max).toFixed(1)); });
+  if(pts.length>1) line='<polyline points="'+pts.join(" ")+'" class="hist-line"/>';
+  var tbl='<details class="ana-tbl"><summary>See the numbers</summary><div class="ana-tablewrap"><table><thead><tr><th>Year</th>'+MSHORT.map(function(m){ return '<th>'+m+'</th>'; }).join("")+'<th>Total</th></tr></thead><tbody>';
+  for(var y=Math.floor(i0/12); y<=Math.floor(A.cur/12); y++){
+    var tot=0, cells="";
+    for(var m=0;m<12;m++){ var j=y*12+m-i0; var v=(j>=0 && j<n)? s[j] : null; if(v!=null) tot+=v; cells+='<td>'+(v==null? '' : v)+'</td>'; }
+    tbl+='<tr><td>'+y+(y===Math.floor(A.cur/12)? ' (so far)' : '')+'</td>'+cells+'<td><strong>'+tot+'</strong></td></tr>';
+  }
+  tbl+='</tbody></table></div></details>';
+  return h+'<svg viewBox="0 0 '+W+' '+H+'" class="ana-svg" role="img" aria-label="Reports per month from '+esc(histIdxName(i0))+' to '+esc(histIdxName(A.cur))+'">'+g+bars+line+hits+'</svg>'+
+    '<p class="ana-dim small">The last bar is '+esc(MONTHS[A.cur%12])+' so far.</p>'+tbl+'</section>';
+}
+function histSeasonChart(A){
+  var h='<section class="card ana-chart"><h3>A typical year</h3>';
+  if(!A.season) return h+'<p class="ana-dim">Needs at least two full years of history to show the usual pattern.</p></section>';
+  var typ=A.season.map(function(v){ return v*A.avg12; });
+  /* last 12 complete months, by calendar month */
+  var act=[]; for(var m=0;m<12;m++) act.push(null);
+  for(var i=Math.max(0,A.lf-11); i<=A.lf; i++) act[(A.i0+i)%12]={ v:A.series[i], i:i };
+  h+='<p class="ana-dim">The usual number of reports in each month at this year’s level, from every year on file, with the last 12 months marked.</p>';
+  h+='<div class="ana-legend"><span><i class="hist-key-bar"></i>Usual for the month</span><span><i class="hist-key-dot"></i>Last 12 months</span></div>';
+  var W=420, H=220, L=30, R=6, T=12, B=26, pw=W-L-R, ph=H-T-B;
+  var max=anaNice(Math.max.apply(null, typ.concat(act.map(function(a){ return a? a.v : 0; })).concat([1])));
+  var step=pw/12, bw=step*0.58, g="", out="", nt= max%5===0? 5 : 4;
+  for(var k=0;k<=nt;k++){ var y=T+ph-ph*k/nt; g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" class="ana-gl"/><text x="'+(L-6)+'" y="'+(y+4)+'" class="ana-ax" text-anchor="end">'+Math.round(max*k/nt)+'</text>'; }
+  var nowM=A.cur%12;
+  for(var mo=0; mo<12; mo++){
+    var x=L+step*mo+(step-bw)/2, hh=ph*typ[mo]/max, a=act[mo];
+    out+='<path d="'+anaTopRounded(x, T+ph-hh, bw, hh, 4)+'" class="hist-sbar'+(A.season[mo]>=1.12? " hi" : "")+'"/>';
+    if(a) out+='<circle cx="'+(x+bw/2)+'" cy="'+(T+ph-ph*a.v/max)+'" r="4.5" class="hist-dot"/>';
+    out+='<text x="'+(x+bw/2)+'" y="'+(H-8)+'" class="ana-ax'+(mo===nowM? " hist-now" : "")+'" text-anchor="middle">'+MSHORT[mo].charAt(0)+'</text>';
+    var pct=Math.round((A.season[mo]-1)*100);
+    out+='<rect x="'+(L+step*mo)+'" y="'+T+'" width="'+step+'" height="'+ph+'" fill="transparent" class="ana-hit" data-tip="'+esc(MONTHS[mo]+": usually about "+Math.round(typ[mo])+" ("+(pct>=0? "+" : "−")+Math.abs(pct)+"% vs an average month)"+(a? "; "+histIdxName(A.i0+a.i)+" had "+a.v : ""))+'"/>';
+  }
+  var hi=A.season.indexOf(Math.max.apply(null, A.season)), lo=A.season.indexOf(Math.min.apply(null, A.season));
+  return h+'<svg viewBox="0 0 '+W+' '+H+'" class="ana-svg" role="img" aria-label="'+esc("Usual reports by month. Busiest "+MONTHS[hi]+", quietest "+MONTHS[lo])+'">'+g+out+'</svg>'+
+    '<p class="ana-dim small">Usually busiest in <strong>'+MONTHS[hi]+'</strong> (+'+Math.round((A.season[hi]-1)*100)+'%) and quietest in <strong>'+MONTHS[lo]+'</strong> (−'+Math.round((1-A.season[lo])*100)+'%). Darker bars are the busy season.</p></section>';
+}
+function histTypesTable(A){
+  var lf=A.lf, rows=A.types.filter(function(t){ return t.all>0; });
+  var h='<section class="card"><h3>Incident types</h3><p class="ana-dim">A report with several types counts under each. “Last 3 months vs usual” compares with the 12 months before them; the small chart is the last 24 months.</p><div class="ana-tablewrap"><table class="ana-table hist-table"><thead><tr><th>Type</th><th>Last 12 months</th><th>12 months before</th><th>Change</th><th>Share</th><th>Last 3 months vs usual</th><th>24 months</th></tr></thead><tbody>';
+  rows.slice(0,14).forEach(function(t){
+    h+='<tr'+(t.flag? ' class="is-up"' : '')+'><th>'+esc(t.name)+'</th><td><strong>'+t.L12+'</strong></td><td>'+(t.P12==null? '—' : t.P12)+'</td><td>'+histChg(t.L12, t.P12)+'</td><td>'+(A.L12? Math.round(t.L12/A.L12*100) : 0)+'%</td><td>'+histVsUsual(t)+'</td><td>'+histSpark(t.s, lf-23, lf, t.flag)+'</td></tr>';
+  });
+  return h+'</tbody></table></div>'+(rows.length>14? '<p class="ana-dim small">'+(rows.length-14)+' rarer types not shown.</p>' : '')+'</section>';
+}
+function histRegionsTable(A){
+  var lf=A.lf;
+  var h='<section class="card"><h3>Regions over time</h3><p class="ana-dim">Select a region to focus the page on it.</p><div class="ana-tablewrap"><table class="ana-table hist-table"><thead><tr><th>Region</th><th>Last 12 months</th><th>12 months before</th><th>Change</th><th>'+esc(histIdxName(A.i0+lf, true))+'</th><th>Last 3 months vs usual</th><th>Centers to watch</th><th>24 months</th></tr></thead><tbody>';
+  A.regions.slice().sort(function(a,b){ return b.L12-a.L12; }).forEach(function(r){
+    h+='<tr><th><button type="button" class="ana-link" data-ana-region="'+r.slot+'">'+esc(r.name)+'</button></th><td><strong>'+r.L12+'</strong></td><td>'+(r.P12==null? '—' : r.P12)+'</td><td>'+histChg(r.L12, r.P12)+'</td><td>'+r.last+'</td><td>'+histVsUsual(r)+'</td><td>'+(r.flagged? '<span class="hist-tag up">'+r.flagged+'</span>' : '<span class="ana-dim">—</span>')+'</td><td>'+histSpark(r.s, lf-23, lf, r.flag)+'</td></tr>';
+  });
+  return h+'</tbody></table></div></section>';
+}
+function histCentersTable(A){
+  var lf=A.lf, all=A.centers.filter(function(c){ return c.L12>0 || c.L3>0 || c.flag; });
+  var lim=HIST.showAllCenters? all.length : 15, nat=A.region==="all";
+  var h='<section class="card"><h3>Centers</h3><p class="ana-dim">Centers with reports in the last 12 months, the ones that stand out first. <strong>Above usual</strong>: the last 3 months are well above the center’s own 12 months before. <strong>Vs peers</strong>: the last 12 months against the typical center in the same region.</p>';
+  if(!all.length) return h+'<p class="ana-dim">No center names on these reports.</p></section>';
+  h+='<div class="ana-tablewrap"><table class="ana-table hist-table"><thead><tr><th>Center</th>'+(nat? '<th>Region</th>' : '')+'<th>Last 12 months</th><th>12 months before</th><th>Change</th><th>Last 3 months vs usual</th><th>Vs peers</th><th>24 months</th></tr></thead><tbody>';
+  all.slice(0, lim).forEach(function(c){
+    var peer= c.peerMed==null? '<span class="ana-dim">—</span>' : (c.peerMed? (Math.round(c.L12/c.peerMed*10)/10)+'×' : (c.L12? 'above' : '—'))+(c.peer? ' <span class="hist-tag peer">High</span>' : '');
+    h+='<tr'+(c.flag? ' class="is-up"' : '')+'><th>'+esc(c.name)+'</th>'+(nat? '<td class="hist-rg">'+esc(regionBySlot(c.slot).label)+'</td>' : '')+'<td><strong>'+c.L12+'</strong></td><td>'+(c.P12==null? '—' : c.P12)+'</td><td>'+histChg(c.L12, c.P12)+'</td><td>'+histVsUsual(c)+'</td><td>'+peer+'</td><td>'+histSpark(c.s, lf-23, lf, c.flag)+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  if(all.length>15) h+='<button type="button" class="ana-link hist-more" data-hist-more>'+(HIST.showAllCenters? "Show fewer" : "Show all "+all.length+" centers")+'</button>';
+  return h+'</section>';
+}
+/* A finding goes into a bulletin as an insight card (page 1, Trends
+   and alerts), through the usual picker. */
+function histEntry(f){
+  var t=CD_TONES[HIST_TONE[f.tone].tone]||CD_TONES[0];
+  return { title:f.title, text:f.text+" "+f.why, tone:t.tone, bg:t.bg };
+}
+function histAddHtml(f){
+  if(!canWrite()) return "";
+  var months=bpMonths(), slots=f.slot? [f.slot] : (ANA.region==="all"? REGIONS.map(function(r){ return r.slot; }) : [+ANA.region]);
+  var has=function(b){ return (b.insights||[]).some(function(x){ return x.title===f.title; }); };
+  var initialIn=anaInitialIn(months, has);
+  var def=months[0];
+  var locked0=slots.some(function(sl){ var b=anaBulletinFor(sl, months[0].mk); return b && bulletinStatus(b)==="approved"; });
+  if(locked0) def=months[1];
+  var entry=histEntry(f);
+  return bpHtml({ months:months, defMk:def.mk, slots:slots, has:has, initialIn:initialIn, where:"as an insight card",
+    add: function(mk, picked){ return Promise.all(picked.map(function(sl){ return anaAddToRegion(sl, mk, { kind:"insight", insight:entry }); })); },
+    remove: function(mk, picked){ return Promise.all(picked.map(function(sl){ return bpRemoveFromRegion(sl, mk, function(b){
+      var n=(b.insights||[]).length;
+      b.insights=(b.insights||[]).filter(function(x){ return x.title!==f.title; });
+      return b.insights.length<n;
+    }); })); },
+    after: anaPatchBulletins });
+}
+/* On the Analysis tab: the top three findings, with a link to Trends. */
+function histSummaryHtml(region){
+  if(!REGIONS.some(function(r){ return !!ANA.inc[r.slot]; })) return "";
+  var A=histAnalyze(region, HIST.kind); if(!A || !A.findings.length) return "";
+  var top=A.findings.filter(function(f){ return f.tone!=="flat"; }).slice(0,3);
+  if(!top.length) return "";
+  return '<section class="card hist hist-sum"><div class="ana-cardhd"><h3>What the incident history shows</h3><button type="button" class="ana-link" data-hist-go>See all trends</button></div>'+
+    '<p class="ana-dim">From every '+esc(HIST_KIND_WORD[HIST.kind].replace(/s$/,""))+' in the portal since '+esc(histIdxName(A.i0))+'.</p><div class="hist-flist">'+top.map(function(f){
+      return '<article class="hist-f '+f.tone+'"><span class="hist-chip '+f.tone+'">'+esc(HIST_TONE[f.tone].chip)+'</span>'+(region==="all" && f.slot? '<span class="ana-wr">'+esc(regionBySlot(f.slot).label)+'</span>' : '')+'<h4>'+esc(f.title)+'</h4><p>'+esc(f.text)+'</p></article>';
+    }).join("")+'</div></section>';
+}
+function histWire(host){
+  host.querySelectorAll("[data-hist-go]").forEach(function(b){
+    b.addEventListener("click",function(){ ANA.tab="trends"; paintAnalytics(); window.scrollTo({top:0, behavior:"smooth"}); });
+  });
+  host.querySelectorAll("[data-hist-kind]").forEach(function(b){
+    b.addEventListener("click",function(){ HIST.kind=b.getAttribute("data-hist-kind"); paintAnalytics(); });
+  });
+  host.querySelectorAll("[data-hist-more]").forEach(function(b){
+    b.addEventListener("click",function(){ HIST.showAllCenters=!HIST.showAllCenters; paintAnalytics(); });
+  });
 }
 function anaWire(host){
   host.querySelectorAll("[data-ana-region]").forEach(function(b){
@@ -6839,7 +7309,12 @@ function anaAddToRegion(slot, mk, entry){
         var b;
         if(doc.exists){ b=doc.data(); if(bulletinStatus(b)==="approved") return "locked"; }
         else { var parts=mk.split("-"); b=blankBulletin(slot,+parts[0],+parts[1]); b.rows=rows; }
-        if(entry.kind==="story"){
+        if(entry.kind==="insight"){
+          b.insights=b.insights||[];
+          if(b.insights.some(function(x){ return x.title===entry.insight.title; })) return "already";
+          var ins={}; for(var ik in entry.insight) ins[ik]=entry.insight[ik];
+          b.insights.push(ins);
+        } else if(entry.kind==="story"){
           b.stories=b.stories||[];
           if(b.stories.some(function(x){ return x.title===entry.story.title; })) return "already";
           var st={}; for(var k in entry.story) st[k]=entry.story[k];
@@ -7400,7 +7875,7 @@ function incLoadRegion(slot){
   return db.collection("incidents").where("slot","==",slot).get().then(function(snap){
     var o={ months:{}, placeholder:false }, n=0;
     snap.forEach(function(d){ var x=d.data(); if(!x || !x.monthKey) return; n++;
-      o.months[x.monthKey]={ internal:x.internal||[], external:x.external||[] }; if(x.placeholder) o.placeholder=true; });
+      o.months[x.monthKey]={ internal:x.internal||[], external:x.external||[], rec:x.rec||[] }; if(x.placeholder) o.placeholder=true; });
     return n? o : null;
   }).catch(function(e){ console.error(e); return null; });
 }
