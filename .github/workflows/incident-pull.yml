@@ -7,9 +7,11 @@ name: Daily incident pull
 # daylight saving time and the job skips the one that is not 5 AM in
 # Chicago. It can also be started by hand from the Actions tab.
 #
-# Needs two repository secrets: PORTAL_USERNAME and PORTAL_PASSWORD
-# (Settings > Secrets and variables > Actions). Use a view-only portal
-# account if you can.
+# Needs three repository secrets (Settings > Secrets and variables >
+# Actions): PORTAL_USERNAME and PORTAL_PASSWORD (a view-only portal
+# account if you can), and FIREBASE_SERVICE_ACCOUNT (the JSON key of a
+# Firebase service account). The per-report incident list goes only to
+# the app's private Firestore database, never into this public repo.
 #
 # Privacy: only date, report ID, region, center, incident type and status
 # are read. Names, phone numbers, descriptions and other personal details
@@ -55,7 +57,7 @@ jobs:
       - name: Install Playwright
         if: steps.gate.outputs.run == 'true'
         run: |
-          pip install playwright==1.49.1
+          pip install playwright==1.49.1 firebase-admin==6.6.0
           python -m playwright install --with-deps chromium
 
       - name: Read the portal (read only)
@@ -69,16 +71,23 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           PULL_TRIGGER: ${{ github.event_name }}
+          INCIDENTS_DIR: ${{ runner.temp }}/incidents
         run: python ops/apply_incidents.py "$RUNNER_TEMP/portal"
+
+      - name: Save incident reports to the app's private database
+        if: steps.gate.outputs.run == 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: python ops/incidents_to_firestore.py "$RUNNER_TEMP/incidents"
 
       - name: Delete the downloaded rows
         if: always()
-        run: rm -rf "$RUNNER_TEMP/portal"
+        run: rm -rf "$RUNNER_TEMP/portal" "$RUNNER_TEMP/incidents"
 
       - name: Commit and push
         if: steps.gate.outputs.run == 'true'
         run: |
-          git add data/bulletins data/incidents data/sync-status.json
+          git add data/bulletins data/sync-status.json
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -37,19 +37,19 @@ appears as a card in the row under Noteworthy U.S. incidents.
 `ops/check_events.py` validates the file.
 
 Incident counts come from the regional incident portal. A GitHub Action
-(`.github/workflows/incident-pull.yml`) runs every day at 5 AM Central, signs
-in with the `PORTAL_USERNAME` / `PORTAL_PASSWORD` repository secrets, and
-reads the internal and external incident lists **read only**: it never
-clicks, edits, submits or deletes anything on the portal, and any request
-other than signing in and reading the list is blocked. `ops/portal_pull.py`
-reads the lists; `ops/apply_incidents.py` writes the report list to
-`data/incidents/<region>.json` (date, report ID, center, type and status only: no names, phone numbers, descriptions or other personal details are read or saved) and refreshes the
-center x category counts, reporting period and trend numbers in
-`data/bulletins/<region>.json` for last month's bulletin and this month's
-(month to date). Written sections are never touched. Portal center names
-that differ from the JK List are mapped in `ops/center-aliases.json`.
-Press Update in the app to load new counts; bulletins edited in the app or
-approved are not overwritten.
+(`.github/workflows/incident-pull.yml`) runs every day at 5 AM Central (or by
+hand), signs in with the `PORTAL_USERNAME` / `PORTAL_PASSWORD` repository
+secrets, and reads the internal and external incident lists **read only**: it
+never clicks, edits, submits or deletes anything on the portal. Only date,
+report ID, region, center, type and status are read: no names, phone numbers,
+descriptions or other personal details. The whole history (about 5 years) is
+saved by region and month to the app's private Firestore database
+(`incidents/{slot}_{YYYY-MM}`, plus `appmeta/incidentPull` for the last pull
+time and whether it was automatic or manual) using the
+`FIREBASE_SERVICE_ACCOUNT` secret. It is never committed to this public repo.
+The pull also refreshes the counts, reporting period and trend numbers of last
+month's and this month's bulletins in `data/bulletins/`; press Update in the
+app to load them. Portal center names are mapped in `ops/center-aliases.json`.
 
 ## Drafting At a glance and Patterns
 
