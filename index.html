@@ -7174,8 +7174,12 @@ function incHistoryViewRaw(b, hist){
   /* Stat lines: the next two points, then any line written by hand that
      still talks about this month (lines about an earlier month go). */
   var auto=pts.slice(1,3).map(function(x){ return { big:x.big, text:x.text, auto:1 }; });
-  var rmName=MONTHS[rm-1], pmName=MONTHS[pm-1];
-  var kept=(Array.isArray(t.stats)? t.stats : []).filter(function(x){ if(x.auto) return false; var s2=(x.big||"")+" "+(x.text||x.caption||""); return !(s2.indexOf(pmName)>=0 && s2.indexOf(rmName)<0); });
+  var rmName=MONTHS[rm-1];
+  var kept=(Array.isArray(t.stats)? t.stats : []).filter(function(x){
+    if(x.auto) return false;
+    var s2=(x.big||"")+" "+(x.text||x.caption||"");
+    return s2.indexOf(rmName)>=0 || !MONTHS.some(function(mn){ return s2.indexOf(mn)>=0; }); /* drop lines about another month */
+  });
   var stats=auto.concat(kept).slice(0,3);
   if(JSON.stringify(stats)!==JSON.stringify(t.stats||[])){ t.stats=stats; ch.trend=true; }
   out.trend=t;
@@ -7234,7 +7238,7 @@ function incTrendPoints(hist, rKey, live, day){
   function list(k){ var m=hist.months[k]; var l=(m && Array.isArray(m.internal))? m.internal : []; return live? l.filter(function(r){ return +String(r.date||"").slice(8,10)<=day; }) : l; }
   var cur=list(rKey), past=[mk(rKey,-1), mk(rKey,-2), mk(rKey,-3)].map(list);
   function avg(f){ return Math.round(past.reduce(function(a,l){ return a+l.filter(f).length; },0)/3*10)/10; }
-  function pct(a,b){ if(!(b>0)) return ""; var p=Math.round((a-b)/b*100); return (p>0? "+" : "")+p+"%"; }
+  function pct(a,b){ if(!(b>0)) return a>0? "New" : ""; var p=Math.round((a-b)/b*100); return (p>0? "+" : "")+p+"%"; }
   var rName=MONTHS[+rKey.slice(5,7)-1], p1=MONTHS[+mk(rKey,-1).slice(5,7)-1];
   var avgLab="3-month avg"+(live? " (days 1–"+day+")" : ""), curLab=MSHORT[+rKey.slice(5,7)-1]+" "+rKey.slice(0,4)+(live? " (1–"+day+")" : "");
   var pts=[];
@@ -7267,7 +7271,7 @@ function incTrendPoints(hist, rKey, live, day){
   });
   /* Still open */
   var open=cur.filter(function(r){ return /open|progress|pending/i.test(r.status||""); }).length;
-  if(open>=2 && cur.length){
+  if(open>=(live? 5 : 3) && cur.length){ /* a running month's newest reports are naturally still open */
     pts.push({ score:30+open*3, title:"Reports still open", sub:"Follow-up and closure · regional incident portal",
       l1:"Closed", v1:cur.length-open, l2:"Open", v2:open, chg:Math.round(open/cur.length*100)+"%", cmp:"still open",
       big:open+" of "+cur.length, text:rName+" reports are still open in the portal; regional leads to confirm follow-up." });
