@@ -34,7 +34,7 @@ reads the internal and external incident lists **read only**: it never
 clicks, edits, submits or deletes anything on the portal, and any request
 other than signing in and reading the list is blocked. `ops/portal_pull.py`
 reads the lists; `ops/apply_incidents.py` writes the report list to
-`data/incidents/<region>.json` (no names or descriptions) and refreshes the
+`data/incidents/<region>.json` (date, report ID, center, type and status only: no names, phone numbers, descriptions or other personal details are read or saved) and refreshes the
 center x category counts, reporting period and trend numbers in
 `data/bulletins/<region>.json` for last month's bulletin and this month's
 (month to date). Written sections are never touched. Portal center names

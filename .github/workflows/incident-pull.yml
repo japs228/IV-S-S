@@ -10,6 +10,10 @@ name: Daily incident pull
 # Needs two repository secrets: PORTAL_USERNAME and PORTAL_PASSWORD
 # (Settings > Secrets and variables > Actions). Use a view-only portal
 # account if you can.
+#
+# Privacy: only date, report ID, region, center, incident type and status
+# are read. Names, phone numbers, descriptions and other personal details
+# are never read, saved, logged or uploaded as artifacts.
 
 on:
   schedule:
@@ -65,10 +69,13 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: python ops/apply_incidents.py "$RUNNER_TEMP/portal"
 
+      - name: Delete the downloaded rows
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/portal"
+
       - name: Commit and push
         if: steps.gate.outputs.run == 'true'
         run: |
-          rm -rf "$RUNNER_TEMP/portal"
           git add data/bulletins data/incidents data/sync-status.json
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "github-actions[bot]"

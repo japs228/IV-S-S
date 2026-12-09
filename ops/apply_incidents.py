@@ -9,6 +9,8 @@ of the 7 regions:
 1. Writes data/incidents/<region>.json: the reports of this month and the
    two months before it (report id, date, center, types, status, bulletin
    category). No names or descriptions.
+   Only the six fields portal_pull.py keeps reach this script; no names,
+   phone numbers, descriptions or other personal details are ever saved.
 2. Updates the incident numbers in data/bulletins/<region>.json for two
    bulletins: the one reporting last month (monthKey = this month) and
    the one reporting this month so far (monthKey = next month, created
@@ -53,7 +55,7 @@ PRIORITY = [4, 3, 0, 1, 2]
 COL_LABEL = ["Suspicious activity", "Property", "Medical", "Theft / vandalism", "Assault"]
 # Types that are real reports but sit outside the five grid columns.
 OUTSIDE_GRID = {"external visitor", "specialized incident", "animal / insect control",
-                "fire / fire alarm / smoke detector triggered"}
+                "fire / fire alarm / smoke detector triggered", "other"}
 
 
 def load(path, default=None):

@@ -16,11 +16,16 @@ Read-only by construction:
 - Every request the browser makes is checked. Apart from the sign-in
   form and the list table's own data request, any request that is not a
   plain GET/HEAD is blocked before it leaves the browser.
-- The Description column is never read, so names and personal details
-  stay in the portal.
+- Only six columns are read: date, report ID, region, Jamatkhana,
+  incident type and status. The Description column (and any other) is
+  never read, so names, phone numbers and other personal details stay in
+  the portal. Each kept value must also look exactly like what it should
+  be (see clean_row); anything else is dropped or replaced with a fixed
+  placeholder. The log shows counts only, never row content.
 """
 import json
 import os
+import re
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -42,25 +47,56 @@ async () => {
   if (typeof jQuery === 'undefined' || !jQuery.fn.dataTable) return {error: 'no table'};
   const dt = jQuery('table').DataTable();
   const heads = [...document.querySelectorAll('table thead th')].map(t => t.innerText.trim());
-  const col = n => heads.indexOf(n);
+  // Only these columns are ever read. Description (free text with names,
+  // phone numbers and other personal details) and any other column are
+  // never touched, so they never leave the page.
+  const WANT = ['Incident Date', 'Report ID', 'Region', 'Jamatkhana', 'Incident Type', 'Current Status'];
+  const idx = WANT.map(n => heads.indexOf(n));
+  if (idx[0] < 0 || idx[1] < 0 || idx[2] < 0) return {error: 'unexpected columns'};
   const drawn = () => new Promise(r => dt.one('draw', r));
-  const grab = () => dt.rows().nodes().toArray().map(tr => [...tr.cells].map(td => td.innerText.trim()));
+  const grab = () => dt.rows().nodes().toArray().map(tr =>
+    idx.map(i => (i >= 0 && tr.cells[i]) ? tr.cells[i].innerText.trim() : ''));
   let p = drawn(); dt.page.len(50).draw(); await p;
   let all = []; const pages = dt.page.info().pages;
   for (let i = 0; i < pages; i++) {
     if (i > 0) { p = drawn(); dt.page(i).draw('page'); await p; }
     all = all.concat(grab());
   }
-  const pick = (c, n) => { const i = col(n); return i >= 0 ? c[i] : ''; };
-  return {
-    headers: heads.filter(h => h !== 'Description'),
-    total: dt.page.info().recordsTotal,
-    rows: all.filter(c => c.length > 1).map(c => [
-      pick(c, 'Incident Date'), pick(c, 'Report ID'), pick(c, 'Region'),
-      pick(c, 'Jamatkhana'), pick(c, 'Incident Type'), pick(c, 'Current Status')])
-  };
+  return {total: dt.page.info().recordsTotal, rows: all.filter(c => c[1])};
 }
 """
+
+
+REGIONS = {"central", "florida", "midwest", "northeast", "southeast", "southwest", "west"}
+KNOWN_TYPES = {
+    "bullying", "verbal altercation / abuse", "physical altercation / abuse", "break-in / theft",
+    "suspicious person / suspicious vehicle / suspicious activity", "facility issue / property damage",
+    "motor vehicle / parking lot incident", "medical incident / injury", "external visitor",
+    "specialized incident", "animal / insect control", "fire / fire alarm / smoke detector triggered",
+}
+DATE_RE = re.compile(r"^[A-Z][a-z]+ \d{1,2}, \d{4}")
+ID_RE = re.compile(r"^[A-Z0-9]{3,10}$")
+# A center name: letters, spaces and a little punctuation, no digits or
+# @, so a phone number, email or other stray text can never pass as one.
+CENTER_RE = re.compile(r"^[A-Za-z][A-Za-z .,'/()&-]{0,59}$")
+
+
+def clean_row(r):
+    """Keep only fields that cannot carry personal information. Anything
+    that does not look exactly like the expected value is dropped or
+    replaced with a fixed placeholder, never copied."""
+    date, rid, region, center, types, status = (r + [""] * 6)[:6]
+    m = DATE_RE.match(date)
+    if not m or not ID_RE.match(rid) or region.lower() not in REGIONS:
+        return None
+    center = center if CENTER_RE.match(center) else "Unlisted center"
+    tlist = []
+    for t in types.split(","):
+        t = re.sub(r"\s+", " ", t).strip()
+        if t:
+            tlist.append(t if t.lower() in KNOWN_TYPES else "Other")
+    status = status if status in ("Open", "Closed", "Pending", "In Progress") else "Other"
+    return [m.group(0), rid, region, center, ", ".join(tlist), status]
 
 
 def guard(route, request):
@@ -68,7 +104,7 @@ def guard(route, request):
     if request.method in ("GET", "HEAD") or path.endswith(ALLOWED_WRITE_PATHS):
         route.continue_()
     else:
-        print(f"blocked {request.method} {path}", file=sys.stderr)
+        print(f"blocked a {request.method} request", file=sys.stderr)
         route.abort()
 
 
@@ -109,11 +145,14 @@ def main(out_dir):
                     data = {"total": 0, "rows": []}
                 else:
                     sys.exit(f"{kind}: {data['error']}")
+            read = len(data["rows"])
+            if data.get("total") and read != data["total"]:
+                sys.exit(f"{kind}: read {read} rows but the portal reports {data['total']}.")
+            rows = [c for c in (clean_row(r) for r in data["rows"]) if c]
             with open(os.path.join(out_dir, kind + ".json"), "w") as f:
-                json.dump(data, f)
-            print(f"{kind}: {len(data['rows'])} of {data.get('total')} rows")
-            if data.get("total") and len(data["rows"]) != data["total"]:
-                sys.exit(f"{kind}: read {len(data['rows'])} rows but the portal reports {data['total']}.")
+                json.dump({"total": len(rows), "rows": rows}, f)
+            # Counts only: no row content is ever printed to the log.
+            print(f"{kind}: {len(rows)} rows kept of {read} read")
         browser.close()
 
 
