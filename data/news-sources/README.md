@@ -30,6 +30,18 @@ Fields: `id`, `name`, `url`, `kind` (`feed-local`, `feed-national`,
 `feed-agency`, `feed-weather`, `page`, `x`), `groupLabel`, `note`, and
 optionally `faith`.
 
+## Additions, Dec 9, 2026
+
+- **Agency, national:**
+  - Government security advisories for faith-based organizations
+  - Active-shooter and targeted-violence advisories
+  - NTAS and heightened-threat bulletins
+  - Rising hate crime alerts
+- **Weather, per region:** a 30-day look-back on major weather events and
+  trends, alongside the NWS alerts for what's coming.
+
+All of these were tested and return current items.
+
 ## Original export (Dec 6, 2026, from Muse)
 
 

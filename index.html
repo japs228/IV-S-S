@@ -3059,6 +3059,116 @@ var SOURCE_ADDITIONS={
   }
  ]
 };
+/* Dec 9 additions: government safety/security advisories for faith-based
+   organizations, active-shooter and NTAS threat bulletins, rising-hate-crime
+   alerts (national), and a 30-day look-back on major weather events and
+   trends per region (NWS alerts only cover what is coming). */
+NATIONAL_FAITH_SOURCES=NATIONAL_FAITH_SOURCES.concat([
+ {
+  "group": "National",
+  "kind": "RSS FEED",
+  "category": "agency",
+  "name": "Google News — government security advisories for faith-based organizations",
+  "url": "https://news.google.com/rss/search?q=%28CISA%20OR%20DHS%20OR%20FBI%20OR%20FEMA%29%20%28%22faith-based%22%20OR%20%22houses%20of%20worship%22%20OR%20%22places%20of%20worship%22%20OR%20%22faith%20communities%22%29%20%28advisory%20OR%20guidance%20OR%20bulletin%20OR%20warning%20OR%20security%20OR%20grant%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+  "note": "Government safety and security advisories, guidance and grants aimed at faith-based organizations."
+ },
+ {
+  "group": "National",
+  "kind": "RSS FEED",
+  "category": "agency",
+  "name": "Google News — active shooter & targeted violence advisories",
+  "url": "https://news.google.com/rss/search?q=%28%22active%20shooter%22%20OR%20%22targeted%20violence%22%20OR%20%22mass%20shooting%22%29%20%28advisory%20OR%20warning%20OR%20bulletin%20OR%20guidance%20OR%20%22threat%20assessment%22%20OR%20training%29%20%28DHS%20OR%20FBI%20OR%20CISA%20OR%20%22Secret%20Service%22%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+  "note": "Active-shooter and targeted-violence threat advisories, threat assessments and preparedness guidance."
+ },
+ {
+  "group": "National",
+  "kind": "RSS FEED",
+  "category": "agency",
+  "name": "Google News — NTAS terrorism advisories & heightened threat bulletins",
+  "url": "https://news.google.com/rss/search?q=%28%22National%20Terrorism%20Advisory%20System%22%20OR%20%22NTAS%20bulletin%22%20OR%20%22heightened%20threat%20environment%22%20OR%20%22joint%20intelligence%20bulletin%22%29%20when%3A60d&hl=en-US&gl=US&ceid=US:en",
+  "note": "DHS NTAS bulletins and FBI/DHS joint bulletins on heightened threats."
+ },
+ {
+  "group": "National",
+  "kind": "RSS FEED",
+  "category": "agency",
+  "name": "Google News — rising hate crime alerts",
+  "url": "https://news.google.com/rss/search?q=%28%22hate%20crimes%22%20OR%20%22bias%20incidents%22%20OR%20antisemitic%20OR%20%22anti-Muslim%22%20OR%20Islamophobic%29%20%28rise%20OR%20increase%20OR%20surge%20OR%20spike%20OR%20warning%20OR%20alert%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+  "note": "Alerts and reports of rising hate crimes and bias incidents (flag as hate crime / report)."
+ }
+]);
+(function(w){ Object.keys(w).forEach(function(k){ SOURCE_ADDITIONS[k]=(SOURCE_ADDITIONS[k]||[]).concat(w[k]); }); })({
+ "central": [
+  {
+   "group": "Weather events & trends",
+   "kind": "RSS FEED",
+   "category": "weather",
+   "name": "Google News — major weather events & trends (past 30 days)",
+   "url": "https://news.google.com/rss/search?q=%28%22Texas%22%20OR%20%22New%20Mexico%22%20OR%20%22Colorado%22%20OR%20%22Arkansas%22%20OR%20%22Oklahoma%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning."
+  }
+ ],
+ "florida": [
+  {
+   "group": "Weather events & trends",
+   "kind": "RSS FEED",
+   "category": "weather",
+   "name": "Google News — major weather events & trends (past 30 days)",
+   "url": "https://news.google.com/rss/search?q=%28%22Florida%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning."
+  }
+ ],
+ "midwest": [
+  {
+   "group": "Weather events & trends",
+   "kind": "RSS FEED",
+   "category": "weather",
+   "name": "Google News — major weather events & trends (past 30 days)",
+   "url": "https://news.google.com/rss/search?q=%28%22Illinois%22%20OR%20%22Minnesota%22%20OR%20%22Wisconsin%22%20OR%20%22Michigan%22%20OR%20%22Ohio%22%20OR%20%22Kansas%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning."
+  }
+ ],
+ "northeast": [
+  {
+   "group": "Weather events & trends",
+   "kind": "RSS FEED",
+   "category": "weather",
+   "name": "Google News — major weather events & trends (past 30 days)",
+   "url": "https://news.google.com/rss/search?q=%28%22New%20York%22%20OR%20%22Massachusetts%22%20OR%20%22New%20Jersey%22%20OR%20%22Pennsylvania%22%20OR%20%22Connecticut%22%20OR%20%22Virginia%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning."
+  }
+ ],
+ "southeast": [
+  {
+   "group": "Weather events & trends",
+   "kind": "RSS FEED",
+   "category": "weather",
+   "name": "Google News — major weather events & trends (past 30 days)",
+   "url": "https://news.google.com/rss/search?q=%28%22Georgia%22%20OR%20%22Alabama%22%20OR%20%22Tennessee%22%20OR%20%22South%20Carolina%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning."
+  }
+ ],
+ "southwest": [
+  {
+   "group": "Weather events & trends",
+   "kind": "RSS FEED",
+   "category": "weather",
+   "name": "Google News — major weather events & trends (past 30 days)",
+   "url": "https://news.google.com/rss/search?q=%28%22Houston%22%20OR%20%22Austin%22%20OR%20%22San%20Antonio%22%20OR%20%22Corpus%20Christi%22%20OR%20%22Texas%20Gulf%20Coast%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning."
+  }
+ ],
+ "west": [
+  {
+   "group": "Weather events & trends",
+   "kind": "RSS FEED",
+   "category": "weather",
+   "name": "Google News — major weather events & trends (past 30 days)",
+   "url": "https://news.google.com/rss/search?q=%28%22California%22%20OR%20%22Washington%22%20OR%20%22Oregon%22%20OR%20%22Nevada%22%20OR%20%22Arizona%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+   "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning."
+  }
+ ]
+});
 NATIONAL_SOURCES=NATIONAL_SOURCES.filter(function(s){ return !isRetiredSourceUrl(s.url); }).concat(NATIONAL_FAITH_SOURCES);
 Object.keys(SOURCE_ADDITIONS).forEach(function(k){
   SEED_SOURCES[k]=(SEED_SOURCES[k]||GENERIC_SOURCES.concat(NATIONAL_SOURCES)).filter(function(s){ return !isRetiredSourceUrl(s.url); })

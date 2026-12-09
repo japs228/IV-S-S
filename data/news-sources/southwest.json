@@ -425,5 +425,45 @@
     "name": "Local news outlets — Port Arthur",
     "note": "Local newspaper and TV coverage (beaumontenterprise.com, 12newsnow.com, kfdm.com): safety incidents, hate crimes and faith-community news around Port Arthur, TX.",
     "url": "https://news.google.com/rss/search?q=%28site%3Abeaumontenterprise.com%20OR%20site%3A12newsnow.com%20OR%20site%3Akfdm.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 476,
+    "kind": "feed-agency",
+    "name": "Google News — government security advisories for faith-based organizations",
+    "note": "Government safety and security advisories, guidance and grants aimed at faith-based organizations.",
+    "url": "https://news.google.com/rss/search?q=%28CISA%20OR%20DHS%20OR%20FBI%20OR%20FEMA%29%20%28%22faith-based%22%20OR%20%22houses%20of%20worship%22%20OR%20%22places%20of%20worship%22%20OR%20%22faith%20communities%22%29%20%28advisory%20OR%20guidance%20OR%20bulletin%20OR%20warning%20OR%20security%20OR%20grant%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 477,
+    "kind": "feed-agency",
+    "name": "Google News — active shooter & targeted violence advisories",
+    "note": "Active-shooter and targeted-violence threat advisories, threat assessments and preparedness guidance.",
+    "url": "https://news.google.com/rss/search?q=%28%22active%20shooter%22%20OR%20%22targeted%20violence%22%20OR%20%22mass%20shooting%22%29%20%28advisory%20OR%20warning%20OR%20bulletin%20OR%20guidance%20OR%20%22threat%20assessment%22%20OR%20training%29%20%28DHS%20OR%20FBI%20OR%20CISA%20OR%20%22Secret%20Service%22%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 478,
+    "kind": "feed-agency",
+    "name": "Google News — NTAS terrorism advisories & heightened threat bulletins",
+    "note": "DHS NTAS bulletins and FBI/DHS joint bulletins on heightened threats.",
+    "url": "https://news.google.com/rss/search?q=%28%22National%20Terrorism%20Advisory%20System%22%20OR%20%22NTAS%20bulletin%22%20OR%20%22heightened%20threat%20environment%22%20OR%20%22joint%20intelligence%20bulletin%22%29%20when%3A60d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 479,
+    "kind": "feed-agency",
+    "name": "Google News — rising hate crime alerts",
+    "note": "Alerts and reports of rising hate crimes and bias incidents (flag as hate crime / report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crimes%22%20OR%20%22bias%20incidents%22%20OR%20antisemitic%20OR%20%22anti-Muslim%22%20OR%20Islamophobic%29%20%28rise%20OR%20increase%20OR%20surge%20OR%20spike%20OR%20warning%20OR%20alert%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Weather events & trends",
+    "id": 480,
+    "kind": "feed-weather",
+    "name": "Google News — major weather events & trends (past 30 days)",
+    "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning.",
+    "url": "https://news.google.com/rss/search?q=%28%22Houston%22%20OR%20%22Austin%22%20OR%20%22San%20Antonio%22%20OR%20%22Corpus%20Christi%22%20OR%20%22Texas%20Gulf%20Coast%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   }
 ]

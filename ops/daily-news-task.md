@@ -68,8 +68,8 @@ Look at roughly the last 3 days, plus upcoming events in the next 14 days.
 |---|---|---|
 | `local` | Crime, police activity, threats, vandalism, shootings, protests turning violent, anything affecting a house of worship or the area around a center | must be near a center |
 | `events` | Planned demonstrations, marches, large gatherings (e.g. mobilize.us listings) | must be near a center |
-| `weather` | NWS warnings/watches and emergencies (winter storm, flood, hurricane, tornado, extreme heat/cold, red flag) | the alert area must cover or be near a center |
-| `agency` | FBI field office releases for the region, DHS/NTAS bulletins, CISA alerts relevant to faith-based or public venues, state/local emergency management | field office or state level is enough; tag centers if the release names a place |
+| `weather` | Two kinds. **Look-back:** significant weather events in the region over the past 30 days (major storms, flooding, wildfires, record heat or cold, prolonged power outages) and emerging patterns that call for proactive planning, such as repeat flooding in a metro, an early wildfire season, or a heat trend; say in the summary why it matters for the centers. **Upcoming:** NWS warnings and watches that cover a center. | look-back: region or metro level is enough; upcoming: must cover or be near a center |
+| `agency` | Government safety and security advisories for faith-based organizations (DHS/CISA faith-based guidance, FEMA Nonprofit Security Grant news, DHS Center for Faith-Based Partnerships), active-shooter and targeted-violence advisories, DHS NTAS and FBI/DHS joint bulletins on heightened threats, alerts on rising hate crimes, and FBI field-office news for the region. **No technical cyber advisories.** | national or field-office level is enough; tag centers if the item names a place |
 | `national` | U.S. news about faith communities, houses of worship, hate crimes, targeted violence, or security guidance | no radius; add to every region whose centers it plausibly affects (usually all) |
 
 Skip cybersecurity-only advisories about industrial equipment, routine fraud
