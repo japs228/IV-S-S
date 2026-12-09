@@ -681,6 +681,111 @@
   body:not(.view-editor):not(.view-preview) .draftswitch{display:none}
   @media (max-width:560px){ .draftswitch{width:100%} .draftswitch button{flex:1} }
   @media print{ .ednav,.savebar,.metrochips{display:none !important} }
+  /* --- Analytics page (admins only) --- */
+  #panel-analytics .card{background:var(--surface);color:var(--text)}
+  #panel-analytics h3{color:var(--text);margin:0 0 2px;font-size:16px}
+  .ana-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:4px 0 14px}
+  .ana-head h2{margin:0;font-size:22px;color:var(--text)}
+  .ana-sub{margin:2px 0 0;color:var(--dim);font-size:14px}
+  .ana-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ana-ctl label{display:inline-flex;align-items:center;gap:7px;font:600 13px 'Inter',sans-serif;color:var(--dim)}
+  .ana-ctl select{width:auto;padding:6px 10px;font-weight:700;font-size:14px}
+  .ana-dim{color:var(--dim);font-size:13.5px;margin:2px 0 10px}
+  .ana-dim.small{font-size:12px;margin:6px 0 0}
+  .ana-cardhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .ana-lvsum{display:flex;gap:6px;flex-wrap:wrap}
+  .ana-lv{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px 2px 8px;font-size:12px;font-weight:800;white-space:nowrap;color:var(--text);background:var(--surface2);border:1px solid var(--border)}
+  .ana-lv i{font-style:normal;font-size:11px}
+  .ana-lv.act{background:#dc3c3d;border-color:#dc3c3d;color:#fff}
+  .ana-lv.rising{background:#f18a59;border-color:#f18a59;color:#0b0b0b}
+  .ana-lv.watch{background:#fbb315;border-color:#fbb315;color:#0b0b0b}
+  .ana-wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-top:12px}
+  .ana-w{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:6px 10px;border:1px solid var(--border);border-left:4px solid #fbb315;border-radius:10px;padding:11px 13px;background:var(--surface)}
+  .ana-w.act{border-left-color:#dc3c3d}
+  .ana-w.rising{border-left-color:#f18a59}
+  .ana-w > .ana-lv{grid-column:1;grid-row:1;justify-self:start}
+  .ana-w .ana-wr{grid-column:2;grid-row:1;justify-self:end;font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+  .ana-w .ana-wb{grid-column:1/-1;min-width:0}
+  .ana-w h4{margin:0;font-size:15px;color:var(--text);line-height:1.3}
+  .ana-w p{margin:3px 0 0;font-size:13.5px;color:var(--body);line-height:1.45}
+  .ana-w details{margin-top:6px;font-size:13px}
+  .ana-w summary{cursor:pointer;color:var(--link);font-weight:600}
+  .ana-w ul{margin:6px 0 0;padding:0;list-style:none}
+  .ana-w li{padding:4px 0;border-top:1px solid var(--border);line-height:1.35}
+  .ana-w li a{color:var(--text)}
+  .ana-dt{display:inline-block;min-width:52px;color:var(--dim);font-weight:700;font-size:12px}
+  .ana-link{background:none;border:0;padding:0;color:var(--link);font:inherit;font-weight:600;cursor:pointer;text-align:left}
+  .ana-link:hover{text-decoration:underline}
+  .ana-w .ana-link{margin-top:6px;font-size:13px}
+  .ana-add{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .ana-addform{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}
+  .ana-addform[hidden]{display:none}
+  .ana-addform label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%;font-size:12.5px;font-weight:600;color:var(--dim)}
+  .ana-addform select{width:auto;max-width:100%;padding:4px 8px;font-size:12.5px}
+  .ana-addnote{font-size:12.5px;font-weight:700}
+  .ana-addnote.ok,.ana-addmsg.ok{color:#0b7a5c}
+  .ana-addmsg{margin:0;width:100%;font-size:12.5px;color:var(--dim)}
+  .ana-addmsg:empty{display:none}
+  .ana-addmsg.err{color:#b3261e}
+  @media (prefers-color-scheme: dark){ .ana-addnote.ok,.ana-addmsg.ok{color:#5fd3a5} .ana-addmsg.err{color:#f08a8a} }
+  .ana-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .ana-tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px}
+  .ana-big{font-size:30px;font-weight:800;color:var(--text);line-height:1.1}
+  .ana-lab{font-size:13px;color:var(--body);margin-top:2px}
+  .ana-delta{display:inline-flex;gap:4px;align-items:center;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--dim)}
+  .ana-delta i{font-style:normal;font-size:10px}
+  .ana-delta.up,.ana-chg.up,.ana-table small.up{color:#b3261e}
+  .ana-delta.down,.ana-chg.down,.ana-table small.down{color:#0b7a5c}
+  .ana-grid{display:grid;grid-template-columns:3fr 2fr;gap:12px}
+  .ana-svg{width:100%;height:auto;display:block;overflow:visible}
+  .ana-gl{stroke:var(--border);stroke-width:1}
+  .ana-ax{fill:var(--dim);font:600 11px 'Inter',sans-serif}
+  .ana-val{fill:var(--text);font:700 12px 'Inter',sans-serif}
+  .ana-hit{cursor:default}
+  .ana-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--dim);margin:0 0 6px}
+  .ana-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .ana-tbl{margin-top:8px;font-size:13px}
+  .ana-tbl summary{cursor:pointer;color:var(--link);font-weight:600}
+  .ana-tbl table,.ana-table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+  .ana-tbl th,.ana-tbl td,.ana-table th,.ana-table td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:right;color:var(--text)}
+  .ana-tbl th:first-child,.ana-tbl td:first-child,.ana-table th:first-child{text-align:left}
+  .ana-tbl thead th,.ana-table thead th{font-size:11.5px;color:var(--dim);font-weight:700;vertical-align:bottom}
+  .ana-rows{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .ana-row{display:grid;grid-template-columns:118px 1fr 28px 74px;align-items:center;gap:8px;font-size:13px}
+  .ana-rl{color:var(--body)}
+  .ana-track{position:relative;height:14px;border-radius:4px;background:var(--surface2)}
+  .ana-bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:2px}
+  .ana-prev,.ana-prevkey{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--text);border-radius:1px}
+  .ana-prevkey{position:relative;display:inline-block;top:2px;height:13px;margin:0 4px 0 2px}
+  .ana-rv{font-weight:800;color:var(--text);text-align:right}
+  .ana-chg{font-size:12px;font-weight:700;color:var(--dim);white-space:nowrap}
+  .ana-multi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px;margin-top:6px}
+  .ana-smhd{display:flex;flex-direction:column;margin-bottom:6px}
+  .ana-smhd strong{font-size:13.5px;color:var(--text)}
+  .ana-smhd span{font-size:12px;color:var(--dim)}
+  .ana-wbar{fill:#9dc8f7}
+  .ana-wbar.cur{fill:#257de0}
+  .ana-tablewrap{overflow-x:auto}
+  .ana-table{min-width:680px}
+  .ana-table td{font-weight:700;font-variant-numeric:tabular-nums}
+  .ana-table small{font-weight:700;font-size:11px;margin-left:3px}
+  .ana-heat.h1{background:#e3effd}
+  .ana-heat.h2{background:#cce3fd}
+  .ana-heat.h3{background:#9dc8f7}
+  .ana-heat.h4{background:#6aabf1}
+  .ana-heat.h3,.ana-heat.h4{color:#0b0b0b}
+  .ana-foot{font-size:12.5px;color:var(--dim);margin:6px 2px 20px;max-width:90ch;line-height:1.5}
+  #ana-tip{position:fixed;z-index:60;pointer-events:none;max-width:300px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 4px 14px rgba(16,30,50,.16);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;line-height:1.4}
+  @media (prefers-color-scheme: dark){
+    .ana-wbar{fill:#1757ac} .ana-wbar.cur{fill:#338ced}
+    .ana-heat.h1{background:#14243a} .ana-heat.h2{background:#173459} .ana-heat.h3{background:#1b4f8f} .ana-heat.h4{background:#2370cd}
+    .ana-heat.h3,.ana-heat.h4{color:#fff}
+    .ana-delta.up,.ana-chg.up,.ana-table small.up{color:#f08a8a}
+    .ana-delta.down,.ana-chg.down,.ana-table small.down{color:#5fd3a5}
+  }
+  @media (max-width:1100px){ .ana-multi{grid-template-columns:repeat(2,1fr)} .ana-grid{grid-template-columns:1fr} }
+  @media (max-width:700px){ .ana-tiles{grid-template-columns:repeat(2,1fr)} .ana-wlist{grid-template-columns:1fr} .ana-big{font-size:26px} .ana-row{grid-template-columns:96px 1fr 24px 64px} }
+  @media (max-width:460px){ .ana-multi{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -757,6 +862,7 @@
       <select id="dr-region" aria-label="Select region"></select>
     </div>
     <button type="button" class="drawer-item" id="dr-home" hidden><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg><span class="drawer-txt"><span class="drawer-label">Status by Region</span><span class="drawer-sub">This month's bulletins</span></span></button>
+    <button type="button" class="drawer-item" id="dr-analytics" hidden><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 16V11"/><path d="M11 16V6.5"/><path d="M15.5 16v-4"/><path d="M20 16V8.5"/></svg><span class="drawer-txt"><span class="drawer-label">Analytics</span><span class="drawer-sub">Trends and what to watch</span></span></button>
     <button type="button" class="drawer-item" id="dr-live"><svg class="dic dic-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.9 5.9a8.6 8.6 0 0 0 0 12.2"/><path d="M18.1 5.9a8.6 8.6 0 0 1 0 12.2"/></svg><span class="drawer-txt"><span class="drawer-label">Live Bulletin</span><span class="drawer-sub" id="dr-live-month"></span></span><span class="statusword" id="dr-live-status" hidden></span></button>
     <button type="button" class="drawer-item" id="dr-prev"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M7 14.5h6"/></svg><span class="drawer-txt"><span class="drawer-label">Previous Month Bulletin</span><span class="drawer-sub" id="dr-prev-month"></span></span><span class="statusword" id="dr-prev-status" hidden></span></button>
     <button type="button" class="drawer-item" id="dr-archives"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13.5h4"/></svg><span class="drawer-txt"><span class="drawer-label">Archived Bulletin</span></span></button>
@@ -977,6 +1083,16 @@
       <span class="note">Compiled live from the seven regional bulletins for the selected month — National stores nothing of its own, so it is read-only for every role.</span>
     </div>
     <div class="previewstage" id="national-stage"></div>
+  </section>
+
+  <!-- ===== ANALYTICS (admins only) =====
+       Trends across the regions and a watch list of potential crises.
+       paintAnalytics() fills it; shown on the no-region page while
+       ANA.active (see renderAnalytics). -->
+  <section class="panel" id="panel-analytics" hidden>
+    <div id="ana-controls"></div>
+    <div id="ana-stage"></div>
+    <div id="ana-tip" role="tooltip" hidden></div>
   </section>
 
   <!-- ===== JK LIST =====
@@ -3592,7 +3708,7 @@ $("btn-users").addEventListener("click",function(){
    waiting screen — never gets a hamburger at all. */
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
-  el.textContent= NAT.active? "National — compiled view" : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : isAdmin()? "All regions" : "Select a region";
+  el.textContent= NAT.active? "National — compiled view" : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : isAdmin()? (ANA.active? "Analytics" : "All regions") : "Select a region";
 }
 function renderDrawer(){
   var rp=$("dr-region");
@@ -3601,7 +3717,8 @@ function renderDrawer(){
     [].forEach.call(rp.options,function(o){ var off= !!lr && o.value!==String(lr); o.hidden=off; o.disabled=off; });
     rp.value= NAT.active? "national" : (state.slot? String(state.slot) : "");
   }
-  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active) hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
+  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active) hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
+  var an=$("dr-analytics"); if(an){ an.hidden=!isAdmin(); if(isAdmin() && ANA.active && !state.slot && !NAT.active) an.setAttribute("aria-current","page"); else an.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
   /* Live + Previous Month carry their month as a small sub-label and
      their status as a pill; Archived Bulletin deliberately carries
      neither — its months appear only on the archives page it opens. */
@@ -5121,8 +5238,10 @@ function applyRegionGate(){
     ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
     placeJK();
   }
+  if(state.slot || NAT.active) ANA.active=false; /* a region or National replaces the Analytics page */
   syncTopbar();
   renderHome();
+  renderAnalytics();
 }
 /* ================= Home: bulletin status by region (admins) =================
    With no region open, an admin's main page lists all seven regions
@@ -5138,7 +5257,7 @@ function homeMonthKey(){ var n=new Date(); return monthKey(n.getFullYear(), n.ge
 function stopHome(){ if(homeUnsub){ try{ homeUnsub(); }catch(e){} } homeUnsub=null; homeMk=null; homeDocs=null; homeErr=""; }
 function renderHome(){
   var card=$("home-status"), pick=$("noregion-pick");
-  var show= !!currentUser && isAdmin() && !state.slot && !NAT.active;
+  var show= !!currentUser && isAdmin() && !state.slot && !NAT.active && !ANA.active;
   if(card) card.hidden=!show;
   if(pick) pick.hidden=show;
   if(!show){ stopHome(); return; }
@@ -5199,11 +5318,587 @@ function goHome(){
   closeDrawer();
   if(NAT.active) setNational(false);
   state.slot=null; state.cur=null; state.curIsPlaceholder=false; state.pendingOpenMk=null;
+  ANA.active=false;
   subscribeAll();
   renderDrawer();
   applyRegionGate();
 }
 $("dr-home").addEventListener("click",goHome);
+/* ================= Analytics (admins only) =================
+   A big-picture page for admins: how incidents and the news are
+   trending across the seven regions, and a plain-language watch list
+   of potential crises (rising hate-crime news, threats against faith
+   communities, repeated weather events, incident spikes, centers with
+   reports month after month). It reads what is already in the app:
+   - incidents: every region's bulletins (center x category counts;
+     a bulletin dated a month reports the month before it);
+   - news: the daily news files in data/news-items, with the review
+     status from the app (dismissed items are left out).
+   It is read-only and stores nothing. Opened from the drawer; it
+   lives on the no-region page like the admin home, so picking a
+   region (or National, or Status by Region) leaves it. */
+var ANA={ cards:[], added:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30 };
+var ANA_HATE_RE=/hate[- ]?crime|\bhate\b|bias[- ](incident|crime|motivated)|antisemit|islamophob|anti-?muslim|anti-?jewish|anti-?sikh|anti-?hindu|anti-?asian|anti-?semit|swastika|racially motivated|ethnic intimidation/i;
+var ANA_FAITH_RE=/mosque|church|synagogue|temple|jamatkhana|gurdwara|chabad|menorah|houses? of worship|places? of worship|faith[- ]based|faith communit|congregation|parish|imam\b|pastor|rabbi|worshipp?ers|\bquran\b/i;
+var ANA_THREAT_RE=/threat|attack|shoot|shot|gun|arson|fire|vandal|bomb|stab|assault|hate|swastika|graffiti|evacuat|lockdown|suspicious|plot|rams?\b|rammed|robbed|desecrat/i;
+var ANA_ADVISORY_RE=/ntas|advisory|bulletin|active[- ]shooter|targeted violence|heightened threat|threat assessment/i;
+var ANA_HAZARDS=[
+  { key:"flood", label:"flooding", re:/flood|flash flood|heavy rain|storm surge/i },
+  { key:"winter", label:"winter storm, snow or ice", re:/winter|snow|ice storm|freezing rain|blizzard|lake effect/i },
+  { key:"cold", label:"extreme cold", re:/cold|freeze|frost|wind chill/i },
+  { key:"heat", label:"extreme heat", re:/heat/i },
+  { key:"wind", label:"high wind", re:/wind/i },
+  { key:"fire", label:"wildfire and fire-weather", re:/fire|red flag|smoke/i },
+  { key:"severe", label:"tornado and severe storm", re:/tornado|severe thunderstorm|hail/i },
+  { key:"tropical", label:"hurricane and tropical storm", re:/hurricane|tropical/i },
+  { key:"air", label:"poor air quality", re:/air quality|dense fog|fog/i }
+];
+var ANA_SIGNALS=[
+  { key:"hate", label:"Hate crime & bias", sub:"news stories" },
+  { key:"faithThreat", label:"Faith communities targeted", sub:"threats, attacks and vandalism" },
+  { key:"weather", label:"Weather alerts & events", sub:"NWS alerts and the 30-day look-back" },
+  { key:"advisory", label:"Security advisories", sub:"DHS, FBI, CISA and threat bulletins" }
+];
+var ANA_LEVELS={
+  act:{ rank:0, word:"Act now", icon:"▲" },
+  rising:{ rank:1, word:"Elevated", icon:"!" },
+  watch:{ rank:2, word:"Watch", icon:"◉" }
+};
+function anaToday(){ var d=new Date(); d.setHours(12,0,0,0); return d; }
+function anaDate(iso){ if(!iso) return null; var d=new Date(String(iso).slice(0,10)+"T12:00:00"); return isNaN(d.getTime())? null : d; }
+function anaDays(a,b){ return Math.round((a-b)/86400000); }
+function anaShortDate(d){ return MSHORT[d.getMonth()]+" "+d.getDate(); }
+function anaRegionLabel(slot){ return slot? regionBySlot(slot).label : "Nationwide"; }
+
+/* ---------- Loading ---------- */
+function anaFileItem(slot, e){
+  var o=fileNewsToApp(e);
+  o.slot=slot;
+  o.dateISO=o.dateISO || (/^\d{4}-\d{2}-\d{2}$/.test(e.addedAt||"")? e.addedAt : "");
+  return o;
+}
+function loadAnalytics(force){
+  if(ANA.loading) return;
+  if(ANA.loaded && !force){ paintAnalytics(); return; }
+  ANA.loading=true; ANA.err="";
+  paintAnalytics();
+  var pBulletins=db.collection("bulletins").get().then(function(snap){
+    var out=[]; snap.forEach(function(d){ var b=d.data(); if(b && b.slot && b.monthKey) out.push(b); }); return out;
+  }).catch(function(e){ ANA.err="Could not load the bulletins: "+(e.message||e); return []; });
+  var pStored=db.collection("newsitems").get().then(function(snap){
+    var out=[]; snap.forEach(function(d){ var n=d.data(); if(n && n.slot) out.push(n); }); return out;
+  }).catch(function(){ return []; });
+  var pFiles=Promise.all(REGIONS.map(function(r){
+    return fetch("data/news-items/"+r.key+".json?_="+Date.now()).then(function(x){ return x.ok? x.json() : []; })
+      .then(function(list){ return (Array.isArray(list)? list : []).filter(function(e){ return e && e.title; }).map(function(e){ return anaFileItem(r.slot, e); }); })
+      .catch(function(){ return (SEED_NEWS[r.key]||[]).map(function(o){ var c=clone(o); c.slot=r.slot; return c; }); });
+  }));
+  Promise.all([pBulletins, pStored, pFiles]).then(function(res){
+    ANA.bulletins=res[0];
+    /* One list per region: the file items, with the app's own copy
+       (review status, items added by hand) taking precedence. */
+    var news=[];
+    REGIONS.forEach(function(r, i){
+      var by={}, order=[];
+      res[2][i].forEach(function(o){ var k=o.seedId||o.url||o.title; if(!by[k]){ order.push(k); } by[k]=o; });
+      res[1].filter(function(n){ return +n.slot===r.slot; }).forEach(function(n){
+        var k=n.seedId||n.url||n.title, f=by[k];
+        if(!f){ order.push(k); by[k]=n; return; }
+        var m={}; for(var p in f) m[p]=f[p]; for(var q in n) if(n[q]!=null && n[q]!=="") m[q]=n[q];
+        m.dateISO=n.dateISO||f.dateISO; by[k]=m;
+      });
+      order.forEach(function(k){ var n=by[k]; if(n && n.status!=="dismissed"){ n.slot=r.slot; news.push(n); } });
+    });
+    ANA.news=news.map(anaClassify);
+    /* Where the feed's steady coverage starts: a handful of older,
+       one-off stories (a report from March, say) don't count as history. */
+    var ds=ANA.news.filter(function(c){ return c.date; }).map(function(c){ return c.date; }).sort(function(a,b){ return a-b; });
+    ANA.firstDate= ds.length? ds[Math.floor(ds.length*0.05)] : null;
+    ANA.loading=false; ANA.loaded=true;
+    paintAnalytics();
+  });
+}
+function anaClassify(n){
+  var text=(n.title||"")+" "+(n.summary||"");
+  var c={ src:n, slot:n.slot, national:n.category==="national", date:anaDate(n.dateISO),
+    title:n.title||"", url:n.url||"", locality:n.locality||"", near:(n.nearCenters&&n.nearCenters[0])||null };
+  c.hate= !!n.hateCrime || (n.category!=="weather" && ANA_HATE_RE.test(text));
+  c.faith= !!n.faith || (n.category!=="weather" && ANA_FAITH_RE.test(text));
+  c.faithThreat= c.faith && ANA_THREAT_RE.test(text);
+  c.weather= n.category==="weather";
+  c.advisory= n.category==="agency";
+  c.threatAdvisory= c.advisory && ANA_ADVISORY_RE.test(text);
+  c.hazard=null;
+  if(c.weather){ for(var i=0;i<ANA_HAZARDS.length;i++){ if(ANA_HAZARDS[i].re.test(n.title||"")){ c.hazard=ANA_HAZARDS[i]; break; } } }
+  c.key=(c.url||c.title).toLowerCase();
+  return c;
+}
+
+/* ---------- Compiling ---------- */
+/* News in scope: one region's own stories, or (All regions) every
+   story once. Nationwide stories are copied into every region's feed,
+   so they are counted once, under "Nationwide", never per region. */
+function anaNewsScope(region){
+  if(region!=="all") return ANA.news.filter(function(c){ return c.slot===+region && !c.national; });
+  var seen={};
+  return ANA.news.filter(function(c){ if(seen[c.key]) return false; seen[c.key]=1; return true; });
+}
+function anaWindowCounts(list, test, days){
+  var t=anaToday(), cur=0, prev=0;
+  list.forEach(function(c){
+    if(!c.date || !test(c)) return;
+    var age=anaDays(t, c.date);
+    if(age<0) age=0; /* upcoming events and alerts count as current */
+    if(age<days) cur++; else if(age<days*2) prev++;
+  });
+  return { cur:cur, prev:prev };
+}
+/* The news feed only goes back so far: compare with the period before
+   only when the feed covers it, so a new feed never reads as "up from 0". */
+function anaComparable(days){ return !!ANA.firstDate && anaDays(anaToday(), ANA.firstDate)>=days*2-3; }
+function anaInWindow(c, days){ if(!c.date) return false; var age=anaDays(anaToday(), c.date); return age<days; }
+function anaWeekly(list, test, weeks){
+  var t=anaToday(), out=[];
+  for(var i=weeks-1;i>=0;i--){
+    var end=new Date(t.getTime()-i*7*86400000), start=new Date(end.getTime()-6*86400000);
+    out.push({ start:start, end:end, n:0 });
+  }
+  list.forEach(function(c){
+    if(!c.date || !test(c)) return;
+    var age=Math.max(0, anaDays(t, c.date)), w=Math.floor(age/7);
+    if(w<weeks) out[weeks-1-w].n++;
+  });
+  return out;
+}
+function anaBulletinTotals(b){
+  var tot=[0,0,0,0,0], grand=0, centers={};
+  (b.rows||[]).forEach(function(r){
+    var n=0;
+    (r.counts||[]).forEach(function(v,j){ if(j<5){ tot[j]+=+v||0; n+=+v||0; } });
+    grand+=n;
+    if(n>0) centers[r.name]=n;
+  });
+  return { tot:tot, grand:grand, centers:centers, open:(b.critical||[]).filter(function(x){ return /open/i.test(x.status||""); }).length };
+}
+/* A bulletin dated month M reports month M-1. Returns reporting months
+   (oldest first) with per-region totals for the region in scope. */
+function anaIncidentMonths(region){
+  var byMonth={};
+  ANA.bulletins.forEach(function(b){
+    if(region!=="all" && b.slot!==+region) return;
+    var p=String(b.monthKey).split("-"), y=+p[0], m=+p[1]-1;
+    if(m<1){ m=12; y--; }
+    var k=monthKey(y,m), t=anaBulletinTotals(b);
+    var e=byMonth[k]||(byMonth[k]={ key:k, y:y, m:m, tot:[0,0,0,0,0], grand:0, regions:{}, centers:{}, open:0 });
+    t.tot.forEach(function(v,j){ e.tot[j]+=v; });
+    e.grand+=t.grand; e.open+=t.open;
+    e.regions[b.slot]={ grand:t.grand, tot:t.tot, open:t.open };
+    Object.keys(t.centers).forEach(function(n){ e.centers[b.slot+"|"+n]=t.centers[n]; });
+  });
+  var now=anaToday(), curKey=monthKey(now.getFullYear(), now.getMonth()+1);
+  return Object.keys(byMonth).sort().map(function(k){ var e=byMonth[k]; e.partial= k>=curKey; return e; });
+}
+function anaLastComplete(months){
+  var full=months.filter(function(e){ return !e.partial; });
+  return { cur:full[full.length-1]||null, prev:full[full.length-2]||null };
+}
+function anaPct(a,b){ if(!b) return a? null : 0; return Math.round((a-b)/b*100); }
+function anaChangeText(cur, prev, unit){
+  if(prev==null) return "";
+  if(cur===prev) return "same as before";
+  var d=cur-prev, p=anaPct(cur,prev);
+  return (d>0? "up " : "down ")+Math.abs(d)+(p!=null? " ("+(d>0?"+":"")+p+"%)" : "")+(unit? " "+unit : "");
+}
+
+/* ---------- Watch list ---------- */
+function anaEvidence(list){
+  return list.slice().sort(function(a,b){ return (b.date||0)-(a.date||0); }).slice(0,6);
+}
+function anaWatchList(region, days){
+  var out=[], slots=region==="all"? REGIONS.map(function(r){ return r.slot; }) : [+region];
+  var period=days===30? "the last 30 days" : "the last "+days+" days";
+  var cmp=anaComparable(days);
+  function push(level, slot, title, why, items, extra, kind){ out.push({ level:level, slot:slot, title:title, why:why, items:items||[], extra:extra||"", kind:kind||"news" }); }
+  /* Per-region news signals (each region's own, local stories). */
+  slots.forEach(function(slot){
+    var reg=regionBySlot(slot).label;
+    var mine=ANA.news.filter(function(c){ return c.slot===slot && !c.national; });
+    var hate=anaWindowCounts(mine, function(c){ return c.hate; }, days);
+    var hateItems=mine.filter(function(c){ return c.hate && anaInWindow(c, days); });
+    if(cmp && hate.cur>=3 && hate.cur>hate.prev)
+      push(hate.cur>=6? "act" : "rising", slot, "Hate-crime and bias news is rising in "+reg,
+        hate.cur+" local stories in "+period+", up from "+hate.prev+" in the "+days+" days before.", anaEvidence(hateItems), "", "hate");
+    else if(hate.cur>=1)
+      push(hate.cur>=3? "rising" : "watch", slot, "Hate-crime or bias news near "+reg+" centers",
+        hate.cur+" local "+(hate.cur===1? "story" : "stories")+" in "+period+(cmp? " ("+hate.prev+" in the "+days+" days before)." : "."), anaEvidence(hateItems), "", "hate");
+    var ft=mine.filter(function(c){ return c.faithThreat && !c.hate && anaInWindow(c, days); });
+    var ftAll=mine.filter(function(c){ return c.faithThreat && anaInWindow(c, days); });
+    var close=ftAll.filter(function(c){ return c.near && c.near.miles!=null && c.near.miles<=10; });
+    if(ftAll.length>=3 || close.length)
+      push(ftAll.length>=3 && close.length? "act" : "rising", slot, "Threats against faith communities in "+reg,
+        ftAll.length+" "+(ftAll.length===1? "report" : "reports")+" of attacks, threats or vandalism at houses of worship in "+period+
+        (close.length? ", "+close.length+" within 10 miles of a center ("+close[0].near.name+")." : "."), anaEvidence(ftAll), "", "faith");
+    else if(ft.length)
+      push("watch", slot, "Faith-community incident in "+reg, ft.length+" "+(ft.length===1? "report" : "reports")+" in "+period+".", anaEvidence(ft), "", "faith");
+    /* Repeated weather: the same hazard again and again. */
+    var wx=mine.filter(function(c){ return c.weather && c.hazard && anaInWindow(c, days); });
+    var byHaz={};
+    wx.forEach(function(c){ var h=c.hazard.key; (byHaz[h]=byHaz[h]||{ hz:c.hazard, items:[], titles:{} }); if(!byHaz[h].titles[c.title]){ byHaz[h].titles[c.title]=1; byHaz[h].items.push(c); } });
+    Object.keys(byHaz).map(function(k){ return byHaz[k]; }).filter(function(h){ return h.items.length>=3; })
+      .sort(function(a,b){ return b.items.length-a.items.length; }).slice(0,2).forEach(function(h){
+        var places={}; h.items.forEach(function(c){ var p=(c.locality||"").split(/[;,]/)[0].trim(); if(p) places[p]=(places[p]||0)+1; });
+        var top=Object.keys(places).sort(function(a,b){ return places[b]-places[a]; }).slice(0,2);
+        push(h.items.length>=8? "rising" : "watch", slot, "Repeated "+h.hz.label+" in "+reg,
+          h.items.length+" separate alerts or events in "+period+(top.length? ", most around "+top.join(" and ") : "")+". Worth planning ahead for closures and building checks.", anaEvidence(h.items), "", "weather");
+      });
+  });
+  /* Incidents, from the bulletins. */
+  slots.forEach(function(slot){
+    var reg=regionBySlot(slot).label, months=anaIncidentMonths(String(slot)), lc=anaLastComplete(months);
+    if(!lc.cur) return;
+    var cm=MONTHS[lc.cur.m-1], pm=lc.prev? MONTHS[lc.prev.m-1] : "";
+    if(lc.prev){
+      var d=lc.cur.grand-lc.prev.grand;
+      if(d>=3 && lc.cur.grand>=lc.prev.grand*1.25)
+        push("rising", slot, "Incident reports up in "+reg, lc.cur.grand+" reports in "+cm+", up from "+lc.prev.grand+" in "+pm+" ("+"+"+anaPct(lc.cur.grand, lc.prev.grand)+"%).", [], "incidents");
+      var a=lc.cur.tot[4], ap=lc.prev.tot[4];
+      if(a>=2 && a>ap)
+        push("act", slot, "Assaults and altercations up in "+reg, a+" in "+cm+", up from "+ap+" in "+pm+". Check event staffing and de-escalation coverage.", [], "incidents");
+      Object.keys(lc.cur.centers).forEach(function(k){
+        var n=lc.cur.centers[k], p=lc.prev.centers[k]||0;
+        if(n>=2 && p>=2) push("watch", slot, k.split("|")[1]+" has reports month after month", n+" reports in "+cm+" after "+p+" in "+pm+" ("+reg+").", [], "incidents");
+      });
+    }
+    if(lc.cur.open>=1)
+      push("watch", slot, "Serious incidents still open in "+reg, lc.cur.open+" serious "+(lc.cur.open===1? "incident from "+cm+" is" : "incidents from "+cm+" are")+" still marked open.", [], "incidents");
+  });
+  /* Nationwide signals. */
+  var nat=anaNewsScope("all").filter(function(c){ return c.national || c.advisory; });
+  var nh=anaWindowCounts(nat.filter(function(c){ return c.national; }), function(c){ return c.hate || c.faithThreat; }, days);
+  var nhItems=nat.filter(function(c){ return c.national && (c.hate || c.faithThreat) && anaInWindow(c, days); });
+  if(nh.cur>=3) push(nh.cur>=6 || (cmp && nh.cur>nh.prev)? "rising" : "watch", null, "Attacks on houses of worship in the national news",
+    nh.cur+" national stories about hate crimes or attacks on faith communities in "+period+(cmp? ", "+(nh.cur>nh.prev? "up from " : "compared with ")+nh.prev+" in the "+days+" days before." : "."), anaEvidence(nhItems), "", "faith");
+  var adv=nat.filter(function(c){ return c.threatAdvisory && anaInWindow(c, days); });
+  var seenAdv={}; adv=adv.filter(function(c){ if(seenAdv[c.key]) return false; seenAdv[c.key]=1; return true; });
+  if(adv.length) push("watch", null, "Government threat advisories in effect",
+    adv.length+" DHS, FBI or CISA "+(adv.length===1? "advisory" : "advisories")+" on threats, active shooters or targeted violence in "+period+".", anaEvidence(adv), "", "advisory");
+  var KIND={ hate:0, faith:1, incidents:2, advisory:3, weather:4, news:5 };
+  out.forEach(function(w){ if(w.extra==="incidents") w.kind="incidents"; });
+  out.sort(function(a,b){ return ANA_LEVELS[a.level].rank-ANA_LEVELS[b.level].rank || KIND[a.kind]-KIND[b.kind] || (a.slot||99)-(b.slot||99); });
+  return out;
+}
+
+/* ---------- Page ---------- */
+function anaControlsHtml(){
+  var opts='<option value="all">All regions</option>'+REGIONS.map(function(r){ return '<option value="'+r.slot+'">'+esc(r.label)+'</option>'; }).join("");
+  return '<div class="ana-head"><div><h2 class="disp">Analytics</h2><p class="ana-sub">Trends in incidents and the news across the regions, and what to keep an eye on.</p></div>'+
+    '<div class="ana-ctl"><label>Region <select id="ana-region">'+opts+'</select></label>'+
+    '<label>News period <select id="ana-days"><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>'+
+    '<button type="button" class="btn small" id="ana-refresh">Refresh</button></div></div>';
+}
+function paintAnalytics(){
+  var host=$("ana-stage"); if(!host) return;
+  if(!$("ana-region")){
+    $("ana-controls").innerHTML=anaControlsHtml();
+    $("ana-region").addEventListener("change",function(){ ANA.region=this.value; paintAnalytics(); });
+    $("ana-days").addEventListener("change",function(){ ANA.days=+this.value; paintAnalytics(); });
+    $("ana-refresh").addEventListener("click",function(){ loadAnalytics(true); });
+  }
+  $("ana-region").value=ANA.region; $("ana-days").value=String(ANA.days);
+  if(ANA.loading && !ANA.loaded){ host.innerHTML='<p class="ana-dim">Loading every region’s bulletins and news…</p>'; return; }
+  if(!ANA.loaded){ host.innerHTML=""; return; }
+  var region=ANA.region, days=ANA.days;
+  var news=anaNewsScope(region);
+  var months=anaIncidentMonths(region).slice(-6), lc=anaLastComplete(months);
+  var watch=anaWatchList(region, days);
+  var html="";
+  if(ANA.err) html+='<p class="statusline err">'+esc(ANA.err)+'</p>';
+  html+=anaWatchHtml(watch, region);
+  html+=anaTilesHtml(news, lc, days);
+  html+='<div class="ana-grid">'+anaIncidentChartHtml(months, region)+anaTypeHtml(lc)+'</div>';
+  html+=anaNewsChartsHtml(news);
+  if(region==="all") html+=anaRegionTableHtml(days, watch);
+  var undated=news.filter(function(c){ return !c.date; }).length;
+  html+='<p class="ana-foot">How this works: incident numbers come from each region’s bulletin, by the month the reports cover. News numbers count the stories in each region’s news feed, leaving out dismissed ones; stories that reach every region are counted once, as Nationwide. '+
+    (undated? undated+' news '+(undated===1? 'story has' : 'stories have')+' no date and '+(undated===1? 'is' : 'are')+' left out of the counts. ' : '')+
+    'Hate-crime, faith and threat topics are picked up from each story’s wording, so treat them as pointers to read, not final figures.</p>';
+  host.innerHTML=html;
+  anaWire(host);
+}
+function anaWatchHtml(watch, region){
+  var counts={act:0, rising:0, watch:0}; watch.forEach(function(w){ counts[w.level]++; });
+  var sum=Object.keys(ANA_LEVELS).filter(function(k){ return counts[k]; }).map(function(k){ return '<span class="ana-lv '+k+'"><i aria-hidden="true">'+ANA_LEVELS[k].icon+'</i>'+counts[k]+' '+ANA_LEVELS[k].word.toLowerCase()+'</span>'; }).join("");
+  var h='<section class="card ana-watch"><div class="ana-cardhd"><h3>Potential crises to monitor</h3><div class="ana-lvsum">'+sum+'</div></div>';
+  if(!watch.length) return h+'<p class="ana-dim">Nothing stands out right now'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+'. Incidents and the news look steady.</p></section>';
+  ANA.cards=[];
+  h+='<div class="ana-wlist">'+watch.slice(0,12).map(function(w, i){
+    var lv=ANA_LEVELS[w.level];
+    var ev=w.items.length? '<details><summary>See the '+w.items.length+' '+(w.items.length===1? 'story' : 'latest stories')+'</summary><ul>'+w.items.map(function(c){
+      return '<li><span class="ana-dt">'+(c.date? anaShortDate(c.date) : "Undated")+'</span>'+(c.url? '<a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a>' : esc(c.title))+'</li>';
+    }).join("")+'</ul></details>' : (w.extra==="incidents" && w.slot? '<button type="button" class="ana-link" data-ana-open="'+w.slot+'">Open the '+esc(regionBySlot(w.slot).label)+' bulletin</button>' : '');
+    ANA.cards[i]=w;
+    return '<article class="ana-w '+w.level+'"><span class="ana-lv '+w.level+'"><i aria-hidden="true">'+lv.icon+'</i>'+lv.word+'</span>'+
+      '<div class="ana-wb"><h4>'+esc(w.title)+'</h4><p>'+esc(w.why)+'</p>'+ev+anaAddHtml(w, i)+'</div>'+
+      '<span class="ana-wr">'+esc(anaRegionLabel(w.slot))+'</span></article>';
+  }).join("")+'</div>'+(watch.length>12? '<p class="ana-dim">'+(watch.length-12)+' more lower-priority items not shown. Pick a region to see them.</p>' : '')+'</section>';
+  return h;
+}
+function anaDelta(cur, prev, goodWhenDown){
+  if(prev==null) return '<span class="ana-delta">No earlier figure</span>';
+  var d=cur-prev; if(!d) return '<span class="ana-delta">Same as before ('+prev+')</span>';
+  var up=d>0, p=anaPct(cur,prev);
+  return '<span class="ana-delta '+(up? "up" : "down")+'"><i aria-hidden="true">'+(up? "▲" : "▼")+'</i>'+(up? "Up " : "Down ")+Math.abs(d)+(p!=null? " ("+Math.abs(p)+"%)" : "")+' from '+prev+'</span>';
+}
+function anaTilesHtml(news, lc, days){
+  var t=[];
+  if(lc.cur) t.push({ big:lc.cur.grand, lab:"Incident reports in "+MONTHS[lc.cur.m-1], d:anaDelta(lc.cur.grand, lc.prev? lc.prev.grand : null) });
+  else t.push({ big:"—", lab:"Incident reports", d:'<span class="ana-delta">No bulletins yet</span>' });
+  [["hate","Hate-crime & bias stories"],["faithThreat","Faith communities targeted"],["weather","Weather alerts & events"]].forEach(function(s){
+    var w=anaWindowCounts(news, function(c){ return c[s[0]]; }, days);
+    t.push({ big:w.cur, lab:s[1]+", last "+days+" days", d: anaComparable(days)? anaDelta(w.cur, w.prev) : '<span class="ana-delta">Feed starts '+anaShortDate(ANA.firstDate||anaToday())+': too new to compare</span>' });
+  });
+  return '<div class="ana-tiles">'+t.map(function(x){ return '<div class="ana-tile"><div class="ana-big">'+x.big+'</div><div class="ana-lab">'+esc(x.lab)+'</div>'+x.d+'</div>'; }).join("")+'</div>';
+}
+function anaNice(max){ if(max<=4) return 4; if(max<=5) return 5; if(max<=10) return 10; var p=Math.pow(10, Math.floor(Math.log10(max))), f=max/p; return (f<=2? 2 : f<=5? 5 : 10)*p; }
+function anaIncidentChartHtml(months, region){
+  var h='<section class="card ana-chart"><h3>Incident reports by month</h3><p class="ana-dim">'+(region==="all"? "All regions" : esc(regionBySlot(+region).label))+', by type. Each month is the month the reports cover.</p>';
+  if(!months.length) return h+'<p class="ana-dim">No bulletins on file yet.</p></section>';
+  var W=560, H=230, L=34, R=8, T=12, B=30, pw=W-L-R, ph=H-T-B;
+  var max=anaNice(Math.max.apply(null, months.map(function(e){ return e.grand; }).concat([1])));
+  var step=pw/months.length, bw=Math.min(46, step*0.56);
+  var g="";
+  var nt= max%5===0? 5 : 4;
+  for(var i=0;i<=nt;i++){ var v=max*i/nt, y=T+ph-ph*i/nt; g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" class="ana-gl"/><text x="'+(L-6)+'" y="'+(y+4)+'" class="ana-ax" text-anchor="end">'+Math.round(v)+'</text>'; }
+  var bars="";
+  months.forEach(function(e, i){
+    var x=L+step*i+(step-bw)/2, y0=T+ph, segs=[];
+    e.tot.forEach(function(v,j){ if(v>0) segs.push({ j:j, v:v }); });
+    var tip=MONTHS[e.m-1]+" "+e.y+(e.partial? " (so far)" : "")+": "+e.grand+" reports"+(e.grand? " — "+segs.map(function(s){ return CATS[s.j].label+" "+s.v; }).join(", ") : "");
+    segs.forEach(function(s, k){
+      var hh=ph*s.v/max, top=k===segs.length-1;
+      var y=y0-hh, gap=k? 2 : 0;
+      if(top) bars+='<path d="'+anaTopRounded(x, y, bw, Math.max(0, hh-gap), 4)+'" fill="'+CATS[s.j].color+'"'+(e.partial? ' fill-opacity=".45"' : '')+'/>';
+      else bars+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(0, hh-gap)+'" fill="'+CATS[s.j].color+'"'+(e.partial? ' fill-opacity=".45"' : '')+'/>';
+      y0=y;
+    });
+    bars+='<text x="'+(x+bw/2)+'" y="'+(y0-5)+'" class="ana-val" text-anchor="middle">'+e.grand+'</text>';
+    bars+='<text x="'+(x+bw/2)+'" y="'+(H-12)+'" class="ana-ax" text-anchor="middle">'+MSHORT[e.m-1]+(e.partial? "*" : "")+'</text>';
+    bars+='<rect x="'+(L+step*i)+'" y="'+T+'" width="'+step+'" height="'+ph+'" fill="transparent" class="ana-hit" data-tip="'+esc(tip)+'"/>';
+  });
+  var legend='<div class="ana-legend">'+CATS.map(function(c){ return '<span><i style="background:'+c.color+'"></i>'+esc(c.label)+'</span>'; }).join("")+'</div>';
+  var partial=months.some(function(e){ return e.partial; });
+  var table='<details class="ana-tbl"><summary>See the numbers</summary><table><thead><tr><th>Month</th>'+CATS.map(function(c){ return '<th>'+esc(c.label)+'</th>'; }).join("")+'<th>Total</th></tr></thead><tbody>'+
+    months.map(function(e){ return '<tr><td>'+MONTHS[e.m-1]+' '+e.y+(e.partial? ' (so far)' : '')+'</td>'+e.tot.map(function(v){ return '<td>'+v+'</td>'; }).join("")+'<td><strong>'+e.grand+'</strong></td></tr>'; }).join("")+'</tbody></table></details>';
+  return h+legend+'<svg viewBox="0 0 '+W+' '+H+'" class="ana-svg" role="img" aria-label="Incident reports by month: '+esc(months.map(function(e){ return MSHORT[e.m-1]+" "+e.grand; }).join(", "))+'">'+g+bars+'</svg>'+
+    (partial? '<p class="ana-dim small">* Month still in progress: counts so far.</p>' : '')+table+'</section>';
+}
+function anaTopRounded(x, y, w, h, r){
+  r=Math.min(r, w/2, h);
+  return "M"+x+","+(y+h)+"V"+(y+r)+"Q"+x+","+y+" "+(x+r)+","+y+"H"+(x+w-r)+"Q"+(x+w)+","+y+" "+(x+w)+","+(y+r)+"V"+(y+h)+"Z";
+}
+function anaTypeHtml(lc){
+  var h='<section class="card ana-chart"><h3>What changed last month</h3>';
+  if(!lc.cur) return h+'<p class="ana-dim">No bulletins on file yet.</p></section>';
+  var cm=MONTHS[lc.cur.m-1], pm=lc.prev? MONTHS[lc.prev.m-1] : "";
+  h+='<p class="ana-dim">'+cm+(lc.prev? ' compared with '+pm : '')+', by type of incident.</p>';
+  var max=Math.max.apply(null, lc.cur.tot.concat(lc.prev? lc.prev.tot : []).concat([1]));
+  h+='<div class="ana-rows">'+CATS.map(function(c, j){
+    var v=lc.cur.tot[j], p=lc.prev? lc.prev.tot[j] : null;
+    var d= p==null? "" : v===p? '<span class="ana-chg">no change</span>' : '<span class="ana-chg '+(v>p? "up" : "down")+'">'+(v>p? "▲ +" : "▼ −")+Math.abs(v-p)+'</span>';
+    return '<div class="ana-row" data-tip="'+esc(c.label+": "+v+" in "+cm+(p!=null? ", "+p+" in "+pm : ""))+'"><span class="ana-rl">'+esc(c.label)+'</span>'+
+      '<span class="ana-track"><span class="ana-bar" style="width:'+(v/max*100)+'%;background:'+c.color+'"></span>'+(p!=null? '<span class="ana-prev" style="left:'+(p/max*100)+'%" title="'+esc(pm)+'"></span>' : '')+'</span>'+
+      '<span class="ana-rv">'+v+'</span>'+d+'</div>';
+  }).join("")+'</div>';
+  if(lc.prev) h+='<p class="ana-dim small"><span class="ana-prevkey"></span> marks '+esc(pm)+'.</p>';
+  return h+'</section>';
+}
+function anaNewsChartsHtml(news){
+  var weeks=12;
+  var h='<section class="card"><div class="ana-cardhd"><h3>News trends, week by week</h3></div><p class="ana-dim">Stories and alerts per week over the last 12 weeks. Each chart has its own scale.'+(ANA.firstDate && anaDays(anaToday(), ANA.firstDate)<weeks*7? ' The news feed has dated stories from '+anaShortDate(ANA.firstDate)+' on, so earlier weeks are empty for now.' : '')+'</p><div class="ana-multi">';
+  ANA_SIGNALS.forEach(function(s){
+    var ser=anaWeekly(news, function(c){ return c[s.key]; }, weeks);
+    var total=ser.reduce(function(a,w){ return a+w.n; },0), last4=ser.slice(-4).reduce(function(a,w){ return a+w.n; },0), prev4=ser.slice(-8,-4).reduce(function(a,w){ return a+w.n; },0);
+    var max=anaNice(Math.max.apply(null, ser.map(function(w){ return w.n; }).concat([1])));
+    var W=260, H=96, T=8, B=18, ph=H-T-B, step=W/weeks, bw=step*0.62, bars="";
+    ser.forEach(function(w, i){
+      var hh=ph*w.n/max, x=step*i+(step-bw)/2;
+      if(w.n) bars+='<path d="'+anaTopRounded(x, T+ph-hh, bw, hh, 3)+'" class="ana-wbar'+(i>=weeks-4? " cur" : "")+'"/>';
+      bars+='<rect x="'+(step*i)+'" y="0" width="'+step+'" height="'+H+'" fill="transparent" class="ana-hit" data-tip="'+esc("Week of "+anaShortDate(w.start)+": "+w.n+" "+(w.n===1? "item" : "items"))+'"/>';
+    });
+    bars+='<line x1="0" x2="'+W+'" y1="'+(T+ph)+'" y2="'+(T+ph)+'" class="ana-gl"/>';
+    bars+='<text x="0" y="'+(H-3)+'" class="ana-ax">'+anaShortDate(ser[0].start)+'</text><text x="'+W+'" y="'+(H-3)+'" class="ana-ax" text-anchor="end">This week</text>';
+    var trend= !anaComparable(28)? "" : last4===prev4? " · Steady" : " · "+(last4>prev4? "Up" : "Down")+" from "+prev4+" the 4 weeks before";
+    h+='<div class="ana-sm"><div class="ana-smhd"><strong>'+esc(s.label)+'</strong><span>'+last4+' in the last 4 weeks'+trend+'</span></div>'+
+      '<svg viewBox="0 0 '+W+' '+H+'" class="ana-svg" role="img" aria-label="'+esc(s.label+": "+total+" items over 12 weeks, "+last4+" in the last 4 weeks")+'"><text x="0" y="'+(T+2)+'" class="ana-ax" dy="6">'+max+'</text>'+bars+'</svg></div>';
+  });
+  return h+'</div></section>';
+}
+function anaRegionTableHtml(days, watch){
+  var rows=REGIONS.map(function(r){
+    var mine=ANA.news.filter(function(c){ return c.slot===r.slot && !c.national; });
+    var lc=anaLastComplete(anaIncidentMonths(String(r.slot)));
+    function cnt(k){ return anaWindowCounts(mine, function(c){ return c[k]; }, days).cur; }
+    return { r:r, inc:lc.cur? lc.cur.grand : null, incPrev:lc.prev? lc.prev.grand : null, hate:cnt("hate"), faith:cnt("faithThreat"), weather:cnt("weather"), adv:cnt("advisory"),
+      flags:watch.filter(function(w){ return w.slot===r.slot && w.level!=="watch"; }).length };
+  });
+  var cols=[["inc","Incident reports, last month"],["hate","Hate & bias stories"],["faith","Faith communities targeted"],["weather","Weather alerts"],["adv","Security advisories"]];
+  var maxes={}; cols.forEach(function(c){ maxes[c[0]]=Math.max.apply(null, rows.map(function(x){ return x[c[0]]||0; }).concat([1])); });
+  var h='<section class="card"><h3>Regions side by side</h3><p class="ana-dim">News counts are for the last '+days+' days; darker cells are higher. Select a region to focus the page on it.</p><div class="ana-tablewrap"><table class="ana-table"><thead><tr><th>Region</th>'+
+    cols.map(function(c){ return '<th>'+esc(c[1])+'</th>'; }).join("")+'<th>Flags</th></tr></thead><tbody>';
+  rows.forEach(function(x){
+    h+='<tr><th><button type="button" class="ana-link" data-ana-region="'+x.r.slot+'">'+esc(x.r.label)+'</button></th>'+cols.map(function(c){
+      var v=x[c[0]], lvl= v==null? 0 : Math.ceil((v/maxes[c[0]])*4);
+      var extra= c[0]==="inc" && v!=null && x.incPrev!=null && v!==x.incPrev? ' <small class="'+(v>x.incPrev? "up" : "down")+'">'+(v>x.incPrev? "▲" : "▼")+Math.abs(v-x.incPrev)+'</small>' : "";
+      return '<td class="ana-heat h'+lvl+'">'+(v==null? '<span class="ana-dim">—</span>' : v)+extra+'</td>';
+    }).join("")+'<td>'+(x.flags? '<span class="ana-lv rising"><i aria-hidden="true">!</i>'+x.flags+'</span>' : '<span class="ana-dim">—</span>')+'</td></tr>';
+  });
+  return h+'</tbody></table></div></section>';
+}
+function anaWire(host){
+  host.querySelectorAll("[data-ana-region]").forEach(function(b){
+    b.addEventListener("click",function(){ ANA.region=b.getAttribute("data-ana-region"); paintAnalytics(); window.scrollTo({top:0, behavior:"smooth"}); });
+  });
+  host.querySelectorAll("[data-ana-open]").forEach(function(b){
+    b.addEventListener("click",function(){ ANA.active=false; switchRegion(+b.getAttribute("data-ana-open")); setView("preview"); });
+  });
+  host.querySelectorAll(".ana-add").forEach(function(box){
+    var w=ANA.cards[+box.getAttribute("data-ana-card")], form=box.querySelector(".ana-addform"), open=box.querySelector("[data-ana-addopen]");
+    open.addEventListener("click",function(){ form.hidden=false; open.hidden=true; box.querySelector(".ana-addmsg").textContent=""; });
+    box.querySelector("[data-ana-addcancel]").addEventListener("click",function(){ form.hidden=true; open.hidden=false; });
+    box.querySelector("[data-ana-add]").addEventListener("click",function(){ anaAddCard(box, w); });
+  });
+  var tip=$("ana-tip");
+  host.querySelectorAll("[data-tip]").forEach(function(el){
+    el.addEventListener("mousemove",function(e){
+      tip.textContent=el.getAttribute("data-tip"); tip.hidden=false;
+      var x=Math.min(e.clientX+14, window.innerWidth-tip.offsetWidth-8), y=e.clientY+16;
+      if(y+tip.offsetHeight>window.innerHeight-8) y=e.clientY-tip.offsetHeight-12;
+      tip.style.left=x+"px"; tip.style.top=y+"px";
+    });
+    el.addEventListener("mouseleave",function(){ tip.hidden=true; });
+  });
+}
+/* ---------- Add a watch-list item to a bulletin ----------
+   Act now / Elevated cards carry "Add to bulletin". It goes into one of
+   the two bulletins in progress for the card's region (every region for
+   a Nationwide card): the one going out this month, or next month's,
+   which covers this month. News-based cards become a Noteworthy story
+   (High Risk for Act now, Monitor otherwise) summing up the card and
+   its latest headlines; incident cards become a Pattern to watch. An
+   approved bulletin is locked and is skipped, as everywhere else. */
+function anaTargetMonths(){
+  var n=anaToday(), y=n.getFullYear(), m=n.getMonth()+1, ny=m===12? y+1 : y, nm=m===12? 1 : m+1;
+  return [
+    { mk:monthKey(y,m), label:MONTHS[m-1]+" bulletin", sub:"going out now, covers "+coversLabel({year:y, month:m}) },
+    { mk:monthKey(ny,nm), label:MONTHS[nm-1]+" bulletin", sub:"covers "+MONTHS[m-1]+" so far" }
+  ];
+}
+function anaBulletinFor(slot, mk){
+  for(var i=0;i<ANA.bulletins.length;i++){ var b=ANA.bulletins[i]; if(b.slot===slot && b.monthKey===mk) return b; }
+  return null;
+}
+function anaCardSlots(w){ return w.slot? [w.slot] : REGIONS.map(function(r){ return r.slot; }); }
+function anaEntryTitle(w){ return w.title; }
+function anaAlreadyIn(b, w){
+  if(!b) return false;
+  var t=anaEntryTitle(w);
+  return (b.stories||[]).some(function(x){ return x.title===t; }) || (b.patterns||[]).some(function(x){ return String(x).indexOf(t)===0; });
+}
+function anaAddHtml(w, i){
+  if(w.level==="watch" || !canWrite()) return "";
+  var months=anaTargetMonths(), slots=anaCardSlots(w);
+  var done=months.filter(function(t){ return ANA.added[w.title+"|"+t.mk] || slots.every(function(sl){ return anaAlreadyIn(anaBulletinFor(sl, t.mk), w); }); });
+  /* default: the bulletin going out now, unless it is approved (locked) or already has it */
+  var def=months[0];
+  var locked0=slots.some(function(sl){ var b=anaBulletinFor(sl, months[0].mk); return b && bulletinStatus(b)==="approved"; });
+  if(locked0 || done.indexOf(months[0])>=0) def=months[1];
+  var opts=months.map(function(t){
+    var b=w.slot? anaBulletinFor(w.slot, t.mk) : null, lock= b && bulletinStatus(b)==="approved";
+    return '<option value="'+t.mk+'"'+(t===def? ' selected' : '')+'>'+esc(t.label+" ("+(lock? "approved, locked" : t.sub)+")")+'</option>';
+  }).join("");
+  var note= done.length? '<span class="ana-addnote ok">\u2713 In the '+done.map(function(t){ return t.label; }).join(" and ")+'</span>' : '';
+  return '<div class="ana-add" data-ana-card="'+i+'">'+note+
+    '<button type="button" class="btn small" data-ana-addopen>Add to bulletin</button>'+
+    '<div class="ana-addform" hidden><label>Add to <select data-ana-mk>'+opts+'</select></label>'+
+    '<button type="button" class="btn small primary" data-ana-add>Add'+(w.slot? "" : " to all "+REGIONS.length+" regions")+'</button>'+
+    '<button type="button" class="btn small" data-ana-addcancel>Cancel</button></div>'+
+    '<p class="ana-addmsg" aria-live="polite"></p></div>';
+}
+function anaEntryFor(w){
+  var lv=ANA_LEVELS[w.level], heads=w.items.slice(0,3).map(function(c){ return c.title; });
+  if(w.kind==="incidents") return { kind:"pattern", text:anaEntryTitle(w)+" \u2014 "+w.why };
+  var d=anaToday(), tags=[{hate:"Hate crime", faith:"Faith-related", weather:"Weather", advisory:"Agency alert"}[w.kind]||"News"];
+  if(!w.slot) tags.push("Nationwide");
+  return { kind:"story", story:{ mo:MSHORT[d.getMonth()].toUpperCase(), dy:String(d.getDate()), navy:false,
+    title:anaEntryTitle(w), risk: w.level==="act"? "\u25B2 High Risk" : "\u25C9 Monitor", riskClass: w.level==="act"? "high" : "mon",
+    tags:tags, body:w.why+(heads.length? " Latest: "+heads.join("; ")+"." : ""),
+    why:"Flagged on the Analytics page ("+lv.word+") on "+anaShortDate(d)+"." } };
+}
+function anaAddToRegion(slot, mk, entry){
+  var ref=db.collection("bulletins").doc(slot+"_"+mk), reg=regionBySlot(slot);
+  return jkRowsFor(slot).then(function(rows){
+    return db.runTransaction(function(tx){
+      return tx.get(ref).then(function(doc){
+        var b;
+        if(doc.exists){ b=doc.data(); if(bulletinStatus(b)==="approved") return "locked"; }
+        else { var parts=mk.split("-"); b=blankBulletin(slot,+parts[0],+parts[1]); b.rows=rows; }
+        if(entry.kind==="story"){
+          b.stories=b.stories||[];
+          if(b.stories.some(function(x){ return x.title===entry.story.title; })) return "already";
+          var st={}; for(var k in entry.story) st[k]=entry.story[k];
+          st.origin= entry.story.tags.indexOf("Nationwide")<0? "Local" : "National";
+          b.stories.push(st);
+        } else {
+          b.patterns=b.patterns||[];
+          if(b.patterns.some(function(x){ return x===entry.text; })) return "already";
+          b.patterns.push(entry.text);
+        }
+        b.updatedAt=serverNow();
+        tx.set(ref, b);
+        return "added";
+      });
+    });
+  }).then(function(res){ return { region:reg.label, result:res }; })
+    .catch(function(e){ console.error(e); return { region:reg.label, result:"error", msg:e.message }; });
+}
+function anaAddCard(box, w){
+  if(!requireWrite()) return;
+  var mk=box.querySelector("[data-ana-mk]").value, msg=box.querySelector(".ana-addmsg"), btn=box.querySelector("[data-ana-add]");
+  var t=anaTargetMonths().filter(function(x){ return x.mk===mk; })[0], entry=anaEntryFor(w);
+  btn.disabled=true; msg.className="ana-addmsg"; msg.textContent="Adding\u2026";
+  Promise.all(anaCardSlots(w).map(function(sl){ return anaAddToRegion(sl, mk, entry); })).then(function(res){
+    btn.disabled=false;
+    var ok=res.filter(function(x){ return x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
+    var locked=res.filter(function(x){ return x.result==="locked"; }).map(function(x){ return x.region; });
+    var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
+    var where= entry.kind==="story"? "Noteworthy" : "Patterns to watch";
+    var out= ok.length? "Added to the "+t.label+" under "+where+(w.slot? "" : " for "+(ok.length===REGIONS.length? "all "+REGIONS.length+" regions" : ok.join(", ")))+". Review it in the editor before approving." : "";
+    if(locked.length) out+=(out? " " : "")+"Not added where the "+t.label+" is approved and locked: "+locked.join(", ")+".";
+    if(failed.length) out+=(out? " " : "")+"Couldn't update: "+failed.join(", ")+". Try again.";
+    msg.className="ana-addmsg"+(failed.length || !ok.length? " err" : " ok");
+    msg.textContent=out;
+    if(ok.length){ ANA.added[w.title+"|"+mk]=1; box.querySelector(".ana-addform").hidden=true; box.querySelector("[data-ana-addopen]").hidden=false; }
+  });
+}
+function renderAnalytics(){
+  var show= !!currentUser && isAdmin() && ANA.active && !state.slot && !NAT.active;
+  var p=$("panel-analytics"); if(p) p.hidden=!show;
+  if(!show){ var t=$("ana-tip"); if(t) t.hidden=true; return; }
+  var nr=$("panel-noregion"); if(nr) nr.hidden=true;
+  loadAnalytics(false);
+}
+function openAnalytics(){
+  if(!isAdmin()) return;
+  closeDrawer();
+  if(NAT.active) setNational(false);
+  state.slot=null; state.cur=null; state.curIsPlaceholder=false; state.pendingOpenMk=null;
+  ANA.active=true;
+  subscribeAll();
+  renderDrawer();
+  applyRegionGate();
+  window.scrollTo(0,0);
+}
+$("dr-analytics").addEventListener("click",openAnalytics);
 (function initRegionPicker(){
   var sel=$("dr-region"); if(!sel) return;
   var ph=document.createElement("option");
