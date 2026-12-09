@@ -1,27 +1,11 @@
 [
   {
     "groupLabel": "",
-    "id": 6,
-    "kind": "page",
-    "name": "FBI Press Releases (national)",
-    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
-    "url": "https://www.fbi.gov/news/press-releases/RSS"
-  },
-  {
-    "groupLabel": "",
     "id": 13,
     "kind": "page",
     "name": "CISA – Protecting Houses of Worship",
     "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
     "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
-  },
-  {
-    "groupLabel": "",
-    "id": 17,
-    "kind": "page",
-    "name": "CISA Cybersecurity Advisories",
-    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "",
@@ -41,19 +25,12 @@
   },
   {
     "groupLabel": "",
-    "id": 42,
-    "kind": "page",
-    "name": "NWS – National Weather Service Alerts API",
-    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
-    "url": "https://api.weather.gov/alerts/active?point="
-  },
-  {
-    "groupLabel": "",
     "id": 45,
     "kind": "page",
     "name": "Google News – faith incidents by city/ZIP",
     "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
-    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National",
@@ -62,14 +39,6 @@
     "name": "FBI — National Press Releases (RSS)",
     "note": "FBI national press releases — populates Agency Alerts on Refresh.",
     "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "National",
-    "id": 147,
-    "kind": "feed-agency",
-    "name": "CISA — All Advisories (RSS)",
-    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "National",
@@ -121,14 +90,6 @@
   },
   {
     "groupLabel": "FBI — Miami division",
-    "id": 154,
-    "kind": "feed-agency",
-    "name": "FBI Miami Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Miami HQ (Miramar) and Fort Lauderdale (Coral Springs) centers — Miami-Dade and Broward.",
-    "url": "https://www.fbi.gov/contact-us/field-offices/miami/news/press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "FBI — Miami division",
     "id": 155,
     "kind": "x",
     "name": "FBI Miami Field Office on X",
@@ -137,27 +98,11 @@
   },
   {
     "groupLabel": "FBI — Tampa division",
-    "id": 156,
-    "kind": "feed-agency",
-    "name": "FBI Tampa Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Tampa and Orlando centers (Orlando is a resident agency).",
-    "url": "https://www.fbi.gov/contact-us/field-offices/tampa/news/press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "FBI — Tampa division",
     "id": 157,
     "kind": "x",
     "name": "FBI Tampa Field Office on X",
     "note": "@FBITampa — official X account",
     "url": "https://x.com/FBITampa"
-  },
-  {
-    "groupLabel": "FBI — Jacksonville division",
-    "id": 158,
-    "kind": "feed-agency",
-    "name": "FBI Jacksonville Field Office — Press Releases (RSS)",
-    "note": "Local FBI field office press releases. Serves the Ocala center (Marion County resident agency).",
-    "url": "https://www.fbi.gov/contact-us/field-offices/jacksonville/news/press-releases/rss.xml"
   },
   {
     "groupLabel": "FBI — Jacksonville division",
@@ -294,5 +239,244 @@
     "name": "NWS Tampa Bay on X",
     "note": "@NWSTampaBay — official X account for the National Weather Service, Tampa Bay",
     "url": "https://x.com/NWSTampaBay"
+  },
+  {
+    "groupLabel": "National",
+    "id": 204,
+    "kind": "feed-national",
+    "name": "Google News — Muslim / Ismaili community incidents",
+    "note": "Faith-based: incidents and threats involving Muslim and Ismaili communities nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28Ismaili%20OR%20Jamatkhana%20OR%20mosque%20OR%20Muslim%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20%22hate%20crime%22%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "National",
+    "id": 205,
+    "kind": "feed-national",
+    "name": "Google News — houses of worship incidents",
+    "note": "Faith-based: attacks, threats and vandalism at houses of worship nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Broward County, FL",
+    "id": 206,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Broward County",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Broward County, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Broward%20County%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Broward County, FL",
+    "id": 207,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Broward County",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Broward County, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Broward%20County%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Miami, FL",
+    "id": 208,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Miami",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Miami, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Miami%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Miami, FL",
+    "id": 209,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Miami",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Miami, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Miami%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Orlando, FL",
+    "id": 210,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Orlando",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Orlando, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Orlando%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Orlando, FL",
+    "id": 211,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Orlando",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Orlando, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Orlando%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Ocala, FL",
+    "id": 212,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Ocala",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Ocala, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Ocala%22%20FL%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Ocala, FL",
+    "id": 213,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Ocala",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Ocala, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Ocala%22%20FL%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Tampa, FL",
+    "id": 214,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Tampa",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Tampa, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Tampa%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Tampa, FL",
+    "id": 215,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Tampa",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Tampa, FL.",
+    "url": "https://news.google.com/rss/search?q=%22Tampa%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "FBI — Miami division",
+    "id": 216,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Miami",
+    "note": "FBI Miami field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Miami%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "FBI — Tampa division",
+    "id": 217,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Tampa",
+    "note": "FBI Tampa field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Tampa%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "FBI — Jacksonville division",
+    "id": 218,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Jacksonville",
+    "note": "FBI Jacksonville field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Jacksonville%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 219,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — FL",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=FL"
+  },
+  {
+    "groupLabel": "National",
+    "id": 387,
+    "kind": "feed-national",
+    "name": "Google News — hate crime & faith-safety reports and studies",
+    "note": "Reports, studies and statistics on hate crimes and faith-based safety (flag as report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crime%22%20OR%20%22hate%20crimes%22%20OR%20antisemitism%20OR%20Islamophobia%20OR%20%22anti-Muslim%22%20OR%20%22religious%20bias%22%29%20%28report%20OR%20study%20OR%20survey%20OR%20statistics%20OR%20data%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 388,
+    "kind": "feed-national",
+    "name": "Google News — CAIR / ADL / FBI hate crime statistics",
+    "note": "Civil-rights and FBI hate-crime reporting (flag as report or hate crime).",
+    "url": "https://news.google.com/rss/search?q=%28CAIR%20OR%20%22Anti-Defamation%20League%22%20OR%20%22FBI%20hate%20crime%20statistics%22%20OR%20%22Southern%20Poverty%20Law%20Center%22%29%20%28hate%20OR%20bias%20OR%20threat%20OR%20report%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Broward County, FL",
+    "id": 389,
+    "kind": "feed-local",
+    "name": "Local news outlets — Broward County",
+    "note": "Local newspaper and TV coverage (sun-sentinel.com, local10.com, wsvn.com, nbcmiami.com): safety incidents, hate crimes and faith-community news around Broward County, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Asun-sentinel.com%20OR%20site%3Alocal10.com%20OR%20site%3Awsvn.com%20OR%20site%3Anbcmiami.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Miami, FL",
+    "id": 390,
+    "kind": "feed-local",
+    "name": "Local news outlets — Miami",
+    "note": "Local newspaper and TV coverage (miamiherald.com, local10.com, wsvn.com, nbcmiami.com): safety incidents, hate crimes and faith-community news around Miami, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Amiamiherald.com%20OR%20site%3Alocal10.com%20OR%20site%3Awsvn.com%20OR%20site%3Anbcmiami.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Orlando, FL",
+    "id": 391,
+    "kind": "feed-local",
+    "name": "Local news outlets — Orlando",
+    "note": "Local newspaper and TV coverage (orlandosentinel.com, wesh.com, clickorlando.com, wftv.com): safety incidents, hate crimes and faith-community news around Orlando, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aorlandosentinel.com%20OR%20site%3Awesh.com%20OR%20site%3Aclickorlando.com%20OR%20site%3Awftv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Ocala, FL",
+    "id": 392,
+    "kind": "feed-local",
+    "name": "Local news outlets — Ocala",
+    "note": "Local newspaper and TV coverage (ocala.com, wcjb.com): safety incidents, hate crimes and faith-community news around Ocala, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Aocala.com%20OR%20site%3Awcjb.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Tampa, FL",
+    "id": 393,
+    "kind": "feed-local",
+    "name": "Local news outlets — Tampa",
+    "note": "Local newspaper and TV coverage (tampabay.com, wfla.com, fox13news.com, baynews9.com): safety incidents, hate crimes and faith-community news around Tampa, FL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Atampabay.com%20OR%20site%3Awfla.com%20OR%20site%3Afox13news.com%20OR%20site%3Abaynews9.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 456,
+    "kind": "feed-agency",
+    "name": "Google News — government security advisories for faith-based organizations",
+    "note": "Government safety and security advisories, guidance and grants aimed at faith-based organizations.",
+    "url": "https://news.google.com/rss/search?q=%28CISA%20OR%20DHS%20OR%20FBI%20OR%20FEMA%29%20%28%22faith-based%22%20OR%20%22houses%20of%20worship%22%20OR%20%22places%20of%20worship%22%20OR%20%22faith%20communities%22%29%20%28advisory%20OR%20guidance%20OR%20bulletin%20OR%20warning%20OR%20security%20OR%20grant%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 457,
+    "kind": "feed-agency",
+    "name": "Google News — active shooter & targeted violence advisories",
+    "note": "Active-shooter and targeted-violence threat advisories, threat assessments and preparedness guidance.",
+    "url": "https://news.google.com/rss/search?q=%28%22active%20shooter%22%20OR%20%22targeted%20violence%22%20OR%20%22mass%20shooting%22%29%20%28advisory%20OR%20warning%20OR%20bulletin%20OR%20guidance%20OR%20%22threat%20assessment%22%20OR%20training%29%20%28DHS%20OR%20FBI%20OR%20CISA%20OR%20%22Secret%20Service%22%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 458,
+    "kind": "feed-agency",
+    "name": "Google News — NTAS terrorism advisories & heightened threat bulletins",
+    "note": "DHS NTAS bulletins and FBI/DHS joint bulletins on heightened threats.",
+    "url": "https://news.google.com/rss/search?q=%28%22National%20Terrorism%20Advisory%20System%22%20OR%20%22NTAS%20bulletin%22%20OR%20%22heightened%20threat%20environment%22%20OR%20%22joint%20intelligence%20bulletin%22%29%20when%3A60d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 459,
+    "kind": "feed-agency",
+    "name": "Google News — rising hate crime alerts",
+    "note": "Alerts and reports of rising hate crimes and bias incidents (flag as hate crime / report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crimes%22%20OR%20%22bias%20incidents%22%20OR%20antisemitic%20OR%20%22anti-Muslim%22%20OR%20Islamophobic%29%20%28rise%20OR%20increase%20OR%20surge%20OR%20spike%20OR%20warning%20OR%20alert%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Weather events & trends",
+    "id": 460,
+    "kind": "feed-weather",
+    "name": "Google News — major weather events & trends (past 30 days)",
+    "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning.",
+    "url": "https://news.google.com/rss/search?q=%28%22Florida%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   }
 ]

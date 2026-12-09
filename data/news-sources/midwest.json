@@ -1,27 +1,11 @@
 [
   {
     "groupLabel": "",
-    "id": 1,
-    "kind": "page",
-    "name": "FBI Press Releases (national)",
-    "note": "Threats, hate crimes, houses of worship. Radius: match items to centers within 20 mi; for local coverage use this region's FBI field office feed: fbi.gov/contact-us/field-offices/<city>/news/press-releases/RSS",
-    "url": "https://www.fbi.gov/news/press-releases/RSS"
-  },
-  {
-    "groupLabel": "",
     "id": 12,
     "kind": "page",
     "name": "CISA – Protecting Houses of Worship",
     "note": "DHS/CISA faith-based security guidance, Protective Security Advisors, FB-ISAO link. National resource — applies to all centers.",
     "url": "https://www.cisa.gov/topics/physical-security/protecting-houses-worship/resources"
-  },
-  {
-    "groupLabel": "",
-    "id": 16,
-    "kind": "page",
-    "name": "CISA Cybersecurity Advisories",
-    "note": "Cyber and infrastructure advisories feed. Note: CISA moved routine updates to email/GovDelivery in May 2025 — subscribe there as well.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "",
@@ -41,19 +25,12 @@
   },
   {
     "groupLabel": "",
-    "id": 39,
-    "kind": "page",
-    "name": "NWS – National Weather Service Alerts API",
-    "note": "Emergency weather per center: append the center's coordinates as ?point=LAT,LON (get them from the center ZIP). Point-based, so it covers that center; check each center in the region.",
-    "url": "https://api.weather.gov/alerts/active?point="
-  },
-  {
-    "groupLabel": "",
     "id": 47,
     "kind": "page",
     "name": "Google News – faith incidents by city/ZIP",
     "note": "Local news aggregator: add a center's city or ZIP to the search query per center (approx. 15 mi around a ZIP via the geo feed: news.google.com/rss/headlines/section/geo/<ZIP>). This is the main radius source for local PD / city incidents that never reach federal feeds.",
-    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en"
+    "url": "https://news.google.com/rss/search?q=mosque+OR+church+OR+synagogue+OR+temple+OR+%22house+of+worship%22+(attack+OR+threat+OR+vandalism+OR+arson)&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
   },
   {
     "groupLabel": "National",
@@ -62,14 +39,6 @@
     "name": "FBI — National Press Releases (RSS)",
     "note": "FBI national press releases — populates Agency Alerts on Refresh.",
     "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml"
-  },
-  {
-    "groupLabel": "National",
-    "id": 78,
-    "kind": "feed-agency",
-    "name": "CISA — All Advisories (RSS)",
-    "note": "CISA cybersecurity advisories — populates Agency Alerts on Refresh.",
-    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
   },
   {
     "groupLabel": "National",
@@ -118,5 +87,389 @@
     "name": "FEMA on X",
     "note": "@fema — official X account",
     "url": "https://x.com/fema"
+  },
+  {
+    "groupLabel": "National",
+    "id": 220,
+    "kind": "feed-national",
+    "name": "Google News — Muslim / Ismaili community incidents",
+    "note": "Faith-based: incidents and threats involving Muslim and Ismaili communities nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28Ismaili%20OR%20Jamatkhana%20OR%20mosque%20OR%20Muslim%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20%22hate%20crime%22%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "National",
+    "id": 221,
+    "kind": "feed-national",
+    "name": "Google News — houses of worship incidents",
+    "note": "Faith-based: attacks, threats and vandalism at houses of worship nationwide.",
+    "url": "https://news.google.com/rss/search?q=%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Chicago, IL",
+    "id": 222,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Chicago",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Chicago, IL.",
+    "url": "https://news.google.com/rss/search?q=%22Chicago%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Chicago, IL",
+    "id": 223,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Chicago",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Chicago, IL.",
+    "url": "https://news.google.com/rss/search?q=%22Chicago%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Naperville, IL",
+    "id": 224,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Naperville",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Naperville, IL.",
+    "url": "https://news.google.com/rss/search?q=%22Naperville%22%20IL%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Naperville, IL",
+    "id": 225,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Naperville",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Naperville, IL.",
+    "url": "https://news.google.com/rss/search?q=%22Naperville%22%20IL%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Minneapolis, MN",
+    "id": 226,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Minneapolis",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Minneapolis, MN.",
+    "url": "https://news.google.com/rss/search?q=%22Minneapolis%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Minneapolis, MN",
+    "id": 227,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Minneapolis",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Minneapolis, MN.",
+    "url": "https://news.google.com/rss/search?q=%22Minneapolis%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Milwaukee, WI",
+    "id": 228,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Milwaukee",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Milwaukee, WI.",
+    "url": "https://news.google.com/rss/search?q=%22Milwaukee%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Milwaukee, WI",
+    "id": 229,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Milwaukee",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Milwaukee, WI.",
+    "url": "https://news.google.com/rss/search?q=%22Milwaukee%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Detroit, MI",
+    "id": 230,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Detroit",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Detroit, MI.",
+    "url": "https://news.google.com/rss/search?q=%22Detroit%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Detroit, MI",
+    "id": 231,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Detroit",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Detroit, MI.",
+    "url": "https://news.google.com/rss/search?q=%22Detroit%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Lansing, MI",
+    "id": 232,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Lansing",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Lansing, MI.",
+    "url": "https://news.google.com/rss/search?q=%22Lansing%22%20MI%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Lansing, MI",
+    "id": 233,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Lansing",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Lansing, MI.",
+    "url": "https://news.google.com/rss/search?q=%22Lansing%22%20MI%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Cleveland, OH",
+    "id": 234,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Cleveland",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Cleveland, OH.",
+    "url": "https://news.google.com/rss/search?q=%22Cleveland%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Cleveland, OH",
+    "id": 235,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Cleveland",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Cleveland, OH.",
+    "url": "https://news.google.com/rss/search?q=%22Cleveland%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Kansas City, KS",
+    "id": 236,
+    "kind": "feed-local",
+    "name": "Google News — faith-related incidents near Kansas City",
+    "note": "Faith-based: incidents, threats and security news involving houses of worship or faith communities around Kansas City, KS.",
+    "url": "https://news.google.com/rss/search?q=%22Kansas%20City%22%20%28mosque%20OR%20church%20OR%20synagogue%20OR%20temple%20OR%20%22house%20of%20worship%22%20OR%20religious%20OR%20faith%20OR%20Muslim%20OR%20Ismaili%20OR%20Islamic%29%20%28attack%20OR%20threat%20OR%20vandalism%20OR%20arson%20OR%20shooting%20OR%20%22hate%20crime%22%20OR%20security%20OR%20protest%29%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "Faith & safety — Kansas City, KS",
+    "id": 237,
+    "kind": "feed-local",
+    "name": "Google News — major safety events near Kansas City",
+    "note": "High-impact safety events only (evacuations, unrest, mass-casualty, bomb threats) around Kansas City, KS.",
+    "url": "https://news.google.com/rss/search?q=%22Kansas%20City%22%20%28%22shelter%20in%20place%22%20OR%20evacuation%20OR%20riot%20OR%20%22civil%20unrest%22%20OR%20%22mass%20shooting%22%20OR%20terror%20OR%20%22state%20of%20emergency%22%20OR%20%22bomb%20threat%22%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "FBI — Chicago division",
+    "id": 238,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Chicago",
+    "note": "FBI Chicago field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Chicago%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "FBI — Minneapolis division",
+    "id": 239,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Minneapolis",
+    "note": "FBI Minneapolis field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Minneapolis%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "FBI — Milwaukee division",
+    "id": 240,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Milwaukee",
+    "note": "FBI Milwaukee field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Milwaukee%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "FBI — Detroit division",
+    "id": 241,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Detroit",
+    "note": "FBI Detroit field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Detroit%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "FBI — Cleveland division",
+    "id": 242,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Cleveland",
+    "note": "FBI Cleveland field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Cleveland%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "FBI — Kansas City division",
+    "id": 243,
+    "kind": "feed-agency",
+    "name": "Google News — FBI Kansas City",
+    "note": "FBI Kansas City field office news (the FBI's own field-office RSS feeds stopped updating in 2022).",
+    "url": "https://news.google.com/rss/search?q=%22FBI%20Kansas%20City%22%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+    "faith": true
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 244,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — IL",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=IL"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 245,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — MN",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=MN"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 246,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — WI",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=WI"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 247,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — MI",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=MI"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 248,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — OH",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=OH"
+  },
+  {
+    "groupLabel": "National Weather Service",
+    "id": 249,
+    "kind": "feed-weather",
+    "name": "NWS active alerts — KS",
+    "note": "Official watches and warnings; keep only alerts covering or near a center.",
+    "url": "https://api.weather.gov/alerts/active?area=KS"
+  },
+  {
+    "groupLabel": "National",
+    "id": 394,
+    "kind": "feed-national",
+    "name": "Google News — hate crime & faith-safety reports and studies",
+    "note": "Reports, studies and statistics on hate crimes and faith-based safety (flag as report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crime%22%20OR%20%22hate%20crimes%22%20OR%20antisemitism%20OR%20Islamophobia%20OR%20%22anti-Muslim%22%20OR%20%22religious%20bias%22%29%20%28report%20OR%20study%20OR%20survey%20OR%20statistics%20OR%20data%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 395,
+    "kind": "feed-national",
+    "name": "Google News — CAIR / ADL / FBI hate crime statistics",
+    "note": "Civil-rights and FBI hate-crime reporting (flag as report or hate crime).",
+    "url": "https://news.google.com/rss/search?q=%28CAIR%20OR%20%22Anti-Defamation%20League%22%20OR%20%22FBI%20hate%20crime%20statistics%22%20OR%20%22Southern%20Poverty%20Law%20Center%22%29%20%28hate%20OR%20bias%20OR%20threat%20OR%20report%29%20when%3A14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Chicago, IL",
+    "id": 396,
+    "kind": "feed-local",
+    "name": "Local news outlets — Chicago",
+    "note": "Local newspaper and TV coverage (chicagotribune.com, suntimes.com, nbcchicago.com, wgntv.com): safety incidents, hate crimes and faith-community news around Chicago, IL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Achicagotribune.com%20OR%20site%3Asuntimes.com%20OR%20site%3Anbcchicago.com%20OR%20site%3Awgntv.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Naperville, IL",
+    "id": 397,
+    "kind": "feed-local",
+    "name": "Local news outlets — Naperville",
+    "note": "Local newspaper and TV coverage (chicagotribune.com, dailyherald.com, nbcchicago.com): safety incidents, hate crimes and faith-community news around Naperville, IL.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Achicagotribune.com%20OR%20site%3Adailyherald.com%20OR%20site%3Anbcchicago.com%29%20%22Naperville%22%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Minneapolis, MN",
+    "id": 398,
+    "kind": "feed-local",
+    "name": "Local news outlets — Minneapolis",
+    "note": "Local newspaper and TV coverage (startribune.com, kare11.com, kstp.com, fox9.com): safety incidents, hate crimes and faith-community news around Minneapolis, MN.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Astartribune.com%20OR%20site%3Akare11.com%20OR%20site%3Akstp.com%20OR%20site%3Afox9.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Milwaukee, WI",
+    "id": 399,
+    "kind": "feed-local",
+    "name": "Local news outlets — Milwaukee",
+    "note": "Local newspaper and TV coverage (jsonline.com, tmj4.com, wisn.com, fox6now.com): safety incidents, hate crimes and faith-community news around Milwaukee, WI.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Ajsonline.com%20OR%20site%3Atmj4.com%20OR%20site%3Awisn.com%20OR%20site%3Afox6now.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Detroit, MI",
+    "id": 400,
+    "kind": "feed-local",
+    "name": "Local news outlets — Detroit",
+    "note": "Local newspaper and TV coverage (freep.com, detroitnews.com, clickondetroit.com, wxyz.com): safety incidents, hate crimes and faith-community news around Detroit, MI.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Afreep.com%20OR%20site%3Adetroitnews.com%20OR%20site%3Aclickondetroit.com%20OR%20site%3Awxyz.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Lansing, MI",
+    "id": 401,
+    "kind": "feed-local",
+    "name": "Local news outlets — Lansing",
+    "note": "Local newspaper and TV coverage (lansingstatejournal.com, wlns.com, wilx.com): safety incidents, hate crimes and faith-community news around Lansing, MI.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Alansingstatejournal.com%20OR%20site%3Awlns.com%20OR%20site%3Awilx.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Cleveland, OH",
+    "id": 402,
+    "kind": "feed-local",
+    "name": "Local news outlets — Cleveland",
+    "note": "Local newspaper and TV coverage (cleveland.com, wkyc.com, news5cleveland.com, fox8.com): safety incidents, hate crimes and faith-community news around Cleveland, OH.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Acleveland.com%20OR%20site%3Awkyc.com%20OR%20site%3Anews5cleveland.com%20OR%20site%3Afox8.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Local news — Kansas City, KS",
+    "id": 403,
+    "kind": "feed-local",
+    "name": "Local news outlets — Kansas City",
+    "note": "Local newspaper and TV coverage (kansascity.com, kshb.com, kctv5.com, fox4kc.com): safety incidents, hate crimes and faith-community news around Kansas City, KS.",
+    "url": "https://news.google.com/rss/search?q=%28site%3Akansascity.com%20OR%20site%3Akshb.com%20OR%20site%3Akctv5.com%20OR%20site%3Afox4kc.com%29%20%28police%20OR%20shooting%20OR%20threat%20OR%20%22hate%20crime%22%20OR%20vandalism%20OR%20arson%20OR%20protest%20OR%20evacuation%20OR%20mosque%20OR%20church%20OR%20synagogue%20OR%20temple%29%20when%3A3d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 461,
+    "kind": "feed-agency",
+    "name": "Google News — government security advisories for faith-based organizations",
+    "note": "Government safety and security advisories, guidance and grants aimed at faith-based organizations.",
+    "url": "https://news.google.com/rss/search?q=%28CISA%20OR%20DHS%20OR%20FBI%20OR%20FEMA%29%20%28%22faith-based%22%20OR%20%22houses%20of%20worship%22%20OR%20%22places%20of%20worship%22%20OR%20%22faith%20communities%22%29%20%28advisory%20OR%20guidance%20OR%20bulletin%20OR%20warning%20OR%20security%20OR%20grant%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 462,
+    "kind": "feed-agency",
+    "name": "Google News — active shooter & targeted violence advisories",
+    "note": "Active-shooter and targeted-violence threat advisories, threat assessments and preparedness guidance.",
+    "url": "https://news.google.com/rss/search?q=%28%22active%20shooter%22%20OR%20%22targeted%20violence%22%20OR%20%22mass%20shooting%22%29%20%28advisory%20OR%20warning%20OR%20bulletin%20OR%20guidance%20OR%20%22threat%20assessment%22%20OR%20training%29%20%28DHS%20OR%20FBI%20OR%20CISA%20OR%20%22Secret%20Service%22%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 463,
+    "kind": "feed-agency",
+    "name": "Google News — NTAS terrorism advisories & heightened threat bulletins",
+    "note": "DHS NTAS bulletins and FBI/DHS joint bulletins on heightened threats.",
+    "url": "https://news.google.com/rss/search?q=%28%22National%20Terrorism%20Advisory%20System%22%20OR%20%22NTAS%20bulletin%22%20OR%20%22heightened%20threat%20environment%22%20OR%20%22joint%20intelligence%20bulletin%22%29%20when%3A60d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "National",
+    "id": 464,
+    "kind": "feed-agency",
+    "name": "Google News — rising hate crime alerts",
+    "note": "Alerts and reports of rising hate crimes and bias incidents (flag as hate crime / report).",
+    "url": "https://news.google.com/rss/search?q=%28%22hate%20crimes%22%20OR%20%22bias%20incidents%22%20OR%20antisemitic%20OR%20%22anti-Muslim%22%20OR%20Islamophobic%29%20%28rise%20OR%20increase%20OR%20surge%20OR%20spike%20OR%20warning%20OR%20alert%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "groupLabel": "Weather events & trends",
+    "id": 465,
+    "kind": "feed-weather",
+    "name": "Google News — major weather events & trends (past 30 days)",
+    "note": "Look-back: significant weather events in the region over the past month and emerging patterns (repeat flooding, record heat, wildfire season, prolonged outages) that call for proactive planning.",
+    "url": "https://news.google.com/rss/search?q=%28%22Illinois%22%20OR%20%22Minnesota%22%20OR%20%22Wisconsin%22%20OR%20%22Michigan%22%20OR%20%22Ohio%22%20OR%20%22Kansas%22%29%20%28storm%20OR%20flooding%20OR%20flood%20OR%20hurricane%20OR%20tornado%20OR%20wildfire%20OR%20%22winter%20storm%22%20OR%20blizzard%20OR%20%22extreme%20heat%22%20OR%20%22heat%20wave%22%20OR%20%22power%20outage%22%20OR%20drought%20OR%20%22ice%20storm%22%29%20%28damage%20OR%20record%20OR%20deadly%20OR%20trend%20OR%20outlook%20OR%20season%20OR%20%22state%20of%20emergency%22%20OR%20recovery%29%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   }
 ]
