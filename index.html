@@ -601,6 +601,27 @@
   .savebar.dirty{border-color:#f0b84a;background:var(--warn-soft)}
   .savebar.dirty .savedot{background:#e0a020}
   .savebar.dirty .statusline{color:var(--text)}
+  /* Per-section meta (top right of each bulletin section): last saved
+     edit and who made it; "Edited · not saved" while it has unsaved
+     edits; "View only" for a section-limited editor. */
+  .secmeta{float:right;display:inline-flex;align-items:center;gap:10px;font:500 12.5px 'Inter',sans-serif;color:var(--dim);margin:2px 0 0 12px}
+  .secmeta strong{color:var(--text);font-weight:600}
+  .secpill{font:700 11.5px 'Inter',sans-serif;letter-spacing:.4px;text-transform:uppercase;border-radius:99px;padding:3px 9px;border:1px solid var(--border);color:var(--dim);background:var(--surface)}
+  .secpill.edited{color:#8a5a00;background:var(--warn-soft);border-color:#f0b84a}
+  .card.secdirty{border-color:#f0b84a;box-shadow:0 0 0 2px rgba(240,184,74,.35)}
+  .card.seclocked{opacity:.6;background-image:repeating-linear-gradient(135deg,transparent,transparent 12px,rgba(0,0,0,.025) 12px,rgba(0,0,0,.025) 24px)}
+  .scopebanner{background:var(--brand-soft,#eef3fa);border:1px solid var(--brand-line,#c9d8ec);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+  #leave-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:3000;padding:16px}
+  #leave-modal[hidden]{display:none}
+  #leave-modal .box{background:var(--surface);color:var(--text);border-radius:14px;padding:22px 24px;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  #leave-modal h3{margin:0 0 8px}
+  #leave-modal p{margin:0;font-size:14.5px}
+  #leave-modal .btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+  .secpick{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:2px 0 8px}
+  .secpick .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px;font-size:14px}
+  .secpick label{display:flex;gap:8px;align-items:center;font-weight:500}
+  .secpick label input{width:auto}
+  .secsum{font-size:13px;color:#1d4a7f;font-weight:600}
   /* --- News triage --- */
   #panel-news > h2{font-size:22px !important}
   .newsctl{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;box-shadow:var(--shadow)}
@@ -831,6 +852,18 @@
   </div>
 </div>
 
+<!-- ============ UNSAVED-CHANGES REMINDER ============ -->
+<div id="leave-modal" role="dialog" aria-modal="true" aria-labelledby="leave-title" hidden>
+  <div class="box">
+    <h3 id="leave-title">Save your changes?</h3>
+    <p id="leave-msg"></p>
+    <div class="btns">
+      <button type="button" class="btn" id="leave-keep">Keep editing</button>
+      <button type="button" class="btn danger" id="leave-discard">Discard changes</button>
+      <button type="button" class="btn primary" id="leave-save">Save changes</button>
+    </div>
+  </div>
+</div>
 <!-- ============ APP ============ -->
 <div id="app" class="wrap" hidden>
   <div class="topbar">
@@ -992,6 +1025,7 @@
   <!-- ===== EDITOR ===== -->
   <section class="panel" id="panel-editor">
     <nav class="ednav no-print" id="ednav" aria-label="Jump to bulletin section"></nav>
+    <div class="scopebanner no-print" id="sec-scope" hidden></div>
     <div class="card" id="sec-month" data-navlabel="Month">
       <h3>Bulletin month</h3>
       <div class="rowflex">
@@ -1044,6 +1078,7 @@
     <div class="savebar no-print" id="savebar">
       <span class="savedot" aria-hidden="true"></span>
       <p class="statusline" id="save-status" role="status">All changes saved.</p>
+      <button type="button" class="btn" id="btn-discard" hidden>Discard changes</button>
       <button type="button" class="btn primary" id="btn-save">Save bulletin</button>
     </div>
   </section>
@@ -3548,7 +3583,7 @@ $("btn-google").addEventListener("click",function(){
   auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
     .catch(function(e){ authError(e.message); });
 });
-$("btn-signout").addEventListener("click",function(){ auth.signOut(); });
+$("btn-signout").addEventListener("click",function(){ guardLeave(function(){ setDirty(false); auth.signOut(); }); });
 $("btn-signout-wait").addEventListener("click",function(){ auth.signOut(); });
 
 /* ================= Roles & access =================
@@ -3566,7 +3601,7 @@ $("btn-signout-wait").addEventListener("click",function(){ auth.signOut(); });
    Roles gate the UI here AND the write paths below (requireWrite);
    firestore.rules in this repo carries the same model for server-side
    enforcement once it is deployed in the Firebase Console. */
-var currentUser=null, myRole=null, myRegion=null, roleUnsub=null, landedRegion=false;
+var currentUser=null, myRole=null, myRegion=null, mySections=null, roleUnsub=null, landedRegion=false;
 /* Regional users: a Reader or Editor whose role doc carries a region
    (slot 1-7) sees only that region — the app opens straight onto it,
    the region dropdown offers only it, and National is not offered.
@@ -3622,6 +3657,7 @@ function resolveRole(user){
     var d=snap.exists? snap.data() : null;
     myRole=(d && d.role)? d.role : null;
     myRegion=(d && d.region)? +d.region : null;
+    mySections=(d && Array.isArray(d.sections))? d.sections : null;
     if(myRole) enterApp();
     else { showScreen("waiting"); $("wait-msg").textContent="Your account does not have access yet."; refreshClaimVisibility(); }
     applyRoleUI();
@@ -3788,6 +3824,7 @@ function completedBulletin(){
 }
 function openDrawerBulletin(b){
   if(!state.slot && !NAT.active) return; /* no region yet: the entry does not navigate */
+  if(edDirty){ closeDrawer(); guardLeave(function(){ openDrawerBulletin(b); }); return; }
   closeDrawer();
   if(b) loadIntoEditor(b);
   else if(!state.cur) maybeLoadEditor();
@@ -3864,8 +3901,7 @@ function renderArchivesPage(){
   host.querySelectorAll("[data-arch]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var b=state.bulletins[btn.getAttribute("data-arch")];
-      if(b) loadIntoEditor(b);
-      setView("preview");
+      guardLeave(function(){ if(b) loadIntoEditor(b); setView("preview"); });
     });
   });
 }
@@ -4116,10 +4152,19 @@ function renderUsersPanel(users, roles){
     var dis=locked? " disabled" : "";
     var roleNote= role? ' <span style="color:var(--dim);font-size:12.5px">· '+esc(roleLabel(role))+'</span>'
                       : ' <span style="color:var(--dim);font-size:12.5px">· No role — waiting</span>';
-    return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+roleNote+'<br><span>'+esc(u.email||"")+'</span></div>'+
+    var secs=(role==="editor" && roles[u.uid] && Array.isArray(roles[u.uid].sections))? roles[u.uid].sections : null;
+    var secNote= role==="editor"? '<div class="secsum">Can edit: '+(secs? (secs.length? esc(secs.map(sectionLabel).join(", ")) : "no sections") : "All sections")+'</div>' : '';
+    var secBtn= role==="editor"? '<button type="button" class="btn small" data-secs-for="'+esc(u.uid)+'" aria-expanded="'+(usersSecsOpen===u.uid)+'"'+dis+'>Sections ('+(secs? secs.length+' of '+SECTIONS.length : 'all')+')</button>' : '';
+    var picker= (role==="editor" && usersSecsOpen===u.uid && !locked)? '<div class="secpick" data-secpick="'+esc(u.uid)+'">'+
+        '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px"><strong>Sections '+esc((u.displayName||u.email||"this person").split(" ")[0])+' can edit</strong>'+
+        '<label style="display:inline-flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" data-secall="'+esc(u.uid)+'"'+(secs?"":" checked")+'> All sections</label></div>'+
+        '<div class="grid2">'+SECTIONS.map(function(sec){ return '<label><input type="checkbox" data-sec-for="'+esc(u.uid)+'" value="'+sec[0]+'"'+((!secs || secs.indexOf(sec[0])>=0)?" checked":"")+(secs?"":" disabled")+'> '+esc(sec[1])+'</label>'; }).join("")+'</div>'+
+        '<p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">Unchecked sections are view-only for this person. Changes save right away.</p></div>' : '';
+    return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+roleNote+'<br><span>'+esc(u.email||"")+'</span>'+secNote+'</div>'+
       '<select data-role-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'" aria-label="Role for '+esc(u.email||u.uid)+'"'+dis+'>'+opts+'</select>'+
       ((role==="reader" || role==="editor")? '<select data-region-for="'+esc(u.uid)+'" aria-label="Region for '+esc(u.email||u.uid)+'"'+dis+'>'+regionOptionsHtml(roles[u.uid] && roles[u.uid].region)+'</select>' : '')+
-      '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'"'+dis+'>Remove access</button></div>';
+      secBtn+
+      '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'"'+dis+'>Remove access</button></div>'+picker;
   }
   if(!users.length) host.innerHTML='<p style="color:var(--dim)">No one has signed in yet.</p>';
   else if(!usersRegion) host.innerHTML=users.map(rowHtml).join("");
@@ -4141,6 +4186,27 @@ function renderUsersPanel(users, roles){
   });
   host.querySelectorAll("[data-region-for]").forEach(function(sel){
     sel.addEventListener("change",function(){ setUserRegion(sel.getAttribute("data-region-for"), sel.value); });
+  });
+  host.querySelectorAll("[data-secs-for]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var uid=b.getAttribute("data-secs-for");
+      usersSecsOpen= usersSecsOpen===uid? null : uid;
+      renderUsersPanel(users, roles);
+    });
+  });
+  host.querySelectorAll("[data-secall]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      var uid=cb.getAttribute("data-secall");
+      /* unticking "All sections" starts from every section ticked, so nothing changes until a box is cleared */
+      setUserSections(uid, cb.checked? null : SECTIONS.map(function(x){ return x[0]; }));
+    });
+  });
+  host.querySelectorAll("[data-sec-for]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      var uid=cb.getAttribute("data-sec-for");
+      var list=[].slice.call(host.querySelectorAll('[data-sec-for="'+uid+'"]')).filter(function(x){ return x.checked; }).map(function(x){ return x.value; });
+      setUserSections(uid, list);
+    });
   });
   host.querySelectorAll("[data-remove-for]").forEach(function(b){
     b.addEventListener("click",function(){ setUserRole(b.getAttribute("data-remove-for"), "", b.getAttribute("data-cur-role")||""); });
@@ -4179,6 +4245,19 @@ function setUserRole(uid, role, prevRole, region){
   }
   p.then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
    .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
+}
+/* Section limits for an Editor: null = the whole bulletin, else the
+   list of section keys they may edit (see SECTIONS, sectionLimit and
+   firestore.rules sectionsAllow). */
+var usersSecsOpen=null;
+function setUserSections(uid, list){
+  if(!isAdmin()) return;
+  if(currentUser && uid===currentUser.uid) return;
+  var cur=usersRoles[uid]||{};
+  if(cur.role!=="editor") return;
+  db.collection("userroles").doc(uid).update({ sections:list, updatedAt:serverNow() })
+    .then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
+    .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
 }
 function setUserRegion(uid, value){
   if(!isAdmin()) return;
@@ -4260,7 +4339,7 @@ auth.onAuthStateChanged(function(user){
   if(!user){
     clearSubs();
     if(roleUnsub){ roleUnsub(); roleUnsub=null; }
-    currentUser=null; myRole=null; myRegion=null; landedRegion=false;
+    currentUser=null; myRole=null; myRegion=null; mySections=null; landedRegion=false;
     stopHome();
     state.slot=null; state.cur=null;
     showScreen("auth");
@@ -5204,6 +5283,7 @@ function seedRegion(){
 function switchRegion(slot){
   var lr=lockedRegion();
   if(lr && slot!==lr) return; /* a regional user stays in their own region */
+  if(edDirty && slot!==state.slot){ guardLeave(function(){ switchRegion(slot); }, function(){ renderDrawer(); renderSetupRegion(); }); return; }
   if(NAT.active) setNational(false);
   state.slot=slot; state.cur=null;
   try{ localStorage.setItem("ivss-last-region", String(slot)); }catch(e){}
@@ -5316,6 +5396,7 @@ function openRegionFromHome(slot){
 function goHome(){
   if(!isAdmin()) return;
   closeDrawer();
+  if(edDirty){ guardLeave(goHome, function(){ renderDrawer(); }); return; }
   if(NAT.active) setNational(false);
   state.slot=null; state.cur=null; state.curIsPlaceholder=false; state.pendingOpenMk=null;
   ANA.active=false;
@@ -5926,6 +6007,7 @@ $("dr-analytics").addEventListener("click",openAnalytics);
    are views of their own, reached from the drawer. */
 var ALL_VIEWS=["editor","preview","jk","news","archives","setup","users"];
 function setView(view){
+  if(state.view==="editor" && view!=="editor" && edDirty){ guardLeave(function(){ setView(view); }); return; } /* unsaved edits: ask first */
   if(view==="setup" && !canWrite()) view="preview"; /* Setup is editor/admin only, enforced here as well as in the drawer */
   if(view==="users" && !isAdmin()) view="preview"; /* Roles & Users is admin only, same rule */
   state.view=view;
@@ -5982,8 +6064,7 @@ function renderDraftSwitch(){
   host.querySelectorAll("[data-openmk]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var b=state.bulletins[btn.getAttribute("data-openmk")]; if(!b || (state.cur && state.cur.monthKey===b.monthKey)) return;
-      if(typeof edDirty!=="undefined" && edDirty && !confirm("You have unsaved changes in "+state.cur.monthLabel+". Switch anyway?")) return;
-      loadIntoEditor(b); if(state.view==="preview") renderPreview();
+      guardLeave(function(){ loadIntoEditor(b); if(state.view==="preview") renderPreview(); });
     });
   });
 }
@@ -6050,6 +6131,7 @@ function countMaps(rows){
 }
 function countsByName(rows){ return countMaps(rows).byName; }
 function loadIntoEditor(b){
+  edBase=clone(b); /* the copy Discard changes goes back to */
   state.cur=clone(b); state.curJkSig=jkSignature(); state.curIsPlaceholder=false;
   $("ed-month").value=state.cur.month; $("ed-year").value=state.cur.year; $("ed-period").value=state.cur.periodKind||"full";
   $("ed-monthlabel").textContent="Editing the "+state.cur.monthLabel+" bulletin · covers "+coversLabel(state.cur)+" data · reporting period "+state.cur.period;
@@ -6106,9 +6188,10 @@ function renderArchives(){
 }
 $("ed-archives").addEventListener("change",function(){
   var k=$("ed-archives").value;
-  if(k && state.bulletins[k]) loadIntoEditor(state.bulletins[k]);
+  if(k && state.bulletins[k]) guardLeave(function(){ loadIntoEditor(state.bulletins[k]); }, function(){ $("ed-archives").value=""; });
 });
 $("btn-newmonth").addEventListener("click",function(){
+  if(edDirty){ guardLeave(function(){ $("btn-newmonth").click(); }); return; }
   var y=+$("ed-year").value, m=+$("ed-month").value;
   var b=blankBulletin(state.slot,y,m);
   b.periodKind=$("ed-period").value; b.period=periodLabel(y,m,b.periodKind);
@@ -6301,6 +6384,7 @@ function applyLockState(){
     if(el.id==="ed-archives" || el.id==="ed-month" || el.id==="ed-year" || el.id==="ed-period" || el.id==="btn-newmonth") return;
     el.disabled=locked;
   });
+  applySectionAccess();
 }
 
 /* ----- Repeatable sections ----- */
@@ -6366,45 +6450,206 @@ function collectEditor(){
   c.sources=$("ed-sources").value;
   return c;
 }
-$("btn-save").addEventListener("click",function(){
-  if(!requireWrite()) return;
+/* Save. Resolves true once the bulletin is stored, false if nothing
+   was saved (locked, no access, error). Each section edited since the
+   last save gets a secMeta stamp {at, by, byUid} — the "Last updated
+   … by …" line on that section. A section-limited editor's save
+   carries ONLY their sections, laid over the stored copy, so it can
+   never overwrite someone else's newer edit elsewhere in the bulletin
+   (firestore.rules enforces the same limit). */
+function saveBulletin(){
+  if(!requireWrite()) return Promise.resolve(false);
+  var st=$("save-status");
   if(state.cur && bulletinLocked(state.cur)){
-    var lst=$("save-status");
-    lst.textContent="This bulletin is approved and locked — changes were not saved.";
-    lst.className="statusline err";
-    return;
+    st.textContent="This bulletin is approved and locked — changes were not saved.";
+    st.className="statusline err";
+    return Promise.resolve(false);
   }
-  var c=collectEditor(); if(!c) return;
+  var c=collectEditor(); if(!c) return Promise.resolve(false);
+  var limit=sectionLimit(), stored=state.bulletins[c.monthKey];
+  if(limit && !stored){
+    st.textContent="Only someone who can edit the whole bulletin can start a new month's bulletin."; st.className="statusline err";
+    return Promise.resolve(false);
+  }
   state.curIsPlaceholder=false;
-  var st=$("save-status"); st.textContent="Saving…"; st.className="statusline";
-  var out=clone(c); delete out.curJkSig;
-  out.slot=state.slot; out.updatedAt=serverNow(); out.updatedBy=(auth.currentUser&&auth.currentUser.email)||"";
-  db.collection("bulletins").doc(state.slot+"_"+c.monthKey).set(out).then(function(){
-    st.textContent="Saved — "+c.monthLabel+" is in the Archives dropdown."; st.className="statusline ok";
+  st.textContent="Saving…"; st.className="statusline";
+  var who=(auth.currentUser && (auth.currentUser.displayName || auth.currentUser.email)) || "";
+  var uid=(auth.currentUser && auth.currentUser.uid) || "";
+  var edited=Object.keys(dirtySecs).filter(function(k){ return !limit || limit.indexOf(k)>=0; });
+  var ref=db.collection("bulletins").doc(state.slot+"_"+c.monthKey), write;
+  var local=clone((stored && stored.secMeta) || c.secMeta || {});
+  edited.forEach(function(k){ local[k]={ at:Date.now(), by:who }; });
+  if(limit){
+    /* only this editor's edited sections + their stamps */
+    var upd={ updatedAt:serverNow(), updatedBy:(auth.currentUser&&auth.currentUser.email)||"" };
+    SECTIONS.forEach(function(sec){ if(edited.indexOf(sec[0])>=0) sec[2].forEach(function(f){ upd[f]=clone(c[f]); }); });
+    edited.forEach(function(k){ upd["secMeta."+k]={ at:serverNow(), by:who, byUid:uid }; });
+    write=ref.update(upd);
+  }else{
+    var out=clone(c); delete out.curJkSig;
+    var meta={}, sm=(stored && stored.secMeta) || {};
+    Object.keys(sm).forEach(function(k){ meta[k]=sm[k]; }); /* keep the stored stamps as they are */
+    edited.forEach(function(k){ meta[k]={ at:serverNow(), by:who, byUid:uid }; });
+    out.secMeta=meta;
+    out.slot=state.slot; out.updatedAt=serverNow(); out.updatedBy=(auth.currentUser&&auth.currentUser.email)||"";
+    write=ref.set(out);
+  }
+  return write.then(function(){
+    if(limit){
+      var saved=clone(stored);
+      SECTIONS.forEach(function(sec){ if(edited.indexOf(sec[0])>=0) sec[2].forEach(function(f){ saved[f]=clone(c[f]); }); });
+      saved.secMeta=local;
+      loadIntoEditor(saved);
+    }else{
+      state.cur.secMeta=local; edBase=clone(state.cur);
+    }
     setDirty(false);
-  }).catch(function(e){ st.textContent="Save failed: "+e.message; st.className="statusline err"; });
-});
+    st.textContent="Saved — "+c.monthLabel+" is in the Archives dropdown."; st.className="statusline ok";
+    return true;
+  }).catch(function(e){ st.textContent="Save failed: "+e.message; st.className="statusline err"; return false; });
+}
+$("btn-save").addEventListener("click",function(){ saveBulletin(); });
 
 /* ----- Unsaved-changes indicator + section jump bar -----
    Any edit inside the editor marks the bulletin dirty: the sticky save
    bar at the bottom of the editor says so and the browser warns before
    the page is closed. A successful save (above) clears it; loading a
    different bulletin into the editor clears it too. */
-var edDirty=false;
+var edDirty=false, edBase=null, dirtySecs={};
+/* The bulletin's editable sections: key (the card is #sec-<key>),
+   label, and the bulletin fields the section owns. */
+var SECTIONS=[
+  ["counts","Incident counts",["rows"]], ["glance","At a glance",["glance"]],
+  ["insights","Insight cards",["insights"]], ["critical","Most critical reports",["critical"]],
+  ["stories","Noteworthy incidents",["stories"]], ["chips","News chips",["chips"]],
+  ["trend","Trend watch",["trend"]], ["patterns","Patterns",["patterns"]],
+  ["actions","Recommended actions",["actions"]], ["next","Next 30–90 days",["next"]],
+  ["sources","Sources line",["sources"]]
+];
+function sectionLabel(k){ for(var i=0;i<SECTIONS.length;i++) if(SECTIONS[i][0]===k) return SECTIONS[i][1]; return k; }
+/* Section-limited editors: an Editor whose role doc carries a
+   "sections" list may edit only those sections; everyone else edits
+   the whole bulletin. */
+function sectionLimit(){ return (myRole==="editor" && Array.isArray(mySections))? mySections : null; }
+function canEditSection(k){ var l=sectionLimit(); return !l || l.indexOf(k)>=0; }
 function setDirty(on){
   edDirty=!!on;
+  if(!edDirty) dirtySecs={};
   var bar=$("savebar"); if(bar) bar.classList.toggle("dirty", edDirty);
-  if(edDirty){ var st=$("save-status"); st.textContent="Unsaved changes"; st.className="statusline"; }
+  var dc=$("btn-discard"); if(dc) dc.hidden=!edDirty;
+  var sb=$("btn-save"); if(sb) sb.textContent= edDirty? "Save changes" : "Save bulletin";
+  if(edDirty){
+    var names=Object.keys(dirtySecs).map(sectionLabel), st=$("save-status");
+    st.textContent= names.length? "Unsaved changes in "+names.length+" section"+(names.length===1?"":"s")+": "+names.join(", ") : "Unsaved changes";
+    st.className="statusline";
+  }
+  renderSectionMeta();
 }
+function markSecDirty(el){
+  var card=el && el.closest && el.closest('#panel-editor .card[id^="sec-"]');
+  var k=card? card.id.slice(4) : null;
+  if(k==="month") return; /* month pickers retarget, they are not content edits */
+  if(k && SECTIONS.some(function(x){ return x[0]===k; })) dirtySecs[k]=true;
+  setDirty(true);
+}
+/* Discard: back to the copy last loaded or saved; nothing is written. */
+function discardEdits(){
+  if(edBase){ var ph=state.curIsPlaceholder; loadIntoEditor(edBase); state.curIsPlaceholder=ph; }
+  setDirty(false);
+  var st=$("save-status"); st.textContent="Changes discarded."; st.className="statusline";
+  if(state.view==="preview") renderPreview();
+}
+$("btn-discard").addEventListener("click",function(){ discardEdits(); });
+/* "Last updated … by …" (or the unsaved / view-only markers) at the
+   top right of each section, plus the section-limited editor's
+   banner. Rewritten only when it changes, so the editor's DOM
+   observer below does not loop. */
+function fmtSecTime(v){
+  var t=tsMillis(v); if(!t) return "";
+  return new Date(t).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+}
+function renderSectionMeta(){
+  if(!SECTIONS) return; /* called before this part of the script ran */
+  if(!dirtySecs) dirtySecs={};
+  var meta=(state.cur && state.cur.secMeta) || {};
+  SECTIONS.forEach(function(sec){
+    var card=$("sec-"+sec[0]); if(!card) return;
+    var h=card.querySelector("h3"); if(!h) return;
+    var span=h.querySelector(".secmeta");
+    if(!span){ span=document.createElement("span"); span.className="secmeta no-print"; h.insertBefore(span, h.firstChild); }
+    var m=meta[sec[0]], html="";
+    if(dirtySecs[sec[0]]) html='<span class="secpill edited">Edited · not saved</span>';
+    else{
+      if(!canEditSection(sec[0])) html+='<span class="secpill">View only</span>';
+      html+= (m && tsMillis(m.at))? '<span>Last updated <strong>'+esc(fmtSecTime(m.at))+'</strong>'+(m.by? ' by <strong>'+esc(m.by)+'</strong>' : '')+'</span>'
+                                  : '<span>No edits recorded yet</span>';
+    }
+    if(span.innerHTML!==html) span.innerHTML=html;
+    card.classList.toggle("secdirty", !!dirtySecs[sec[0]]);
+    card.classList.toggle("seclocked", !canEditSection(sec[0]));
+  });
+  var b=$("sec-scope"), l=sectionLimit();
+  if(b){
+    var t= l? '<strong>You can edit '+l.length+' section'+(l.length===1?"":"s")+':</strong> '+esc(l.map(sectionLabel).join(", ")||"none")+'. The rest of the bulletin is view-only for you.' : "";
+    if(b.innerHTML!==t) b.innerHTML=t;
+    b.hidden=!l;
+  }
+}
+/* Freeze what a section-limited editor may not change: the sections
+   outside their list, and retargeting / starting a month (which
+   would move the whole bulletin). Runs after applyLockState. */
+function applySectionAccess(){
+  if(!SECTIONS) return;
+  var l=sectionLimit(), pe=$("panel-editor"); if(!pe) return;
+  SECTIONS.forEach(function(sec){
+    if(canEditSection(sec[0])) return;
+    var card=$("sec-"+sec[0]); if(!card) return;
+    card.querySelectorAll("input, textarea, select, button").forEach(function(el){ el.disabled=true; });
+  });
+  if(l){ ["ed-month","ed-year","ed-period","btn-newmonth"].forEach(function(id){ var el=$(id); if(el) el.disabled=true; });
+         if(!canEditSection("counts")){ var sj=$("btn-syncjk"); if(sj) sj.disabled=true; } }
+  renderSectionMeta();
+}
+/* The reminder: leaving the editor with unsaved edits asks first —
+   Keep editing / Discard changes / Save changes. Leaving without
+   saving (or Discard) stores nothing. guardLeave(go) runs go() at
+   once when nothing is unsaved; cancel() runs on Keep editing. */
+var leaveGo=null, leaveCancel=null;
+function guardLeave(go, cancel){
+  if(!edDirty || !state.cur){ go(); return; }
+  leaveGo=go; leaveCancel=cancel||null;
+  var names=Object.keys(dirtySecs).map(sectionLabel);
+  $("leave-msg").innerHTML="You edited "+(names.length? names.map(function(n){ return "<strong>"+esc(n)+"</strong>"; }).join(", ") : "this bulletin")+
+    " in the "+esc(regionBySlot(state.slot).label)+" "+esc(state.cur.monthLabel||"")+" bulletin and haven't saved. If you leave without saving, those edits are lost.";
+  $("leave-modal").hidden=false;
+  $("leave-save").focus();
+}
+function closeLeave(){ $("leave-modal").hidden=true; leaveGo=null; leaveCancel=null; }
+$("leave-keep").addEventListener("click",function(){ var c=leaveCancel; closeLeave(); if(c) c(); });
+$("leave-discard").addEventListener("click",function(){ var g=leaveGo; closeLeave(); discardEdits(); if(g) g(); });
+$("leave-save").addEventListener("click",function(){
+  var g=leaveGo, c=leaveCancel; closeLeave();
+  saveBulletin().then(function(ok){ if(ok){ if(g) g(); } else if(c) c(); });
+});
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !$("leave-modal").hidden) $("leave-keep").click(); });
 (function initEditorChrome(){
   var pe=$("panel-editor");
   ["input","change"].forEach(function(ev){
-    pe.addEventListener(ev,function(e){
-      if(e.target.closest && e.target.closest("#sec-month")) return; /* month pickers retarget, they are not content edits */
-      setDirty(true);
-    });
+    pe.addEventListener(ev,function(e){ markSecDirty(e.target); });
   });
-  pe.addEventListener("click",function(e){ if(e.target.closest("[data-add],#btn-addrow")) setDirty(true); });
+  pe.addEventListener("click",function(e){
+    var b=e.target.closest("[data-add],#btn-addrow,[data-delrow],[data-delrep]");
+    if(b) markSecDirty(b);
+  });
+  /* Re-renders (repeatables, KPI grid) create fresh inputs: re-apply
+     the approval lock and the section limits to them. */
+  if("MutationObserver" in window){
+    var pending=false;
+    new MutationObserver(function(){
+      if(pending) return; pending=true;
+      setTimeout(function(){ pending=false; applyLockState(); },0);
+    }).observe(pe,{childList:true, subtree:true});
+  }
   window.addEventListener("beforeunload",function(e){ if(edDirty){ e.preventDefault(); e.returnValue=""; } });
   /* the jump bar sticks right under the (sticky) header, whatever its height */
   var tb=document.querySelector(".topbar");
@@ -6828,6 +7073,7 @@ function natTotals(b){
 }
 function setNational(on){
   if(on && lockedRegion()) return; /* National compiles every region: not for a regional user */
+  if(on && edDirty){ guardLeave(function(){ setNational(true); }, function(){ renderDrawer(); }); return; }
   NAT.active=!!on;
   document.body.classList.toggle("nat-active", NAT.active);
   var vb=document.querySelector(".views");

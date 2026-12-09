@@ -20,6 +20,9 @@ rules_version = '2';
 //                        assign any role; an Admin can assign only
 //                        Reader/Editor and cannot modify or remove
 //                        an Admin's or a Super Admin's access.
+//                        Optional sections (list of bulletin section
+//                        keys) on an Editor limits which sections they
+//                        may change; see sectionsAllow().
 //                        Optional region (slot 1-7) on a Reader/Editor
 //                        makes them a regional user: they can read and
 //                        write only that region's data. No region, or
@@ -74,6 +77,22 @@ service cloud.firestore {
     }
     function canSeeSlot(slot) {
       return isAdminTier() || myRegion() == null || myRegion() == slot;
+    }
+    // Section-limited editors: an Editor whose role doc carries a
+    // "sections" list (e.g. ['counts','glance','stories']) may change
+    // only those parts of a bulletin, plus the save stamps and status.
+    // No list (or any other role) means the whole bulletin, as before.
+    // Section key -> bulletin field is 1:1 except counts -> rows.
+    function mySections() {
+      return myRole() == 'editor' ? get(rolePath()).data.get('sections', null) : null;
+    }
+    function bulletinFieldsFor(secs) {
+      return secs.concat(secs.hasAny(['counts']) ? ['rows'] : [])
+                 .concat(['updatedAt', 'updatedBy', 'secMeta', 'status']);
+    }
+    function sectionsAllow() {
+      return mySections() == null
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(bulletinFieldsFor(mySections()));
     }
     function bootstrapOpen() {
       return !exists(/databases/$(database)/documents/appmeta/bootstrap);
@@ -168,8 +187,10 @@ service cloud.firestore {
     // by its "slot_N" id).
     match /bulletins/{doc} {
       allow read: if hasRole() && canSeeSlot(resource.data.get('slot', null));
-      allow create, update: if isWriter() && canSeeSlot(request.resource.data.get('slot', null));
-      allow delete: if isWriter() && canSeeSlot(resource.data.get('slot', null));
+      // a section-limited editor cannot start or delete a whole bulletin
+      allow create: if isWriter() && mySections() == null && canSeeSlot(request.resource.data.get('slot', null));
+      allow update: if isWriter() && canSeeSlot(request.resource.data.get('slot', null)) && sectionsAllow();
+      allow delete: if isWriter() && mySections() == null && canSeeSlot(resource.data.get('slot', null));
     }
     match /jkcenters/{doc} {
       allow read: if hasRole() && canSeeSlot(resource.data.get('slot', null));
