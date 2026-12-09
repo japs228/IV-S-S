@@ -7410,6 +7410,8 @@ function renderStatusBars(){
         else html+='<span class="locknote">Only someone with Approval can approve.</span>';
       }
     }
+    if(isAdmin() && c && s==="approved" && !state.curIsPlaceholder) html+=reopenButtonsHtml();
+    if(c && s!=="approved" && c.reopenedBy) html+='<span class="locknote">Reopened by '+esc(c.reopenedBy)+(c.reopenedAt? ' · '+esc(fmtSecTime(c.reopenedAt)) : '')+'</span>';
     if(isAdmin() && c && s==="approved")
       html+='<label class="ovr"><input type="checkbox" id="override-lock" '+(overrideLock?"checked":"")+' /> Override lock (admin) — edit while approved</label>';
     host.innerHTML=html;
@@ -7427,21 +7429,40 @@ function renderStatusBars(){
       pv.insertAdjacentHTML("beforeend",' <button type="button" class="btn small coral" data-status-to="approved">Approve bulletin</button>');
       pv.querySelector("[data-status-to]").addEventListener("click",function(){ setBulletinStatus("approved"); });
     }
+    /* Admins can reopen an approved bulletin from the Preview too */
+    if(state.cur && !state.curIsPlaceholder && isAdmin() && bulletinStatus(state.cur)==="approved"){
+      pv.insertAdjacentHTML("beforeend"," "+reopenButtonsHtml());
+      pv.querySelectorAll("[data-status-to]").forEach(function(b){ b.addEventListener("click",function(){ setBulletinStatus(b.getAttribute("data-status-to")); }); });
+    }
   }
   applyLockState();
   renderSetupBanner();
   renderDrawer(); /* the drawer's Current Month status label and the header region label ride the same paint */
 }
+/* Reopen: an Admin / Super Admin can move an approved bulletin back
+   to Review or to Draft, which unlocks it. Who reopened it and when is
+   stored on the bulletin (reopenedBy / reopenedAt) and shown in the
+   status bar until it is approved again. */
+function reopenButtonsHtml(){
+  return '<button type="button" class="btn small" data-status-to="inreview" title="Unlock and send back to review">Reopen for review</button>'+
+         '<button type="button" class="btn small" data-status-to="draft" title="Unlock and send back to draft">Back to draft</button>';
+}
 function setBulletinStatus(to){
-  if(!canWrite() && !(to==="approved" && canApprove())) return;
   var c=state.cur; if(!c || state.curIsPlaceholder) return;
   var from=bulletinStatus(c);
-  var allowed=(from==="draft" && to==="inreview") || (from==="inreview" && to==="draft") || (from==="inreview" && to==="approved");
+  var reopen=(from==="approved" && (to==="inreview" || to==="draft"));
+  if(reopen){ if(!isAdmin()) return; } /* reopening is Admin / Super Admin only */
+  else if(!canWrite() && !(to==="approved" && canApprove())) return;
+  var allowed=reopen || (from==="draft" && to==="inreview") || (from==="inreview" && to==="draft") || (from==="inreview" && to==="approved");
   if(!allowed) return;
   if(to==="approved" && !canApprove()) return; /* approving needs the Approval permission, enforced here as well as in the UI */
+  if(reopen && !confirm("Reopen the "+(c.monthLabel||"")+" bulletin? It will be unlocked and moved back to "+(to==="draft"? "Draft" : "Review")+".")) return;
+  var upd={status:to, updatedAt:serverNow()};
+  var who=(auth.currentUser && (auth.currentUser.displayName || auth.currentUser.email)) || "";
+  if(reopen){ upd.reopenedBy=who; upd.reopenedAt=serverNow(); c.reopenedBy=who; c.reopenedAt=Date.now(); }
   c.status=to;
   if(to!=="approved") overrideLock=false;
-  db.collection("bulletins").doc(state.slot+"_"+c.monthKey).update({status:to, updatedAt:serverNow()})
+  db.collection("bulletins").doc(state.slot+"_"+c.monthKey).update(upd)
     .then(function(){ renderStatusBars(); if(state.view==="preview") renderPreview(); })
     .catch(function(e){ alert("Status change failed: "+e.message); });
   renderStatusBars();

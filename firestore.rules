@@ -102,10 +102,13 @@ service cloud.firestore {
     function canApprove() {
       return isAdminTier() || (hasRole() && get(rolePath()).data.get('approve', false) == true);
     }
+    // Approving needs Approval (or an admin tier); reopening an
+    // approved bulletin (approved -> review/draft) needs an admin tier.
     function approvalOk() {
       return request.resource.data.get('status', 'draft') == resource.data.get('status', 'draft')
-        || !(request.resource.data.get('status', 'draft') == 'approved' || resource.data.get('status', 'draft') == 'approved')
-        || canApprove();
+        || (resource.data.get('status', 'draft') == 'approved' && isAdminTier())
+        || (resource.data.get('status', 'draft') != 'approved'
+            && (request.resource.data.get('status', 'draft') != 'approved' || canApprove()));
     }
     function bootstrapOpen() {
       return !exists(/databases/$(database)/documents/appmeta/bootstrap);
