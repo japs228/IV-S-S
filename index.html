@@ -7325,6 +7325,8 @@ function incExpPaginate(d){
   document.body.appendChild(stage);
   var pages=[], body=null, foot=null, LIM=PDF_PAGE_H;
   function page(){
+    /* Full pages leave the layout so each measure only lays out the page being filled. */
+    if(pages.length) pages[pages.length-1].style.display="none";
     var a=document.createElement("article"); a.className="doc ihx";
     a.innerHTML=(pages.length? d.cont : d.first)+'<div class="docbody">'+d.foot+'</div>';
     stage.appendChild(a); pages.push(a);
@@ -7366,12 +7368,14 @@ function incExpPaginate(d){
       if(rows.length) page();
     }
   });
+  pages.forEach(function(a){ a.style.display=""; });
   return { stage:stage, pages:pages };
 }
 function incExportPdf(o, onStep){
   if(!isSuperAdmin()) return Promise.reject(new Error("Only a Super Admin can export the incident history."));
   if(!window.html2canvas || !(window.jspdf && window.jspdf.jsPDF)) return Promise.reject(new Error("The PDF tools are unavailable."));
   var d=incExpDoc(o), lay=incExpPaginate(d);
+  if(lay.stage.parentNode) lay.stage.parentNode.removeChild(lay.stage); /* the laid-out pages are copied from here */
   if(onStep) onStep(0, lay.pages.length);
   return captureDocs(lay.pages, onStep).then(function(blob){
     if(lay.stage.parentNode) lay.stage.parentNode.removeChild(lay.stage);
@@ -9224,7 +9228,7 @@ function captureDocs(docs, onPage){
   Array.prototype.forEach.call(docs,function(docEl){
     var cl=docEl.cloneNode(true);
     cl.removeAttribute("id");
-    stage.appendChild(cl); clones.push(cl);
+    clones.push(cl);
   });
   document.body.appendChild(stage);
   function cleanup(){ if(stage.parentNode) stage.parentNode.removeChild(stage); }
@@ -9234,8 +9238,12 @@ function captureDocs(docs, onPage){
   var nPages=0;
   clones.forEach(function(cl){
     chain=chain.then(function(){
+      /* One page in the stage at a time: html2canvas copies the whole
+         document for every capture, so long exports stay quick. */
+      stage.appendChild(cl);
       var plan=pdfPagePlan(cl);
       return html2canvas(cl,{scale:2, backgroundColor:"#ffffff", logging:false, windowWidth:1280}).then(function(canvas){
+        stage.removeChild(cl);
         if(onPage) onPage(clones.indexOf(cl)+1, clones.length);
         pdfSlices(canvas, plan).forEach(function(img){
           if(nPages>0) pdf.addPage("letter","portrait");
