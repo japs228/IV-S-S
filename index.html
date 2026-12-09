@@ -900,7 +900,11 @@
   .bp-has[hidden]{display:none}
   .bp-has + .bp-lock{margin-left:4px}
   .bp-btns .bp-rm{border-color:#e7b4ae;color:#b3261e}
-  .bp-note{flex-basis:100%}
+  .bp-btns{align-items:center}
+  .bp-btns .bp-rmall{margin-left:auto;color:#b3261e;font-size:13px}
+  .btn.bp-added{background:#e9f6ef;border-color:#9ed3bb;color:#0b7a5c;font-weight:700}
+  .btn.bp-added:hover{background:#dbf0e5}
+  .bp-note{flex-basis:100%;font-weight:600;font-size:12px}
   /* selecting several items to dismiss at once (News feed, Analytics) */
   .selbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 0 6px;padding:6px 10px;border:1px dashed var(--border);border-radius:8px;font-size:13px}
   .selbar .selall{display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
@@ -923,7 +927,7 @@
   .ana-sel{position:absolute;top:8px;right:8px;display:flex;cursor:pointer;z-index:1}
   .ana-restore{position:absolute;top:8px;right:8px;z-index:1}
   .ana-w.is-dis,.ana-evc.is-dis{opacity:.6}
-  @media (prefers-color-scheme: dark){ .newssec .cntused{color:#5fd3a5} .bp-has{background:#1f8f6a} .selbar .btn.ghostdanger:not([disabled]){border-color:#6b2a26;color:#f08a8a} .bp-btns .bp-rm{border-color:#6b2a26;color:#f08a8a} .nitem.is-sel,.ana-w.is-sel,.ana-evc.is-sel{border-color:#5b8fd0;box-shadow:inset 0 0 0 1px #5b8fd0} }
+  @media (prefers-color-scheme: dark){ .newssec .cntused{color:#5fd3a5} .bp-has{background:#1f8f6a} .btn.bp-added{background:#123528;border-color:#1f6b4c;color:#5fd3a5} .btn.bp-added:hover{background:#174433} .bp-btns .bp-rmall{color:#f08a8a} .selbar .btn.ghostdanger:not([disabled]){border-color:#6b2a26;color:#f08a8a} .bp-btns .bp-rm{border-color:#6b2a26;color:#f08a8a} .nitem.is-sel,.ana-w.is-sel,.ana-evc.is-sel{border-color:#5b8fd0;box-shadow:inset 0 0 0 1px #5b8fd0} }
   .nitem .moveto.bp-on .bp{display:block}
   .nitem .moveto.bp-on .bp-msg{margin-top:5px}
   @media (prefers-color-scheme: dark){ .bp-note,.bp .bp-msg.ok{color:#5fd3a5} .bp .bp-msg.err{color:#f08a8a} .bp-reg:has(input:checked){background:#16283f;border-color:#5b8fd0} .bp-mo:has(input:checked){border-color:#5b8fd0;box-shadow:inset 0 0 0 1px #5b8fd0} .bp-lock,.bp .bp-locknote{color:#e3b341} }
@@ -6202,7 +6206,7 @@ function bpInText(inMap, months){
     var sl=inMap[t.mk].slice().sort(function(a,b){ return a-b; });
     return t.label+" ("+(sl.length===REGIONS.length? "all "+REGIONS.length+" regions" : sl.map(function(s){ return regionBySlot(+s).label; }).join(", "))+")";
   });
-  return parts.length? "✓ In the "+parts.join(" and the ") : "";
+  return parts.length? "In the "+parts.join(" and the ") : "";
 }
 function bpInFromStatus(st, months){
   var o={};
@@ -6243,12 +6247,13 @@ function bpHtml(opts){
   }).join("");
   return '<div class="bp" data-bp="'+id+'">'+
     '<span class="bp-note"'+(inTxt? '' : ' hidden')+'>'+esc(inTxt)+'</span>'+
-    '<button type="button" class="btn small'+(opts.primary && !inTxt? ' primary' : '')+'" data-bp-open>'+(inTxt? "Add or remove" : "Add to bulletin")+'</button>'+
+    '<button type="button" class="btn small'+(inTxt? ' bp-added' : opts.primary? ' primary' : '')+'" data-bp-open'+(inTxt? ' title="Click to add or remove regions, or take it out of the bulletin"' : '')+'>'+(inTxt? "\u2713 Added to bulletin" : "Add to bulletin")+'</button>'+
     '<div class="bp-form" hidden>'+
       '<div class="bp-sec"><div class="bp-h">Bulletin</div><div class="bp-mos">'+months+'</div></div>'+
       '<div class="bp-sec"><div class="bp-h">Regions'+(allowed.length>1? '<label class="bp-all"><input type="checkbox" data-bp-all> Select all</label>' : '')+'</div><div class="bp-regs">'+regs+'</div>'+
       '<p class="bp-locknote" hidden></p></div>'+
-      '<div class="bp-btns"><button type="button" class="btn small primary" data-bp-add>Add</button><button type="button" class="btn small ghostdanger bp-rm" data-bp-remove hidden>Remove</button><button type="button" class="btn small" data-bp-cancel>Cancel</button></div>'+
+      '<div class="bp-btns"><button type="button" class="btn small primary" data-bp-add>Add</button><button type="button" class="btn small ghostdanger bp-rm" data-bp-remove hidden>Remove</button><button type="button" class="btn small" data-bp-cancel>Cancel</button>'+
+      '<button type="button" class="ana-link bp-rmall" data-bp-removeall hidden>Remove from all bulletins</button></div>'+
     '</div><p class="bp-msg'+(opts.msg? ' '+opts.msg.cls : '')+'" aria-live="polite">'+(opts.msg? esc(opts.msg.text) : '')+'</p></div>';
 }
 function bpPicked(box){
@@ -6282,6 +6287,12 @@ function bpSync(box){
   add.textContent= !p.slots.length? "Pick a region" : !sp.add.length? (sp.rm.length? "Already added" : "Nothing to add") : "Add to "+bpCountText(sp.add);
   rm.hidden=!sp.rm.length;
   rm.textContent= "Remove from "+bpCountText(sp.rm);
+  box.querySelector("[data-bp-removeall]").hidden=!bpAllHeld(st).length;
+}
+/* Every (month, region) that holds the item and isn't locked. */
+function bpAllHeld(st){
+  var out=[]; Object.keys(st||{}).forEach(function(mk){ Object.keys(st[mk]).forEach(function(s){ var x=st[mk][s]; if(x.has && !x.locked) out.push({ mk:mk, slot:+s }); }); });
+  return out;
 }
 function bpResultText(label, res, where, removing){
   var ok=res.filter(function(x){ return removing? x.result==="removed" || x.result==="absent" : x.result==="added" || x.result==="already"; }).map(function(x){ return x.region; });
@@ -6322,8 +6333,9 @@ function bpWire(host){
     function setNote(st){
       var t=bpInText(bpInFromStatus(st, o.months), o.months);
       note.textContent=t; note.hidden=!t;
-      open.textContent= t? "Add or remove" : "Add to bulletin";
+      open.textContent= t? "\u2713 Added to bulletin" : "Add to bulletin";
       open.classList.toggle("primary", !!o.primary && !t);
+      open.classList.toggle("bp-added", !!t);
     }
     open.addEventListener("click",function(){ msg.textContent=""; msg.className="bp-msg"; show(true); load(); });
     box.querySelector("[data-bp-cancel]").addEventListener("click",function(){ show(false); });
@@ -6353,6 +6365,26 @@ function bpWire(host){
     }
     box.querySelector("[data-bp-add]").addEventListener("click",function(){ run(false); });
     box.querySelector("[data-bp-remove]").addEventListener("click",function(){ run(true); });
+    /* Uncheck the item entirely: out of every bulletin it is in. */
+    box.querySelector("[data-bp-removeall]").addEventListener("click",function(){
+      if(!requireWrite()) return;
+      var held=bpAllHeld(BP.st[id]); if(!held.length) return;
+      var byMk={}; held.forEach(function(h){ (byMk[h.mk]=byMk[h.mk]||[]).push(h.slot); });
+      box.querySelectorAll(".bp-btns .btn,.bp-rmall").forEach(function(b){ b.disabled=true; });
+      msg.className="bp-msg"; msg.textContent="Removing\u2026";
+      Promise.all(Object.keys(byMk).map(function(mk){ return Promise.resolve(o.remove(mk, byMk[mk])).then(function(res){ return { mk:mk, res:res||[] }; }); })).then(function(parts){
+        var res=[].concat.apply([], parts.map(function(x){ return x.res; }));
+        var failed=res.filter(function(x){ return x.result==="error"; }).map(function(x){ return x.region; });
+        var r={ ok:res.filter(function(x){ return x.result!=="error"; }), cls: failed.length? "err" : "ok",
+          text: failed.length? "Couldn't update: "+failed.join(", ")+". Try again." : "Removed from every bulletin it was in." };
+        msg.className="bp-msg "+r.cls; msg.textContent=r.text;
+        return load().then(function(st){
+          box.querySelectorAll(".bp-btns .btn,.bp-rmall").forEach(function(b){ b.disabled=false; }); bpSync(box);
+          setNote(st); if(!failed.length) show(false);
+          if(o.after) o.after(st, o.months, r);
+        });
+      }).catch(function(e){ box.querySelectorAll(".bp-btns .btn,.bp-rmall").forEach(function(b){ b.disabled=false; }); msg.className="bp-msg err"; msg.textContent="Remove failed: "+e.message; });
+    });
   });
 }
 /* ---------- Upcoming events to plan for ----------
@@ -9321,7 +9353,7 @@ function newsItemHtml(n,archiveKeys,isDismissed){
   if(!canWrite()){
     /* Readers see the item and, for used items, where it went — no
        move / dismiss / restore controls. */
-    var rt=n.status==="used"? (bpInText(newsInBulletins(n, months), months) || "\u2713 In the "+(n.usedMonth||"")+" bulletin") : "";
+    var rt=n.status==="used"? "\u2713 "+(bpInText(newsInBulletins(n, months), months) || "In the "+(n.usedMonth||"")+" bulletin") : "";
     actions = rt? '<div class="moveto"><span class="movedtag">'+esc(rt)+'</span></div>' : "";
   } else if(isDismissed){
     actions='<div class="moveto"><button type="button" class="btn small" data-restore="'+n.id+'">Restore to pending review</button></div>';
