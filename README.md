@@ -48,9 +48,17 @@ saved by region and month to the app's private Firestore database
 (`incidents/{slot}_{YYYY-MM}`, plus `appmeta/incidentPull` for the last pull
 time and whether it was automatic or manual) using the
 `FIREBASE_SERVICE_ACCOUNT` secret. It is never committed to this public repo.
-The pull also refreshes the counts, reporting period and trend numbers of last
-month's and this month's bulletins in `data/bulletins/`; press Update in the
-app to load them. Portal center names are mapped in `ops/center-aliases.json`.
+Every incident number on a bulletin comes from that history: the app
+works out the center × category counts, the KPI cards, the charts and the
+metro breakdown from the reports in the bulletin (critical reports on
+their own, others once added on Analytics › Incident Reporting), the
+trend watch from the portal's full internal totals for the reporting
+month and the month before, the reporting period (a bulletin dated month
+M reports month M-1, "to date" while that month is running), and the
+most critical reports table (one row per critical report in the
+bulletin, with its current portal status). Approved bulletins and months
+before the Current Month Bulletin keep their numbers. Nothing is
+committed to this repo by the pull. Portal center names are mapped in `ops/center-aliases.json`.
 
 ## Drafting At a glance and Patterns
 
@@ -58,7 +66,7 @@ In the editor, **Draft from incidents & news** under At a glance and under
 Patterns this month writes a suggested version for the bulletin being
 edited. It reads the bulletin's internal incident counts and critical
 reports (compared with the month before), outside incidents (the portal's
-external list in `data/incidents/<region>.json`, plus news of attacks,
+external list in the incident history, plus news of attacks,
 threats or hate crimes against faith communities), and the region's news
 feed (local safety news near centers, rallies, weather, advisories) from
 the 1st of the reported month to today. At a glance comes out as three
