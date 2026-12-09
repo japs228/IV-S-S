@@ -1273,6 +1273,13 @@
         </div>
         <p class="statusline" id="sys-sync-status"></p>
       </div>
+      <div class="card">
+        <h3>Incident portal pull</h3>
+        <p class="sysnote">Incident counts are read from the regional incident portal (read only) every day at 5 AM Central. Each pull recounts this month and last month, so a missed morning is caught up by the next pull. To pull now, open the job on GitHub, press <strong>Run workflow</strong>, wait about two minutes, then press <strong>Update from GitHub</strong> above.</p>
+        <div class="rowflex" style="margin-top:14px">
+          <div><a class="btn primary" id="sys-incident-pull" style="display:inline-block;text-decoration:none" href="https://github.com/japs228/IV-S-S/actions/workflows/incident-pull.yml" target="_blank" rel="noopener">Pull incidents now</a></div>
+        </div>
+      </div>
     </div>
   </section>
 
