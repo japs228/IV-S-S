@@ -957,6 +957,11 @@
   .inc-expsty{flex-direction:column;align-items:flex-start;gap:4px}
   .inc-expsty .inc-for{align-self:flex-start}
   .inc-expsty input[type=radio]{width:16px;height:16px;min-height:0;margin:0;accent-color:#1d4a7f}
+  .ihx .ihx-regbar{background:#12294a;color:#fff;font-weight:800;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;padding:5px 8px;border-radius:4px;margin:4px 0 2px}
+  .ihx table.ihx-yr td{padding:2.5px 4px}
+  .ihx table.ihx-yr td:first-child{font-weight:600;padding-left:14px}
+  .ihx tr.ihx-ctrg td{background:#e9f1fa;color:#12294a;text-transform:none;letter-spacing:0;font-size:10.5px;padding:4px 6px !important}
+  .ihx tr.ihx-ctrg td span{font-weight:600;color:#6a7991;margin-left:6px}
   .ihx .ihx-note{font-size:9.5px;color:#6a7991;line-height:1.4;margin:0}
   .inc-ph{margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px dashed #d09a1e;background:#fff7e0;color:#5c4300;font-size:13.5px}
   .inc-reg{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
@@ -7286,12 +7291,41 @@ function incExpDoc(o){
     if(!byReg[x.slot]) byReg[x.slot]=incExpTally(); incExpAdd(byReg[x.slot], x);
     var c=x.r.center || String(x.r.portalCenter||"").replace(/\s*\(.*?\)\s*$/,"") || "Unlisted center";
     var ck=(region==="all"? x.slot+"|" : "")+c; if(!byCtr[ck]) byCtr[ck]={ name:c, slot:x.slot, n:0, cat:incExpZeros() }; byCtr[ck].n++; byCtr[ck].cat[incExpCat(x.r)]++;
+    if(!byCtr[ck].y) byCtr[ck].y={}; if(!byCtr[ck].y[y]) byCtr[ck].y[y]={ n:0, cat:incExpZeros() }; byCtr[ck].y[y].n++; byCtr[ck].y[y].cat[incExpCat(x.r)]++;
   });
   var sec=0;
   function head(t, right){ sec++; return '<div class="sechead"><span class="num">'+(sec<10?"0":"")+sec+'</span><h2>'+t+'</h2><span class="rule"></span>'+(right? '<span class="right">'+right+'</span>' : '')+'</div>'; }
   var blocks=[];
-  var simple=o.style==="simple";
-  if(simple){
+  var simple=o.style==="simple" || o.style==="yearly", yearly=o.style==="yearly";
+  if(yearly){
+    /* By center and year: each center's reports by incident type for each year, with its total. */
+    var ylab=function(y){ var last=o.to.slice(0,4)===y && o.to.slice(5)!=="12", first=o.from.slice(0,4)===y && o.from.slice(5)!=="01";
+      return y+(first? " (from "+MSHORT[+o.from.slice(5)-1]+")" : "")+(last? " (to "+MSHORT[+o.to.slice(5)-1]+")" : ""); };
+    var ysl=srcs.map(function(s){ return incExpFmt(all.src[s]||0)+" "+incSrcLabel(s); }).join(", ");
+    blocks.push({ html:'<div class="glance"><div class="lab">SUMMARY</div><p>'+(ftxt? '<strong>Filtered to '+esc(ftxt)+'.</strong> ' : '')+'<strong>'+incExpFmt(all.n)+' '+(all.n===1? "report" : "reports")+'</strong> at '+incExpFmt(Object.keys(byCtr).length)+' centers for '+esc(scope)+', '+years.map(function(y){ return esc(ylab(y))+': '+incExpFmt(byY[y].n); }).join(" · ")+' ('+esc(ysl)+').</p></div>' });
+    var ycols=all.cat.map(function(v,j){ return j; }).filter(function(j){ return j<INC_EXP_TYPES.length || all.cat[j]; });
+    var yHead='<tr><th class="ihx-ctrc">Center / year</th>'+ycols.map(function(j){ var c=incExpCatAt(j); return '<th class="n ihx-tyh"><i class="ihx-dot" style="background:'+c.color+'"></i><br>'+esc(c.label)+'</th>'; }).join("")+'<th class="n ihx-tyh">Total</th></tr>';
+    var ytd=function(v){ return '<td class="n">'+(v? incExpFmt(v) : '<span class="ihx-z">–</span>')+'</td>'; };
+    var yline=function(label, cat, n, cls){ return '<tr'+(cls? ' class="'+cls+'"' : '')+'><td>'+label+'</td>'+ycols.map(function(j){ return ytd(cat[j]); }).join("")+'<td class="n"><strong>'+incExpFmt(n)+'</strong></td></tr>'; };
+    var yList=Object.keys(byCtr).map(function(k){ return byCtr[k]; }).sort(function(a,b){ return a.slot-b.slot || (a.name<b.name?-1:1); });
+    var regs= region==="all"? REGIONS.map(function(r){ return r.slot; }) : [+region];
+    var firstT=true;
+    regs.forEach(function(sl){
+      var cs=yList.filter(function(c){ return c.slot===sl; }); if(!cs.length) return;
+      var units=cs.map(function(c){
+        var u='<tr class="ihx-grp ihx-ctrg"><td colspan="'+(ycols.length+2)+'">'+esc(c.name)+' <span>'+incExpFmt(c.n)+' '+(c.n===1? "report" : "reports")+'</span></td></tr>';
+        years.forEach(function(y){ var t=(c.y||{})[y]||{ n:0, cat:incExpZeros() }; u+=yline(esc(ylab(y)), t.cat, t.n); });
+        return u+yline(years.length+'-year total', c.cat, c.n, "ihx-sub2");
+      });
+      blocks.push({ title:(firstT? head("Incidents by type at each center, by year", esc(span)) : "")+'<div class="ihx-year">'+esc(region==="all"? regionBySlot(sl).label+" Region" : scope)+' <span>'+cs.length+' '+(cs.length===1? "center" : "centers")+'</span></div>', cls:"ihx-t ihx-simple ihx-yr", head:yHead, rows:units });
+      firstT=false;
+    });
+    var yrows=years.map(function(y){ return yline(esc(ylab(y)), byY[y].cat, byY[y].n); });
+    yrows.push(yline("All years", all.cat, all.n, "ihx-tot"));
+    if(all.n) blocks.push({ title:'<div class="ihx-year">'+esc(scope)+' total <span>every center</span></div>', cls:"ihx-t ihx-simple ihx-yr", head:yHead, rows:yrows, keep:yrows.length });
+    blocks.push({ html:'<p class="ihx-note">Types are as named in the portal; a report with more than one type is counted under the first one listed. Centers are as listed in JK setup; a portal center not on the list keeps the portal’s name. Years cover the months picked; a partial year says which months it covers.</p>' });
+  }
+  if(simple && !yearly){
     /* Simple: one table of centers by incident type, with totals, for the dates picked. */
     var sl=srcs.map(function(s){ return incExpFmt(all.src[s]||0)+" "+incSrcLabel(s); }).join(", ");
     blocks.push({ html:'<div class="glance"><div class="lab">SUMMARY</div><p>'+(ftxt? '<strong>Filtered to '+esc(ftxt)+'.</strong> ' : '')+'<strong>'+incExpFmt(all.n)+' '+(all.n===1? "report" : "reports")+'</strong> for '+esc(scope)+' from '+esc(span)+' ('+esc(sl)+'). '+incExpFmt(all.crit)+' critical, '+incExpFmt(all.open)+' not yet closed.</p></div>' });
@@ -7415,7 +7449,7 @@ function incExpDoc(o){
     });
   }
   var kTitle=(region==="all"? "National" : esc(regionBySlot(+region).label)+" Region")+" · Safety &amp; Security";
-  var title= simple? "Incident Report by Center" : "Incident History";
+  var title= yearly? "Incidents by Center and Year" : simple? "Incident Report by Center" : "Incident History";
   return {
     first:'<header class="mast"><div class="k">'+kTitle+'</div><h1 class="disp">'+title+' <span class="part">· '+esc(span)+'</span></h1>'+
       '<p>Prepared for National &amp; Regional Leadership · '+esc(srcs.map(incSrcLabel).join(", "))+' reports from the regional incident portal'+(ftxt? ' · Filtered: '+esc(ftxt) : '')+' · Exported '+esc(made)+' · Confidential – internal distribution only</p></header>',
@@ -7460,15 +7494,17 @@ function incExpPaginate(d){
         t= /ihx-year/.test(t)? t.replace(/(<div class="ihx-year">[^<]*?)\s*(<span>|<\/div>)/, "$1 (continued) $2") : '<div class="ihx-year">'+h2+' (continued)</div>';
       }
       var w2=put(t+'<table class="crit '+(b.cls||"")+'"><thead>'+b.head+'</thead><tbody></tbody></table>');
-      var tb=w2.querySelector("tbody"), n=0, need=Math.min(b.keep||1, rows.length);
+      var tb=w2.querySelector("tbody"), placed=[], n=0, need=Math.min(b.keep||1, rows.length);
       while(rows.length){
-        var tr=document.createElement("tbody"); tr.innerHTML=rows[0]; var row=tr.firstChild; tb.appendChild(row);
-        if(over()){ tb.removeChild(row); break; }
-        rows.shift(); n++;
+        /* A row may be several <tr>s that stay together (a center and its years). */
+        var tr=document.createElement("tbody"); tr.innerHTML=rows[0]; var added=Array.prototype.slice.call(tr.children);
+        added.forEach(function(x){ tb.appendChild(x); });
+        if(over()){ added.forEach(function(x){ tb.removeChild(x); }); break; }
+        placed.push(rows.shift()); n++;
       }
       if(n<need && !fresh()){
         /* Too little fits here: give the rows back and start the table on a new page. */
-        rows=Array.prototype.map.call(tb.children, function(x){ return x.outerHTML; }).concat(rows);
+        rows=placed.concat(rows);
         body.removeChild(w2); page(); continue;
       }
       if(!n){ body.removeChild(w2); /* a single row taller than a page: never happens with these rows */ rows.shift(); continue; }
@@ -7487,7 +7523,7 @@ function incExportPdf(o, onStep){
   if(onStep) onStep(0, lay.pages.length);
   return captureDocs(lay.pages, onStep).then(function(blob){
     if(lay.stage.parentNode) lay.stage.parentNode.removeChild(lay.stage);
-    return { blob:blob, pages:lay.pages.length, name:(o.style==="simple"? "Incident_Report_" : "Incident_History_")+d.scope.replace(/[^A-Za-z0-9]+/g,"_")+"_"+o.from+"_to_"+o.to+(incExpFilterText(o.f)? "_filtered" : "")+".pdf" };
+    return { blob:blob, pages:lay.pages.length, name:(o.style==="yearly"? "Incidents_by_Center_and_Year_" : o.style==="simple"? "Incident_Report_" : "Incident_History_")+d.scope.replace(/[^A-Za-z0-9]+/g,"_")+"_"+o.from+"_to_"+o.to+(incExpFilterText(o.f)? "_filtered" : "")+".pdf" };
   }, function(e){ if(lay.stage.parentNode) lay.stage.parentNode.removeChild(lay.stage); throw e; });
 }
 /* ---------- Analytics > Reports (Super Admin) ----------
@@ -7497,6 +7533,7 @@ function incExportPdf(o, onStep){
    reports use incExportPdf with their own style). */
 var REPORTS=[
   { id:"simple", group:"Incidents", title:"Incident report by center", desc:"Centers by incident type, with totals, for the dates and filters you pick. One page for most regions." },
+  { id:"yearly", group:"Incidents", title:"Incidents by center and year", desc:"Total incidents by type at each center (JK), year by year, for the last three years. Opens on the last three years; change the dates to cover more or less.", years:3 },
   { id:"full", group:"Incidents", title:"Incident history, in depth", desc:"Summary, KPI cards, charts by year and type, region and center leaders, month-by-month counts and incident types by month." }
 ];
 function repById(id){ return REPORTS.filter(function(r){ return r.id===id; })[0] || REPORTS[0]; }
@@ -7511,7 +7548,13 @@ function repTabHtml(region){
   return h+incExpPanelHtml(region, months)+'</section>';
 }
 function repWire(host){
-  host.querySelectorAll("[data-rep]").forEach(function(b){ b.addEventListener("click",function(){ ANA.incExp.style=b.getAttribute("data-rep"); paintAnalytics(); }); });
+  host.querySelectorAll("[data-rep]").forEach(function(b){ b.addEventListener("click",function(){
+    var E=ANA.incExp, r=repById(b.getAttribute("data-rep")), ms=incMonthsAvail(ANA.region);
+    E.style=r.id;
+    /* A report with a set span (the last three years) opens on it: January of the first year to the latest month. */
+    if(r.years && ms.length){ var last=ms[ms.length-1], f=(+last.slice(0,4)-r.years+1)+"-01"; E.to=last; E.from=ms.filter(function(k){ return k>=f; })[0]||ms[0]; }
+    paintAnalytics();
+  }); });
   incExpWire(host);
 }
 /* The options panel of an incident report on the Reports tab. */
