@@ -1,5 +1,95 @@
 [
   {
+    "id": 486,
+    "category": "events",
+    "title": "Follow-Up: 27 Rallies Across the U.S. Set for Dec. 12 in Support of Jacky Liang; Times and Venues Announced",
+    "summary": "A rally for Jacky Liang, the chef killed after a Nov. 25 beating on a Brooklyn subway platform, is set for Saturday, Dec. 12, at 2 p.m. at Asian Square, 5150 Buford Hwy, Doraville, GA. It is one of 27 rallies announced nationwide that day. Expect added traffic along Buford Highway.",
+    "sourceName": "gsmglobalnews.com",
+    "sourceUrl": "https://gsmglobalnews.com/article/d20261209-liangrally22.html",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Doraville, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 3
+      },
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 6
+      },
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 8
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 13
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 487,
+    "category": "local",
+    "title": "Woman killed, man critically injured after being shot in apartment, Clarkston police say",
+    "summary": "Just after 6 a.m. on Dec. 7, Clarkston police answering a domestic violence call at The Ellis apartments, 1500 block of Post Oak Drive, heard gunshots; DeKalb County SWAT helped enter after nearby units were evacuated. A woman was killed and a man critically injured; a 2-year-old was unharmed. No suspect or arrest has been reported.",
+    "sourceName": "www.atlantanewsfirst.com",
+    "sourceUrl": "https://www.atlantanewsfirst.com/2026/12/07/large-police-presence-descends-dekalb-county-apartment-complex/",
+    "dateLabel": "Dec 7, 2026",
+    "locality": "Clarkston, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 4
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 8
+      },
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 14
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 17
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 488,
+    "category": "local",
+    "title": "Gunfire leaves one man dead, another man wounded in Nashville",
+    "summary": "Around 10:30 p.m. on Dec. 7, a shootout in a parking lot in the 1100 block of Deford Bailey Avenue in Nashville's Edgehill neighborhood left Michael Davis, 40, dead and Christian Fuller, 20, hospitalized. More than two dozen shell casings were found. No one has been charged; Metro homicide detectives are working leads.",
+    "sourceName": "www.wsmv.com",
+    "sourceUrl": "https://www.wsmv.com/2026/12/08/gunfire-leaves-one-man-dead-another-man-wounded-metro-nashville/",
+    "dateLabel": "Dec 7, 2026",
+    "locality": "Nashville, TN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 21,
+        "name": "Nashville",
+        "miles": 9
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
     "category": "events",
     "dateLabel": "Dec 13, 2026",
     "id": 477,

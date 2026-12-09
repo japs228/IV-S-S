@@ -1,5 +1,169 @@
 [
   {
+    "id": 489,
+    "category": "events",
+    "title": "Follow-Up: 27 Rallies Across the U.S. Set for Dec. 12 in Support of Jacky Liang; Times and Venues Announced",
+    "summary": "Rallies for Jacky Liang, the chef killed after a Nov. 25 beating on a Brooklyn subway platform, are set for Saturday, Dec. 12: Houston at 1 p.m. at The Galleria (Post Oak Blvd and Westheimer Rd), and Austin at 11:30 a.m. at Wooldridge Square downtown. They are part of 27 rallies announced nationwide that day. Expect added crowds and traffic around the Galleria in the early afternoon.",
+    "sourceName": "gsmglobalnews.com",
+    "sourceUrl": "https://gsmglobalnews.com/article/d20261209-liangrally22.html",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Houston and Austin, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 87,
+        "name": "Austin Downtown",
+        "miles": 2
+      },
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 4
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 9
+      },
+      {
+        "id": 89,
+        "name": "Austin South",
+        "miles": 10
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 11
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 14
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 15
+      },
+      {
+        "id": 84,
+        "name": "Clear Lake",
+        "miles": 17
+      },
+      {
+        "id": 86,
+        "name": "Austin Main (Cedar Park)",
+        "miles": 18
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 490,
+    "category": "local",
+    "title": "Houston police officer shoots man accused of driving toward officers, prompting police chase",
+    "summary": "Around 1:20 a.m. on Dec. 9, officers responding to a report that a man had choked a woman found him in his vehicle at an apartment complex at 5455 Richmond Avenue in southwest Houston. Police say he drove toward them and an officer shot him in the arm; he fled toward Bellaire and was stopped after a brief pursuit. He is hospitalized and expected to recover; no officers were hurt.",
+    "sourceName": "www.click2houston.com",
+    "sourceUrl": "https://www.click2houston.com/news/local/2026/12/09/houston-police-officer-shoots-man-accused-of-driving-toward-officers-prompting-police-chase/",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 4
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 9
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 11
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 14
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 15
+      },
+      {
+        "id": 84,
+        "name": "Clear Lake",
+        "miles": 18
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 491,
+    "category": "local",
+    "title": "ICE faces scrutiny from Texas Democrats after witnesses say an officer shot a fleeing man",
+    "summary": "On Dec. 4 in San Antonio, an ICE officer shot Jose Marcos Izaguirre, 48, in the shoulder; ICE describes a physical altercation, while witnesses and his attorney say he was unarmed and shot while fleeing. The Bexar County DA has opened an investigation and the city's police chief and mayor called for an independent probe. A downtown march and rally followed on Dec. 5, so further demonstrations are possible.",
+    "sourceName": "www.ksat.com",
+    "sourceUrl": "https://www.ksat.com/news/national/2026/12/08/ice-faces-scrutiny-from-texas-democrats-after-witnesses-say-an-officer-shot-a-fleeing-man/",
+    "dateLabel": "Dec 8, 2026",
+    "locality": "San Antonio, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 88,
+        "name": "San Antonio",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 492,
+    "category": "local",
+    "title": "Austin shooting: 1 person dead, 1 injured as police search for suspect",
+    "summary": "On Sunday afternoon, Dec. 6, Austin police found two people shot on Pumpkin Ridge Drive near Avery Ranch in northwest Austin; one died at the scene and the other was hospitalized in stable condition. Police say the incident appears isolated, and the suspect was still being sought. APD asks residents to check home security cameras (tip line 512-974-8477).",
+    "sourceName": "www.fox7austin.com",
+    "sourceUrl": "https://www.fox7austin.com/news/austin-shooting-1-person-dead-1-injured-police-search-suspect",
+    "dateLabel": "Dec 6, 2026",
+    "locality": "Austin, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 86,
+        "name": "Austin Main (Cedar Park)",
+        "miles": 4
+      },
+      {
+        "id": 87,
+        "name": "Austin Downtown",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 493,
+    "category": "national",
+    "title": "After mosque fires, Rio Grande Valley Muslims find strength in community",
+    "summary": "Fires around midnight between Nov. 30 and Dec. 1 heavily damaged the Al Khair Islamic Society mosque in Edinburg and the Rio Grande Valley Islamic Center in Weslaco, with no injuries. The FBI is leading the investigation and reviewing surveillance footage; no suspects or arrests have been reported. CAIR raised its reward to $20,000 for information leading to an arrest and conviction.",
+    "sourceName": "www.texastribune.org",
+    "sourceUrl": "https://www.texastribune.org/2026/12/07/south-texas-mosque-fires-muslim-community/",
+    "dateLabel": "Dec 7, 2026",
+    "locality": "Edinburg and Weslaco, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "addedAt": "2026-12-09"
+  },
+  {
     "category": "events",
     "dateLabel": "December 11, 2026",
     "id": 465,

@@ -1,5 +1,105 @@
 [
   {
+    "id": 494,
+    "category": "events",
+    "title": "Follow-Up: 27 Rallies Across the U.S. Set for Dec. 12 in Support of Jacky Liang; Times and Venues Announced",
+    "summary": "Rallies for Jacky Liang, the chef killed after a Nov. 25 beating on a Brooklyn subway platform, are set for Saturday, Dec. 12: Irvine City Hall (10:30 a.m.), Los Angeles Grand Park at City Hall (11 a.m.), Bellevue Downtown Park (11 a.m.), San Jose City Hall and Oakland's Pacific Renaissance Plaza (noon), and Fremont at Paseo Padre Pkwy and Walnut Ave (3:30 p.m.), plus Cupertino and San Francisco. They are part of 27 rallies announced nationwide that day.",
+    "sourceName": "gsmglobalnews.com",
+    "sourceUrl": "https://gsmglobalnews.com/article/d20261209-liangrally22.html",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Irvine, Los Angeles, Bay Area, Bellevue",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 2
+      },
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 3
+      },
+      {
+        "id": 63,
+        "name": "Seattle",
+        "miles": 5
+      },
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 6
+      },
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 15
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 17
+      },
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 19
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 495,
+    "category": "local",
+    "title": "Chabad Menorahs Vandalized in Brooklyn and Irvine Ahead of Hanukkah",
+    "summary": "On Dec. 3 a menorah near a Chabad center in Irvine was vandalized. Police found the suspect, Dan Atwood Nettleton Jr., 37, of Tustin, in an SUV at a nearby park and arrested him on suspicion of vandalism, a hate crime and unlawful firearm possession after recovering an unregistered handgun and two magazines.",
+    "sourceName": "combatantisemitism.org",
+    "sourceUrl": "https://combatantisemitism.org/cam-news/chabad-menorahs-vandalized-in-brooklyn-and-irvine-ahead-of-hanukkah/",
+    "dateLabel": "Dec 3, 2026",
+    "locality": "Irvine, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 3
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 496,
+    "category": "local",
+    "title": "Culver City Jewish community determined to celebrate Hanukkah despite antisemitic threats",
+    "summary": "Culver City police arrested a 56-year-old resident last week for allegedly making several threats against the Jewish community and found 14 firearms and more than 18,000 rounds of ammunition at his home. He was booked on a criminal threats charge and released on bond; police say there is no threat to the public. Organizers added police-supported security for the Culver Steps menorah lighting.",
+    "sourceName": "abc7.com",
+    "sourceUrl": "https://abc7.com/post/culver-city-jewish-community-determined-celebrate-hanukkah-despite-antisemitic-threats/20128996",
+    "dateLabel": "Dec 7, 2026",
+    "locality": "Culver City, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 4
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 10
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 14
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
     "category": "events",
     "dateLabel": "December 5, 2026",
     "id": 456,

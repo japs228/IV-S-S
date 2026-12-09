@@ -1,5 +1,80 @@
 [
   {
+    "id": 482,
+    "category": "events",
+    "title": "Follow-Up: 27 Rallies Across the U.S. Set for Dec. 12 in Support of Jacky Liang; Times and Venues Announced",
+    "summary": "Rallies for Jacky Liang, the chef killed after a Nov. 25 beating on a Brooklyn subway platform, are set for Saturday, Dec. 12: Chicago at 1 p.m., gathering at Allen Lee Plaza (2301 S Wentworth Ave) and marching to Chinatown Square, and St. Paul at 2 p.m. on the Minnesota State Capitol upper mall. They are part of 27 rallies announced nationwide that day.",
+    "sourceName": "gsmglobalnews.com",
+    "sourceUrl": "https://gsmglobalnews.com/article/d20261209-liangrally22.html",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Chicago, IL and St. Paul, MN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 11
+      },
+      {
+        "id": 75,
+        "name": "Minneapolis",
+        "miles": 13
+      },
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 20
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 483,
+    "category": "local",
+    "title": "Menorah Vandalized Outside Chabad House in East Lansing; Vandal Apologizes to Rabbi",
+    "summary": "Shortly after midnight on Dec. 6, two people approached the menorah outside the Chabad House of Greater Lansing/MSU in East Lansing and one pushed it over, breaking the lights, according to security footage. One of them returned Monday to apologize, said he had been under the influence and offered to pay for repairs. No police action is reported.",
+    "sourceName": "bytewire.news",
+    "sourceUrl": "https://bytewire.news/menorah-vandalized-outside-chabad-house-in-east-lansing-vandal-apologizes-to-rabbi/",
+    "dateLabel": "Dec 6, 2026",
+    "locality": "East Lansing, MI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 73,
+        "name": "Lansing",
+        "miles": 3
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 484,
+    "category": "local",
+    "title": "Shooting involving off-duty officer under investigation on Chicago's Near West Side",
+    "summary": "Around 3 a.m. on Dec. 8, a probationary off-duty Chicago police officer followed a stolen vehicle and exchanged gunfire with a suspect on Des Plaines Street between Adams and Monroe in the West Loop. It was not immediately clear whether anyone was hurt; the shooting is under investigation.",
+    "sourceName": "www.cbsnews.com",
+    "sourceUrl": "https://www.cbsnews.com/chicago/news/police-investigation-chicago-near-west-side/",
+    "dateLabel": "Dec 8, 2026",
+    "locality": "Chicago, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 9
+      },
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 17
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
     "category": "events",
     "dateLabel": "Dec 11, 2026",
     "id": 459,

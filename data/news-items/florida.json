@@ -1,5 +1,45 @@
 [
   {
+    "id": 480,
+    "category": "local",
+    "title": "Flock cameras help track suspect who shot at a Florida police station, sparking pursuit",
+    "summary": "On the night of Dec. 6, a man fired multiple shots at the occupied Orlando Police Department northwest substation, hitting the building and an empty vehicle. Orange County deputies found the car near Hiawassee and Silver Star roads around 10:30 p.m.; the suspect fired at deputies during a chase through Pine Hills, and after deputies stopped the car he shot himself and died. No officers were reported hurt.",
+    "sourceName": "cbs12.com",
+    "sourceUrl": "https://cbs12.com/news/crime/flock-cameras-track-florida-man-shot-at-orlando-police-department-station-officers-inside-multiple-shots-fired-pursuit-ensued-wreckless-dangerous-driving-orange-county-sheriffs-office-crime-florida-news",
+    "dateLabel": "Dec 6, 2026",
+    "locality": "Orlando, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 28,
+        "name": "Orlando",
+        "miles": 10
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 481,
+    "category": "local",
+    "title": "One Person Arrested After Shooting at Tampa Police Officers",
+    "summary": "Shortly before 1 a.m. on Dec. 8, near North Marks Street and East Maple Avenue in Tampa's Sulphur Springs area, a driver fled an attempted traffic stop by plain-clothes officers, then stopped and fired at their unmarked vehicle. No one was hit; Antwan Blackmon Jr. was arrested and charged with aggravated assault with a deadly weapon, and a Glock was recovered.",
+    "sourceName": "www.tampa.gov",
+    "sourceUrl": "https://www.tampa.gov/news/2026-12/one-person-arrested-after-shooting-tampa-police-officers-199206",
+    "dateLabel": "Dec 8, 2026",
+    "locality": "Tampa, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 31,
+        "name": "Tampa",
+        "miles": 13
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
     "category": "events",
     "dateLabel": "Dec 13, 2026",
     "id": 473,

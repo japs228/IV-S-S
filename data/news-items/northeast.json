@@ -1,5 +1,55 @@
 [
   {
+    "id": 485,
+    "category": "events",
+    "title": "Follow-Up: 27 Rallies Across the U.S. Set for Dec. 12 in Support of Jacky Liang; Times and Venues Announced",
+    "summary": "Rallies for Jacky Liang, killed after a Nov. 25 beating at the Fort Hamilton Parkway subway station, are set for Saturday, Dec. 12: Brooklyn at 4 p.m. at 44th St and Fort Hamilton Pkwy, Boston Chinatown (Beach and Hudson Sts) at 3 p.m., Philadelphia Chinatown (10th and Arch) at noon, Washington D.C. at the Lincoln Memorial at 1 p.m., and New Jersey events in Livingston, Millburn and Princeton. The Brooklyn rally is steps from the Brooklyn center.",
+    "sourceName": "gsmglobalnews.com",
+    "sourceUrl": "https://gsmglobalnews.com/article/d20261209-liangrally22.html",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Brooklyn, Boston, Philadelphia, D.C., NJ",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 1
+      },
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 2
+      },
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 11
+      },
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 14
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 15
+      },
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 18
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
     "category": "events",
     "dateLabel": "",
     "id": 444,

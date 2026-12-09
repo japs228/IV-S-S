@@ -1,5 +1,49 @@
 [
   {
+    "id": 478,
+    "category": "events",
+    "title": "Follow-Up: 27 Rallies Across the U.S. Set for Dec. 12 in Support of Jacky Liang; Times and Venues Announced",
+    "summary": "A memorial vigil for Jacky Liang, the chef killed after a Nov. 25 beating on a Brooklyn subway platform, is set for Saturday, Dec. 12, from 2 to 3 p.m. at the plaza at Z Tao Marketplace in Plano, TX. It is one of 27 rallies organizers announced nationwide for the same day. No crowd estimate or road closures are listed.",
+    "sourceName": "gsmglobalnews.com",
+    "sourceUrl": "https://gsmglobalnews.com/article/d20261209-liangrally22.html",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Plano, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 4
+      },
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 9
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 12
+      }
+    ],
+    "addedAt": "2026-12-09"
+  },
+  {
+    "id": 479,
+    "category": "national",
+    "title": "After mosque fires, Rio Grande Valley Muslims find strength in community",
+    "summary": "Fires around midnight between Nov. 30 and Dec. 1 heavily damaged the Al Khair Islamic Society mosque in Edinburg and the Rio Grande Valley Islamic Center in Weslaco, with no injuries. The FBI is leading the investigation and reviewing surveillance footage; no suspects or arrests have been reported. CAIR raised its reward to $20,000 for information leading to an arrest and conviction.",
+    "sourceName": "www.texastribune.org",
+    "sourceUrl": "https://www.texastribune.org/2026/12/07/south-texas-mosque-fires-muslim-community/",
+    "dateLabel": "Dec 7, 2026",
+    "locality": "Edinburg and Weslaco, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "addedAt": "2026-12-09"
+  },
+  {
     "category": "events",
     "dateLabel": "Dec 12, 2026",
     "id": 462,
