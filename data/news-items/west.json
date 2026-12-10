@@ -1,5 +1,53 @@
 [
   {
+    "id": 509,
+    "category": "national",
+    "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",
+    "summary": "On Dec. 9, dozens of mosques and Islamic private schools received threatening emails from a self-described \"terrorist group\" claiming explosives had been planted and threatening gunfire at children. CAIR named Arizona, Florida, Illinois, Indiana, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Pennsylvania and Texas, after similar threats in North Carolina the week before; some schools locked down and services were canceled. Police have so far found nothing and called the threats not credible, but centers should review bomb-threat and lockdown procedures and report any similar email to police and the FBI.",
+    "sourceName": "newsroomamerica.com",
+    "sourceUrl": "https://newsroomamerica.com/a/82QbOl0Pp70zHyIK3xR6yRp62Lz/cair_asks_federal_law_enforcement_to_investigate_threatening_emails_sent_to_dozens_of_mosques_and_islamic_schools_in_at_least_14_states_and_urges_institutions_to_boost_security.html",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (14+ states)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-10"
+  },
+  {
+    "id": 510,
+    "category": "local",
+    "title": "Culver City man charged with making antisemitic threats",
+    "summary": "The LA County District Attorney charged Raul Gonzalez, 57, of Culver City with criminal threats and a hate crime for Nov. 23 text messages threatening to kill Jewish people, including worshippers at Temple Akiba, sent with videos of weapons being fired; he also faces 19 counts of possessing large-capacity magazines. He pleaded not guilty on Dec. 8 and is held without bail. Temple Akiba is about 4 miles from the LA headquarters center in Santa Monica.",
+    "sourceName": "lacounty.gov",
+    "sourceUrl": "https://lacounty.gov/2026/12/09/culver-city-man-charged-with-making-antisemitic-threats/",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Culver City, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 4
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 10
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-10"
+  },
+  {
     "id": 494,
     "category": "events",
     "title": "Follow-Up: 27 Rallies Across the U.S. Set for Dec. 12 in Support of Jacky Liang; Times and Venues Announced",

@@ -1,5 +1,63 @@
 [
   {
+    "id": 506,
+    "category": "national",
+    "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",
+    "summary": "On Dec. 9, dozens of mosques and Islamic private schools received threatening emails from a self-described \"terrorist group\" claiming explosives had been planted and threatening gunfire at children. CAIR named Arizona, Florida, Illinois, Indiana, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Pennsylvania and Texas, after similar threats in North Carolina the week before; some schools locked down and services were canceled. Police have so far found nothing and called the threats not credible, but centers should review bomb-threat and lockdown procedures and report any similar email to police and the FBI.",
+    "sourceName": "newsroomamerica.com",
+    "sourceUrl": "https://newsroomamerica.com/a/82QbOl0Pp70zHyIK3xR6yRp62Lz/cair_asks_federal_law_enforcement_to_investigate_threatening_emails_sent_to_dozens_of_mosques_and_islamic_schools_in_at_least_14_states_and_urges_institutions_to_boost_security.html",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (14+ states)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-10"
+  },
+  {
+    "id": 507,
+    "category": "local",
+    "title": "Interfaith leaders address vandalism at Loganville mosque",
+    "summary": "The Loganville Islamic Center in Walton County was vandalized around Nov. 27: a door was torn off, windows smashed, the donation box pried open and a Quran and prayer mat burned, and two dead pigs were left at the parking lot entrance the next day. Opponents of the mosque's planned expansion held a \"Freedom March\" from Loganville City Hall on Dec. 5, and the Catholic archbishop of Atlanta has called the vandalism a hate crime. No arrests; Loganville is about 22 to 25 miles from the Duluth, Norcross and Decatur centers.",
+    "sourceName": "atlantanewsfirst.com",
+    "sourceUrl": "https://atlantanewsfirst.com/2026/12/04/interfaith-leaders-address-vandalism-loganville-mosque",
+    "dateLabel": "Dec 4, 2026",
+    "locality": "Loganville, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 22
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 23
+      },
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 25
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 33
+      },
+      {
+        "id": 26,
+        "name": "Atlanta South",
+        "miles": 45
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-10"
+  },
+  {
     "id": 486,
     "category": "events",
     "title": "Follow-Up: 27 Rallies Across the U.S. Set for Dec. 12 in Support of Jacky Liang; Times and Venues Announced",

@@ -1,5 +1,88 @@
 [
   {
+    "id": 498,
+    "category": "national",
+    "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",
+    "summary": "On Dec. 9, dozens of mosques and Islamic private schools received threatening emails from a self-described \"terrorist group\" claiming explosives had been planted and threatening gunfire at children. CAIR named Arizona, Florida, Illinois, Indiana, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Pennsylvania and Texas, after similar threats in North Carolina the week before; some schools locked down and services were canceled. Police have so far found nothing and called the threats not credible, but centers should review bomb-threat and lockdown procedures and report any similar email to police and the FBI.",
+    "sourceName": "newsroomamerica.com",
+    "sourceUrl": "https://newsroomamerica.com/a/82QbOl0Pp70zHyIK3xR6yRp62Lz/cair_asks_federal_law_enforcement_to_investigate_threatening_emails_sent_to_dozens_of_mosques_and_islamic_schools_in_at_least_14_states_and_urges_institutions_to_boost_security.html",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (14+ states)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-10"
+  },
+  {
+    "id": 499,
+    "category": "local",
+    "title": "'Hate does not belong in our community': Local leaders at Hanukkah gathering in Miami denounce rise in antisemitism",
+    "summary": "At a Dec. 9 Hanukkah gathering at the Greater Miami Jewish Federation, South Florida mayors and the ADL denounced rising antisemitism; ADL figures show Florida had 98 antisemitic vandalism incidents and 10 assaults in 2025, the most in a decade. Aventura has asked the state to renew security funding for faith-based nonprofits and set up a statewide antisemitism task force. The federation is about 17 miles from the Miami HQ center in Miramar.",
+    "sourceName": "wsvn.com",
+    "sourceUrl": "https://wsvn.com/news/local/miami-dade/miami-dade-leaders-fight-antisemitism/",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Miami, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 32,
+        "name": "Miami HQ",
+        "miles": 17
+      },
+      {
+        "id": 30,
+        "name": "Fort Lauderdale",
+        "miles": 30
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-10"
+  },
+  {
+    "id": 500,
+    "category": "weather",
+    "title": "Florida weather turns dangerous as Gulf storm takes aim this week",
+    "summary": "A cold front brings rain Dec. 9-10 and the coldest air of the season by Dec. 11-12, then a Gulf low could bring heavy rain, flooding, isolated 60 mph gusts and a few tornadoes across the peninsula from Sunday night, Dec. 13, through Tuesday, Dec. 15. Forecasters say the severe risk is not yet pinned down. Centers should watch for NWS watches early next week and be ready to adjust weekend and Monday evening programs.",
+    "sourceName": "rollingout.com",
+    "sourceUrl": "https://rollingout.com/2026/12/09/florida-weather-dangerous-as-gulf-storm",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Florida peninsula",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 28,
+        "name": "Orlando",
+        "miles": 0
+      },
+      {
+        "id": 31,
+        "name": "Tampa",
+        "miles": 0
+      },
+      {
+        "id": 29,
+        "name": "Ocala",
+        "miles": 0
+      },
+      {
+        "id": 32,
+        "name": "Miami HQ",
+        "miles": 0
+      },
+      {
+        "id": 30,
+        "name": "Fort Lauderdale",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-10"
+  },
+  {
     "id": 480,
     "category": "local",
     "title": "Flock cameras help track suspect who shot at a Florida police station, sparking pursuit",

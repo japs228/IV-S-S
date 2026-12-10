@@ -1,5 +1,65 @@
 [
   {
+    "id": 503,
+    "category": "national",
+    "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",
+    "summary": "On Dec. 9, dozens of mosques and Islamic private schools received threatening emails from a self-described \"terrorist group\" claiming explosives had been planted and threatening gunfire at children. CAIR named Arizona, Florida, Illinois, Indiana, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Pennsylvania and Texas, after similar threats in North Carolina the week before; some schools locked down and services were canceled. Police have so far found nothing and called the threats not credible, but centers should review bomb-threat and lockdown procedures and report any similar email to police and the FBI.",
+    "sourceName": "newsroomamerica.com",
+    "sourceUrl": "https://newsroomamerica.com/a/82QbOl0Pp70zHyIK3xR6yRp62Lz/cair_asks_federal_law_enforcement_to_investigate_threatening_emails_sent_to_dozens_of_mosques_and_islamic_schools_in_at_least_14_states_and_urges_institutions_to_boost_security.html",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (14+ states)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-10"
+  },
+  {
+    "id": 504,
+    "category": "local",
+    "title": "Threats reported at mosques, Islamic schools in Pennsylvania and Delaware",
+    "summary": "Emailed threats on Dec. 9 claiming bombs were planted and threatening to shoot children hit 18 mosques and Islamic schools in Pennsylvania and Delaware, including the Islamic Cultural Center of Willow Grove, where police and the bomb squad responded to a suspicious package report, and the Germantown Masjid in Philadelphia. Nothing was found; Philadelphia police increased patrols near mosques and schools, and Gov. Shapiro said State Police are working the case. Willow Grove is about 15 miles from the King of Prussia center.",
+    "sourceName": "www.fox29.com",
+    "sourceUrl": "https://www.fox29.com/news/threats-reported-mosques-islamic-schools-pennsylvania-delaware",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Willow Grove and Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-10"
+  },
+  {
+    "id": 505,
+    "category": "local",
+    "title": "CAIR calls for stepped-up security after terror threat targeting Maryland mosques and schools",
+    "summary": "A threat from a self-described \"terrorist group\" on Dec. 9 targeted mosques and Islamic schools in Maryland, including the Diyanet Center of America in Lanham, leading to canceled religious activities and school lockdowns. Maryland State Police told CAIR the threats are not credible but are still investigating, and the FBI has been notified. Lanham is about 25 miles from the Fairfax center.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://cair.com/press_releases/breaking-cair-calls-for-stepped-up-security-after-terror-threat-targeting-maryland-mosques-and-schools",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Lanham, MD",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 25
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-10"
+  },
+  {
     "id": 485,
     "category": "events",
     "title": "Follow-Up: 27 Rallies Across the U.S. Set for Dec. 12 in Support of Jacky Liang; Times and Venues Announced",
