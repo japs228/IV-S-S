@@ -7190,32 +7190,37 @@ function incHistoryViewRaw(b, hist){
   /* 4. Most critical reports */
   var idx={};
   [mo, pmo].forEach(function(m){ ["internal","external","rec"].forEach(function(k){ (m[k]||[]).forEach(function(r){ if(r && r.id!=null && !idx[r.id]) idx[r.id]={ r:r, internal:k==="internal" }; }); }); });
+  /* The row the app writes for a critical report (also used to spot it). */
+  function autoRow(r){ var d=anaDate(r.date), ctr=incReportCenter(r);
+    return { source:"Internal", category:r.category || incTypesText(r), center:ctr,
+      incident:(d? anaShortDate(d)+" \u2014 " : "")+incTypesText(r)+" at "+ctr+" (Report ID "+r.id+")",
+      next:"Regional lead to confirm follow-up", status:String(r.status||"Open") }; }
+  /* A row written by hand with no Report ID covers a report when its date
+     ("Nov 23") and center match (Houston ~ Houston Headquarters); the
+     app's own row for that report is then not needed. */
+  function sameCenter(a, b2){ a=String(a||"").toLowerCase().trim(); b2=String(b2||"").toLowerCase().trim(); return !!a && !!b2 && (a===b2 || a.indexOf(b2)===0 || b2.indexOf(a)===0); }
+  var byHand={};
+  (b.critical||[]).forEach(function(row){
+    if(incReportIdsIn(row.incident).some(function(k){ return idx[k]; })) return;
+    var dm=/^\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})\b/.exec(String(row.incident||"")); if(!dm) return;
+    var hit=inB.filter(function(r){ var d=anaDate(r.date); return d && !byHand[r.id] && MSHORT[d.getMonth()].toLowerCase()===dm[1].toLowerCase() && d.getDate()===+dm[2] &&
+      (sameCenter(row.center, incReportCenter(r)) || sameCenter(row.center, r.portalCenter)); })[0];
+    if(hit) byHand[hit.id]=1;
+  });
   var listed={}, crit=[];
   (b.critical||[]).forEach(function(row){
     var id=incReportIdsIn(row.incident).filter(function(k){ return idx[k]; })[0], hit=id && idx[id], pk=id && incPick(b, id);
     if(hit && pk && !pk.in){ ch.critical=true; return; } /* removed from the bulletin on Incident Reporting */
     if(id && listed[id]){ ch.critical=true; return; } /* the same report twice: keep the first row */
+    if(hit && byHand[id] && row.incident===autoRow(hit.r).incident){ ch.critical=true; return; } /* a hand-written row already covers it */
     var x=clone(row);
     if(hit){ listed[id]=1; var st=String(hit.r.status||"").trim(); if(st && st!==x.status){ x.status=st; ch.critical=true; } }
     crit.push(x);
   });
-  /* A row written by hand with no Report ID still covers a report when
-     its date ("Nov 23") and center match (Houston ~ Houston Headquarters). */
-  function sameCenter(a, b2){ a=String(a||"").toLowerCase().trim(); b2=String(b2||"").toLowerCase().trim(); return !!a && !!b2 && (a===b2 || a.indexOf(b2)===0 || b2.indexOf(a)===0); }
-  crit.forEach(function(row){
-    if(incReportIdsIn(row.incident).some(function(k){ return idx[k]; })) return;
-    var dm=/^\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})\b/.exec(String(row.incident||"")); if(!dm) return;
-    inB.forEach(function(r){
-      var d=anaDate(r.date); if(!d || listed[r.id]) return;
-      if(MSHORT[d.getMonth()].toLowerCase()===dm[1].toLowerCase() && d.getDate()===+dm[2] && (sameCenter(row.center, incReportCenter(r)) || sameCenter(row.center, r.portalCenter))) listed[r.id]=1;
-    });
-  });
+  Object.keys(byHand).forEach(function(k){ listed[k]=1; });
   inB.forEach(function(r){
     if(!incIsCritical(r) || listed[r.id]) return;
-    var d=anaDate(r.date), ctr=incReportCenter(r);
-    crit.push({ source:"Internal", category:r.category || incTypesText(r), center:ctr,
-      incident:(d? anaShortDate(d)+" — " : "")+incTypesText(r)+" at "+ctr+" (Report ID "+r.id+")",
-      next:"Regional lead to confirm follow-up", status:String(r.status||"Open") });
+    crit.push(autoRow(r));
     ch.critical=true;
   });
   out.critical=crit;
