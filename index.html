@@ -894,7 +894,12 @@
   .inc-cal{margin:4px 0 12px}
   .inc-years{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
   .inc-years button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 14px;font-weight:800;font-size:13px;color:var(--dim);cursor:pointer}
-  .inc-years button[aria-selected="true"]{background:#1d4a7f;border-color:#1d4a7f;color:#fff}
+  .inc-years button[aria-pressed="true"]{background:#1d4a7f;border-color:#1d4a7f;color:#fff}
+  .inc-years{align-items:center}
+  .inc-years .inc-calhow{font-size:12.5px;color:var(--dim);margin-left:6px}
+  .inc-years button.inc-callink{border:0;background:none;padding:4px 6px;font-weight:700;font-size:12.5px;color:#1d4a7f;text-decoration:underline;border-radius:6px}
+  .inc-grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:8px 10px;border-top:1px solid var(--border);background:var(--surface2,#f4f7fb);font-size:13px;color:var(--body)}
+  .inc-grp > b{font-size:14px;color:var(--text)}
   .inc-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
   .inc-mo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:6px 8px;text-align:left;cursor:pointer;min-width:0}
   .inc-mo b{font-size:13px;color:var(--text)}
@@ -906,7 +911,7 @@
   .inc-for{font-weight:800;color:var(--text);font-size:14px;align-self:center}
   @media (max-width:900px){ .inc-months{grid-template-columns:repeat(6,minmax(0,1fr))} }
   @media (max-width:480px){ .inc-months{grid-template-columns:repeat(4,minmax(0,1fr))} }
-  @media (prefers-color-scheme: dark){ .inc-pull{background:#14233a;border-color:#2c4a72} .inc-pull .inc-last{border-top-color:#2c4a72} .inc-mo.on{background:#16283f;border-color:#5b8fd0} .inc-years button[aria-selected="true"]{background:#2c5d97;border-color:#2c5d97} .inc-mo small{color:#5fd3a5} }
+  @media (prefers-color-scheme: dark){ .inc-pull{background:#14233a;border-color:#2c4a72} .inc-pull .inc-last{border-top-color:#2c4a72} .inc-mo.on{background:#16283f;border-color:#5b8fd0} .inc-years button[aria-pressed="true"]{background:#2c5d97;border-color:#2c5d97} .inc-years button.inc-callink{color:#8fb8ea} .inc-grp{background:#16212f} .inc-mo small{color:#5fd3a5} }
   /* Incident history PDF export (Super Admin) */
   .rep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:6px 0 14px}
   .rep-item{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--text);font:inherit}
@@ -5976,7 +5981,7 @@ $("dr-home").addEventListener("click",goHome);
    lives on the no-region page like the admin home, so picking a
    region (or National, or Status by Region) leaves it. */
 var ANA={ incExp:{ open:true, style:"simple", from:"", to:"", src:{}, list:false, f:{ center:"", type:"", status:"", crit:false } }, cards:[], evCards:[], events:[], added:{}, dismissed:{}, sel:{}, showDis:{}, active:false, loading:false, loaded:false, bulletins:[], news:[], err:"", region:"all", days:30,
-  tab:"analysis", inc:{}, incMonth:"", incShow:"all", incSel:{}, incFlash:null };
+  tab:"analysis", inc:{}, incMonth:"", incYears:[], incMos:[], incCenter:"", incShow:"all", incSel:{}, incFlash:null };
 var ANA_HATE_RE=/hate[- ]?crime|\bhate\b|bias[- ](incident|crime|motivated)|antisemit|islamophob|anti-?muslim|anti-?jewish|anti-?sikh|anti-?hindu|anti-?asian|anti-?semit|swastika|racially motivated|ethnic intimidation/i;
 var ANA_FAITH_RE=/mosque|church|synagogue|temple|jamatkhana|gurdwara|chabad|menorah|houses? of worship|places? of worship|faith[- ]based|faith communit|congregation|parish|imam\b|pastor|rabbi|worshipp?ers|\bquran\b/i;
 var ANA_THREAT_RE=/threat|attack|shoot|shot|gun|arson|fire|vandal|bomb|stab|assault|hate|swastika|graffiti|evacuat|lockdown|suspicious|plot|rams?\b|rammed|robbed|desecrat/i;
@@ -7341,25 +7346,114 @@ function incTabHtml(region){
   if(!months.length) return h+'<p class="ana-dim"><strong>No reports pulled yet'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+'.</strong> Use Pull incidents now above, or wait for the 5 AM pull.</p></section>';
   /* Default month: the one the Current Month Bulletin reports (last month). */
   var cur=bpMonths()[0].mk, def=months.filter(function(k){ return incMkAfter(k)===cur; })[0] || months[months.length-1];
-  if(!ANA.incMonth || months.indexOf(ANA.incMonth)<0) ANA.incMonth=def;
-  var rKey=ANA.incMonth, mk=incMkAfter(rKey);
-  incAutoSync(rKey);
+  incPickInit(months, def);
+  var keys=incPickedKeys(months), rKey=keys.length===1? keys[0] : "";
+  ANA.incMonth=rKey;
+  keys.forEach(function(k){ incAutoSync(k); });
   var placeholder=REGIONS.some(function(r){ var f=ANA.inc[r.slot]; return f && f.placeholder; });
-  h+=incCalendarHtml(months, rKey, region);
-  h+=incCenterCheckHtml(region);
-  h+='<div class="inc-ctl"><span class="inc-for">'+esc(incMonthName(rKey))+' reports → '+esc(incBulletinLabel(mk))+'</span>'+
-    '<label>Show <select id="inc-show">'+[["all","All reports"],["in","In the bulletin"],["out","Not in the bulletin"],["crit","Critical only"]].map(function(o){ return '<option value="'+o[0]+'"'+(ANA.incShow===o[0]? ' selected' : '')+'>'+o[1]+'</option>'; }).join("")+'</select></label></div>';
-  if(placeholder) h+='<p class="inc-ph"><strong>Placeholder data.</strong> The daily portal pull hasn’t run yet, so these reports are made-up examples in the portal’s shape (IDs, centers and types are not real). Real reports replace them after the first pull.</p>';
   var slots= region==="all"? REGIONS.map(function(r){ return r.slot; }) : [+region];
+  h+=incCalendarHtml(months, region);
+  h+=incCenterCheckHtml(region);
+  /* Centers with reports in the months picked (the one picked stays listed). */
+  var ctrs={}; slots.forEach(function(sl){ keys.forEach(function(k){ (incList(sl, k)||[]).forEach(function(r){ ctrs[incCtrName(r)]=1; }); }); });
+  if(ANA.incCenter) ctrs[ANA.incCenter]=1;
+  h+='<div class="inc-ctl"><span class="inc-for">'+(rKey? esc(incMonthName(rKey))+' reports → '+esc(incBulletinLabel(incMkAfter(rKey))) : keys.length? esc(incPickedLabel(keys)) : 'No months picked')+'</span>'+
+    '<label>Show <select id="inc-show">'+[["all","All reports"],["in","In the bulletin"],["out","Not in the bulletin"],["crit","Critical only"]].map(function(o){ return '<option value="'+o[0]+'"'+(ANA.incShow===o[0]? ' selected' : '')+'>'+o[1]+'</option>'; }).join("")+'</select></label>'+
+    '<label>Center <select id="inc-center"><option value="">All centers</option>'+Object.keys(ctrs).sort().map(function(c){ return '<option value="'+esc(c)+'"'+(ANA.incCenter===c? ' selected' : '')+'>'+esc(c)+'</option>'; }).join("")+'</select></label>'+
+    (ANA.incCenter? '<button type="button" class="btn small" id="inc-center-clear">All centers</button>' : '')+'</div>';
+  if(placeholder) h+='<p class="inc-ph"><strong>Placeholder data.</strong> The daily portal pull hasn’t run yet, so these reports are made-up examples in the portal’s shape (IDs, centers and types are not real). Real reports replace them after the first pull.</p>';
   var any=false;
   slots.forEach(function(slot){
-    var list=incList(slot, rKey); if(!list) return;
-    any=true;
-    h+=incRegionHtml(slot, rKey, mk, list);
+    if(rKey){
+      var list=incList(slot, rKey); if(!list) return;
+      if(ANA.incCenter && region==="all" && !list.some(incCenterOk)) return; /* National: only regions with that center */
+      any=true;
+      h+=incRegionHtml(slot, rKey, incMkAfter(rKey), list);
+    } else {
+      var hm=incMultiRegionHtml(slot, keys); if(!hm) return;
+      any=true; h+=hm;
+    }
   });
-  if(!any) h+='<p class="ana-dim">No reports were pulled for '+esc(incMonthName(rKey))+(region==="all"? "" : " in "+esc(regionBySlot(+region).label))+'.</p>';
+  if(!any) h+='<p class="ana-dim">No reports were pulled for '+(keys.length? esc(rKey? incMonthName(rKey) : incPickedLabel(keys)) : 'the months and years picked')+(region==="all"? "" : " in "+esc(regionBySlot(+region).label))+'.</p>';
   h+='<p class="ana-foot">Reports from the portal’s external (outside) list are not listed here; they feed the At a glance draft in the editor. The Trend watch box keeps comparing the portal’s full monthly totals.</p>';
   return h+'</section>';
+}
+/* Months and years to show: any mix of years and months (Jan to Dec).
+   The months shown are every picked month in every picked year. */
+function incPickInit(months, def){
+  var ys={}; months.forEach(function(k){ ys[k.slice(0,4)]=1; });
+  ANA.incYears=(ANA.incYears||[]).filter(function(y){ return ys[y]; });
+  ANA.incMos=(ANA.incMos||[]).filter(function(m){ return m>=1 && m<=12; });
+  if(!ANA.incYears.length || !ANA.incMos.length){ ANA.incYears=[def.slice(0,4)]; ANA.incMos=[+def.slice(5,7)]; }
+}
+function incPickedKeys(months){
+  var out=[];
+  ANA.incYears.forEach(function(y){ ANA.incMos.forEach(function(m){ var k=monthKey(+y, m); if(months.indexOf(k)>=0) out.push(k); }); });
+  return out.sort().reverse(); /* newest first */
+}
+function incPickedLabel(keys){
+  var ys={}; keys.forEach(function(k){ (ys[k.slice(0,4)]=ys[k.slice(0,4)]||[]).push(+k.slice(5,7)); });
+  return keys.length+' months: '+Object.keys(ys).sort().reverse().map(function(y){ var ms=ys[y].sort(function(a,b){ return a-b; });
+    return (ms.length===12? "all of" : ms.map(function(m){ return MSHORT[m-1]; }).join(", "))+" "+y; }).join(" · ");
+}
+function incCtrName(r){ return r.center || r.portalCenter || "Unlisted center"; }
+function incCenterOk(r){ return !ANA.incCenter || incCtrName(r)===ANA.incCenter; }
+function incSelKey(slot, rKey, id){ return slot+"|"+rKey+"|"+id; }
+/* Several months at once: one table per region, grouped by month, newest
+   first. A report ID is listed once (the newest month that has it). Each
+   report is added to or removed from its own month's bulletin. */
+function incMultiRegionHtml(slot, keys){
+  var reg=regionBySlot(slot), seen={}, groups=[], total=0, crit=0, inAll=0, live=0, cur=bpMonths()[0].mk;
+  keys.forEach(function(k){
+    var list=incList(slot, k); if(!list) return;
+    var mk=incMkAfter(k), b=anaBulletinFor(slot, mk), history=!b && mk<cur, locked=(!!b && bulletinStatus(b)==="approved") || history;
+    var rows=[];
+    list.forEach(function(r){ if(r.id==null || seen[r.id]) return; seen[r.id]=1; if(!incCenterOk(r)) return;
+      var inB=!history && incIncluded(b, r);
+      total++; if(incIsCritical(r)) crit++; if(inB) inAll++; if(!history) live++;
+      rows.push({ r:r, inB:inB }); });
+    groups.push({ k:k, mk:mk, b:b, history:history, locked:locked, all:rows, rows:rows.filter(function(x){ var s=ANA.incShow; return s==="all" || (s==="in" && x.inB) || (s==="out" && !x.inB) || (s==="crit" && incIsCritical(x.r)); }) });
+  });
+  if(!groups.length || (ANA.incCenter && !total)) return "";
+  var keysSel=[]; groups.forEach(function(g){ if(!g.locked && canWrite()) g.rows.forEach(function(x){ keysSel.push(incSelKey(slot, g.k, x.r.id)); }); });
+  var nSel=keysSel.filter(function(k){ return ANA.incSel[k]; }).length, nShown=groups.reduce(function(a,g){ return a+g.rows.length; },0);
+  var h='<div class="inc-reg" data-inc-slot="'+slot+'"><div class="inc-reghd"><h4>'+esc(reg.label)+'</h4>'+
+    (live? '<span class="bp-note">'+(inAll? "✓ "+inAll+" of "+live+" in their month’s bulletin" : (live===1? "The 1 report with a bulletin is not in it" : "None of the "+live+" reports with a bulletin are in it"))+'</span>' : '<span class="inc-lock">History only: there was no bulletin for these months</span>')+'</div>'+
+    '<p class="inc-sum">'+total+' '+(total===1? "report" : "reports")+(ANA.incCenter? ' at <strong>'+esc(ANA.incCenter)+'</strong>' : ' in the portal')+' · '+crit+' critical · '+groups.length+' '+(groups.length===1? "month" : "months")+'</p>';
+  if(keysSel.length){
+    h+='<div class="selbar" data-inc-bulk="'+slot+'" data-keys="'+esc(keysSel.join(" "))+'">'+
+      '<label class="selall"><input type="checkbox" data-inc-selall'+(nSel && nSel===keysSel.length? ' checked' : '')+'> Select all</label>'+
+      '<span class="selcount">'+(nSel? nSel+' selected' : '')+'</span>'+
+      '<button type="button" class="btn small primary" data-inc-bulkadd'+(nSel? '' : ' disabled')+'>Add selected to bulletin</button>'+
+      '<button type="button" class="btn small ghostdanger" data-inc-bulkrm'+(nSel? '' : ' disabled')+'>Remove selected</button></div>';
+  }
+  if(!nShown) return h+'<p class="ana-dim">Nothing to show with this filter.</p>'+incMsgHtml(slot)+'</div>';
+  h+='<div class="inc-list" role="table" aria-label="'+esc(reg.label)+' incident reports"><div class="inc-row inc-th" role="row"><span></span><span>Date</span><span>Report</span><span>Center</span><span>Type</span><span>Status</span><span>Bulletin</span></div>';
+  groups.forEach(function(g){
+    if(!g.rows.length) return;
+    var inN=g.all.filter(function(x){ return x.inB; }).length;
+    h+='<div class="inc-grp" role="row"><b>'+esc(incMonthName(g.k))+'</b><span>'+g.all.length+' '+(g.all.length===1? "report" : "reports")+'</span>'+
+      (g.history? '<span class="inc-lock">History only: there was no bulletin for '+esc(incMonthName(g.mk))+'</span>'
+        : '<span>→ '+esc(incBulletinLabel(g.mk))+' · '+(inN? '<b class="inc-in">✓ '+inN+' included</b>' : 'none included')+'</span>'+(g.locked? '<span class="inc-lock">Approved and locked</span>' : ''))+'</div>';
+    g.rows.forEach(function(x){ h+=incRowHtml(slot, g.k, g.b, x.r, g.locked, g.history); });
+  });
+  return h+'</div>'+incMsgHtml(slot)+'</div>';
+}
+/* One report row. History rows (no bulletin) show no bulletin column. */
+function incRowHtml(slot, rKey, b, r, locked, history){
+  var k=incSelKey(slot, rKey, r.id), inB=!history && incIncluded(b, r), p=incPick(b, r.id), crit=incIsCritical(r), edit=canWrite() && !locked;
+  var how= p? (p["in"]? "Added by hand" : "Removed by hand") : (inB? (crit? "Auto: critical" : "Included") : "");
+  var metro=""; var mrow=incRowMatch((b && b.rows)||[], r); if(mrow && mrow.metro) metro=mrow.metro;
+  return '<div class="inc-row'+(inB? " is-in" : "")+(ANA.incSel[k]? " is-sel" : "")+'" role="row">'+
+    '<span>'+(edit? '<input type="checkbox" data-inc-sel="'+esc(k)+'"'+(ANA.incSel[k]? ' checked' : '')+' aria-label="Select report '+esc(r.id)+'">' : '')+'</span>'+
+    '<span class="inc-dt">'+esc(incDate(r.date))+'</span>'+
+    '<span class="inc-id">'+esc(r.id)+'</span>'+
+    '<span class="inc-ctr"><b>'+esc(incCtrName(r))+'</b>'+(metro? '<small>'+esc(metro)+'</small>' : (!r.center? '<small>Not on the JK List</small>' : ''))+'</span>'+
+    '<span class="inc-ty">'+(crit? '<em class="inc-crit">Critical</em>' : '')+esc((r.types||[]).join(", ") || "Other")+(r.category? '<small>'+esc(r.category)+'</small>' : '<small>Not in the chart categories</small>')+'</span>'+
+    '<span class="inc-st'+(/open/i.test(r.status||"")? " open" : "")+'">'+esc(r.status||"")+'</span>'+
+    (history? '<span class="inc-bl"><small>History only</small></span>' :
+    '<span class="inc-bl"><span>'+(inB? '<b class="inc-in">✓ Added to bulletin</b>' : '<b class="inc-out">Not in bulletin</b>')+(how? '<small>'+esc(how)+'</small>' : '')+'</span>'+
+      (edit? '<button type="button" class="btn small'+(inB? ' ghostdanger' : '')+'" data-inc-one="'+(inB? "rm" : "add")+'" data-inc-id="'+esc(r.id)+'" data-inc-rkey="'+esc(rKey)+'">'+(inB? "Remove" : "Add")+'</button>' : '')+'</span>')+'</div>';
 }
 /* Center check: every pulled report (all months) whose center needs a
    look. Reports dated before their center opened and reports at a center
@@ -7411,18 +7505,30 @@ function incPullHtml(){
       '<p class="inc-pullhow">Opens the portal pull on GitHub. Press <b>Run workflow</b>, wait about two minutes, then press <b>Update</b>.</p>' : '')+
     '<p class="inc-last"><b>Last updated:</b> '+(when? esc(when)+' · '+esc(how)+esc(span)+esc(tot) : 'never. The portal pull hasn’t run yet.')+'</p></div>';
 }
-/* Reports by year and month: pick a year, then a month. Each month shows
-   how many reports the portal has and how many are in its bulletin. */
-function incCalendarHtml(months, rKey, region){
+/* Reports by year and month: pick any years and any months (each click
+   adds or takes one away). Each month shows how many reports the portal
+   has in the years picked (one center only, when a center is picked) and
+   how many are in their bulletins. A report ID counts once. */
+function incCalendarHtml(months, region){
   var years={}; months.forEach(function(k){ years[k.slice(0,4)]=1; });
-  var ys=Object.keys(years).sort().reverse(), y=rKey.slice(0,4);
+  var ys=Object.keys(years).sort().reverse(), cur=bpMonths()[0].mk;
   var slots= region==="all"? REGIONS.map(function(r){ return r.slot; }) : [+region];
-  var h='<div class="inc-cal"><div class="inc-years" role="tablist" aria-label="Year">'+ys.map(function(x){
-    return '<button type="button" role="tab" data-inc-year="'+x+'" aria-selected="'+(x===y)+'">'+x+'</button>'; }).join("")+'</div><div class="inc-months">';
+  var h='<div class="inc-cal"><div class="inc-years" role="group" aria-label="Years">'+ys.map(function(x){
+    return '<button type="button" data-inc-year="'+x+'" aria-pressed="'+(ANA.incYears.indexOf(x)>=0)+'">'+x+'</button>'; }).join("")+
+    '<span class="inc-calhow">Click years and months to add or remove them.</span>'+
+    '<button type="button" class="inc-callink" data-inc-cal="mos">All months</button>'+
+    '<button type="button" class="inc-callink" data-inc-cal="yrs">All years</button>'+
+    '<button type="button" class="inc-callink" data-inc-cal="reset">Reset</button></div><div class="inc-months">';
   for(var m=1;m<=12;m++){
-    var k=y+"-"+(m<10?"0":"")+m, n=0, inN=0, anyB=false, has=months.indexOf(k)>=0, bmk=incMkAfter(k);
-    if(has) slots.forEach(function(sl){ var l=incList(sl, k)||[], b=anaBulletinFor(sl, bmk); if(b || bmk>=bpMonths()[0].mk) anyB=true; n+=l.length; if(b || bmk>=bpMonths()[0].mk) inN+=l.filter(function(r){ return incIncluded(b, r); }).length; });
-    h+='<button type="button" class="inc-mo'+(k===rKey? " on" : "")+'" data-inc-mo="'+k+'"'+(has? '' : ' disabled')+'><b>'+MSHORT[m-1]+'</b>'+
+    var n=0, inN=0, anyB=false, has=false, seen={};
+    ANA.incYears.forEach(function(y){
+      var k=monthKey(+y, m); if(months.indexOf(k)<0) return; has=true;
+      var bmk=incMkAfter(k);
+      slots.forEach(function(sl){ var l=incList(sl, k)||[], b=anaBulletinFor(sl, bmk), live=!!b || bmk>=cur; if(live) anyB=true;
+        l.forEach(function(r){ var id=sl+"|"+r.id; if(seen[id] || !incCenterOk(r)) return; seen[id]=1; n++; if(live && incIncluded(b, r)) inN++; }); });
+    });
+    var on=ANA.incMos.indexOf(m)>=0;
+    h+='<button type="button" class="inc-mo'+(on? " on" : "")+'" data-inc-mo="'+m+'" aria-pressed="'+on+'"'+(has? '' : ' disabled')+'><b>'+MSHORT[m-1]+'</b>'+
       (has? '<span>'+n+' '+(n===1? "report" : "reports")+'</span>'+(anyB? '<small title="In the bulletin">✓ '+inN+' included</small>' : '<small class="hist">history</small>') : '<span>—</span>')+'</button>';
   }
   return h+'</div></div>';
@@ -7435,11 +7541,11 @@ function incRegionHtml(slot, rKey, mk, list){
   var rows=incRowsFor(b, list, b? b.rows : []), t=incTotals(rows);
   var cats=CATS.map(function(c,j){ return t.tot[j]? c.label+" "+t.tot[j] : ""; }).filter(Boolean).join(", ");
   var mets=Object.keys(t.metros).sort(function(a,b){ return t.metros[b]-t.metros[a]; }).map(function(m){ return m+" "+t.metros[m]; }).join(", ");
-  var shown=list.filter(function(r){ return incShowOk(b, r); });
-  var keys=shown.map(function(r){ return slot+"|"+r.id; });
+  var shown=list.filter(function(r){ return incShowOk(b, r) && incCenterOk(r); });
+  var keys=shown.map(function(r){ return incSelKey(slot, rKey, r.id); });
   var nSel=keys.filter(function(k){ return ANA.incSel[k]; }).length;
   if(history) return '<div class="inc-reg" data-inc-slot="'+slot+'"><div class="inc-reghd"><h4>'+esc(reg.label)+'</h4><span class="inc-lock">History only: there was no bulletin for '+esc(incMonthName(mk))+'</span></div>'+
-    '<p class="inc-sum">'+list.length+' '+(list.length===1? "report" : "reports")+' in the portal · '+list.filter(incIsCritical).length+' critical</p>'+incHistListHtml(list)+'</div>';
+    '<p class="inc-sum">'+list.length+' '+(list.length===1? "report" : "reports")+' in the portal · '+list.filter(incIsCritical).length+' critical'+(ANA.incCenter? ' · '+list.filter(incCenterOk).length+' at <strong>'+esc(ANA.incCenter)+'</strong>' : '')+'</p>'+incHistListHtml(list)+'</div>';
   var h='<div class="inc-reg" data-inc-slot="'+slot+'"><div class="inc-reghd"><h4>'+esc(reg.label)+'</h4>'+
     '<span class="bp-note">'+(inN? "✓ "+inN+" of "+list.length+" in the "+esc(incBulletinLabel(mk)) : "None of the "+list.length+" reports are in the "+esc(incBulletinLabel(mk)))+'</span>'+
     (history? '<span class="inc-lock">History only: there is no bulletin for this month</span>' : locked? '<span class="inc-lock">Approved and locked: changes are off</span>' : '')+'</div>'+
@@ -7454,25 +7560,12 @@ function incRegionHtml(slot, rKey, mk, list){
   }
   if(!shown.length) return h+'<p class="ana-dim">Nothing to show with this filter.</p>'+incMsgHtml(slot)+'</div>';
   h+='<div class="inc-list" role="table" aria-label="'+esc(reg.label)+' incident reports"><div class="inc-row inc-th" role="row"><span></span><span>Date</span><span>Report</span><span>Center</span><span>Type</span><span>Status</span><span>Bulletin</span></div>';
-  shown.forEach(function(r){
-    var k=slot+"|"+r.id, inB=incIncluded(b, r), p=incPick(b, r.id), crit=incIsCritical(r);
-    var how= p? (p["in"]? "Added by hand" : "Removed by hand") : (inB? (crit? "Auto: critical" : "Included") : "");
-    var metro=""; var mrow=incRowMatch((b && b.rows)||[], r); if(mrow && mrow.metro) metro=mrow.metro;
-    h+='<div class="inc-row'+(inB? " is-in" : "")+(ANA.incSel[k]? " is-sel" : "")+'" role="row">'+
-      '<span>'+(canWrite() && !locked? '<input type="checkbox" data-inc-sel="'+esc(k)+'"'+(ANA.incSel[k]? ' checked' : '')+' aria-label="Select report '+esc(r.id)+'">' : '')+'</span>'+
-      '<span class="inc-dt">'+esc(incDate(r.date))+'</span>'+
-      '<span class="inc-id">'+esc(r.id)+'</span>'+
-      '<span class="inc-ctr"><b>'+esc(r.center || r.portalCenter || "Unlisted center")+'</b>'+(metro? '<small>'+esc(metro)+'</small>' : (!r.center? '<small>Not on the JK List</small>' : ''))+'</span>'+
-      '<span class="inc-ty">'+(crit? '<em class="inc-crit">Critical</em>' : '')+esc((r.types||[]).join(", ") || "Other")+(r.category? '<small>'+esc(r.category)+'</small>' : '<small>Not in the chart categories</small>')+'</span>'+
-      '<span class="inc-st'+(/open/i.test(r.status||"")? " open" : "")+'">'+esc(r.status||"")+'</span>'+
-      '<span class="inc-bl"><span>'+(inB? '<b class="inc-in">✓ Added to bulletin</b>' : '<b class="inc-out">Not in bulletin</b>')+(how? '<small>'+esc(how)+'</small>' : '')+'</span>'+
-        (canWrite() && !locked? '<button type="button" class="btn small'+(inB? ' ghostdanger' : '')+'" data-inc-one="'+(inB? "rm" : "add")+'" data-inc-id="'+esc(r.id)+'">'+(inB? "Remove" : "Add")+'</button>' : '')+'</span></div>';
-  });
+  shown.forEach(function(r){ h+=incRowHtml(slot, rKey, b, r, locked, false); });
   return h+'</div>'+incMsgHtml(slot)+'</div>';
 }
 function incHistListHtml(list){
   return '<div class="inc-list inc-hist" role="table"><div class="inc-row inc-th" role="row"><span></span><span>Date</span><span>Report</span><span>Center</span><span>Type</span><span>Status</span><span></span></div>'+
-    list.filter(function(r){ return ANA.incShow!=="crit" || incIsCritical(r); }).map(function(r){
+    list.filter(function(r){ return (ANA.incShow!=="crit" || incIsCritical(r)) && incCenterOk(r); }).map(function(r){
     return '<div class="inc-row" role="row"><span></span><span class="inc-dt">'+esc(incDate(r.date))+'</span><span class="inc-id">'+esc(r.id)+'</span>'+
       '<span class="inc-ctr"><b>'+esc(r.center || r.portalCenter || "Unlisted center")+'</b></span>'+
       '<span class="inc-ty">'+(incIsCritical(r)? '<em class="inc-crit">Critical</em>' : '')+esc((r.types||[]).join(", ") || "Other")+(r.category? '<small>'+esc(r.category)+'</small>' : '')+'</span>'+
@@ -7908,25 +8001,33 @@ function incExpWire(host){
   });
 }
 function incWire(host){
-  host.querySelectorAll("[data-inc-mo]").forEach(function(b){ b.addEventListener("click",function(){ ANA.incMonth=b.getAttribute("data-inc-mo"); ANA.incSel={}; ANA.incFlash=null; paintAnalytics(); }); });
-  host.querySelectorAll("[data-inc-year]").forEach(function(b){ b.addEventListener("click",function(){
-    var y=b.getAttribute("data-inc-year"), ms=incMonthsAvail(ANA.region).filter(function(k){ return k.slice(0,4)===y; });
-    if(ms.length){ ANA.incMonth=ms[ms.length-1]; ANA.incSel={}; ANA.incFlash=null; paintAnalytics(); }
+  var repaint=function(){ ANA.incSel={}; ANA.incFlash=null; paintAnalytics(); };
+  var toggle=function(arr, v){ var i=arr.indexOf(v); if(i>=0){ if(arr.length>1) arr.splice(i,1); } else arr.push(v); };
+  host.querySelectorAll("[data-inc-mo]").forEach(function(b){ b.addEventListener("click",function(){ toggle(ANA.incMos, +b.getAttribute("data-inc-mo")); repaint(); }); });
+  host.querySelectorAll("[data-inc-year]").forEach(function(b){ b.addEventListener("click",function(){ toggle(ANA.incYears, b.getAttribute("data-inc-year")); repaint(); }); });
+  host.querySelectorAll("[data-inc-cal]").forEach(function(b){ b.addEventListener("click",function(){
+    var w=b.getAttribute("data-inc-cal");
+    if(w==="mos") ANA.incMos=[1,2,3,4,5,6,7,8,9,10,11,12];
+    else if(w==="yrs"){ var ys={}; incMonthsAvail(ANA.region).forEach(function(k){ ys[k.slice(0,4)]=1; }); ANA.incYears=Object.keys(ys).sort().reverse(); }
+    else { ANA.incYears=[]; ANA.incMos=[]; } /* back to the Current Month Bulletin's month */
+    repaint();
   }); });
-  var s=$("inc-show"); if(s) s.addEventListener("change",function(){ ANA.incShow=this.value; ANA.incFlash=null; paintAnalytics(); });
+  var s=$("inc-show"); if(s) s.addEventListener("change",function(){ ANA.incShow=this.value; repaint(); });
+  var cs=$("inc-center"); if(cs) cs.addEventListener("change",function(){ ANA.incCenter=this.value; repaint(); });
+  var cc=$("inc-center-clear"); if(cc) cc.addEventListener("click",function(){ ANA.incCenter=""; repaint(); });
   host.querySelectorAll("[data-inc-sel]").forEach(function(c){
     c.addEventListener("change",function(){ var k=c.getAttribute("data-inc-sel"); if(c.checked) ANA.incSel[k]=1; else delete ANA.incSel[k]; incBulkSync(host); });
   });
   host.querySelectorAll("[data-inc-bulk]").forEach(function(bar){
     var keys=(bar.getAttribute("data-keys")||"").split(" ").filter(Boolean), slot=+bar.getAttribute("data-inc-bulk");
     bar.querySelector("[data-inc-selall]").addEventListener("change",function(){ var on=this.checked; keys.forEach(function(k){ if(on) ANA.incSel[k]=1; else delete ANA.incSel[k]; }); host.querySelectorAll("[data-inc-sel]").forEach(function(c){ if(keys.indexOf(c.getAttribute("data-inc-sel"))>=0) c.checked=on; }); incBulkSync(host); });
-    var ids=function(){ return keys.filter(function(k){ return ANA.incSel[k]; }).map(function(k){ return k.split("|")[1]; }); };
+    var ids=function(){ return keys.filter(function(k){ return ANA.incSel[k]; }).map(function(k){ var p=k.split("|"); return { k:p[1], id:p.slice(2).join("|") }; }); };
     bar.querySelector("[data-inc-bulkadd]").addEventListener("click",function(){ incRun(host, slot, ids(), true); });
     bar.querySelector("[data-inc-bulkrm]").addEventListener("click",function(){ incRun(host, slot, ids(), false); });
   });
   host.querySelectorAll("[data-inc-one]").forEach(function(btn){
     var slot=+btn.closest("[data-inc-slot]").getAttribute("data-inc-slot");
-    btn.addEventListener("click",function(){ incRun(host, slot, [btn.getAttribute("data-inc-id")], btn.getAttribute("data-inc-one")==="add"); });
+    btn.addEventListener("click",function(){ incRun(host, slot, [{ k:btn.getAttribute("data-inc-rkey"), id:btn.getAttribute("data-inc-id") }], btn.getAttribute("data-inc-one")==="add"); });
   });
 }
 function incBulkSync(host){
@@ -7941,20 +8042,28 @@ function incBulkSync(host){
   });
   host.querySelectorAll("[data-inc-sel]").forEach(function(c){ var row=c.closest(".inc-row"); if(row) row.classList.toggle("is-sel", c.checked); });
 }
-function incRun(host, slot, ids, on){
-  if(!requireWrite() || !ids.length) return;
+/* items: [{ k: reporting month, id: report ID }]. Each month's reports
+   go to that month's bulletin, one bulletin at a time. */
+function incRun(host, slot, items, on){
+  if(!requireWrite() || !items.length) return;
   ANA.incFlash=null;
-  var rKey=ANA.incMonth, mk=incMkAfter(rKey), box=host.querySelector('[data-inc-slot="'+slot+'"]');
+  var box=host.querySelector('[data-inc-slot="'+slot+'"]');
   var msg=box && box.querySelector("[data-inc-msg]");
   if(box) box.querySelectorAll("button, input").forEach(function(x){ x.disabled=true; });
   if(msg){ msg.className="bp-msg"; msg.textContent= on? "Adding…" : "Removing…"; }
-  incSetPicks(slot, mk, ids, on, rKey).then(function(res){
-    ids.forEach(function(id){ delete ANA.incSel[slot+"|"+id]; });
-    var n=ids.length, what=n===1? "1 report" : n+" reports", label=incBulletinLabel(mk);
-    var text= res.result==="ok"? (on? "Added "+what+" to the "+label+". The bulletin’s counts are updated." : "Removed "+what+" from the "+label+". The bulletin’s counts are updated.")
-      : res.result==="locked"? "The "+label+" for "+res.region+" is approved and locked, so nothing changed."
-      : "Couldn’t update "+res.region+": "+(res.msg||"try again")+".";
-    ANA.incFlash={ slot:slot, text:text, cls: res.result==="ok"? "ok" : "err" };
+  var by={}; items.forEach(function(x){ (by[x.k]=by[x.k]||[]).push(x.id); });
+  var ks=Object.keys(by).sort().reverse(), res=[];
+  ks.reduce(function(p, k){ return p.then(function(){ return incSetPicks(slot, incMkAfter(k), by[k], on, k).then(function(r){ r.k=k; res.push(r); }); }); }, Promise.resolve()).then(function(){
+    items.forEach(function(x){ delete ANA.incSel[incSelKey(slot, x.k, x.id)]; });
+    var ok=res.filter(function(r){ return r.result==="ok"; }), n=ok.reduce(function(a,r){ return a+by[r.k].length; },0);
+    var what=n===1? "1 report" : n+" reports", label= ok.length===1? "the "+incBulletinLabel(incMkAfter(ok[0].k)) : ok.length+" bulletins";
+    var parts=[];
+    var upd= ok.length===1? " The bulletin’s counts are updated." : " Each bulletin’s counts are updated.";
+    if(ok.length) parts.push((on? "Added "+what+" to "+label+"." : "Removed "+what+" from "+label+".")+upd);
+    res.forEach(function(r){ var lb=incBulletinLabel(incMkAfter(r.k));
+      if(r.result==="locked") parts.push("The "+lb+" for "+r.region+" is approved and locked, so nothing changed there.");
+      else if(r.result!=="ok") parts.push("Couldn’t update the "+lb+" for "+r.region+": "+(r.msg||"try again")+"."); });
+    ANA.incFlash={ slot:slot, text:parts.join(" "), cls: ok.length===res.length? "ok" : "err" };
     paintAnalytics();
   });
 }
