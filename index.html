@@ -358,7 +358,8 @@
   .pill.int{background:#12294a;color:#fff}
   .pill.ext{background:#e3eefc;color:#1c5aa8}
   .pill.rec{background:#ede9fb;color:#4b3bb3}
-  .crow .nm .srcp{display:block;width:max-content;margin:1px 0 0 auto;font-size:8px;font-weight:800;letter-spacing:.2px;line-height:1;padding:2px 5px;border-radius:9px;background:#ede9fb;color:#4b3bb3}
+  .recgrp{margin-top:10px;padding-top:8px;border-top:1px solid #e3e8f0}
+  .recgrp-h{font-size:10.5px;font-weight:700;color:#12294a;margin-bottom:7px;display:flex;align-items:center;gap:6px}
   .pill.open{background:#fff1cf;color:#8a5900}
   .docfoot{display:flex;justify-content:space-between;gap:12px;font-size:9.5px;color:#8090a7;margin-top:auto;padding-top:7px;border-top:1px solid #e3e9f1}
   .cols2{display:grid;grid-template-columns:1.55fr 1fr;gap:12px}
@@ -7075,7 +7076,7 @@ function incRowMatch(rows, r){
    gets its own Unassigned row (fromInc), as the daily pull does. */
 function incRowsFor(b, list, baseRows){
   var rows=clone(baseRows||[]).filter(function(x){ return !x.fromInc; });
-  rows.forEach(function(x){ x.counts=zeroCounts(); delete x.rec; });
+  rows.forEach(function(x){ x.counts=zeroCounts(); delete x.rec; delete x.recCounts; });
   (list||[]).forEach(function(r){
     if(!incIncluded(b, r)) return;
     var col=CATS.map(function(c){ return c.label; }).indexOf(r.category);
@@ -7087,7 +7088,7 @@ function incRowsFor(b, list, baseRows){
       rows.push(row);
     }
     row.counts[col]++;
-    if(incIsRec(r)) row.rec=(row.rec||0)+1; /* how many of the row's reports are REC/ECDC */
+    if(incIsRec(r)){ row.rec=(row.rec||0)+1; row.recCounts=row.recCounts||zeroCounts(); row.recCounts[col]++; } /* the row's REC/ECDC reports, by category */
   });
   return rows;
 }
@@ -9715,15 +9716,24 @@ function renderPreview(){
     '<div class="kpi"><span class="bar" style="background:'+CATS[0].color+'"></span><div><div class="big">'+tot[0]+'</div><div class="lab">Suspicious activity, '+suspCenters+' centers</div></div></div>'+
     '<div class="kpi"><span class="bar" style="background:#12294a"></span><div><div class="big">'+(topRow?rowTotal(topRow):0)+'</div><div class="lab">'+(topRow?esc(topRow.name):"—")+' – most reports</div></div></div>'+
     '<div class="kpi"><span class="bar" style="background:#6250d6"></span><div><div class="big">'+tot[4]+'</div><div class="lab">Assaults'+(assaultCenters.length?' ('+esc(assaultCenters.join(", "))+')':'')+'</div></div></div>';
-  /* Center bars */
-  var bars=rows.filter(function(r){ return rowTotal(r)>0; }).map(function(r){
-    var segs=""; for(var j=0;j<CATS.length;j++){ var n=+r.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxRow*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
-    return '<div class="crow"><span class="nm">'+esc(r.name)+(r.rec? '<span class="srcp" title="'+r.rec+' of these are '+INC_REC_LABEL+' reports">'+INC_REC_LABEL+(r.rec<rowTotal(r)? ' '+r.rec : '')+'</span>' : '')+'</span><div class="track">'+segs+'</div><span class="tot">'+rowTotal(r)+'</span></div>';
-  }).join("");
+  /* Center bars: the centers' own (internal) reports first, then the
+     REC/ECDC reports in their own group below, in the same categories. */
+  function recOf(r){ var rc=r.recCounts; if(!rc && r.rec){ rc=zeroCounts(); } return rc || zeroCounts(); }
+  function ownOf(r){ var rc=recOf(r); return CATS.map(function(_,j){ return Math.max(0,(+r.counts[j]||0)-(+rc[j]||0)); }); }
+  function sum(a){ return a.reduce(function(x,y){ return x+y; },0); }
+  var barRows=rows.map(function(r){ return { name:r.name, own:ownOf(r), rec:recOf(r) }; });
+  maxRow=Math.max(1, Math.max.apply(null, barRows.map(function(x){ return Math.max(sum(x.own), sum(x.rec)); }).concat([0])));
+  function barHtml(name, counts){
+    var segs=""; for(var j=0;j<CATS.length;j++){ var n=+counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxRow*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
+    return '<div class="crow"><span class="nm">'+esc(name)+'</span><div class="track">'+segs+'</div><span class="tot">'+sum(counts)+'</span></div>';
+  }
+  var bars=barRows.filter(function(x){ return sum(x.own)>0; }).map(function(x){ return barHtml(x.name, x.own); }).join("");
+  var recBars=barRows.filter(function(x){ return sum(x.rec)>0; }).map(function(x){ return barHtml(x.name, x.rec); }).join("");
+  if(recBars) recBars='<div class="recgrp"><div class="recgrp-h"><span class="pill rec">'+INC_REC_LABEL+'</span> reports by category</div>'+recBars+'</div>';
   /* Centers with no reports never appear in the bulletin view (the
      Editor grid keeps every row); when no center reported at all, say
      so instead of leaving an empty chart. */
-  if(!bars) bars='<div class="sub">No incident reports in this bulletin for '+esc(rMonthLabel)+'.</div>';
+  if(!bars) bars='<div class="sub">'+(recBars? 'No center incident reports' : 'No incident reports')+' in this bulletin for '+esc(rMonthLabel)+'.</div>';
   /* REC/ECDC reports are counted in the bars above (tagged on their row). */
   var recN=hv? (hv.rec||[]).length : rows.reduce(function(a,r){ return a+(+r.rec||0); },0);
   /* Donut */
@@ -9795,7 +9805,7 @@ function renderPreview(){
   '<div class="sechead"><span class="num">01</span><h2>'+(recN? 'Internal and '+INC_REC_LABEL+' incident reports' : 'Internal incident reports')+'</h2><span class="rule"></span><span class="right">Source: regional incident portal</span></div>'+
   '<div class="kpis">'+kpis+'</div>'+
   critBlock+
-  '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(rMonthLabel)+(recN? ' · includes '+recN+' '+INC_REC_LABEL+' '+(recN===1? 'report' : 'reports') : '')+'</div><div class="legend">'+legend+'</div><div id="center-bars">'+bars+'</div></div>'+
+  '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(rMonthLabel)+(recN? ' · includes '+recN+' '+INC_REC_LABEL+' '+(recN===1? 'report' : 'reports') : '')+'</div><div class="legend">'+legend+'</div><div id="center-bars">'+bars+recBars+'</div></div>'+
   '<div><h3>What was reported</h3><div class="sub">Share of all '+grand+' reports by category</div><div class="donutrow">'+
   '<svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="'+esc(donutLabel)+'" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
   '<text x="59" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#12294a" font-family="Inter, sans-serif">'+grand+'</text><text x="59" y="74" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.5" fill="#5b6a85">REPORTS</text></svg>'+
