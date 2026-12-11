@@ -1,6 +1,6 @@
 {
   "_note": "When a center opened, per region: JK List center name -> first day it could have reports (YYYY-MM-DD). A portal report dated before that day is NOT counted at the center: it is kept, flagged 'before opening', and shown as unverified until someone checks it in the portal. Centers not listed here are treated as always open.",
-  "central": {"Lewisville": "2026-01-01"},
+  "central": {"Lewisville": "2025-09-01"},
   "florida": {},
   "midwest": {},
   "northeast": {},
