@@ -312,14 +312,6 @@
   /* Six categories in two even lines of three */
   .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px;font-size:10px;font-weight:400;color:#45566f;margin-bottom:10px}
   .legend span{white-space:nowrap}
-  .recblock{margin-top:12px;border-top:1px solid #e3e8f0;padding-top:8px}
-  .recblock h3{display:flex;align-items:center;gap:6px}
-  .recblock .recn{font-size:10px;font-weight:700;background:#eef1f5;color:#12294a;border-radius:9px;padding:1px 7px}
-  .recblock ul{list-style:none;margin:4px 0 0;padding:0;font-size:10.5px;color:#26354d}
-  .recblock li{display:flex;gap:8px;padding:2px 0;line-height:1.4}
-  .recblock li b{min-width:40px;color:#12294a}
-  .recblock li span{flex:1}
-  .recblock li em{font-style:normal;color:#5b6a85}
   .legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
   .crow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
   .crow .nm{width:96px;text-align:right;font-size:11px;font-weight:500;color:#1c2a44;flex-shrink:0}
@@ -365,6 +357,8 @@
   .pill{display:inline-block;font-size:9.2px;font-weight:800;padding:2.5px 8px;border-radius:20px;white-space:nowrap}
   .pill.int{background:#12294a;color:#fff}
   .pill.ext{background:#e3eefc;color:#1c5aa8}
+  .pill.rec{background:#ede9fb;color:#4b3bb3}
+  .crow .nm .srcp{display:block;width:max-content;margin:1px 0 0 auto;font-size:8px;font-weight:800;letter-spacing:.2px;line-height:1;padding:2px 5px;border-radius:9px;background:#ede9fb;color:#4b3bb3}
   .pill.open{background:#fff1cf;color:#8a5900}
   .docfoot{display:flex;justify-content:space-between;gap:12px;font-size:9.5px;color:#8090a7;margin-top:auto;padding-top:7px;border-top:1px solid #e3e9f1}
   .cols2{display:grid;grid-template-columns:1.55fr 1fr;gap:12px}
@@ -1005,6 +999,7 @@
   .inc-dt{font-weight:700;color:var(--dim)}
   .inc-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
   .inc-ctr b{font-weight:700;color:var(--text)}
+  .inc-src{display:block;width:max-content;font-family:Inter,system-ui,sans-serif;font-size:10px;font-weight:800;letter-spacing:.3px;color:#4b3bb3;background:#ede9fb;border-radius:99px;padding:1px 7px;margin-top:2px}
   .inc-crit{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:#dc3c3d;border-radius:99px;padding:1px 7px;margin-right:6px;vertical-align:1px}
   .inc-st{font-weight:700}
   .inc-st.open{color:#b3261e}
@@ -7022,11 +7017,47 @@ function incReportIdsIn(text){
   while((m=re2.exec(t))) if(out.indexOf(m[1])<0) out.push(m[1]);
   return out;
 }
-function incIncluded(b, r){ var p=incPick(b, r.id); return p? !!p.in : (INC_DEFAULT_ALL || incIsCritical(r) || !!incCritIds(b)[r.id]); }
-/* The month's internal reports for a region, newest first. */
+function incIncluded(b, r){ var p=incPick(b, r.id); return p? !!p.in : (INC_DEFAULT_ALL || (r.src==="rec" && INC_REC_DEFAULT_IN) || incIsCritical(r) || !!incCritIds(b)[r.id]); }
+/* REC/ECDC reports (the portal's REC list) are reported like center
+   reports: they count in the bulletin's center x category grid (at their
+   Jamatkhana's row), in the KPI cards, donut and metro breakdown, and a
+   critical one gets a row in Most critical reports with a REC/ECDC tag.
+   Each report ID counts once: an ID already on the internal list is not
+   counted again from the REC list. REC/ECDC reports start in the bulletin
+   (they were all listed on page 1 before) and can be removed on
+   Analytics > Incident Reporting like any other report. */
+var INC_REC_DEFAULT_IN=true;
+var INC_REC_LABEL="REC/ECDC";
+/* Portal incident type -> bulletin column, as ops/apply_incidents.py
+   does for internal reports (a report with several types counts once, in
+   the first column of INC_COL_PRIORITY that one of its types maps to). */
+var INC_TYPE_COL={ "bullying":4, "verbal altercation / abuse":4, "physical altercation / abuse":4, "break-in / theft":3,
+  "suspicious person / suspicious vehicle / suspicious activity":0, "facility issue / property damage":1,
+  "motor vehicle / parking lot incident":1, "medical incident / injury":2 };
+var INC_COL_PRIORITY=[4,3,0,1,2];
+function incTypesCategory(types){
+  var cols={}; (types||[]).forEach(function(t){ var c=INC_TYPE_COL[String(t).toLowerCase()]; if(c!=null) cols[c]=1; });
+  for(var i=0;i<INC_COL_PRIORITY.length;i++) if(cols[INC_COL_PRIORITY[i]]) return CATS[INC_COL_PRIORITY[i]].label;
+  return "";
+}
+function incIsRec(r){ return !!r && r.src==="rec"; }
+/* A month's reports that count like center reports: the internal list,
+   then the REC/ECDC list (report IDs already listed are skipped). */
+function incMonthReports(m){
+  if(!m) return [];
+  var out=Array.isArray(m.internal)? m.internal.slice() : [], seen={};
+  out.forEach(function(r){ if(r && r.id!=null) seen[r.id]=1; });
+  (Array.isArray(m.rec)? m.rec : []).forEach(function(r){
+    if(!r || r.id==null || seen[r.id]) return; seen[r.id]=1;
+    r.src="rec"; if(!r.category) r.category=incTypesCategory(r.types);
+    out.push(r);
+  });
+  return out.sort(function(x,y){ return String(y.date||"").localeCompare(String(x.date||"")) || String(y.id).localeCompare(String(x.id)); });
+}
+/* The month's internal and REC/ECDC reports for a region, newest first. */
 function incList(slot, rKey){
   var f=ANA.inc[slot], m=f && f.months && f.months[rKey];
-  return (m && Array.isArray(m.internal))? m.internal : null;
+  return (m && (Array.isArray(m.internal) || Array.isArray(m.rec)))? incMonthReports(m) : null;
 }
 function incMonthsAvail(region){
   var o={}; REGIONS.forEach(function(r){ if(region && region!=="all" && r.slot!==+region) return; var f=ANA.inc[r.slot]; Object.keys((f && f.months)||{}).forEach(function(k){ o[k]=1; }); });
@@ -7044,7 +7075,7 @@ function incRowMatch(rows, r){
    gets its own Unassigned row (fromInc), as the daily pull does. */
 function incRowsFor(b, list, baseRows){
   var rows=clone(baseRows||[]).filter(function(x){ return !x.fromInc; });
-  rows.forEach(function(x){ x.counts=zeroCounts(); });
+  rows.forEach(function(x){ x.counts=zeroCounts(); delete x.rec; });
   (list||[]).forEach(function(r){
     if(!incIncluded(b, r)) return;
     var col=CATS.map(function(c){ return c.label; }).indexOf(r.category);
@@ -7056,6 +7087,7 @@ function incRowsFor(b, list, baseRows){
       rows.push(row);
     }
     row.counts[col]++;
+    if(incIsRec(r)) row.rec=(row.rec||0)+1; /* how many of the row's reports are REC/ECDC */
   });
   return rows;
 }
@@ -7128,7 +7160,8 @@ function incAutoSync(rKey){
    - the sources line, while it is still the generated one.
    The bulletin keeps the portal's five groups plus Others: a report whose
    types sit outside the five (fire alarm, external visitor, ...) counts
-   under Others. REC reports of the month are listed in their own block.
+   under Others. REC/ECDC reports count the same way as center reports
+   (see incMonthReports), tagged REC/ECDC.
    Only bulletins that are not approved and are the Current Month
    bulletin or later follow the history; approved and older bulletins
    are history and keep their numbers. */
@@ -7167,7 +7200,7 @@ function incHistoryViewRaw(b, hist){
   if(!hist || !hist.months || !incFollows(b)) return null;
   var rKey=incReportKey(b); if(!rKey) return null;
   var pKey=incPrevKey(rKey), mo=hist.months[rKey]||{}, pmo=hist.months[pKey]||{};
-  var list=Array.isArray(mo.internal)? mo.internal : [], prev=Array.isArray(pmo.internal)? pmo.internal : [];
+  var list=incMonthReports(mo);
   var out=clone(b), ch={};
   /* 1. Counts */
   out.rows=incRowsFor(b, list, b.rows);
@@ -7213,7 +7246,7 @@ function incHistoryViewRaw(b, hist){
   inB.forEach(function(r){
     if(!incIsCritical(r) || listed[r.id]) return;
     var d=anaDate(r.date), ctr=incReportCenter(r);
-    crit.push({ source:"Internal", category:r.category || incTypesText(r), center:ctr,
+    crit.push({ source:incIsRec(r)? INC_REC_LABEL : "Internal", category:r.category || incTypesText(r), center:ctr,
       incident:(d? anaShortDate(d)+" — " : "")+incTypesText(r)+" at "+ctr+" (Report ID "+r.id+")",
       next:"Regional lead to confirm follow-up", status:String(r.status||"Open") });
     ch.critical=true;
@@ -7227,10 +7260,9 @@ function incHistoryViewRaw(b, hist){
       MONTHS[pm-1]+" totals for trend comparison. Figures are as reported in the portal"+(live? ", month to date." : ".");
     if(s!==src){ out.sources=s; ch.sources=true; }
   }
-  /* REC reports of the reported month, newest first: shown in their own
-     block on page 1 (they are not internal reports, so they stay out of
-     the counts and the trend). */
-  var rec=(Array.isArray(mo.rec)? mo.rec : []).slice().sort(function(x,y){ return String(y.date||"").localeCompare(String(x.date||"")); });
+  /* REC/ECDC reports in the bulletin (counted above like center reports;
+     the trend watch keeps comparing internal reports only). */
+  var rec=inB.filter(incIsRec);
   return { b:out, rKey:rKey, total:list.length, other:other, rec:rec, changed:ch, any:Object.keys(ch).length>0 };
 }
 /* ---------- Trend watch: the month's most important safety point ----------
@@ -7340,7 +7372,7 @@ function incTabHtml(region){
   var months=incMonthsAvail(region);
   var h='<section class="card inc-card"><div class="ana-cardhd"><h3>Incident reports from the portal</h3>'+
     '</div>'+
-    '<p class="ana-dim">Every internal report the daily portal pull saved'+(region==="all"? ", by region" : " for "+esc(regionBySlot(+region).label))+'. Only the report ID, date, center, type and status are pulled: no names, phone numbers or descriptions, and nothing is ever changed in the portal. '+
+    '<p class="ana-dim">Every internal and '+INC_REC_LABEL+' report the daily portal pull saved'+(region==="all"? ", by region" : " for "+esc(regionBySlot(+region).label))+'. Only the report ID, date, center, type and status are pulled: no names, phone numbers or descriptions, and nothing is ever changed in the portal. '+
     'Critical reports ('+INC_CRITICAL_TYPES.map(function(t){ return t.replace(/\b\w/g,function(c){ return c.toUpperCase(); }); }).join(", ")+') go into the bulletin on their own; add any other report, or remove one, here. The bulletin’s incident counts and metro breakdown count only the reports in it.</p>';
   h+=incPullHtml();
   if(!months.length) return h+'<p class="ana-dim"><strong>No reports pulled yet'+(region==="all"? "" : " for "+esc(regionBySlot(+region).label))+'.</strong> Use Pull incidents now above, or wait for the 5 AM pull.</p></section>';
@@ -7447,7 +7479,7 @@ function incRowHtml(slot, rKey, b, r, locked, history){
   return '<div class="inc-row'+(inB? " is-in" : "")+(ANA.incSel[k]? " is-sel" : "")+'" role="row">'+
     '<span>'+(edit? '<input type="checkbox" data-inc-sel="'+esc(k)+'"'+(ANA.incSel[k]? ' checked' : '')+' aria-label="Select report '+esc(r.id)+'">' : '')+'</span>'+
     '<span class="inc-dt">'+esc(incDate(r.date))+'</span>'+
-    '<span class="inc-id">'+esc(r.id)+'</span>'+
+    '<span class="inc-id">'+esc(r.id)+(incIsRec(r)? '<small class="inc-src">'+INC_REC_LABEL+'</small>' : '')+'</span>'+
     '<span class="inc-ctr"><b>'+esc(incCtrName(r))+'</b>'+(metro? '<small>'+esc(metro)+'</small>' : (!r.center? '<small>Not on the JK List</small>' : ''))+'</span>'+
     '<span class="inc-ty">'+(crit? '<em class="inc-crit">Critical</em>' : '')+esc((r.types||[]).join(", ") || "Other")+(r.category? '<small>'+esc(r.category)+'</small>' : '<small>Not in the chart categories</small>')+'</span>'+
     '<span class="inc-st'+(/open/i.test(r.status||"")? " open" : "")+'">'+esc(r.status||"")+'</span>'+
@@ -7566,7 +7598,7 @@ function incRegionHtml(slot, rKey, mk, list){
 function incHistListHtml(list){
   return '<div class="inc-list inc-hist" role="table"><div class="inc-row inc-th" role="row"><span></span><span>Date</span><span>Report</span><span>Center</span><span>Type</span><span>Status</span><span></span></div>'+
     list.filter(function(r){ return (ANA.incShow!=="crit" || incIsCritical(r)) && incCenterOk(r); }).map(function(r){
-    return '<div class="inc-row" role="row"><span></span><span class="inc-dt">'+esc(incDate(r.date))+'</span><span class="inc-id">'+esc(r.id)+'</span>'+
+    return '<div class="inc-row" role="row"><span></span><span class="inc-dt">'+esc(incDate(r.date))+'</span><span class="inc-id">'+esc(r.id)+(incIsRec(r)? '<small class="inc-src">'+INC_REC_LABEL+'</small>' : '')+'</span>'+
       '<span class="inc-ctr"><b>'+esc(r.center || r.portalCenter || "Unlisted center")+'</b></span>'+
       '<span class="inc-ty">'+(incIsCritical(r)? '<em class="inc-crit">Critical</em>' : '')+esc((r.types||[]).join(", ") || "Other")+(r.category? '<small>'+esc(r.category)+'</small>' : '')+'</span>'+
       '<span class="inc-st'+(/open/i.test(r.status||"")? " open" : "")+'">'+esc(r.status||"")+'</span><span></span></div>';
@@ -7592,7 +7624,7 @@ function incMsgHtml(slot){
    are never cut; a table that runs on repeats its heading) and captured
    with the bulletin's PDF tools (captureDocs). */
 var INC_SRC_ORDER=["internal","external","rec"];
-var INC_SRC_LABEL={ internal:"Internal", external:"External", rec:"REC" };
+var INC_SRC_LABEL={ internal:"Internal", external:"External", rec:"REC/ECDC" };
 function incSrcLabel(k){ return INC_SRC_LABEL[k] || String(k).replace(/_/g," ").toUpperCase(); }
 function incExpSlots(region){ return region==="all"? REGIONS.map(function(r){ return r.slot; }) : [+region]; }
 /* Report lists on the month docs, standard ones first. */
@@ -8838,9 +8870,9 @@ function renderIncNotes(){
   var n=$("inc-counts-note");
   if(n){
     if(v){
-      var list=((hist.months[v.rKey]||{}).internal)||[], inN=list.filter(function(r){ return incIncluded(c, r); }).length;
+      var list=incMonthReports(hist.months[v.rKey]), inN=list.filter(function(r){ return incIncluded(c, r); }).length;
       n.hidden=false;
-      n.innerHTML='These counts come from the incident history: the <strong>'+inN+'</strong> of '+list.length+' '+esc(incMonthName(v.rKey))+' portal reports in this bulletin (critical reports on their own, others once added). Add or remove reports on <strong>Analytics › Incident Reporting</strong>; Trend watch picks the month’s most important safety point from the history (critical reports, rising categories, repeat centers, open reports, last year) on its own.';
+      n.innerHTML='These counts come from the incident history: the <strong>'+inN+'</strong> of '+list.length+' '+esc(incMonthName(v.rKey))+' portal reports in this bulletin (critical and '+INC_REC_LABEL+' reports on their own, others once added). Add or remove reports on <strong>Analytics › Incident Reporting</strong>; Trend watch picks the month’s most important safety point from the history (critical reports, rising categories, repeat centers, open reports, last year) on its own.';
     } else { n.hidden=true; n.innerHTML=""; }
   }
   var g=$("inc-stale-note");
@@ -9686,22 +9718,14 @@ function renderPreview(){
   /* Center bars */
   var bars=rows.filter(function(r){ return rowTotal(r)>0; }).map(function(r){
     var segs=""; for(var j=0;j<CATS.length;j++){ var n=+r.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxRow*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
-    return '<div class="crow"><span class="nm">'+esc(r.name)+'</span><div class="track">'+segs+'</div><span class="tot">'+rowTotal(r)+'</span></div>';
+    return '<div class="crow"><span class="nm">'+esc(r.name)+(r.rec? '<span class="srcp" title="'+r.rec+' of these are '+INC_REC_LABEL+' reports">'+INC_REC_LABEL+(r.rec<rowTotal(r)? ' '+r.rec : '')+'</span>' : '')+'</span><div class="track">'+segs+'</div><span class="tot">'+rowTotal(r)+'</span></div>';
   }).join("");
   /* Centers with no reports never appear in the bulletin view (the
      Editor grid keeps every row); when no center reported at all, say
      so instead of leaving an empty chart. */
   if(!bars) bars='<div class="sub">No incident reports in this bulletin for '+esc(rMonthLabel)+'.</div>';
-  /* REC reports for the month, from the incident history. */
-  var recBlock="";
-  if(hv){
-    var recs=hv.rec||[], shown=recs.slice(0,4);
-    recBlock='<div class="recblock"><h3>REC reports <span class="recn">'+recs.length+'</span></h3>'+
-      (recs.length? '<ul>'+shown.map(function(r){ var d=anaDate(r.date);
-        return '<li><b>'+esc(d? anaShortDate(d) : (r.date||""))+'</b><span>'+esc(incReportCenter(r))+' \u2014 '+esc(incTypesText(r))+'</span><em>'+esc(r.status||"")+'</em></li>'; }).join("")+'</ul>'+
-        (recs.length>shown.length? '<div class="sub">+'+(recs.length-shown.length)+' more REC reports in '+esc(rMonthLabel)+'.</div>' : '')
-        : '<div class="sub">No REC reports in '+esc(rMonthLabel)+'.</div>')+'</div>';
-  }
+  /* REC/ECDC reports are counted in the bars above (tagged on their row). */
+  var recN=hv? (hv.rec||[]).length : rows.reduce(function(a,r){ return a+(+r.rec||0); },0);
   /* Donut */
   var C=314.159, off=0, circles="";
   tot.forEach(function(v,j){
@@ -9755,7 +9779,7 @@ function renderPreview(){
     return '<div class="insight" style="background:'+esc(ins.bg||"#e8f0fc")+'">'+(ins.origin? '<div style="margin:-2px 0 3px"><span class="tagp originp" style="margin:0">'+esc(ins.origin)+'</span></div>' : '')+'<div class="t"><span class="dot" style="background:'+esc(ins.tone||"#1c5aa8")+'"></span><strong style="color:'+esc(ins.tone||"#1c5aa8")+'">'+esc(ins.title)+'</strong></div><p>'+esc(ins.text)+'</p></div>';
   }).join("");
   var crit=(c.critical||[]).map(function(r){
-    var src=(r.source||"").toLowerCase().indexOf("extern")===0?'<span class="pill ext">External</span>':'<span class="pill int">Internal</span>';
+    var sl=(r.source||"").toLowerCase(), src=sl.indexOf("extern")===0?'<span class="pill ext">External</span>':/^(rec|ecdc)\b/.test(sl)?'<span class="pill rec">'+INC_REC_LABEL+'</span>':'<span class="pill int">Internal</span>';
     var stat=(r.status||"").toLowerCase().indexOf("open")>=0?'<span class="pill open">○ Open</span>':esc(r.status);
     return '<tr><td>'+src+'</td><td>'+esc(r.category)+'</td><td><strong>'+esc(r.center)+'</strong></td><td>'+esc(r.incident)+'</td><td>'+esc(r.next)+'</td><td>'+stat+'</td></tr>';
   }).join("");
@@ -9768,10 +9792,10 @@ function renderPreview(){
   '<h1 class="disp">Monthly Security Bulletin <span class="part">· '+esc(c.monthLabel)+'</span></h1>'+
   '<p>Prepared for National &amp; Regional Leadership · Reporting period '+esc(c.period)+' · Confidential – internal distribution only</p></header>'+
   '<div class="docbody"><div class="glance"><div class="lab">AT A GLANCE</div><p>'+rich(c.glance)+'</p></div>'+
-  '<div class="sechead"><span class="num">01</span><h2>Internal incident reports</h2><span class="rule"></span><span class="right">Source: regional incident portal</span></div>'+
+  '<div class="sechead"><span class="num">01</span><h2>'+(recN? 'Internal and '+INC_REC_LABEL+' incident reports' : 'Internal incident reports')+'</h2><span class="rule"></span><span class="right">Source: regional incident portal</span></div>'+
   '<div class="kpis">'+kpis+'</div>'+
   critBlock+
-  '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(rMonthLabel)+'</div><div class="legend">'+legend+'</div><div id="center-bars">'+bars+'</div>'+recBlock+'</div>'+
+  '<div class="chartpanel"><div><h3>Reports by center and category</h3><div class="sub">Number of incident reports, '+esc(rMonthLabel)+(recN? ' · includes '+recN+' '+INC_REC_LABEL+' '+(recN===1? 'report' : 'reports') : '')+'</div><div class="legend">'+legend+'</div><div id="center-bars">'+bars+'</div></div>'+
   '<div><h3>What was reported</h3><div class="sub">Share of all '+grand+' reports by category</div><div class="donutrow">'+
   '<svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="'+esc(donutLabel)+'" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
   '<text x="59" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#12294a" font-family="Inter, sans-serif">'+grand+'</text><text x="59" y="74" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.5" fill="#5b6a85">REPORTS</text></svg>'+
@@ -10280,7 +10304,7 @@ function renderNational(){
   var donutLabel="Category share donut chart: "+CATS.map(function(cat,j){ return {l:cat.label,v:tot[j]}; }).sort(function(a,b){ return b.v-a.v; }).map(function(o){ return o.l+" "+o.v; }).join(", ");
   /* Critical entries from all regions, each tagged with its region. */
   var crit=data.critAll.map(function(r){
-    var src=(r.source||"").toLowerCase().indexOf("extern")===0?'<span class="pill ext">External</span>':'<span class="pill int">Internal</span>';
+    var sl=(r.source||"").toLowerCase(), src=sl.indexOf("extern")===0?'<span class="pill ext">External</span>':/^(rec|ecdc)\b/.test(sl)?'<span class="pill rec">'+INC_REC_LABEL+'</span>':'<span class="pill int">Internal</span>';
     var stat=(r.status||"").toLowerCase().indexOf("open")>=0?'<span class="pill open">○ Open</span>':esc(r.status);
     return '<tr><td class="nat-cr">'+esc(r.region)+'</td><td>'+src+'</td><td>'+esc(r.category)+'</td><td><strong>'+esc(r.center)+'</strong></td><td>'+esc(r.incident)+'</td><td>'+esc(r.next)+'</td><td>'+stat+'</td></tr>';
   }).join("");
