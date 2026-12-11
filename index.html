@@ -359,7 +359,6 @@
   .pill.ext{background:#e3eefc;color:#1c5aa8}
   .pill.rec{background:#ede9fb;color:#4b3bb3}
   .recgrp{margin-top:10px;padding-top:8px;border-top:1px solid #e3e8f0}
-  .recgrp-h{font-size:10.5px;font-weight:700;color:#12294a;margin-bottom:7px;display:flex;align-items:center;gap:6px}
   .pill.open{background:#fff1cf;color:#8a5900}
   .docfoot{display:flex;justify-content:space-between;gap:12px;font-size:9.5px;color:#8090a7;margin-top:auto;padding-top:7px;border-top:1px solid #e3e9f1}
   .cols2{display:grid;grid-template-columns:1.55fr 1fr;gap:12px}
@@ -9723,13 +9722,13 @@ function renderPreview(){
   function sum(a){ return a.reduce(function(x,y){ return x+y; },0); }
   var barRows=rows.map(function(r){ return { name:r.name, own:ownOf(r), rec:recOf(r) }; });
   maxRow=Math.max(1, Math.max.apply(null, barRows.map(function(x){ return Math.max(sum(x.own), sum(x.rec)); }).concat([0])));
-  function barHtml(name, counts){
+  function barHtml(name, counts, tag){
     var segs=""; for(var j=0;j<CATS.length;j++){ var n=+counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxRow*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
-    return '<div class="crow"><span class="nm">'+esc(name)+'</span><div class="track">'+segs+'</div><span class="tot">'+sum(counts)+'</span></div>';
+    return '<div class="crow"><span class="nm">'+esc(name)+(tag? '<span style="display:block;color:#5b6a85;font-size:10px">'+esc(tag)+'</span>' : '')+'</span><div class="track">'+segs+'</div><span class="tot">'+sum(counts)+'</span></div>';
   }
   var bars=barRows.filter(function(x){ return sum(x.own)>0; }).map(function(x){ return barHtml(x.name, x.own); }).join("");
-  var recBars=barRows.filter(function(x){ return sum(x.rec)>0; }).map(function(x){ return barHtml(x.name, x.rec); }).join("");
-  if(recBars) recBars='<div class="recgrp"><div class="recgrp-h"><span class="pill rec">'+INC_REC_LABEL+'</span> reports by category</div>'+recBars+'</div>';
+  var recBars=barRows.filter(function(x){ return sum(x.rec)>0; }).map(function(x){ return barHtml(x.name, x.rec, INC_REC_LABEL); }).join("");
+  if(recBars) recBars='<div class="recgrp" aria-label="'+INC_REC_LABEL+' reports by category">'+recBars+'</div>';
   /* Centers with no reports never appear in the bulletin view (the
      Editor grid keeps every row); when no center reported at all, say
      so instead of leaving an empty chart. */
