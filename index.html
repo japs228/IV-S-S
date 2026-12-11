@@ -10242,14 +10242,24 @@ function compileNational(mk){
   }); });
   var openCrit=critAll.filter(function(cr){ return (cr.status||"").toLowerCase().indexOf("open")>=0; }).length;
   /* Top centers nationally, aggregated by center name. */
-  var cmap={}, centers=[];
+  /* A center's own (internal) reports and its REC/ECDC reports are kept
+     apart, as on the regional bulletin: REC/ECDC bars sit in their own
+     group below the center bars. */
+  var cmap={}, centers=[], rmap={}, recCenters=[], recN=0;
   present.forEach(function(x){ (x.b.rows||[]).forEach(function(r){
-    var n=rowTotal(r); if(n<=0) return;
-    var c=cmap[r.name];
-    if(!c){ c={ name:r.name, region:x.reg.label, n:0, counts:zeroCounts() }; cmap[r.name]=c; centers.push(c); }
-    c.n+=n; (r.counts||[]).forEach(function(v,j){ if(j<CATS.length) c.counts[j]+=+v||0; });
+    if(rowTotal(r)<=0) return;
+    var rc=r.recCounts || zeroCounts();
+    var own=CATS.map(function(_,j){ return Math.max(0,(+(r.counts||[])[j]||0)-(+rc[j]||0)); });
+    [[own,cmap,centers],[rc,rmap,recCenters]].forEach(function(g){
+      var n=g[0].reduce(function(a,v){ return a+(+v||0); },0); if(n<=0) return;
+      var key=x.reg.label+"|"+r.name, c=g[1][key];
+      if(!c){ c={ name:r.name, region:x.reg.label, n:0, counts:zeroCounts() }; g[1][key]=c; g[2].push(c); }
+      c.n+=n; g[0].forEach(function(v,j){ if(j<CATS.length) c.counts[j]+=+v||0; });
+    });
+    recN+=rc.reduce(function(a,v){ return a+(+v||0); },0);
   }); });
   centers.sort(function(a,b){ return b.n-a.n; });
+  recCenters.sort(function(a,b){ return b.n-a.n; });
   var issues=NAT_ISSUES.map(function(iss){
     var regs=present.filter(function(x){
       return iss.test(x) || (x.b.patterns||[]).some(function(p){ return iss.pat.test(p); });
@@ -10261,7 +10271,8 @@ function compileNational(mk){
     prevSum: both.reduce(function(a,x){ return a+x.prevGrand; },0),
     curSum: both.reduce(function(a,x){ return a+x.grand; },0) };
   return { regions:regions, present:present, tot:tot, grand:grand, critAll:critAll, openCrit:openCrit,
-    topCenters:centers.slice(0,8), centerMax:centers.length? centers[0].n : 1, issues:issues, trend:trend };
+    topCenters:centers.slice(0,8), recCenters:recCenters.slice(0,8), recN:recN,
+    centerMax:Math.max(centers.length? centers[0].n : 1, recCenters.length? recCenters[0].n : 1), issues:issues, trend:trend };
 }
 function renderNational(){
   var stage=$("national-stage"); if(!stage) return;
@@ -10297,11 +10308,14 @@ function renderNational(){
   var regTable='<h3>Reports by region</h3><div class="sub">Each region\u2019s share of the national total; approval status is per region</div><table class="crit nat-regtable"><thead><tr><th>Region</th><th>Reports</th><th>% of national</th><th>Status</th></tr></thead><tbody>'+regRows+'</tbody></table>';
   /* Top centers nationally, same stacked bars as the regional Preview. */
   var maxC=Math.max(1, data.centerMax);
-  var bars=data.topCenters.map(function(c){
+  function natBar(c){
     var segs=""; for(var j=0;j<CATS.length;j++){ var n=+c.counts[j]||0; if(n>0) segs+='<div class="seg" style="width:'+(n/maxC*100)+'%;background:'+CATS[j].color+';color:'+CATS[j].txt+'">'+n+'</div>'; }
     return '<div class="crow"><span class="nm">'+esc(c.name)+' <span style="color:#5b6a85">· '+esc(c.region)+'</span></span><div class="track">'+segs+'</div><span class="tot">'+c.n+'</span></div>';
-  }).join("");
-  if(!bars) bars='<div class="sub">No incident reports recorded this month.</div>';
+  }
+  var bars=data.topCenters.map(natBar).join("");
+  var recBars=(data.recCenters||[]).map(natBar).join("");
+  if(recBars) recBars='<div class="recgrp" aria-label="'+INC_REC_LABEL+' reports by category"><div class="recgrp-h">'+INC_REC_LABEL+'</div>'+recBars+'</div>';
+  if(!bars) bars='<div class="sub">'+(recBars? 'No center incident reports' : 'No incident reports')+' recorded this month.</div>';
   var legend=CATS.map(function(cat){ return '<span><i style="background:'+cat.color+'"></i>'+esc(cat.label)+'</span>'; }).join("");
   /* Category donut — same construction as the regional Preview. */
   var C=314.159, off=0, circles="";
@@ -10345,10 +10359,10 @@ function renderNational(){
   '<h1 class="disp">Monthly Security Bulletin <span class="part">· '+esc(monthLabel)+'</span></h1>'+
   '<p>Prepared for National &amp; Regional Leadership · Reporting period '+esc(period)+' · Confidential – internal distribution only</p></header>'+
   '<div class="docbody"><div class="glance"><div class="lab">AT A GLANCE</div><p>'+rich(glance)+'</p></div>'+
-  '<div class="sechead"><span class="num">01</span><h2>Internal incident reports — all regions</h2><span class="rule"></span><span class="right">Compiled from the regional bulletins</span></div>'+
+  '<div class="sechead"><span class="num">01</span><h2>'+(data.recN? 'Internal and '+INC_REC_LABEL+' incident reports' : 'Internal incident reports')+' — all regions</h2><span class="rule"></span><span class="right">Compiled from the regional bulletins</span></div>'+
   '<div class="kpis">'+kpis+'</div>'+
   critBlock+
-  '<div class="chartpanel"><div>'+regTable+'<h3 style="margin-top:14px">Top centers nationally</h3><div class="sub">Centers with the most reports, '+esc(monthLabel)+'</div><div class="legend">'+legend+'</div><div id="nat-center-bars">'+bars+'</div></div>'+
+  '<div class="chartpanel"><div>'+regTable+'<h3 style="margin-top:14px">Top centers nationally</h3><div class="sub">Centers with the most reports, '+esc(monthLabel)+(data.recN? ' · includes '+data.recN+' '+INC_REC_LABEL+' '+(data.recN===1? 'report' : 'reports') : '')+'</div><div class="legend">'+legend+'</div><div id="nat-center-bars">'+bars+recBars+'</div></div>'+
   '<div><h3>What was reported</h3><div class="sub">Share of all '+grand+' reports by category</div><div class="donutrow">'+
   '<svg width="118" height="118" viewBox="0 0 118 118" role="img" aria-label="'+esc(donutLabel)+'" style="flex-shrink:0"><circle cx="59" cy="59" r="50" fill="none" stroke="#eef1f5" stroke-width="19"/>'+circles+
   '<text x="59" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#12294a" font-family="Inter, sans-serif">'+grand+'</text><text x="59" y="74" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.5" fill="#5b6a85">REPORTS</text></svg>'+
