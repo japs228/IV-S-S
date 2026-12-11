@@ -898,6 +898,20 @@
   .inc-years{align-items:center}
   .inc-years .inc-calhow{font-size:12.5px;color:var(--dim);margin-left:6px}
   .inc-years button.inc-callink{border:0;background:none;padding:4px 6px;font-weight:700;font-size:12.5px;color:#1d4a7f;text-decoration:underline;border-radius:6px}
+  .inc-repbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:13.5px;color:var(--body)}
+  .inc-repbar > span:first-child{margin-right:auto}
+  .inc-repbar .bp-msg{margin:0;flex-basis:100%}
+  .inc-repbar .bp-msg:empty{display:none}
+  .inc-repov{position:fixed;inset:0;z-index:1000;background:rgba(15,23,38,.72);display:flex;flex-direction:column}
+  .inc-repovbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);color:var(--text);font-size:14px}
+  .inc-repovbar > b{margin-right:4px}
+  .inc-repovbar > span:not(.bp-msg){color:var(--dim);margin-right:auto}
+  .inc-repovbar .bp-msg{margin:0;flex-basis:100%}
+  .inc-repovbar .bp-msg:empty{display:none}
+  .inc-repovpages{flex:1;overflow:auto;padding:20px 12px}
+  .inc-repovpages .pdfstage{width:816px;margin:0 auto}
+  .inc-repovpages .doc{background:#fff;margin:0 auto 18px;box-shadow:0 4px 24px rgba(0,0,0,.35)}
+  body.inc-repov-open{overflow:hidden}
   .inc-grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:8px 10px;border-top:1px solid var(--border);background:var(--surface2,#f4f7fb);font-size:13px;color:var(--body)}
   .inc-grp > b{font-size:14px;color:var(--text)}
   .inc-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
@@ -7361,6 +7375,7 @@ function incTabHtml(region){
     '<label>Show <select id="inc-show">'+[["all","All reports"],["in","In the bulletin"],["out","Not in the bulletin"],["crit","Critical only"]].map(function(o){ return '<option value="'+o[0]+'"'+(ANA.incShow===o[0]? ' selected' : '')+'>'+o[1]+'</option>'; }).join("")+'</select></label>'+
     '<label>Center <select id="inc-center"><option value="">All centers</option>'+Object.keys(ctrs).sort().map(function(c){ return '<option value="'+esc(c)+'"'+(ANA.incCenter===c? ' selected' : '')+'>'+esc(c)+'</option>'; }).join("")+'</select></label>'+
     (ANA.incCenter? '<button type="button" class="btn small" id="inc-center-clear">All centers</button>' : '')+'</div>';
+  if(keys.length) h+=incViewBarHtml(region, keys);
   if(placeholder) h+='<p class="inc-ph"><strong>Placeholder data.</strong> The daily portal pull hasn’t run yet, so these reports are made-up examples in the portal’s shape (IDs, centers and types are not real). Real reports replace them after the first pull.</p>';
   var any=false;
   slots.forEach(function(slot){
@@ -7454,6 +7469,97 @@ function incRowHtml(slot, rKey, b, r, locked, history){
     (history? '<span class="inc-bl"><small>History only</small></span>' :
     '<span class="inc-bl"><span>'+(inB? '<b class="inc-in">✓ Added to bulletin</b>' : '<b class="inc-out">Not in bulletin</b>')+(how? '<small>'+esc(how)+'</small>' : '')+'</span>'+
       (edit? '<button type="button" class="btn small'+(inB? ' ghostdanger' : '')+'" data-inc-one="'+(inB? "rm" : "add")+'" data-inc-id="'+esc(r.id)+'" data-inc-rkey="'+esc(rKey)+'">'+(inB? "Remove" : "Add")+'</button>' : '')+'</span>')+'</div>';
+}
+/* ---------- The view as a report ----------
+   The months, years, center and Show filter picked on Incident
+   Reporting, as a report: View report shows it on the page in the
+   bulletin's look (the same pages as the PDF), with Download PDF; CSV
+   downloads the report list for a spreadsheet. A report ID counts once.
+   Only the report ID, date, center, type, category and status are used. */
+function incViewRecs(region, keys){
+  var slots= region==="all"? REGIONS.map(function(r){ return r.slot; }) : [+region], out=[], cur=bpMonths()[0].mk;
+  slots.forEach(function(sl){ var seen={};
+    keys.forEach(function(k){ var mk=incMkAfter(k), b=anaBulletinFor(sl, mk), live=!!b || mk>=cur;
+      (incList(sl, k)||[]).forEach(function(r){
+        if(r.id==null || seen[r.id] || !incCenterOk(r)) return; seen[r.id]=1;
+        var inB=live && incIncluded(b, r), s=ANA.incShow;
+        if(!(s==="all" || (s==="in" && inB) || (s==="out" && !inB) || (s==="crit" && incIsCritical(r)))) return;
+        out.push({ r:r, slot:sl, mk:k, inB:inB, live:live });
+      }); }); });
+  return out;
+}
+function incViewFilterText(){
+  var b=[]; if(ANA.incCenter) b.push(ANA.incCenter);
+  var sh={ "in":"In the bulletin", out:"Not in the bulletin", crit:"Critical only" }[ANA.incShow]; if(sh) b.push(sh);
+  return b.join(" · ");
+}
+function incViewOpts(region, keys){
+  var recs=incViewRecs(region, keys), ok={}; recs.forEach(function(x){ ok[x.slot+"|"+x.mk+"|"+x.r.id]=1; });
+  var ks=keys.slice().sort(), sp= keys.length===1? incMonthName(keys[0]) : incPickedLabel(keys).replace(/^\d+ months: /,"").split(" · ").reverse().join(" · "); /* oldest year first */
+  var scope= region==="all"? "All_regions" : regionBySlot(+region).label;
+  return { region:region, from:ks[0], to:ks[ks.length-1], keys:ks, srcs:["internal"], list:true, style:"simple", f:null,
+    keep:function(x){ return !!ok[x.slot+"|"+x.mk+"|"+x.r.id]; }, ftxt:incViewFilterText(), span:sp, n:recs.length,
+    name:"Incident_Report_"+scope.replace(/[^A-Za-z0-9]+/g,"_")+"_"+(ks.length===1? ks[0] : ks[0]+"_to_"+ks[ks.length-1]+(ks.length<incExpMonthsBetween(ks[0], ks[ks.length-1]).length? "_"+ks.length+"_months" : ""))+(incViewFilterText()? "_filtered" : "") };
+}
+function incViewBarHtml(region, keys){
+  var n=incViewRecs(region, keys).length;
+  return '<div class="inc-repbar"><span><b>Report of this view</b> · '+n+' '+(n===1? "report" : "reports")+(incViewFilterText()? ' · '+esc(incViewFilterText()) : '')+'</span>'+
+    '<button type="button" class="btn small primary" data-inc-view="show"'+(n? '' : ' disabled')+'>View report</button>'+
+    (isSuperAdmin()? '<button type="button" class="btn small" data-inc-view="pdf"'+(n? '' : ' disabled')+'>Download PDF</button>' : '')+
+    '<button type="button" class="btn small" data-inc-view="csv"'+(n? '' : ' disabled')+'>Download CSV</button>'+
+    '<span class="bp-msg" data-inc-viewmsg aria-live="polite"></span></div>';
+}
+function incViewCsv(region, keys){
+  var q=function(v){ v=String(v==null? "" : v); return /[",\n]/.test(v)? '"'+v.replace(/"/g,'""')+'"' : v; };
+  var lines=[["Region","Month","Date","Report ID","Center","Type","Category","Critical","Status","Bulletin"].join(",")];
+  incViewRecs(region, keys).sort(function(a,b){ return a.slot-b.slot || (a.mk<b.mk? 1 : a.mk>b.mk? -1 : String(a.r.date||"")<String(b.r.date||"")? 1 : -1); }).forEach(function(x){ var r=x.r;
+    lines.push([regionBySlot(x.slot).label, incMonthName(x.mk), r.date||"", r.id, incCtrName(r), (r.types||[]).join("; ")||"Other", r.category||"", incIsCritical(r)? "Yes" : "", r.status||"",
+      x.live? (x.inB? "In "+incBulletinLabel(incMkAfter(x.mk)) : "Not in bulletin") : "History only"].map(q).join(",")); });
+  return new Blob(["﻿"+lines.join("\r\n")], { type:"text/csv;charset=utf-8" });
+}
+/* Lays the report out and shows its pages in a full-window view. */
+function incViewShow(o){
+  var old=$("inc-repov"); if(old) old.parentNode.removeChild(old);
+  var lay=incExpPaginate(incExpDoc(o)), stage=lay.stage;
+  stage.removeAttribute("aria-hidden"); stage.style.cssText="";
+  var ov=document.createElement("div"); ov.id="inc-repov"; ov.className="inc-repov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label","Incident report");
+  ov.innerHTML='<div class="inc-repovbar"><b>Incident report · '+esc(o.span)+'</b><span>'+lay.pages.length+' '+(lay.pages.length===1? "page" : "pages")+'</span>'+
+    (isSuperAdmin()? '<button type="button" class="btn small primary" data-repov="pdf">Download PDF</button>' : '')+
+    '<button type="button" class="btn small" data-repov="csv">Download CSV</button><button type="button" class="btn small" data-repov="close">Close</button><span class="bp-msg" data-repov-msg aria-live="polite"></span></div><div class="inc-repovpages"></div>';
+  ov.querySelector(".inc-repovpages").appendChild(stage);
+  document.body.appendChild(ov); document.body.classList.add("inc-repov-open");
+  var fit=function(){ var w=ov.querySelector(".inc-repovpages").clientWidth-24; stage.style.zoom= w<816? (w/816).toFixed(3) : ""; };
+  fit(); window.addEventListener("resize", fit);
+  var close=function(){ window.removeEventListener("resize", fit); document.removeEventListener("keydown", esc_); if(ov.parentNode) ov.parentNode.removeChild(ov); document.body.classList.remove("inc-repov-open"); };
+  var esc_=function(e){ if(e.key==="Escape") close(); };
+  document.addEventListener("keydown", esc_);
+  ov.querySelector('[data-repov="close"]').addEventListener("click", close);
+  ov.querySelector('[data-repov="csv"]').addEventListener("click", function(){ saveBlobAs(incViewCsv(o.region, o.keys), o.name.replace(/\.pdf$/,"")+".csv"); });
+  var pb=ov.querySelector('[data-repov="pdf"]');
+  if(pb) pb.addEventListener("click", function(){
+    var msg=ov.querySelector("[data-repov-msg]"); pb.disabled=true; msg.className="bp-msg"; msg.textContent="Preparing the PDF…";
+    stage.style.zoom="";
+    captureDocs(lay.pages, function(i, n){ msg.textContent= i? "Preparing page "+i+" of "+n+"…" : "Preparing "+n+" pages…"; })
+      .then(function(blob){ saveBlobAs(blob, o.name+".pdf"); msg.className="bp-msg ok"; msg.textContent="Downloaded "+o.name+".pdf."; })
+      .catch(function(e){ console.error(e); msg.className="bp-msg err"; msg.textContent="Couldn’t make the PDF: "+(e.message||e)+"."; })
+      .then(function(){ pb.disabled=false; fit(); });
+  });
+  ov.querySelector('[data-repov="close"]').focus();
+}
+function incViewWire(host){
+  host.querySelectorAll("[data-inc-view]").forEach(function(b){ b.addEventListener("click",function(){
+    var w=b.getAttribute("data-inc-view"), months=incMonthsAvail(ANA.region), keys=incPickedKeys(months); if(!keys.length) return;
+    var o=incViewOpts(ANA.region, keys), msg=host.querySelector("[data-inc-viewmsg]");
+    if(w==="csv"){ saveBlobAs(incViewCsv(ANA.region, keys), o.name+".csv"); return; }
+    if(w==="show"){ incViewShow(o); return; }
+    b.disabled=true; msg.className="bp-msg"; msg.textContent="Laying out the pages…";
+    setTimeout(function(){
+      incExportPdf(o, function(i, n){ msg.textContent= i? "Preparing page "+i+" of "+n+"…" : "Preparing "+n+" pages…"; })
+        .then(function(res){ saveBlobAs(res.blob, res.name); msg.className="bp-msg ok"; msg.textContent="Downloaded "+res.name+"."; })
+        .catch(function(e){ console.error(e); msg.className="bp-msg err"; msg.textContent="Couldn’t make the PDF: "+(e.message||e)+"."; })
+        .then(function(){ b.disabled=false; });
+    }, 30);
+  }); });
 }
 /* Center check: every pulled report (all months) whose center needs a
    look. Reports dated before their center opened and reports at a center
@@ -7672,12 +7778,13 @@ function incExpMonthsBetween(from, to){ var out=[], p=from.split("-"), y=+p[0], 
    A block is {html} (kept whole) or {title, cls, head, rows} (a table
    that may run on to the next page, repeating its title and header). */
 function incExpDoc(o){
-  var region=o.region, srcs=o.srcs, recs=incExpCollect(region, o.from, o.to, srcs, o.f), ftxt=incExpFilterText(o.f);
+  var region=o.region, srcs=o.srcs, recs=incExpCollect(region, o.from, o.to, srcs, o.f), ftxt=o.ftxt!=null? o.ftxt : incExpFilterText(o.f);
+  if(o.keep) recs=recs.filter(o.keep); /* the Incident Reporting view: its months, center and Show filter */
   var scope= region==="all"? "All regions" : regionBySlot(+region).label+" Region";
-  var span=incMonthName(o.from)+" – "+incMonthName(o.to);
+  var span=o.span || incMonthName(o.from)+" – "+incMonthName(o.to);
   var today=new Date(), made=MONTHS[today.getMonth()]+" "+today.getDate()+", "+today.getFullYear();
   var all=incExpTally(), byM={}, byY={}, byReg={}, byType={}, byCtr={}, years=[];
-  incExpMonthsBetween(o.from, o.to).forEach(function(mk){ var y=mk.slice(0,4); if(!byY[y]){ byY[y]=incExpTally(); years.push(y); } byM[mk]=incExpTally(); });
+  (o.keys? o.keys.slice().sort() : incExpMonthsBetween(o.from, o.to)).forEach(function(mk){ var y=mk.slice(0,4); if(!byY[y]){ byY[y]=incExpTally(); years.push(y); } byM[mk]=incExpTally(); });
   recs.forEach(function(x){
     var y=x.mk.slice(0,4);
     incExpAdd(all, x); incExpAdd(byM[x.mk], x); incExpAdd(byY[y], x);
@@ -7916,7 +8023,7 @@ function incExportPdf(o, onStep){
   if(onStep) onStep(0, lay.pages.length);
   return captureDocs(lay.pages, onStep).then(function(blob){
     if(lay.stage.parentNode) lay.stage.parentNode.removeChild(lay.stage);
-    return { blob:blob, pages:lay.pages.length, name:(o.style==="yearly"? "Incidents_by_Center_and_Year_" : o.style==="simple"? "Incident_Report_" : "Incident_History_")+d.scope.replace(/[^A-Za-z0-9]+/g,"_")+"_"+o.from+"_to_"+o.to+(incExpFilterText(o.f)? "_filtered" : "")+".pdf" };
+    return { blob:blob, pages:lay.pages.length, name: o.name || (o.style==="yearly"? "Incidents_by_Center_and_Year_" : o.style==="simple"? "Incident_Report_" : "Incident_History_")+d.scope.replace(/[^A-Za-z0-9]+/g,"_")+"_"+o.from+"_to_"+o.to+(incExpFilterText(o.f)? "_filtered" : "")+".pdf" };
   }, function(e){ if(lay.stage.parentNode) lay.stage.parentNode.removeChild(lay.stage); throw e; });
 }
 /* ---------- Analytics > Reports (Super Admin) ----------
@@ -8001,6 +8108,7 @@ function incExpWire(host){
   });
 }
 function incWire(host){
+  incViewWire(host);
   var repaint=function(){ ANA.incSel={}; ANA.incFlash=null; paintAnalytics(); };
   var toggle=function(arr, v){ var i=arr.indexOf(v); if(i>=0){ if(arr.length>1) arr.splice(i,1); } else arr.push(v); };
   host.querySelectorAll("[data-inc-mo]").forEach(function(b){ b.addEventListener("click",function(){ toggle(ANA.incMos, +b.getAttribute("data-inc-mo")); repaint(); }); });
