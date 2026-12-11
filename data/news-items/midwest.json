@@ -1,5 +1,42 @@
 [
   {
+    "id": 515,
+    "category": "local",
+    "title": "Jake Lang's Wheaton visit turns violent as Islamic center meeting is canceled",
+    "summary": "On the night of Dec. 8, far-right activist Jake Lang burned a Quran in front of Muslim families in Wheaton and his group clashed with counterprotesters; at least two people were assaulted and tactical police responded. About 200 people showed up and the city canceled the Planning and Zoning hearing on the Islamic Center of Wheaton's school expansion, with no new date set. Wheaton is about 6 miles from the Naperville center; expect renewed protest when the hearing is rescheduled.",
+    "sourceName": "www.fox32chicago.com",
+    "sourceUrl": "https://www.fox32chicago.com/news/jake-lang-wheaton-protest-islamic",
+    "dateLabel": "Dec 8, 2026",
+    "locality": "Wheaton, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 72,
+        "name": "Naperville",
+        "miles": 6
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": 516,
+    "category": "national",
+    "title": "DHS Tells Appeals Court It Doesn't Plan to Target 'Regular Churchgoers' in Houses of Worship",
+    "summary": "In a Dec. 9 brief to the U.S. Court of Appeals for the First Circuit, DHS appealed a February injunction that limits immigration enforcement at houses of worship for several Baptist, Lutheran and other congregations, saying it does not plan to target \"regular churchgoers.\" DHS has lost similar cases in two other circuits and faces claims it surveilled a Minneapolis church in violation of the injunction. The outcome shapes whether enforcement activity can occur at or near places of worship, which affects attendance and how congregations plan for law-enforcement visits.",
+    "sourceName": "wordandway.org",
+    "sourceUrl": "https://wordandway.org/2026/12/10/dhs-tells-appeals-court-it-doesnt-plan-to-target-regular-churchgoers-in-houses-of-worship",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (First Circuit, Boston)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-11"
+  },
+  {
     "id": 501,
     "category": "national",
     "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",

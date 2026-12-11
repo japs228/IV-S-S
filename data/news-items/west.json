@@ -1,5 +1,63 @@
 [
   {
+    "id": 522,
+    "category": "local",
+    "title": "CAIR-SFBA Calls for Hate Crime Probe of Arson Threats Targeting Los Gatos Mosque",
+    "summary": "On Dec. 10, CAIR's San Francisco Bay Area office asked Los Gatos-Monte Sereno police, the Santa Clara County District Attorney and the FBI to investigate social media posts calling for the Los Gatos Islamic Center (West Valley Muslim Association) to be burned down. At least 15 such comments appeared on Facebook and Instagram after the Town Council voted 4-1 to expand the mosque's prayer hours. The mosque is about 17 miles from the Santa Clara Valley center; online arson calls tied to a zoning decision match the pattern seen before recent mosque fires in Texas.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-sfba-calls-for-hate-crime-probe-of-arson-threats-targeting-los-gatos-mosque-amid-spike-in-anti-muslim-bigotry-nationwide/",
+    "dateLabel": "Dec 10, 2026",
+    "locality": "Los Gatos, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 17
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": 523,
+    "category": "local",
+    "title": "Cops: 2 pro-Palestine protesters screamed at kids they'd be 'filleted open' outside Mesa Christmas display",
+    "summary": "On the evening of Dec. 6, Mesa police arrested two women who allegedly blocked the sidewalk outside the Mesa Arizona Temple's Christmas lights display and shouted graphic threats at children. Both were booked on misdemeanor disorderly conduct and obstruction charges; a witness disputed the arrests. The temple display draws large crowds through the holidays about 17 miles from the Phoenix center, a reminder that holiday events at houses of worship can draw confrontational protests.",
+    "sourceName": "fox10phoenix.com",
+    "sourceUrl": "https://fox10phoenix.com/news/cops-2-women-arrested-after-screaming-graphic-threats-kids-outside-mesa-christmas-lights-display",
+    "dateLabel": "Dec 6, 2026",
+    "locality": "Mesa, AZ",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 56,
+        "name": "Phoenix",
+        "miles": 17
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": 524,
+    "category": "national",
+    "title": "DHS Tells Appeals Court It Doesn't Plan to Target 'Regular Churchgoers' in Houses of Worship",
+    "summary": "In a Dec. 9 brief to the U.S. Court of Appeals for the First Circuit, DHS appealed a February injunction that limits immigration enforcement at houses of worship for several Baptist, Lutheran and other congregations, saying it does not plan to target \"regular churchgoers.\" DHS has lost similar cases in two other circuits and faces claims it surveilled a Minneapolis church in violation of the injunction. The outcome shapes whether enforcement activity can occur at or near places of worship, which affects attendance and how congregations plan for law-enforcement visits.",
+    "sourceName": "wordandway.org",
+    "sourceUrl": "https://wordandway.org/2026/12/10/dhs-tells-appeals-court-it-doesnt-plan-to-target-regular-churchgoers-in-houses-of-worship",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (First Circuit, Boston)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-11"
+  },
+  {
     "id": 509,
     "category": "national",
     "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",

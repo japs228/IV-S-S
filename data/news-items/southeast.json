@@ -1,5 +1,62 @@
 [
   {
+    "id": 518,
+    "category": "local",
+    "title": "Muslim communities assessing their safety and security setups after vandalism at Loganville mosque",
+    "summary": "After repeated vandalism at the Loganville Islamic Center, including two dead pigs left at its entrance in November, CAIR Georgia says metro Atlanta mosques are reviewing their safety and security setups. CAIR Georgia plans to offer security resources to congregations, schools and Muslim businesses; police had announced no arrests. Loganville is about 22 to 25 miles from the Duluth, Norcross and Decatur centers.",
+    "sourceName": "wabe.org",
+    "sourceUrl": "https://wabe.org/muslim-communities-assessing-their-safety-and-security-setups-after-vandalism-at-loganville-mosque",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Loganville, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 22
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 24
+      },
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 25
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 37
+      },
+      {
+        "id": 26,
+        "name": "Atlanta South",
+        "miles": 45
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": 519,
+    "category": "national",
+    "title": "DHS Tells Appeals Court It Doesn't Plan to Target 'Regular Churchgoers' in Houses of Worship",
+    "summary": "In a Dec. 9 brief to the U.S. Court of Appeals for the First Circuit, DHS appealed a February injunction that limits immigration enforcement at houses of worship for several Baptist, Lutheran and other congregations, saying it does not plan to target \"regular churchgoers.\" DHS has lost similar cases in two other circuits and faces claims it surveilled a Minneapolis church in violation of the injunction. The outcome shapes whether enforcement activity can occur at or near places of worship, which affects attendance and how congregations plan for law-enforcement visits.",
+    "sourceName": "wordandway.org",
+    "sourceUrl": "https://wordandway.org/2026/12/10/dhs-tells-appeals-court-it-doesnt-plan-to-target-regular-churchgoers-in-houses-of-worship",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (First Circuit, Boston)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-11"
+  },
+  {
     "id": 506,
     "category": "national",
     "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",

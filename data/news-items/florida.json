@@ -1,5 +1,40 @@
 [
   {
+    "id": 513,
+    "category": "weather",
+    "title": "Weather Alert Days: Strong storms, flooding possible Sunday night into Monday",
+    "summary": "A Gulf storm system is expected to bring two rounds of strong storms to Central Florida, from Sunday evening Dec. 13 into Monday afternoon and evening Dec. 14. Forecasters expect gusts of 50 mph or more, 2 to 5 inches of rain with a Level 2 of 4 flood risk on Monday, and an isolated tornado risk. The Orlando center should plan for possible flooding and power outages and check plans for any Sunday evening or Monday gatherings.",
+    "sourceName": "www.wftv.com",
+    "sourceUrl": "https://www.wftv.com/news/local/weather-alert-days-strong-storms-flooding-possible-sunday-night-into-monday/3MWMQY7R3RFWTBSH3DUBU3V2GU/",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Orlando, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 28,
+        "name": "Orlando",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": 514,
+    "category": "national",
+    "title": "DHS Tells Appeals Court It Doesn't Plan to Target 'Regular Churchgoers' in Houses of Worship",
+    "summary": "In a Dec. 9 brief to the U.S. Court of Appeals for the First Circuit, DHS appealed a February injunction that limits immigration enforcement at houses of worship for several Baptist, Lutheran and other congregations, saying it does not plan to target \"regular churchgoers.\" DHS has lost similar cases in two other circuits and faces claims it surveilled a Minneapolis church in violation of the injunction. The outcome shapes whether enforcement activity can occur at or near places of worship, which affects attendance and how congregations plan for law-enforcement visits.",
+    "sourceName": "wordandway.org",
+    "sourceUrl": "https://wordandway.org/2026/12/10/dhs-tells-appeals-court-it-doesnt-plan-to-target-regular-churchgoers-in-houses-of-worship",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (First Circuit, Boston)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-11"
+  },
+  {
     "id": 498,
     "category": "national",
     "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",

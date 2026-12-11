@@ -1,5 +1,52 @@
 [
   {
+    "id": 520,
+    "category": "local",
+    "title": "North Austin mosque demands Hannity, Meta take down viral sermon clip",
+    "summary": "The North Austin Muslim Community Center has sent legal letters demanding that Sean Hannity remove a 42-second clip of its livestreamed sermon captioned \"Kill Them All, Leave None,\" which its lawyer says mistranslates the imam's prayer. The center raised its security in November after threatening calls, emails and social media messages, and leaders say the threats grew after the clip spread. The mosque is about 9 miles from Austin Downtown and 11 miles from the Cedar Park center.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://yahoo.com/news/us/articles/north-austin-mosque-demands-hannity-030854106.html",
+    "dateLabel": "Dec 8, 2026",
+    "locality": "Austin, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 87,
+        "name": "Austin Downtown",
+        "miles": 9
+      },
+      {
+        "id": 86,
+        "name": "Austin Main (Cedar Park)",
+        "miles": 11
+      },
+      {
+        "id": 89,
+        "name": "Austin South",
+        "miles": 17
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": 521,
+    "category": "national",
+    "title": "DHS Tells Appeals Court It Doesn't Plan to Target 'Regular Churchgoers' in Houses of Worship",
+    "summary": "In a Dec. 9 brief to the U.S. Court of Appeals for the First Circuit, DHS appealed a February injunction that limits immigration enforcement at houses of worship for several Baptist, Lutheran and other congregations, saying it does not plan to target \"regular churchgoers.\" DHS has lost similar cases in two other circuits and faces claims it surveilled a Minneapolis church in violation of the injunction. The outcome shapes whether enforcement activity can occur at or near places of worship, which affects attendance and how congregations plan for law-enforcement visits.",
+    "sourceName": "wordandway.org",
+    "sourceUrl": "https://wordandway.org/2026/12/10/dhs-tells-appeals-court-it-doesnt-plan-to-target-regular-churchgoers-in-houses-of-worship",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (First Circuit, Boston)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-11"
+  },
+  {
     "id": 508,
     "category": "national",
     "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",

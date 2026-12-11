@@ -1,5 +1,52 @@
 [
   {
+    "id": 511,
+    "category": "local",
+    "title": "Threats target dozens of Islamic schools, including in Frisco, as Muslim leaders unite",
+    "summary": "Frisco police responded on Dec. 9 to a hoax bomb threat at the Islamic Center of Frisco, home of the Muraqaba School, and found no credible threat; it was part of a wave of emailed threats to about 100 Islamic schools and mosques in nearly 30 states. North Texas Muslim leaders met in Richardson on Dec. 10 with the mayors of Frisco and Carrollton and officials from Plano and Garland. The Frisco site is about 10 miles from the Plano and Lewisville centers and 17 miles from Dallas HQ, so those centers should review bomb-threat and lockdown procedures.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/threats-target-dozens-islamic-schools-220210187.html",
+    "dateLabel": "Dec 10, 2026",
+    "locality": "Frisco, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 10
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 11
+      },
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 17
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": 512,
+    "category": "national",
+    "title": "DHS Tells Appeals Court It Doesn't Plan to Target 'Regular Churchgoers' in Houses of Worship",
+    "summary": "In a Dec. 9 brief to the U.S. Court of Appeals for the First Circuit, DHS appealed a February injunction that limits immigration enforcement at houses of worship for several Baptist, Lutheran and other congregations, saying it does not plan to target \"regular churchgoers.\" DHS has lost similar cases in two other circuits and faces claims it surveilled a Minneapolis church in violation of the injunction. The outcome shapes whether enforcement activity can occur at or near places of worship, which affects attendance and how congregations plan for law-enforcement visits.",
+    "sourceName": "wordandway.org",
+    "sourceUrl": "https://wordandway.org/2026/12/10/dhs-tells-appeals-court-it-doesnt-plan-to-target-regular-churchgoers-in-houses-of-worship",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Nationwide (First Circuit, Boston)",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-11"
+  },
+  {
     "id": 497,
     "category": "national",
     "title": "CAIR asks federal probe of threat emails sent to dozens of mosques and Islamic schools in at least 14 states",
