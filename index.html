@@ -976,6 +976,12 @@
   .ihx tr.ihx-ctrg td{background:#e9f1fa;color:#12294a;text-transform:none;letter-spacing:0;font-size:10.5px;padding:4px 6px !important}
   .ihx tr.ihx-ctrg td span{font-weight:600;color:#6a7991;margin-left:6px}
   .ihx .ihx-note{font-size:9.5px;color:#6a7991;line-height:1.4;margin:0}
+  .inc-check{margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px solid #e3b0aa;background:#fdf1ef;color:#5b1f1a;font-size:13.5px}
+  .inc-check.ok{border-color:#a9d8c2;background:#eef9f3;color:#164a33}
+  .inc-check summary{cursor:pointer}
+  .inc-checktab{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+  .inc-checktab th,.inc-checktab td{text-align:left;vertical-align:top;padding:5px 6px;border-top:1px solid rgba(0,0,0,.08)}
+  @media (prefers-color-scheme: dark){ .inc-check{background:#3a1d1a;border-color:#7a3a33;color:#f3c9c3} .inc-check.ok{background:#12301f;border-color:#2f6b4c;color:#bfe9d2} .inc-checktab th,.inc-checktab td{border-top-color:rgba(255,255,255,.1)} }
   .inc-ph{margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px dashed #d09a1e;background:#fff7e0;color:#5c4300;font-size:13.5px}
   .inc-reg{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
   .inc-reghd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
@@ -7340,6 +7346,7 @@ function incTabHtml(region){
   incAutoSync(rKey);
   var placeholder=REGIONS.some(function(r){ var f=ANA.inc[r.slot]; return f && f.placeholder; });
   h+=incCalendarHtml(months, rKey, region);
+  h+=incCenterCheckHtml(region);
   h+='<div class="inc-ctl"><span class="inc-for">'+esc(incMonthName(rKey))+' reports → '+esc(incBulletinLabel(mk))+'</span>'+
     '<label>Show <select id="inc-show">'+[["all","All reports"],["in","In the bulletin"],["out","Not in the bulletin"],["crit","Critical only"]].map(function(o){ return '<option value="'+o[0]+'"'+(ANA.incShow===o[0]? ' selected' : '')+'>'+o[1]+'</option>'; }).join("")+'</select></label></div>';
   if(placeholder) h+='<p class="inc-ph"><strong>Placeholder data.</strong> The daily portal pull hasn’t run yet, so these reports are made-up examples in the portal’s shape (IDs, centers and types are not real). Real reports replace them after the first pull.</p>';
@@ -7353,6 +7360,36 @@ function incTabHtml(region){
   if(!any) h+='<p class="ana-dim">No reports were pulled for '+esc(incMonthName(rKey))+(region==="all"? "" : " in "+esc(regionBySlot(+region).label))+'.</p>';
   h+='<p class="ana-foot">Reports from the portal’s external (outside) list are not listed here; they feed the At a glance draft in the editor. The Trend watch box keeps comparing the portal’s full monthly totals.</p>';
   return h+'</section>';
+}
+/* Center check: every pulled report (all months) whose center needs a
+   look. Reports dated before their center opened and reports at a center
+   on another region's JK List are not counted at that center; reports at
+   a center that is not on the JK List are counted as Unassigned. Shows
+   report IDs, dates and portal center names only. */
+function incCenterCheckHtml(region){
+  var issues=[];
+  REGIONS.forEach(function(rg){
+    if(region && region!=="all" && rg.slot!==+region) return;
+    var f=ANA.inc[rg.slot]; if(!f || !f.months || f.placeholder) return;
+    Object.keys(f.months).forEach(function(k){ var m=f.months[k];
+      Object.keys(m).forEach(function(kind){ if(kind==="external" || !Array.isArray(m[kind])) return;
+        m[kind].forEach(function(r){
+          var why="";
+          if(r.flag==="before-open") why="Dated before "+(r.origCenter||"this center")+" opened"+(r.openedOn? " ("+r.openedOn+")" : "");
+          else if(/^other-region:/.test(r.flag||"")){ var o=regionByKeyName(r.flag.slice(13)); why="Center is on the "+(o? o.label : "other")+" JK List, filed under "+rg.label; }
+          else if(!r.center && r.portalCenter) why="Not on the JK List (counted as Unassigned)";
+          if(why) issues.push({ rg:rg.label, id:r.id, date:r.date||"", center:r.origCenter||r.portalCenter||"", why:why, kind:kind });
+        }); }); });
+  });
+  if(!issues.length) return '<div class="inc-check ok"><b>Center check:</b> every pulled report matches a center on its region’s JK List, dated after the center opened.</div>';
+  issues.sort(function(a,b){ return a.rg.localeCompare(b.rg) || a.center.localeCompare(b.center) || (a.date<b.date? -1 : 1); });
+  var groups={}; issues.forEach(function(x){ var g=x.rg+" · "+x.center+" · "+x.why; (groups[g]=groups[g]||[]).push(x); });
+  return '<details class="inc-check"><summary><b>Center check:</b> '+issues.length+' report'+(issues.length===1? '' : 's')+' need a center check in the portal. None of them is counted at the center the portal names.</summary>'+
+    '<table class="inc-checktab"><thead><tr><th>Region</th><th>Portal center</th><th>Issue</th><th>Reports</th></tr></thead><tbody>'+
+    Object.keys(groups).map(function(g){ var a=groups[g], x=a[0];
+      return '<tr><td>'+esc(x.rg)+'</td><td><strong>'+esc(x.center)+'</strong></td><td>'+esc(x.why)+'</td><td>'+a.length+': '+
+        a.map(function(y){ return esc(y.id)+' <small>'+esc(y.date)+(y.kind!=="internal"? ' '+esc(y.kind.toUpperCase()) : '')+'</small>'; }).join(", ")+'</td></tr>'; }).join("")+
+    '</tbody></table><p class="ana-dim">Dates a center opened are kept in <code>ops/center-open-dates.json</code>; portal names that need mapping go in <code>ops/center-aliases.json</code>.</p></details>';
 }
 /* The pull button, kept prominent, with when the reports were last
    pulled and whether the 5 AM schedule or a person started it. The app
@@ -8186,16 +8223,44 @@ function draftLoadIncidents(reg){ return incLoadRegion(reg.slot); }
 /* A region's pulled reports, from the app's private database (one doc
    per month, incidents/<slot>_<YYYY-MM>), as {months:{mk:{internal,
    external}}, placeholder}. null when nothing was pulled. */
+/* When each center opened (ops/center-open-dates.json, per region:
+   center name -> YYYY-MM-DD). A report dated before its center opened
+   cannot belong there (the portal may have renamed an older center), so
+   it is not counted at that center: it is kept, flagged and shown as
+   unverified, and listed in the Center check on the Incident Reporting
+   tab. The daily pull applies the same rule and also flags reports whose
+   center is on another region's JK List (flag "other-region:<key>"). */
+var INC_OPEN_P=null;
+function incOpenDates(){
+  if(!INC_OPEN_P) INC_OPEN_P=fetch("ops/center-open-dates.json?_="+Date.now()).then(function(x){ return x.ok? x.json() : {}; }).catch(function(){ return {}; });
+  return INC_OPEN_P;
+}
+function incCheckReport(r, open){
+  if(!r || typeof r!=="object") return;
+  var name=String(r.center || r.portalCenter || "").trim();
+  if(!r.flag && name && open){
+    var od=null; Object.keys(open).forEach(function(k){ if(k.trim().toLowerCase()===name.toLowerCase()) od=open[k]; });
+    if(od && String(r.date||"")<od){ r.flag="before-open"; r.openedOn=od; }
+  }
+  if(!r.flag) return;
+  r.origCenter=r.origCenter || name || String(r.portalCenter||"");
+  r.center=""; r.jkId=null;
+  if(r.flag==="before-open") r.portalCenter=r.origCenter+" \u2013 before it opened, unverified";
+  else if(/^other-region:/.test(r.flag)){ var rg=regionByKeyName(r.flag.slice(13)); r.portalCenter=r.origCenter+" \u2013 a "+(rg? rg.label : "other region")+" center, check region"; }
+}
+function regionByKeyName(k){ for(var i=0;i<REGIONS.length;i++) if(REGIONS[i].key===k) return REGIONS[i]; return null; }
 function incLoadRegion(slot){
-  return db.collection("incidents").where("slot","==",slot).get().then(function(snap){
+  var reg=regionBySlot(slot), openP=incOpenDates();
+  return db.collection("incidents").where("slot","==",slot).get().then(function(snap){ return openP.then(function(openAll){ var open=(reg && openAll && openAll[reg.key]) || {};
     var o={ months:{}, placeholder:false }, n=0;
     snap.forEach(function(d){ var x=d.data(); if(!x || !x.monthKey) return; n++;
       var m={ internal:x.internal||[], external:x.external||[] };
       /* Any other list of reports on the doc (REC reports, ...) is kept for the history export. */
       Object.keys(x).forEach(function(k){ var v=x[k]; if(!m[k] && Array.isArray(v) && v.length && v[0] && typeof v[0]==="object" && v[0].id!=null) m[k]=v; });
+      Object.keys(m).forEach(function(k){ if(k!=="external") (m[k]||[]).forEach(function(r){ incCheckReport(r, open); }); });
       o.months[x.monthKey]=m; if(x.placeholder) o.placeholder=true; });
     return n? o : null;
-  }).catch(function(e){ console.error(e); return null; });
+  }); }).catch(function(e){ console.error(e); return null; });
 }
 function draftGather(){
   var c=state.cur, reg=regionBySlot(state.slot);
