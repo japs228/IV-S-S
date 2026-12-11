@@ -158,6 +158,14 @@ def main(in_dir, today):
             else:
                 rec_unplaced.add(r[3])
     aliases = load(os.path.join(ROOT, "ops", "center-aliases.json"), {})
+    # When each center opened. A report dated before its center opened
+    # cannot belong there (the portal may have renamed an older center),
+    # so it is not counted at that center: it is kept, flagged and listed
+    # in the audit below for someone to check in the portal.
+    opened = {rg: {k.strip().lower(): dt.date.fromisoformat(v) for k, v in m.items()}
+              for rg, m in (load(os.path.join(ROOT, "ops", "center-open-dates.json"), {}) or {}).items()
+              if isinstance(m, dict)}
+    audit = {"before_open": {}, "other_region": {}}
 
     cy, cm = today.year, today.month
     # Every month the portal returned (its whole history), plus the last
@@ -200,8 +208,19 @@ def main(in_dir, today):
                 if k not in keep:
                     continue
                 c = match(r["jk"])
-                if not c and kind != "external":
-                    unmatched.setdefault(region, set()).add(r["jk"])
+                flag = ""
+                od = opened.get(region, {}).get(c["name"].strip().lower()) if c else None
+                if od and r["date"] < od:
+                    audit["before_open"].setdefault((region, c["name"], od.isoformat()), []).append(r["date"])
+                    c, flag = None, "before-open"
+                elif not c and kind != "external":
+                    other = next((rg for rg in REGIONS if rg != region and _matchers[rg](r["jk"])), None)
+                    if other:
+                        audit["other_region"].setdefault((region, r["jk"], other), 0)
+                        audit["other_region"][(region, r["jk"], other)] += 1
+                        flag = "other-region:" + other
+                    else:
+                        unmatched.setdefault(region, set()).add(r["jk"])
                 for t in r["types"]:
                     if t.lower() not in TYPE_TO_COL and t.lower() not in OUTSIDE_GRID:
                         unknown_types.add(t)
@@ -211,6 +230,7 @@ def main(in_dir, today):
                     "center": c["name"] if c else "", "jkId": c["id"] if c else None,
                     "types": r["types"], "status": r["status"],
                     "category": COL_LABEL[col] if col is not None else "",
+                    **({"flag": flag} if flag else {}),
                 })
         for k in keep:
             for kind in ("internal", "external", "rec"):
@@ -246,6 +266,12 @@ def main(in_dir, today):
         print(f"REC reports whose Jamatkhana matched no region: {len(rec_unplaced)} names (map them in ops/center-aliases.json)")
     for region, names in sorted(unmatched.items()):
         print(f"unmatched centers in {region}: {', '.join(sorted(names))} (kept as Unassigned rows; map them in ops/center-aliases.json)")
+    # Center audit: counts and center names only, never report content.
+    for (region, name, od), dates in sorted(audit["before_open"].items()):
+        print(f"center audit: {region}: {len(dates)} report(s) at {name} dated before it opened ({od}), "
+              f"{min(dates).isoformat()} to {max(dates).isoformat()}; not counted at {name}")
+    for (region, name, other), n in sorted(audit["other_region"].items()):
+        print(f"center audit: {region}: {n} report(s) at '{name}', which is on the {other} JK List; kept as Unassigned in {region}")
     if unknown_types:
         print("incident types not in the mapping (not counted in the grid):", ", ".join(sorted(unknown_types)))
 
