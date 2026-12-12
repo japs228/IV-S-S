@@ -1,5 +1,78 @@
 [
   {
+    "id": 536,
+    "category": "local",
+    "title": "Georgia Muslim leader responds to Milwaukee Islamic center attack",
+    "summary": "Georgia Muslim leaders called the Dec. 11 attack on Milwaukee's Islamic Dawah Center deeply disturbing, coming days after the vandalism at the Loganville Islamic Center. CAIR-Georgia's director urged mosques and Islamic schools to add cameras, increase patrols, lock entrances and apply for federal houses-of-worship security grants, and asked officials to press the FBI to investigate. These are recommendations, not new measures announced by Georgia officials.",
+    "sourceName": "www.atlantanewsfirst.com",
+    "sourceUrl": "https://www.atlantanewsfirst.com/2026/12/12/georgia-muslim-leader-responds-milwaukee-islamic-center-attack/",
+    "dateLabel": "Dec 11, 2026",
+    "locality": "Atlanta, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 6
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 10
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 15
+      },
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 20
+      },
+      {
+        "id": 26,
+        "name": "Atlanta South",
+        "miles": 20
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": 537,
+    "category": "national",
+    "title": "Milwaukee mosque attack: What we know about the victims, suspect",
+    "summary": "A 19-year-old gunman opened fire outside the Islamic Dawah Center on Milwaukee's north side around 1:18 p.m. on Friday, Dec. 11, killing a 21-year-old volunteer and wounding another person before an armed bystander shot and killed him. Police called it a targeted attack on the Muslim community; the suspect wore body armor with a swastika, livestreamed the attack and left a document with white nationalist content targeting Black, Muslim and Jewish people. The FBI is investigating, and police in several cities have stepped up patrols at mosques, so centers should expect heightened concern and possible copycat threats.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/12/milwaukee-mosque-shooting-what-to-know-about-gunman",
+    "dateLabel": "Dec 11, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": 538,
+    "category": "national",
+    "title": "CAIR Condemns 'Tragically Predictable' Deadly Shooting Attack on Milwaukee Islamic Center, Calls on Mosques to Step Up Security",
+    "summary": "On Dec. 11, after the deadly shooting at Milwaukee's Islamic Dawah Center, CAIR urged mosques, Islamic schools and Muslim institutions nationwide to stay vigilant and immediately step up their security measures and protocols. It advised coordinating closely with local law enforcement and reporting any threats to police. The call follows weeks of emailed bomb threats, arson and vandalism at mosques across the country, so centers should review access control and police contacts now.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/breaking-cair-condemns-tragically-predictable-deadly-shooting-attack-on-milwaukee-islamic-center-calls-on-mosques-to-step-up-security/",
+    "dateLabel": "Dec 11, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-12"
+  },
+  {
     "id": 518,
     "category": "local",
     "title": "Muslim communities assessing their safety and security setups after vandalism at Loganville mosque",

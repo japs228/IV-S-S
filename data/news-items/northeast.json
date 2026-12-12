@@ -1,5 +1,120 @@
 [
   {
+    "id": 532,
+    "category": "local",
+    "title": "Deadly mosque attack sparks increased security across New York",
+    "summary": "After the Dec. 11 shooting at a Milwaukee mosque, the NYPD, New York State Police and Nassau County Police increased patrols at mosques and other sensitive sites in New York City and on Long Island, and Gov. Hochul ordered more State Police patrols statewide. Mayor Mamdani said there is no known threat to the city and the patrols are a precaution. Centers in the city and on Long Island should expect more police presence and keep their precinct contacts current.",
+    "sourceName": "abc7ny.com",
+    "sourceUrl": "https://abc7ny.com/post/new-york-boosts-mosque-security-deadly-shooting/20149330/",
+    "dateLabel": "Dec 11, 2026",
+    "locality": "New York City and Long Island, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 1
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 6
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 8
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 15
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 30
+      },
+      {
+        "id": 46,
+        "name": "Westport Jamatkhana",
+        "miles": 45
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": 533,
+    "category": "local",
+    "title": "Bronx Menorah Vandalized in Third Attack on New York City Chanukah Display",
+    "summary": "On Dec. 10, someone damaged the electrical system of the public menorah in Joyce Kilmer Park in the South Bronx, near East 161st Street and the Grand Concourse, leaving it dark. It is the third public menorah vandalized in New York City this Hanukkah, after a Chabad menorah was pulled down in Tompkins Square Park on Dec. 4 (investigated as a hate crime) and another was toppled in Brooklyn. NYPD figures show anti-Jewish hate crimes up 5.2% through November 2026.",
+    "sourceName": "worldisraelnews.com",
+    "sourceUrl": "https://worldisraelnews.com/bronx-menorah-vandalized-in-third-attack-on-new-york-city-chanukah-display/",
+    "dateLabel": "Dec 10, 2026",
+    "locality": "Bronx, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 6
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 12
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 14
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": 534,
+    "category": "national",
+    "title": "Milwaukee mosque attack: What we know about the victims, suspect",
+    "summary": "A 19-year-old gunman opened fire outside the Islamic Dawah Center on Milwaukee's north side around 1:18 p.m. on Friday, Dec. 11, killing a 21-year-old volunteer and wounding another person before an armed bystander shot and killed him. Police called it a targeted attack on the Muslim community; the suspect wore body armor with a swastika, livestreamed the attack and left a document with white nationalist content targeting Black, Muslim and Jewish people. The FBI is investigating, and police in several cities have stepped up patrols at mosques, so centers should expect heightened concern and possible copycat threats.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/12/milwaukee-mosque-shooting-what-to-know-about-gunman",
+    "dateLabel": "Dec 11, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": 535,
+    "category": "national",
+    "title": "CAIR Condemns 'Tragically Predictable' Deadly Shooting Attack on Milwaukee Islamic Center, Calls on Mosques to Step Up Security",
+    "summary": "On Dec. 11, after the deadly shooting at Milwaukee's Islamic Dawah Center, CAIR urged mosques, Islamic schools and Muslim institutions nationwide to stay vigilant and immediately step up their security measures and protocols. It advised coordinating closely with local law enforcement and reporting any threats to police. The call follows weeks of emailed bomb threats, arson and vandalism at mosques across the country, so centers should review access control and police contacts now.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/breaking-cair-condemns-tragically-predictable-deadly-shooting-attack-on-milwaukee-islamic-center-calls-on-mosques-to-step-up-security/",
+    "dateLabel": "Dec 11, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-12"
+  },
+  {
     "id": 517,
     "category": "national",
     "title": "DHS Tells Appeals Court It Doesn't Plan to Target 'Regular Churchgoers' in Houses of Worship",

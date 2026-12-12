@@ -1,5 +1,64 @@
 [
   {
+    "id": 529,
+    "category": "local",
+    "title": "Police call deadly shooting at Milwaukee Islamic Dawah Center a 'targeted attack'",
+    "summary": "A 19-year-old man opened fire outside the Islamic Dawah Center near N. Teutonia Ave. and W. Villard Ave. on Milwaukee's north side around 1:18 p.m. on Dec. 11, killing one man and injuring another before a nearby man shot him; the suspect later died. Police found rifles, magazines and body armor with a swastika, and the chief called it a targeted attack on the Muslim community; the FBI and county sheriff are investigating. The Islamic Society of Milwaukee canceled programming and increased security at its mosques; the Milwaukee center is about 5 miles away.",
+    "sourceName": "wtmj.com",
+    "sourceUrl": "https://wtmj.com/news/2026/12/11/police-call-deadly-shooting-at-milwaukee-islamic-dawah-center-a-targeted-attack/",
+    "dateLabel": "Dec 11, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 76,
+        "name": "Milwaukee",
+        "miles": 5
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": 530,
+    "category": "local",
+    "title": "Dearborn increases security at houses of worship after Milwaukee attack",
+    "summary": "Police in Dearborn and Dearborn Heights increased patrols at mosques and other houses of worship after the Dec. 11 shooting at Milwaukee's Islamic Da'wa Center. Local Muslim leaders condemned the attack and blamed anti-Muslim rhetoric for the climate; the Detroit Free Press notes a recent report counted 70 attacks on mosques in 2026, about twice the 2025 total, including four in Michigan. The Detroit center in Southfield is about 12 miles away.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/dearborn-increases-security-houses-worship-015202340.html",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Dearborn, MI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 69,
+        "name": "Detroit",
+        "miles": 12
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": 531,
+    "category": "national",
+    "title": "CAIR Condemns 'Tragically Predictable' Deadly Shooting Attack on Milwaukee Islamic Center, Calls on Mosques to Step Up Security",
+    "summary": "On Dec. 11, after the deadly shooting at Milwaukee's Islamic Dawah Center, CAIR urged mosques, Islamic schools and Muslim institutions nationwide to stay vigilant and immediately step up their security measures and protocols. It advised coordinating closely with local law enforcement and reporting any threats to police. The call follows weeks of emailed bomb threats, arson and vandalism at mosques across the country, so centers should review access control and police contacts now.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/breaking-cair-condemns-tragically-predictable-deadly-shooting-attack-on-milwaukee-islamic-center-calls-on-mosques-to-step-up-security/",
+    "dateLabel": "Dec 11, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-12"
+  },
+  {
     "id": 515,
     "category": "local",
     "title": "Jake Lang's Wheaton visit turns violent as Islamic center meeting is canceled",
