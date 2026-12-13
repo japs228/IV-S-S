@@ -1,5 +1,56 @@
 [
   {
+    "id": 553,
+    "category": "weather",
+    "title": "Severe Storms, Possible Tornadoes and Flooding Rain Threaten Florida Sunday Into Monday",
+    "summary": "A strong storm system is expected to bring several rounds of severe storms to the Florida Peninsula from Sunday, Dec. 13, through early Tuesday, Dec. 15, with the threat peaking Sunday night and Monday night. Forecasters expect 3 to 5 inches of rain around Tampa (up to 8 in the worst case), gusts of 50 to 70 mph and a few tornadoes around Orlando, and damaging gusts with a Monday night squall line in Miami and Fort Lauderdale. The Tampa, Orlando, Miami and Fort Lauderdale centers should plan for flooding, power outages and possible changes to Sunday and Monday evening gatherings.",
+    "sourceName": "www.thefloridapress.com",
+    "sourceUrl": "https://www.thefloridapress.com/news/severe-storms-possible-tornadoes-and-flooding-rain-threaten-florida-sunday-into-",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Florida Peninsula",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 31,
+        "name": "Tampa",
+        "miles": 0
+      },
+      {
+        "id": 28,
+        "name": "Orlando",
+        "miles": 0
+      },
+      {
+        "id": 32,
+        "name": "Miami HQ",
+        "miles": 0
+      },
+      {
+        "id": 30,
+        "name": "Fort Lauderdale",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": 545,
+    "category": "national",
+    "title": "Muslim Public Affairs Council releases nationwide mosque security advisory after threats",
+    "summary": "On Dec. 9 the Muslim Public Affairs Council issued its first national mosque security advisory, after emailed threats hit dozens of Muslim institutions in Tennessee, Maryland, Georgia, Texas, Pennsylvania and other states. A Memphis Islamic school evacuated students after a warning of explosives and an active shooter, and MPAC asked the FBI and Justice Department to find out whether the threats are connected. With the deadly Milwaukee mosque attack two days later, centers should treat the advisory as a prompt to review access control, threat reporting and police contacts.",
+    "sourceName": "fox17.com",
+    "sourceUrl": "https://fox17.com/news/local/muslim-public-affairs-council-releases-nationwide-mosque-security-advisory-after-threats",
+    "dateLabel": "Dec 10, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-13"
+  },
+  {
     "id": 527,
     "category": "national",
     "title": "Milwaukee mosque attack: What we know about the victims, suspect",

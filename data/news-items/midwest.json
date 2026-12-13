@@ -1,5 +1,42 @@
 [
   {
+    "id": 551,
+    "category": "local",
+    "title": "Police increase patrols at Metro Detroit mosques after deadly Milwaukee attack",
+    "summary": "Detroit police said on Dec. 12 that they are increasing patrols at all Islamic places of worship in the city after the Milwaukee Islamic Dawah Center shooting, though they know of no specific local threat. Dearborn police have also increased their presence at all houses of worship, and local Muslim leaders speaking at the Islamic Center of Detroit called the attack part of a broader pattern of anti-Muslim hatred. The Detroit (Southfield) center can expect more visible police in the area and should keep its local precinct contacts current.",
+    "sourceName": "www.clickondetroit.com",
+    "sourceUrl": "https://www.clickondetroit.com/news/local/2026/12/13/police-increase-patrols-at-metro-detroit-mosques-after-deadly-milwaukee-attack/",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Detroit, MI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 69,
+        "name": "Detroit",
+        "miles": 13
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": 546,
+    "category": "national",
+    "title": "Muslim Public Affairs Council releases nationwide mosque security advisory after threats",
+    "summary": "On Dec. 9 the Muslim Public Affairs Council issued its first national mosque security advisory, after emailed threats hit dozens of Muslim institutions in Tennessee, Maryland, Georgia, Texas, Pennsylvania and other states. A Memphis Islamic school evacuated students after a warning of explosives and an active shooter, and MPAC asked the FBI and Justice Department to find out whether the threats are connected. With the deadly Milwaukee mosque attack two days later, centers should treat the advisory as a prompt to review access control, threat reporting and police contacts.",
+    "sourceName": "fox17.com",
+    "sourceUrl": "https://fox17.com/news/local/muslim-public-affairs-council-releases-nationwide-mosque-security-advisory-after-threats",
+    "dateLabel": "Dec 10, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-13"
+  },
+  {
     "id": 529,
     "category": "local",
     "title": "Police call deadly shooting at Milwaukee Islamic Dawah Center a 'targeted attack'",
