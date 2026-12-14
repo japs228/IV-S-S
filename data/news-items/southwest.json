@@ -1,5 +1,58 @@
 [
   {
+    "id": 568,
+    "category": "local",
+    "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
+    "summary": "San Antonio police arrested Anthony Daniel Salinas, 25, on Dec. 10 on a third-degree felony terroristic threat charge after he allegedly threatened a mass shooting at a San Antonio synagogue in a chatbot conversation the day before. The company reported the messages to the FBI, which passed them to the Southwest Texas Fusion Center, and the Jewish Federation of San Antonio notified every synagogue in the city. He was released on a $60,000 bond with house arrest, GPS monitoring and a firearms ban; the case shows threats to houses of worship near the San Antonio center are active.",
+    "sourceName": "www.tpr.org",
+    "sourceUrl": "https://www.tpr.org/criminal-justice/2026-12-11/ai-company-reports-san-antonio-synagogue-shooting-threat-made-via-chatbot-leading-to-arrest",
+    "dateLabel": "Dec 10, 2026",
+    "locality": "San Antonio, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 88,
+        "name": "San Antonio",
+        "miles": 12
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": 569,
+    "category": "national",
+    "title": "Milwaukee mosque urges members not to give in to fear after attack",
+    "summary": "Officials identified the gunman in the Dec. 11 attack on the Milwaukee Islamic Dawah Center as 19-year-old Kaiden Fitterer, who wore ballistic armor and carried multiple weapons during Friday prayers. The attack killed 21-year-old David Alston, a volunteer security guard on his first day, and wounded another man; a document attributed to the gunman describes race-based grievances and months of planning. The mosque urged members not to give in to fear, a reminder that volunteer security teams at centers are a likely first point of contact in an attack.",
+    "sourceName": "denvergazette.com",
+    "sourceUrl": "https://denvergazette.com/2026/12/13/milwaukee-mosque-urges-members-not-to-give-in-to-fear-after-attack",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": 570,
+    "category": "national",
+    "title": "After Milwaukee shooting, mosques grapple with how to protect worshipers",
+    "summary": "A New York Times report published Dec. 13 says the Muslim Public Affairs Council had already urged mosques to take five security steps, including asking police for more patrols, before the Milwaukee attack. It notes that cost keeps many mosques reliant on volunteer guards, since paid guards run about $60 to $90 an hour and camera systems $20,000 to $30,000. Police in several major cities have stepped up patrols near mosques; the piece is a useful benchmark for center security budgets and volunteer staffing.",
+    "sourceName": "www.inquirer.com",
+    "sourceUrl": "https://www.inquirer.com/news/nation-world/mosque-shooting-security-places-of-worship-20261213.html",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-14"
+  },
+  {
     "id": 549,
     "category": "national",
     "title": "Muslim Public Affairs Council releases nationwide mosque security advisory after threats",

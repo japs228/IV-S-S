@@ -1,5 +1,58 @@
 [
   {
+    "id": 559,
+    "category": "local",
+    "title": "Michigan leaders condemn rising Islamophobia after Milwaukee mosque shooting",
+    "summary": "Dearborn Mayor Abdullah Hammoud said several Dearborn mosques received bomb threats on Saturday, Dec. 12, the day after the Milwaukee mosque attack. Rep. Rashida Tlaib, Sen. Elissa Slotkin and other leaders met Sunday outside Dearborn's Al-Huda Islamic Association to condemn anti-Muslim hate, and CAIR says it has logged more than 100 threats against Muslim institutions nationwide in the past week. The Detroit (Southfield) center is about 12 miles away and should stay alert for similar threats.",
+    "sourceName": "michiganadvance.com",
+    "sourceUrl": "https://michiganadvance.com/2026/12/13/michigan-leaders-condemn-rising-islamophobia-after-milwaukee-mosque-shooting/",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Dearborn, MI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 69,
+        "name": "Detroit",
+        "miles": 12
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": 560,
+    "category": "national",
+    "title": "Milwaukee mosque urges members not to give in to fear after attack",
+    "summary": "Officials identified the gunman in the Dec. 11 attack on the Milwaukee Islamic Dawah Center as 19-year-old Kaiden Fitterer, who wore ballistic armor and carried multiple weapons during Friday prayers. The attack killed 21-year-old David Alston, a volunteer security guard on his first day, and wounded another man; a document attributed to the gunman describes race-based grievances and months of planning. The mosque urged members not to give in to fear, a reminder that volunteer security teams at centers are a likely first point of contact in an attack.",
+    "sourceName": "denvergazette.com",
+    "sourceUrl": "https://denvergazette.com/2026/12/13/milwaukee-mosque-urges-members-not-to-give-in-to-fear-after-attack",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": 561,
+    "category": "national",
+    "title": "After Milwaukee shooting, mosques grapple with how to protect worshipers",
+    "summary": "A New York Times report published Dec. 13 says the Muslim Public Affairs Council had already urged mosques to take five security steps, including asking police for more patrols, before the Milwaukee attack. It notes that cost keeps many mosques reliant on volunteer guards, since paid guards run about $60 to $90 an hour and camera systems $20,000 to $30,000. Police in several major cities have stepped up patrols near mosques; the piece is a useful benchmark for center security budgets and volunteer staffing.",
+    "sourceName": "www.inquirer.com",
+    "sourceUrl": "https://www.inquirer.com/news/nation-world/mosque-shooting-security-places-of-worship-20261213.html",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-14"
+  },
+  {
     "id": 551,
     "category": "local",
     "title": "Police increase patrols at Metro Detroit mosques after deadly Milwaukee attack",

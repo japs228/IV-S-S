@@ -1,5 +1,80 @@
 [
   {
+    "id": 562,
+    "category": "events",
+    "title": "Philadelphia to hold 'United Against Hate' news conference on Dec. 15 over threats to mosques",
+    "summary": "Philadelphia officials, including City Commissioners Chairman Omar Sabir, will hold a news conference at City Hall at 9 a.m. on Tuesday, Dec. 15, to condemn recent threats against mosques and Islamic schools. It follows the Dec. 9 threat emails to dozens of mosques and schools nationwide, including 17 in the Philadelphia area, and the Dec. 11 Milwaukee mosque attack. Police say they have found no credible threat to city institutions; the King of Prussia center may want to send a representative and keep up its local police contact.",
+    "sourceName": "wisevoter.com",
+    "sourceUrl": "https://wisevoter.com/world/us/pa/philadelphia/2026/12/12/philadelphia-united-against-hate-news-conference",
+    "dateLabel": "Dec 15, 2026",
+    "locality": "Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 18
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": 563,
+    "category": "local",
+    "title": "Diyanet Center of America reports bomb threat, latest in string of US mosque threats",
+    "summary": "The Diyanet Center of America, a large mosque and community center in Lanham, Maryland, outside Washington, reported a bomb threat; authorities searched the building and found no immediate danger. The center said the threat appears to be part of the nationwide wave of threats against mosques and Islamic schools this month. It is within about 25 miles of the Fairfax center, which should review its bomb threat procedures.",
+    "sourceName": "www.turkiyetoday.com",
+    "sourceUrl": "https://www.turkiyetoday.com/world/diyanet-center-of-america-reports-bomb-threat-latest-in-string-of-us-mosque-threats-3234196",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Lanham, MD",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 25
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": 564,
+    "category": "national",
+    "title": "Milwaukee mosque urges members not to give in to fear after attack",
+    "summary": "Officials identified the gunman in the Dec. 11 attack on the Milwaukee Islamic Dawah Center as 19-year-old Kaiden Fitterer, who wore ballistic armor and carried multiple weapons during Friday prayers. The attack killed 21-year-old David Alston, a volunteer security guard on his first day, and wounded another man; a document attributed to the gunman describes race-based grievances and months of planning. The mosque urged members not to give in to fear, a reminder that volunteer security teams at centers are a likely first point of contact in an attack.",
+    "sourceName": "denvergazette.com",
+    "sourceUrl": "https://denvergazette.com/2026/12/13/milwaukee-mosque-urges-members-not-to-give-in-to-fear-after-attack",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": 565,
+    "category": "national",
+    "title": "After Milwaukee shooting, mosques grapple with how to protect worshipers",
+    "summary": "A New York Times report published Dec. 13 says the Muslim Public Affairs Council had already urged mosques to take five security steps, including asking police for more patrols, before the Milwaukee attack. It notes that cost keeps many mosques reliant on volunteer guards, since paid guards run about $60 to $90 an hour and camera systems $20,000 to $30,000. Police in several major cities have stepped up patrols near mosques; the piece is a useful benchmark for center security budgets and volunteer staffing.",
+    "sourceName": "www.inquirer.com",
+    "sourceUrl": "https://www.inquirer.com/news/nation-world/mosque-shooting-security-places-of-worship-20261213.html",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-14"
+  },
+  {
     "id": 547,
     "category": "national",
     "title": "Muslim Public Affairs Council releases nationwide mosque security advisory after threats",
