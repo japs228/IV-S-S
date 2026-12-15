@@ -1,5 +1,171 @@
 [
   {
+    "id": 589,
+    "category": "local",
+    "title": "Bomb threat made at Long Island Islamic Center",
+    "summary": "Nassau County police cleared the Long Island Islamic Center in Westbury after a bomb threat shortly after 11 a.m. on Sunday, Dec 13, and found it unsubstantiated, as was an earlier threat on Dec 9. Police said there were no credible threats to mosques in Nassau or Suffolk counties as of Sunday night. It is the second threat in a week at a mosque near the Lake Success center.",
+    "sourceName": "longisland.news12.com",
+    "sourceUrl": "https://longisland.news12.com/2026/12/13/bomb-threat-made-at-long-island-islamic-center/2UVdMWG0QAaZooI2FSXWXl",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Westbury, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 14
+      },
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 22
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 25
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 590,
+    "category": "local",
+    "title": "Antisemitic Vandalism Targets Three Public Menorahs In Marlboro During Chanukah",
+    "summary": "Vandals taped \"Satan\" signs to three public menorahs along the Route 9 corridor in Marlboro, Monmouth County, including one at Kilmer Plaza, VIN News reported Dec 12. Police have no suspects, and the mayor ordered increased police presence and security at local synagogues. Marlboro is about 17 miles from the Edison center.",
+    "sourceName": "vinnews.com",
+    "sourceUrl": "https://vinnews.com/2026/12/12/antisemitic-vandalism-targets-three-public-menorahs-in-marlboro-during-chanukah",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Marlboro, NJ",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 17
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 591,
+    "category": "local",
+    "title": "Man seen knocking down menorah inside Brooklyn park after final night of Hanukkah",
+    "summary": "Video shows a man knocking down a menorah inside Pacific Park in Prospect Heights, Brooklyn, early Saturday, Dec 12, after the last night of Hanukkah, ABC7 reported. The person has not been caught. It is the latest in a run of menorah vandalism across New York City this month.",
+    "sourceName": "abc7ny.com",
+    "sourceUrl": "https://abc7ny.com/post/man-seen-knocking-down-menorah-inside-brooklyn-park-final-night-hanukkah/20155036",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Brooklyn, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 3
+      },
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 5
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 8
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 592,
+    "category": "local",
+    "title": "Maryland mosque threats raise concerns after deadly Milwaukee shooting",
+    "summary": "Threatening emails sent Dec 9, including one reportedly targeting the Islamic Community Center of Laurel, led to lockdowns at some Maryland Islamic schools and cancelled religious activities, WJLA reported Dec 14. State police told CAIR the threats were not credible, the investigation continues, and Montgomery County ordered extra patrols around mosques and Islamic schools. The DC area, including the Fairfax center, is under heightened concern.",
+    "sourceName": "wjla.com",
+    "sourceUrl": "https://wjla.com/news/local/maryland-mosque-threats-raise-concerns-after-deadly-milwaukee-shooting",
+    "dateLabel": "Dec 14, 2026",
+    "locality": "Laurel, MD",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 30
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 593,
+    "category": "national",
+    "title": "Attack at Milwaukee mosque caps a year of trauma and triumph for U.S. Muslims",
+    "summary": "An AP review published Dec 13 places the Dec 11 Milwaukee Islamic Dawah Center attack, in which a 19-year-old gunman wearing armor with a swastika killed a volunteer guard before being stopped by armed security, in the context of a hard year for U.S. Muslims. CAIR has documented more than 70 incidents against Islamic places of worship nationwide in 2026. It is useful background for briefing leadership on the elevated threat to mosques and Jamatkhanas.",
+    "sourceName": "spectrumnews1.com",
+    "sourceUrl": "https://spectrumnews1.com/wi/milwaukee/news/2026/12/13/milwaukee-mosque-shooting-2026",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 594,
+    "category": "national",
+    "title": "Retired FBI tactical head warns houses of worship can't 'outsource' security after Milwaukee attack",
+    "summary": "Retired FBI tactical training chief Rob Chadwick told Fox News on Dec 13 that houses of worship should take an active role in their own security rather than rely on police. He recommends dedicated lookouts posted facing outward to buy reaction time, and says armed volunteers should secure weapons and show open hands when officers arrive so they are not mistaken for attackers. The advice applies directly to volunteer security teams at the centers.",
+    "sourceName": "www.foxnews.com",
+    "sourceUrl": "https://www.foxnews.com/us/retired-fbi-tactical-head-warns-houses-worship-cant-outsource-security-after-milwaukee-attack",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 595,
+    "category": "national",
+    "title": "'Jews do not surrender to hate:' Hanukkah displays vandalized across US as Jewish communities rebuild",
+    "summary": "Hanukkah menorahs and displays were vandalized during the holiday in Irvine and Indio (CA), Brooklyn, Manhattan, the Bronx and Beacon (NY), Marlboro (NJ), Brookfield (MA) and Baltimore (MD), i24NEWS reported Dec 13. Several Chabad groups put up replacements. The spread of incidents shows public religious displays remain a target through the holiday season, including Christmas displays this month.",
+    "sourceName": "www.i24news.tv",
+    "sourceUrl": "https://www.i24news.tv/en/news/international/americas/artc-jews-do-not-surrender-to-hate-hanukkah-displays-vandalized-across-us-as-jewish-communities-rebuild",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-15"
+  },
+  {
     "id": 562,
     "category": "events",
     "title": "Philadelphia to hold 'United Against Hate' news conference on Dec. 15 over threats to mosques",

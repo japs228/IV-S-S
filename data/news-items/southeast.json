@@ -1,5 +1,116 @@
 [
   {
+    "id": 596,
+    "category": "local",
+    "title": "'We were bracing ourselves': Nashville Muslim community reacts to Milwaukee mosque shooting",
+    "summary": "Nashville's Muslim community said it had been bracing for an attack like the one in Milwaukee, WSMV reported Dec 13. Metro Nashville Police announced increased patrols at mosques around the city. The Brentwood center is about 10 miles from downtown Nashville.",
+    "sourceName": "www.wsmv.com",
+    "sourceUrl": "https://www.wsmv.com/2026/12/14/we-were-bracing-ourselves-nashville-muslim-community-reacts-milwaukee-mosque-shooting/",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Nashville, TN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 21,
+        "name": "Nashville",
+        "miles": 10
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 597,
+    "category": "local",
+    "title": "Metro Atlanta Muslim community increases security after Milwaukee mosque shooting",
+    "summary": "Metro Atlanta mosques are boosting security after the Milwaukee attack, 11Alive reported Dec 12, coming soon after the Loganville Islamic center was vandalized with dead pigs and a burned Quran. CAIR Georgia urged state and federal authorities to treat attacks on mosques as seriously as attacks on other houses of worship. All five Atlanta-area centers are in this area.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/metro-atlanta-muslim-community-increases-035311824.html",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Atlanta, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 6
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 10
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 18
+      },
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 22
+      },
+      {
+        "id": 26,
+        "name": "Atlanta South",
+        "miles": 22
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 598,
+    "category": "national",
+    "title": "Attack at Milwaukee mosque caps a year of trauma and triumph for U.S. Muslims",
+    "summary": "An AP review published Dec 13 places the Dec 11 Milwaukee Islamic Dawah Center attack, in which a 19-year-old gunman wearing armor with a swastika killed a volunteer guard before being stopped by armed security, in the context of a hard year for U.S. Muslims. CAIR has documented more than 70 incidents against Islamic places of worship nationwide in 2026. It is useful background for briefing leadership on the elevated threat to mosques and Jamatkhanas.",
+    "sourceName": "spectrumnews1.com",
+    "sourceUrl": "https://spectrumnews1.com/wi/milwaukee/news/2026/12/13/milwaukee-mosque-shooting-2026",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 599,
+    "category": "national",
+    "title": "Retired FBI tactical head warns houses of worship can't 'outsource' security after Milwaukee attack",
+    "summary": "Retired FBI tactical training chief Rob Chadwick told Fox News on Dec 13 that houses of worship should take an active role in their own security rather than rely on police. He recommends dedicated lookouts posted facing outward to buy reaction time, and says armed volunteers should secure weapons and show open hands when officers arrive so they are not mistaken for attackers. The advice applies directly to volunteer security teams at the centers.",
+    "sourceName": "www.foxnews.com",
+    "sourceUrl": "https://www.foxnews.com/us/retired-fbi-tactical-head-warns-houses-worship-cant-outsource-security-after-milwaukee-attack",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 600,
+    "category": "national",
+    "title": "'Jews do not surrender to hate:' Hanukkah displays vandalized across US as Jewish communities rebuild",
+    "summary": "Hanukkah menorahs and displays were vandalized during the holiday in Irvine and Indio (CA), Brooklyn, Manhattan, the Bronx and Beacon (NY), Marlboro (NJ), Brookfield (MA) and Baltimore (MD), i24NEWS reported Dec 13. Several Chabad groups put up replacements. The spread of incidents shows public religious displays remain a target through the holiday season, including Christmas displays this month.",
+    "sourceName": "www.i24news.tv",
+    "sourceUrl": "https://www.i24news.tv/en/news/international/americas/artc-jews-do-not-surrender-to-hate-hanukkah-displays-vandalized-across-us-as-jewish-communities-rebuild",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-15"
+  },
+  {
     "id": 566,
     "category": "national",
     "title": "Milwaukee mosque urges members not to give in to fear after attack",

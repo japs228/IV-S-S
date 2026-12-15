@@ -1,5 +1,167 @@
 [
   {
+    "id": 573,
+    "category": "local",
+    "title": "Muslim council urges DFW mosques to hire armed guards amid threats",
+    "summary": "In a Dec 12 advisory, the North Texas Islamic Council urged Dallas-Fort Worth mosques to hire armed guards, tighten gate and nighttime security, and complete security assessments within 48 hours, WFAA reported Dec 14. The advisory follows the Milwaukee mosque attack and early-December arson fires at two Rio Grande Valley mosques, which the FBI and ATF are helping investigate. It sets a benchmark that the DFW centers may be compared against.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/muslim-council-urges-dfw-mosques-022446863.html",
+    "dateLabel": "Dec 14, 2026",
+    "locality": "Dallas-Fort Worth, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 15
+      },
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 18
+      },
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 18
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 22
+      },
+      {
+        "id": 8,
+        "name": "Tri-Cities",
+        "miles": 22
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 574,
+    "category": "local",
+    "title": "North Texas mosque hosts interfaith gathering in response to recent attacks",
+    "summary": "Baitul Ikram Mosque in Allen opened its doors to people of all faiths on Dec 12, a day after the Milwaukee mosque shooting, with local mayors, police and faith leaders attending. Organizers plan the next gathering for Feb 9, 2027. It shows local police and city engagement with mosques in Collin County, near the Plano center.",
+    "sourceName": "www.fox4news.com",
+    "sourceUrl": "https://www.fox4news.com/news/north-texas-mosque-hosts-interfaith-gathering-response-recent-attacks",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Allen, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 8
+      },
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 20
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 22
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 575,
+    "category": "local",
+    "title": "'There is sadness': Denver mosque strengthens security after deadly Milwaukee shooting",
+    "summary": "Leaders of the Downtown Denver Islamic Center met Dec 12 to strengthen security after the Milwaukee attack and have hired off-duty police officers for services. Attendance at a weekend food giveaway was down, with some families staying away or leaving children home out of fear. Leaders are already planning for Ramadan in February.",
+    "sourceName": "denver7.com",
+    "sourceUrl": "https://denver7.com/news/local-news/sadness-worry-and-fear-denver-mosque-strengthens-security-after-deadly-milwaukee-shooting",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Denver, CO",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 2,
+        "name": "Denver",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 576,
+    "category": "local",
+    "title": "Oklahoma City Muslim leaders urge 'faith over fear' after Milwaukee mosque shooting",
+    "summary": "Dr. Imad Enchassi, senior imam of the Islamic Society of Greater Oklahoma City, said Dec 14 his congregation is \"not scared but cautious\" and is taking extra precautions after the Milwaukee mosque attack. This week's sermon will focus on \"faith over fear.\" Oklahoma City mosques remain open with added caution.",
+    "sourceName": "www.koco.com",
+    "sourceUrl": "https://www.koco.com/article/oklahoma-city-muslim-leaders-faith-over-fear-milwaukee-mosque-shooting/74700532",
+    "dateLabel": "Dec 14, 2026",
+    "locality": "Oklahoma City, OK",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 6,
+        "name": "Oklahoma",
+        "miles": 10
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 577,
+    "category": "national",
+    "title": "Attack at Milwaukee mosque caps a year of trauma and triumph for U.S. Muslims",
+    "summary": "An AP review published Dec 13 places the Dec 11 Milwaukee Islamic Dawah Center attack, in which a 19-year-old gunman wearing armor with a swastika killed a volunteer guard before being stopped by armed security, in the context of a hard year for U.S. Muslims. CAIR has documented more than 70 incidents against Islamic places of worship nationwide in 2026. It is useful background for briefing leadership on the elevated threat to mosques and Jamatkhanas.",
+    "sourceName": "spectrumnews1.com",
+    "sourceUrl": "https://spectrumnews1.com/wi/milwaukee/news/2026/12/13/milwaukee-mosque-shooting-2026",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 578,
+    "category": "national",
+    "title": "Retired FBI tactical head warns houses of worship can't 'outsource' security after Milwaukee attack",
+    "summary": "Retired FBI tactical training chief Rob Chadwick told Fox News on Dec 13 that houses of worship should take an active role in their own security rather than rely on police. He recommends dedicated lookouts posted facing outward to buy reaction time, and says armed volunteers should secure weapons and show open hands when officers arrive so they are not mistaken for attackers. The advice applies directly to volunteer security teams at the centers.",
+    "sourceName": "www.foxnews.com",
+    "sourceUrl": "https://www.foxnews.com/us/retired-fbi-tactical-head-warns-houses-worship-cant-outsource-security-after-milwaukee-attack",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 579,
+    "category": "national",
+    "title": "'Jews do not surrender to hate:' Hanukkah displays vandalized across US as Jewish communities rebuild",
+    "summary": "Hanukkah menorahs and displays were vandalized during the holiday in Irvine and Indio (CA), Brooklyn, Manhattan, the Bronx and Beacon (NY), Marlboro (NJ), Brookfield (MA) and Baltimore (MD), i24NEWS reported Dec 13. Several Chabad groups put up replacements. The spread of incidents shows public religious displays remain a target through the holiday season, including Christmas displays this month.",
+    "sourceName": "www.i24news.tv",
+    "sourceUrl": "https://www.i24news.tv/en/news/international/americas/artc-jews-do-not-surrender-to-hate-hanukkah-displays-vandalized-across-us-as-jewish-communities-rebuild",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-15"
+  },
+  {
     "id": 554,
     "category": "national",
     "title": "Milwaukee mosque urges members not to give in to fear after attack",

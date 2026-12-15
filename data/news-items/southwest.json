@@ -1,5 +1,109 @@
 [
   {
+    "id": 601,
+    "category": "local",
+    "title": "Houston Muslim leaders speak out after Milwaukee shooting, call for stronger security and community support",
+    "summary": "KHOU reported that Houston Muslim leaders responded to the Dec 11 Milwaukee mosque attack by calling for stronger security at local mosques and more community support. The Islamic Society of Greater Houston also spoke to FOX 26 about recent anti-Muslim attacks and local security measures. Houston-area centers should expect peer mosques to be raising their security posture.",
+    "sourceName": "www.khou.com",
+    "sourceUrl": "https://www.khou.com/article/news/crime/milwaukee-mosque-shooting-houston-muslim-community-reaction/285-5672bd31-3f35-4594-8489-79565fc590f5",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 2
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 12
+      },
+      {
+        "id": 84,
+        "name": "Clear Lake",
+        "miles": 15
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 17
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 18
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 20
+      },
+      {
+        "id": 78,
+        "name": "Spring",
+        "miles": 22
+      },
+      {
+        "id": 77,
+        "name": "Harvest Green",
+        "miles": 27
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 602,
+    "category": "national",
+    "title": "Attack at Milwaukee mosque caps a year of trauma and triumph for U.S. Muslims",
+    "summary": "An AP review published Dec 13 places the Dec 11 Milwaukee Islamic Dawah Center attack, in which a 19-year-old gunman wearing armor with a swastika killed a volunteer guard before being stopped by armed security, in the context of a hard year for U.S. Muslims. CAIR has documented more than 70 incidents against Islamic places of worship nationwide in 2026. It is useful background for briefing leadership on the elevated threat to mosques and Jamatkhanas.",
+    "sourceName": "spectrumnews1.com",
+    "sourceUrl": "https://spectrumnews1.com/wi/milwaukee/news/2026/12/13/milwaukee-mosque-shooting-2026",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 603,
+    "category": "national",
+    "title": "Retired FBI tactical head warns houses of worship can't 'outsource' security after Milwaukee attack",
+    "summary": "Retired FBI tactical training chief Rob Chadwick told Fox News on Dec 13 that houses of worship should take an active role in their own security rather than rely on police. He recommends dedicated lookouts posted facing outward to buy reaction time, and says armed volunteers should secure weapons and show open hands when officers arrive so they are not mistaken for attackers. The advice applies directly to volunteer security teams at the centers.",
+    "sourceName": "www.foxnews.com",
+    "sourceUrl": "https://www.foxnews.com/us/retired-fbi-tactical-head-warns-houses-worship-cant-outsource-security-after-milwaukee-attack",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": 604,
+    "category": "national",
+    "title": "'Jews do not surrender to hate:' Hanukkah displays vandalized across US as Jewish communities rebuild",
+    "summary": "Hanukkah menorahs and displays were vandalized during the holiday in Irvine and Indio (CA), Brooklyn, Manhattan, the Bronx and Beacon (NY), Marlboro (NJ), Brookfield (MA) and Baltimore (MD), i24NEWS reported Dec 13. Several Chabad groups put up replacements. The spread of incidents shows public religious displays remain a target through the holiday season, including Christmas displays this month.",
+    "sourceName": "www.i24news.tv",
+    "sourceUrl": "https://www.i24news.tv/en/news/international/americas/artc-jews-do-not-surrender-to-hate-hanukkah-displays-vandalized-across-us-as-jewish-communities-rebuild",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-15"
+  },
+  {
     "id": 568,
     "category": "local",
     "title": "AI company reports San Antonio synagogue shooting threat made via chatbot, leading to arrest",
