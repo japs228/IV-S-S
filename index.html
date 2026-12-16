@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>IV-Safety &amp; Security — Editable</title>
+<title>IV Workspace</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -1218,6 +1218,20 @@
   @media (max-width:700px){ .ana-tiles{grid-template-columns:repeat(2,1fr)} .ana-wlist{grid-template-columns:1fr} .ana-big{font-size:26px} .ana-row{grid-template-columns:96px 1fr 24px 64px} }
   @media (max-width:460px){ .ana-multi{grid-template-columns:1fr} }
 </style>
+<link rel="stylesheet" href="calendar.css">
+<style>
+  /* Sidebar sections (IV Workspace): Calendar, Bulletin, Admin. Each folds open or shut. */
+  #drawer .dr-sec{display:flex;align-items:center;width:100%;border:0;background:none;margin:10px 0 2px;padding:6px 10px;min-height:0;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);cursor:pointer;border-radius:8px}
+  #drawer .dr-sec:hover{background:var(--surface2)}
+  #drawer .dr-sec:after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+  #drawer .dr-sec[aria-expanded="false"]:after{transform:rotate(-45deg)}
+  #drawer .dr-sec[hidden]{display:none}
+  #drawer .drawer-item.sec-hide{display:none !important}
+  #drawer .dr-badge{margin-left:auto;background:#c0272d;color:#fff;border-radius:99px;font-size:11.5px;font-weight:800;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+  #drawer .dr-badge[hidden]{display:none}
+  body.cal-active .views, body.cal-active #draft-switch, body.cal-active #hdr-covers{display:none !important}
+  #panel-calendar .btn.primary{background:#1d4a7f;border-color:#1d4a7f;color:#ffffff}
+</style>
 </head>
 <body>
 
@@ -1225,7 +1239,7 @@
 <div id="screen-config" hidden>
   <div class="center-screen">
     <h1 class="disp">Firebase not configured yet</h1>
-    <p>This editable copy of the IV-Safety &amp; Security bulletin needs a Firebase project before it can sign anyone in or save data.</p>
+    <p>IV Workspace needs a Firebase project before it can sign anyone in or save data.</p>
     <p><strong>What to do:</strong> open the file <code>config.js</code> next to this page and paste in your Firebase web app config (the <code>apiKey</code>, <code>authDomain</code>, <code>projectId</code>, etc.), then reload this page.</p>
     <p>Step-by-step instructions are in <strong>FIREBASE_SETUP.md</strong> in the same repository — it takes about 10 minutes and no coding.</p>
   </div>
@@ -1234,7 +1248,7 @@
 <!-- ============ AUTH SCREEN ============ -->
 <div id="screen-auth" hidden>
   <div class="center-screen">
-    <h1 class="disp">IV-Safety &amp; Security</h1>
+    <h1 class="disp">IV Workspace</h1>
     <p>Sign in to view and edit the regional security bulletins. Everyone who signs in sees and edits the same shared data.</p>
     <label class="fl" for="auth-email">Email</label>
     <input type="email" id="auth-email" autocomplete="email" />
@@ -1253,7 +1267,7 @@
 <!-- ============ WAITING FOR ACCESS SCREEN ============ -->
 <div id="screen-waiting" hidden>
   <div class="center-screen">
-    <h1 class="disp">IV-Safety &amp; Security</h1>
+    <h1 class="disp">IV Workspace</h1>
     <p id="wait-msg">Checking your access…</p>
     <p>Signed in as <strong id="wait-email"></strong></p>
     <button type="button" class="btn primary" id="btn-claim-admin" hidden>Claim Super Admin access</button>
@@ -1279,7 +1293,7 @@
   <div class="topbar">
     <button type="button" class="btn small" id="btn-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">&#9776;</button>
     <div class="tb-title">
-      <div class="tb-k">IV-Safety &amp; Security</div>
+      <div class="tb-k">IV Workspace</div>
       <div class="tb-t" id="hdr-region">Select a region</div>
       <div class="tb-s" id="hdr-covers"></div>
     </div>
@@ -1296,22 +1310,26 @@
   <div id="drawer-backdrop" hidden></div>
   <nav id="drawer" aria-label="Main menu" aria-hidden="true">
     <div class="drawer-brand">
-      <div class="drawer-brand-k">IV &middot; Safety &amp; Security</div>
-      <div class="drawer-brand-t">IV-Safety &amp; Security</div>
-      <div class="drawer-brand-s">Monthly Security Bulletin</div>
+      <div class="drawer-brand-k">Ismaili Volunteers</div>
+      <div class="drawer-brand-t">IV Workspace</div>
+      <div class="drawer-brand-s">Calendar &middot; Bulletin &middot; more to come</div>
     </div>
     <div class="drawer-regionpick">
       <label for="dr-region">Region</label>
       <select id="dr-region" aria-label="Select region"></select>
     </div>
-    <button type="button" class="drawer-item" id="dr-home" hidden><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg><span class="drawer-txt"><span class="drawer-label">Status by Region</span><span class="drawer-sub">Current Month Bulletins</span></span></button>
-    <button type="button" class="drawer-item" id="dr-analytics" hidden><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 16V11"/><path d="M11 16V6.5"/><path d="M15.5 16v-4"/><path d="M20 16V8.5"/></svg><span class="drawer-txt"><span class="drawer-label">Analytics</span><span class="drawer-sub">Trends and what to watch</span></span></button>
-    <button type="button" class="drawer-item" id="dr-prev"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M7 14.5h6"/></svg><span class="drawer-txt"><span class="drawer-label">Current Month Bulletin</span><span class="drawer-sub" id="dr-prev-month"></span></span><span class="statusword" id="dr-prev-status" hidden></span></button>
-    <button type="button" class="drawer-item" id="dr-live"><svg class="dic dic-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.9 5.9a8.6 8.6 0 0 0 0 12.2"/><path d="M18.1 5.9a8.6 8.6 0 0 1 0 12.2"/></svg><span class="drawer-txt"><span class="drawer-label">Next Month Bulletin</span><span class="drawer-sub" id="dr-live-month"></span></span><span class="statusword" id="dr-live-status" hidden></span></button>
-    <button type="button" class="drawer-item" id="dr-archives"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13.5h4"/></svg><span class="drawer-txt"><span class="drawer-label">Archived Bulletin</span></span></button>
-    <button type="button" class="drawer-item" id="dr-newsfeed"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5v13.5"/><path d="M18.5 18.5H6a2 2 0 0 1-2-2V6a1.5 1.5 0 0 1 1.5-1.5h13z"/><path d="M18.5 5h1.7a.3.3 0 0 1 .3.3V17a1.5 1.5 0 0 1-1.5 1.5h-.5"/><path d="M7.5 8.5h7M7.5 12h7M7.5 15.5h4.5"/></svg><span class="drawer-txt"><span class="drawer-label">News Feed</span></span></button>
-    <button type="button" class="drawer-item" id="dr-setup"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8.8M17.2 7H20M4 12h3.3M11.7 12H20M4 17h10.8M19.2 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg><span class="drawer-txt"><span class="drawer-label">Setup</span></span></button>
-    <button type="button" class="drawer-item" id="dr-users"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.6 5.9a3.2 3.2 0 0 1 0 5.9M17.9 15.3c1.5.7 2.4 2 2.7 4.2"/></svg><span class="drawer-txt"><span class="drawer-label">Roles &amp; Users</span></span></button>
+    <button type="button" class="dr-sec" id="dr-sec-cal" data-sec="cal" aria-expanded="true">Calendar</button>
+    <button type="button" class="drawer-item" id="dr-calendar" data-insec="cal" hidden><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r=".9" fill="currentColor"/><circle cx="12" cy="14" r=".9" fill="currentColor"/><circle cx="15.5" cy="14" r=".9" fill="currentColor"/><circle cx="8.5" cy="17.2" r=".9" fill="currentColor"/></svg><span class="drawer-txt"><span class="drawer-label">Calendar</span><span class="drawer-sub">Plan and track</span></span><span class="dr-badge" id="dr-calendar-badge" hidden></span></button>
+    <button type="button" class="dr-sec" data-sec="bul" aria-expanded="true">Bulletin</button>
+    <button type="button" class="drawer-item" id="dr-home" data-insec="bul" hidden><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg><span class="drawer-txt"><span class="drawer-label">Status by Region</span><span class="drawer-sub">Current Month Bulletins</span></span></button>
+    <button type="button" class="drawer-item" id="dr-analytics" data-insec="bul" hidden><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 16V11"/><path d="M11 16V6.5"/><path d="M15.5 16v-4"/><path d="M20 16V8.5"/></svg><span class="drawer-txt"><span class="drawer-label">Analytics</span><span class="drawer-sub">Trends and what to watch</span></span></button>
+    <button type="button" class="drawer-item" id="dr-prev" data-insec="bul"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M7 14.5h6"/></svg><span class="drawer-txt"><span class="drawer-label">Current Month Bulletin</span><span class="drawer-sub" id="dr-prev-month"></span></span><span class="statusword" id="dr-prev-status" hidden></span></button>
+    <button type="button" class="drawer-item" id="dr-live" data-insec="bul"><svg class="dic dic-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.9 5.9a8.6 8.6 0 0 0 0 12.2"/><path d="M18.1 5.9a8.6 8.6 0 0 1 0 12.2"/></svg><span class="drawer-txt"><span class="drawer-label">Next Month Bulletin</span><span class="drawer-sub" id="dr-live-month"></span></span><span class="statusword" id="dr-live-status" hidden></span></button>
+    <button type="button" class="drawer-item" id="dr-archives" data-insec="bul"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13.5h4"/></svg><span class="drawer-txt"><span class="drawer-label">Archived Bulletin</span></span></button>
+    <button type="button" class="drawer-item" id="dr-newsfeed" data-insec="bul"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5v13.5"/><path d="M18.5 18.5H6a2 2 0 0 1-2-2V6a1.5 1.5 0 0 1 1.5-1.5h13z"/><path d="M18.5 5h1.7a.3.3 0 0 1 .3.3V17a1.5 1.5 0 0 1-1.5 1.5h-.5"/><path d="M7.5 8.5h7M7.5 12h7M7.5 15.5h4.5"/></svg><span class="drawer-txt"><span class="drawer-label">News Feed</span></span></button>
+    <button type="button" class="dr-sec" id="dr-sec-admin" data-sec="admin" aria-expanded="true">Admin</button>
+    <button type="button" class="drawer-item" id="dr-setup" data-insec="admin"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8.8M17.2 7H20M4 12h3.3M11.7 12H20M4 17h10.8M19.2 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg><span class="drawer-txt"><span class="drawer-label">Setup</span></span></button>
+    <button type="button" class="drawer-item" id="dr-users" data-insec="admin"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.6 5.9a3.2 3.2 0 0 1 0 5.9M17.9 15.3c1.5.7 2.4 2 2.7 4.2"/></svg><span class="drawer-txt"><span class="drawer-label">Roles &amp; Users</span></span></button>
     <div class="drawer-foot">
       <div class="syncctl"><span id="sync-status" class="syncstatus">Checking for updates…</span><button type="button" class="btn small" id="btn-sync-update">Update</button></div>
       <div class="drawer-foot-name" id="drawer-foot-name"></div>
@@ -1397,6 +1415,7 @@
     <div class="setuptabs" role="tablist" aria-label="Setup">
       <button type="button" role="tab" data-setuptab="jk" aria-selected="true">JK List</button>
       <button type="button" role="tab" data-setuptab="sources" aria-selected="false">News Sources</button>
+      <button type="button" role="tab" data-setuptab="calendar" aria-selected="false">Calendar</button>
       <button type="button" role="tab" data-setuptab="system" aria-selected="false">System</button>
     </div>
     <div id="setup-tab-jk"></div>
@@ -1418,6 +1437,7 @@
         </div>
       </div>
     </div>
+    <div id="setup-tab-calendar" hidden></div>
     <div id="setup-tab-system" hidden>
       <div class="card">
         <h3>System</h3>
@@ -1432,6 +1452,10 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== CALENDAR (IV Workspace; code in calendar.js) ===== -->
+  <section class="panel" id="panel-calendar" hidden><div class="calx" id="cal-root"></div></section>
+  <div class="calx"><div class="cmodal" id="cal-modal" hidden role="dialog" aria-modal="true"><div class="box" id="cal-modal-box"></div></div></div>
 
   <div id="seed-slot"></div>
 
@@ -4034,6 +4058,10 @@ $("btn-signout-wait").addEventListener("click",function(){ auth.signOut(); });
    firestore.rules in this repo carries the same model for server-side
    enforcement once it is deployed in the Firebase Console. */
 var currentUser=null, myRole=null, myRegion=null, mySections=null, myApprove=false, roleUnsub=null, landedRegion=false;
+/* Calendar access (IV Workspace): cal is none | view | edit | national on the
+   role doc (admins are always national); calLead lets a regional user give
+   View or Edit calendar access to people in their own region. */
+var myCal=null, myCalLead=false;
 /* Regional users: a Reader or Editor whose role doc carries a region
    (slot 1-7) sees only that region — the app opens straight onto it,
    the region dropdown offers only it, and National is not offered.
@@ -4094,6 +4122,8 @@ function resolveRole(user){
     myRegion=(d && d.region)? +d.region : null;
     mySections=(d && Array.isArray(d.sections))? d.sections : null;
     myApprove=!!(d && d.approve===true);
+    myCal=(d && d.cal)? d.cal : null;
+    myCalLead=!!(d && d.calLead===true);
     if(myRole) enterApp();
     else { showScreen("waiting"); $("wait-msg").textContent="Your account does not have access yet."; refreshClaimVisibility(); }
     applyRoleUI();
@@ -4181,6 +4211,7 @@ $("btn-users").addEventListener("click",function(){
    waiting screen — never gets a hamburger at all. */
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
+  if(typeof CAL!=="undefined" && CAL.active){ el.textContent=calHeaderText(); return; }
   if(ANA.active && isAdmin()){ el.textContent="Analytics — "+(state.slot? regionBySlot(state.slot).label : "National"); return; }
   el.textContent= NAT.active? (typeof NP!=="undefined" && NP.tab==="push"? "National — push to regions" : "National — compiled view") : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : isAdmin()? (ANA.active? "Analytics" : "All regions") : "Select a region";
 }
@@ -4191,8 +4222,9 @@ function renderDrawer(){
     [].forEach.call(rp.options,function(o){ var off= !!lr && o.value!==String(lr); o.hidden=off; o.disabled=off; });
     rp.value= NAT.active? "national" : (state.slot? String(state.slot) : "");
   }
-  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active) hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
-  var an=$("dr-analytics"); if(an){ an.hidden=!isAdmin(); if(isAdmin() && ANA.active) an.setAttribute("aria-current","page"); else an.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
+  var calOn_=(typeof CAL!=="undefined" && CAL.active);
+  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active && !calOn_) hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
+  var an=$("dr-analytics"); if(an){ an.hidden=!isAdmin(); if(isAdmin() && ANA.active && !calOn_) an.setAttribute("aria-current","page"); else an.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
   /* Next Month + Current Month carry their month as a small sub-label and
      their status as a pill; Archived Bulletin deliberately carries
      neither — its months appear only on the archives page it opens. */
@@ -4212,10 +4244,35 @@ function renderDrawer(){
   }
   var uu=$("dr-users"); if(uu) uu.hidden=!isAdmin();
   var su=$("dr-setup"); if(su) su.hidden=!isAdmin(); /* Setup (JK List, news sources, sync) is Admin / Super Admin only */
+  var dcal=$("dr-calendar"), calOk= typeof calOn==="function" && !!myRole && calOn();
+  if(dcal) dcal.hidden=!calOk;
+  var scal=$("dr-sec-cal"); if(scal) scal.hidden=!calOk;
+  var sadm=$("dr-sec-admin"); if(sadm) sadm.hidden=!isAdmin();
+  if(typeof renderCalBadge==="function") renderCalBadge();
+  applyDrawerSections();
   markActiveView();
   syncHeaderRegion();
   renderDraftSwitch();
 }
+/* Sidebar sections fold open or shut; the choice is remembered on this browser. */
+function drawerSecState(){ try{ return JSON.parse(localStorage.getItem("ivw-drawer-secs")||"{}")||{}; }catch(e){ return {}; } }
+function applyDrawerSections(){
+  var st=drawerSecState();
+  document.querySelectorAll("#drawer .dr-sec[data-sec]").forEach(function(b){
+    var k=b.getAttribute("data-sec"), open= st[k]!==false;
+    b.setAttribute("aria-expanded", open? "true":"false");
+    document.querySelectorAll('#drawer [data-insec="'+k+'"]').forEach(function(it){ it.classList.toggle("sec-hide", !open); });
+  });
+}
+document.querySelectorAll("#drawer .dr-sec[data-sec]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var st=drawerSecState(), k=b.getAttribute("data-sec");
+    st[k]= b.getAttribute("aria-expanded")==="false";
+    try{ localStorage.setItem("ivw-drawer-secs", JSON.stringify(st)); }catch(e){}
+    applyDrawerSections();
+  });
+});
+$("dr-calendar").addEventListener("click",function(){ if(typeof openCalendar==="function") openCalendar(); });
 function openDrawer(){
   renderDrawer();
   var d=$("drawer"); if(!d) return;
@@ -4405,6 +4462,8 @@ function setSetupTab(tab){
   $("setup-tab-jk").hidden= tab!=="jk";
   $("setup-tab-sources").hidden= tab!=="sources";
   $("setup-tab-system").hidden= tab!=="system";
+  $("setup-tab-calendar").hidden= tab!=="calendar";
+  if(tab==="calendar" && typeof renderCalSetup==="function") renderCalSetup();
   if(tab==="sources"){ var sr=$("sources-region"); if(sr && state.slot) sr.textContent=regionBySlot(state.slot).label+" Region"; renderSources(); }
   if(tab==="system") renderSystemTab();
   placeJK();
@@ -4561,7 +4620,8 @@ function accessFromDoc(d){
   d=d||{};
   var r=d.role||"reader";
   return { role:r, approve:(r==="admin" || r==="superadmin" || d.approve===true),
-           sections:(r==="editor" && Array.isArray(d.sections))? d.sections.slice() : null };
+           sections:(r==="editor" && Array.isArray(d.sections))? d.sections.slice() : null,
+           cal:(r==="admin" || r==="superadmin")? "national" : (d.cal||"view"), calLead: d.calLead===true };
 }
 function accessSummary(d, withRegion){
   if(!d || !d.role) return "No access yet";
@@ -4574,6 +4634,8 @@ function accessSummary(d, withRegion){
     if(d.approve===true) parts.push("Approval");
     if(withRegion) parts.push(d.region? regionBySlot(+d.region).label+" only" : "All regions");
   }
+  var cl=(r==="admin" || r==="superadmin")? "national" : (d.cal||"view");
+  parts.push("Calendar: "+({none:"None",view:"View",edit:"Edit",national:"National"}[cl]||cl)+(d.calLead===true && r!=="admin" && r!=="superadmin"? " (region lead)" : ""));
   return parts.join(" · ");
 }
 function accessFormHtml(acc){
@@ -4589,7 +4651,16 @@ function accessFormHtml(acc){
     row("approve","Approval","Approve a bulletin, which locks that month.",acc.approve || adm, adm)+
     row("admin","Admin","Setup (JK List, news sources, sync) and managing other users' access. Includes Edit and Approval."+(su?"":" Only a Super Admin can grant it."),adm, !su || r==="superadmin")+
     row("superadmin","Super Admin","All access, including making Admins and Super Admins."+(su?"":" Only a Super Admin can grant it."),r==="superadmin", !su)+
-  '</div>';
+  '</div>'+calAccessHtml(acc, adm);
+}
+/* Calendar access sits on the same page as bulletin access (IV Workspace). */
+function calAccessHtml(acc, adm){
+  var c= adm? "national" : (acc.cal||"view");
+  var grp='<div class="plist acc-cal"><h4 style="margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--dim)">Calendar</h4>';
+  var name="acc-cal-"+Date.now()+Math.floor(Math.random()*1e6);
+  var o=function(v,t,d){ return '<label class="prow"><input type="radio" name="'+name+'" data-acc-cal value="'+v+'"'+(c===v?" checked":"")+(adm?" disabled":"")+'><span><strong>'+t+'</strong><span class="pd">'+d+'</span></span></label>'; };
+  return grp+o("none","None","No calendar.")+o("view","View","Sees the calendar for their region (or every region).")+o("edit","Edit","Adds their region's themes and events, marks things done, confirms the plan and suggests changes.")+o("national","National","Plans the national calendar, approves regions' changes and sees every region."+(adm?" Admins always have it.":""))+
+    '<label class="prow"><input type="checkbox" data-acc="callead"'+(acc.calLead && !adm?" checked":"")+(adm?" disabled":"")+'><span><strong>Region lead</strong><span class="pd">Can give View or Edit calendar access to people in their own region (needs a region below or above). Cannot give admin or National.</span></span></label></div>';
 }
 function readAccessForm(host){
   function on(n){ var el=host.querySelector('[data-acc="'+n+'"]'); return !!(el && el.checked); }
@@ -4597,7 +4668,9 @@ function readAccessForm(host){
   var sections=null, all=host.querySelector("[data-acc-all]");
   if(role==="editor" && all && !all.checked)
     sections=[].slice.call(host.querySelectorAll("[data-acc-sec]")).filter(function(c){ return c.checked; }).map(function(c){ return c.value; });
-  return { role:role, approve:(role==="admin" || role==="superadmin")? true : on("approve"), sections:sections };
+  var cr=host.querySelector("[data-acc-cal]:checked"), adm=(role==="admin" || role==="superadmin");
+  return { role:role, approve:adm? true : on("approve"), sections:sections,
+    cal: adm? "national" : (cr? cr.value : "view"), calLead: !adm && on("callead") };
 }
 /* Ticking Admin / Super Admin / Edit redraws the checklist (admin
    tiers force Edit + Approval on); "All sections" unlocks the list. */
@@ -4635,7 +4708,7 @@ function setUserAccess(uid, acc, region, prevRole){
     return ref.set({ email:d.email||"", displayName:d.displayName||"", role:acc.role,
       region: regional? (region||null) : null,
       sections: acc.role==="editor"? (acc.sections||null) : null,
-      approve: !!acc.approve, updatedAt:serverNow() });
+      approve: !!acc.approve, cal: acc.cal||"view", calLead: !!acc.calLead && regional && !!region, updatedAt:serverNow() });
   }).then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
     .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
 }
@@ -4757,7 +4830,9 @@ function setUserRole(uid, role, prevRole, region){
          dropped for the admin tiers, which always see every region. */
       var keep=(role==="reader" || role==="editor")? ((usersRoles[uid] && usersRoles[uid].region) || null) : null;
       if(region!==undefined) keep=region;
-      return ref.set({ email:d.email||"", displayName:d.displayName||"", role:role, region:keep, updatedAt:serverNow() });
+      var prev=usersRoles[uid]||{};
+      return ref.set({ email:d.email||"", displayName:d.displayName||"", role:role, region:keep,
+        cal: prev.cal||"view", calLead: prev.calLead===true && !!keep, updatedAt:serverNow() });
     });
   }
   p.then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
@@ -4802,7 +4877,7 @@ function renderPendingList(pending){
   var host=$("pending-list"); if(!host) return;
   if(usersRegion) pending=pending.filter(function(p){ return !p.region || String(p.region)===usersRegion; });
   host.innerHTML= pending.length? '<h4 style="margin:8px 0 4px">Waiting for first sign-in</h4>'+pending.map(function(p){
-    return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">On first sign-in: '+esc(accessSummary({role:p.role||"reader", approve:p.approve, sections:p.sections, region:p.region}, true))+'</span></div>'+
+    return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">On first sign-in: '+esc(accessSummary({role:p.role||"reader", approve:p.approve, sections:p.sections, region:p.region, cal:p.cal, calLead:p.calLead}, true))+'</span></div>'+
       '<button type="button" class="btn small danger" data-pending-remove="'+esc(p.email)+'">Remove</button></div>';
   }).join("") : "";
   host.querySelectorAll("[data-pending-remove]").forEach(function(b){
@@ -4834,8 +4909,9 @@ $("pu-add").addEventListener("click",function(){
   }
   db.collection("pendingroles").doc(email).set({ email:email, role:role, region:region,
       sections: role==="editor"? (acc.sections||null) : null, approve: !!acc.approve,
+      cal: acc.cal||"view", calLead: !!acc.calLead && !!region,
       updatedAt:serverNow(), assignedBy:(currentUser && currentUser.email)||"" })
-    .then(function(){ st.textContent="Saved — "+email+" gets "+accessSummary({role:role, approve:acc.approve, sections:acc.sections, region:region}, true)+" on first sign-in."; $("pu-email").value=""; loadUsersPanel(); })
+    .then(function(){ st.textContent="Saved — "+email+" gets "+accessSummary({role:role, approve:acc.approve, sections:acc.sections, region:region, cal:acc.cal, calLead:acc.calLead}, true)+" on first sign-in."; $("pu-email").value=""; loadUsersPanel(); })
     .catch(function(e){ st.textContent="Save failed: "+e.message; });
 });
 function claimPendingRole(user){
@@ -4849,7 +4925,8 @@ function claimPendingRole(user){
       if(!d.role) return;
       return db.collection("userroles").doc(user.uid).set({
         email:user.email||"", displayName:user.displayName||"", role:d.role, region:d.region||null,
-        sections: Array.isArray(d.sections)? d.sections : null, approve: d.approve===true, updatedAt:serverNow()
+        sections: Array.isArray(d.sections)? d.sections : null, approve: d.approve===true,
+        cal: d.cal||null, calLead: d.calLead===true, updatedAt:serverNow()
       }).then(function(){
         db.collection("pendingroles").doc(email).delete().catch(function(){});
       });
@@ -4860,7 +4937,8 @@ auth.onAuthStateChanged(function(user){
   if(!user){
     clearSubs();
     if(roleUnsub){ roleUnsub(); roleUnsub=null; }
-    currentUser=null; myRole=null; myRegion=null; mySections=null; myApprove=false; landedRegion=false;
+    currentUser=null; myRole=null; myRegion=null; mySections=null; myApprove=false; landedRegion=false; myCal=null; myCalLead=false;
+    if(typeof calSignedOut==="function") calSignedOut();
     stopHome();
     state.slot=null; state.cur=null;
     showScreen("auth");
@@ -5876,6 +5954,7 @@ function applyRegionGate(){
     var np2=$("panel-national"); if(np2) np2.hidden=false;
   }
   document.body.classList.toggle("ana-active", !!(ANA.active && isAdmin()));
+  if(typeof calApplyGate==="function") calApplyGate(); /* the Calendar page sits over the region's pages while it is open */
   syncHeaderRegion();
   syncTopbar();
   renderHome();
@@ -5958,6 +6037,7 @@ function goHome(){
   if(NAT.active) setNational(false);
   state.slot=null; state.cur=null; state.curIsPlaceholder=false; state.pendingOpenMk=null;
   ANA.active=false;
+  if(typeof calLeave==="function") calLeave();
   subscribeAll();
   renderDrawer();
   applyRegionGate();
@@ -8112,6 +8192,7 @@ function openAnalytics(){
   closeDrawer();
   if(edDirty){ guardLeave(openAnalytics, function(){ renderDrawer(); }); return; }
   ANA.active=true;
+  if(typeof calLeave==="function") calLeave();
   /* Analytics is for the region picked in the menu; with none picked it
      opens on National, which covers every region. */
   if(!state.slot && !NAT.active){ setNational(true); }
@@ -8138,6 +8219,10 @@ $("dr-analytics").addEventListener("click",openAnalytics);
     var v=sel.value;
     if(v==="") return; /* the placeholder is not a selection */
     closeDrawer();
+    if(typeof CAL!=="undefined" && CAL.active){ /* on the Calendar, the picker switches whose calendar is shown */
+      if(v==="national") setNational(true); else switchRegion(+v);
+      return;
+    }
     if(v==="national"){ setNational(true); return; }
     openRegionCurrent(+v);
   });
@@ -8178,6 +8263,7 @@ function setView(view){
   if(view==="setup" && !isAdmin()) view="preview"; /* Setup is Admin / Super Admin only, enforced here as well as in the drawer */
   if(view==="users" && !isAdmin()) view="preview"; /* Roles & Users is admin only, same rule */
   ANA.active=false; /* every other page leaves Analytics; the region (or National) stays */
+  if(typeof calLeave==="function") calLeave(); /* ...and the Calendar */
   state.view=view;
   markActiveView();
   document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x.getAttribute("data-view")===view? "true":"false"); });
@@ -8258,20 +8344,21 @@ function renderDraftSwitch(){
    matching sidebar entry is marked as the current page. */
 var VIEW_NAV={ editor:"dr-live", preview:"dr-live", news:"dr-newsfeed", archives:"dr-archives", setup:"dr-setup", users:"dr-users", jk:"dr-setup" };
 function markActiveView(){
-  ["editor","preview","jk","news","archives","setup","users"].forEach(function(v){ document.body.classList.toggle("view-"+v, v===state.view && !NAT.active); });
+  ["editor","preview","jk","news","archives","setup","users"].forEach(function(v){ document.body.classList.toggle("view-"+v, v===state.view && !NAT.active && !(typeof CAL!=="undefined" && CAL.active)); });
   ["dr-live","dr-prev","dr-archives","dr-newsfeed","dr-setup","dr-users"].forEach(function(id){
     var el=$(id); if(!el) return;
     var target=VIEW_NAV[state.view];
     if(target==="dr-live" && state.cur && typeof liveDraftBulletin==="function"){ var lb=liveDraftBulletin(); if(lb && lb.monthKey!==state.cur.monthKey) target="dr-prev"; }
-    if(!NAT.active && state.slot && target===id) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");
+    if(!NAT.active && state.slot && target===id && !(typeof CAL!=="undefined" && CAL.active)) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");
   });
+  var dc=$("dr-calendar"); if(dc){ if(typeof CAL!=="undefined" && CAL.active) dc.setAttribute("aria-current","page"); else dc.removeAttribute("aria-current"); }
 }
 /* Part C: the bulletin top bar (stepper + approval actions) rides
    directly under the view switch and belongs to the bulletin page —
    visible on the Editor and the Preview, nowhere else. */
 function syncTopbar(){
   var bar=$("bulletin-topbar"); if(!bar) return;
-  bar.hidden= !(state.slot && !NAT.active && !ANA.active && (state.view==="editor" || state.view==="preview"));
+  bar.hidden= !(state.slot && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active) && (state.view==="editor" || state.view==="preview"));
 }
 document.querySelectorAll("[data-view]").forEach(function(b){
   b.addEventListener("click",function(){ setView(b.getAttribute("data-view")); });
@@ -11652,7 +11739,22 @@ $("btn-refresh").addEventListener("click",function(){
     st.textContent=msg; st.className="statusline "+(failed.length?"err":"ok");
   }).catch(function(e){ st.textContent="Refresh failed: "+e.message; st.className="statusline err"; });
 });
+/* ================= Bridge for the Calendar (calendar.js) =================
+   The app's code lives inside this one function; calendar.js is a separate
+   file, so the few things it needs are shared on window here. Values that
+   change (who is signed in, their role) are shared as read-only getters. */
+(function shareWithCalendar(w){
+  ["myRole","myRegion","myCal","myCalLead","currentUser","edDirty"].forEach(function(k){
+    Object.defineProperty(w, k, {configurable:true, get:function(){
+      return k==="myRole"? myRole : k==="myRegion"? myRegion : k==="myCal"? myCal : k==="myCalLead"? myCalLead : k==="currentUser"? currentUser : edDirty; }});
+  });
+  var share={ $:$, esc:esc, db:db, REGIONS:REGIONS, MONTHS:MONTHS, MSHORT:MSHORT, state:state, NAT:NAT, ANA:ANA, ALL_VIEWS:ALL_VIEWS,
+    isAdmin:isAdmin, lockedRegion:lockedRegion, switchRegion:switchRegion, setNational:setNational, closeDrawer:closeDrawer,
+    renderDrawer:renderDrawer, applyRegionGate:applyRegionGate, serverNow:serverNow, regionBySlot:regionBySlot, guardLeave:guardLeave };
+  Object.keys(share).forEach(function(k){ w[k]=share[k]; });
+})(window);
 })();
 </script>
+<script src="calendar.js"></script>
 </body>
 </html>
