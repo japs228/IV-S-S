@@ -29,6 +29,11 @@ rules_version = '2';
 //                        makes them a regional user: they can read and
 //                        write only that region's data. No region, or
 //                        any admin tier, means every region.
+//                        Optional cal ('none' | 'view' | 'edit' |
+//                        'national') is calendar access; calLead:true
+//                        makes a regional user a calendar region lead.
+//   calitems, calregion, calrequests, calsettings — the Calendar
+//                        (see the Calendar section at the end).
 //   userdirectory/{uid}  {uid, email, displayName, lastSeen} — each
 //                        user upserts their own doc on sign-in so
 //                        admins can see who has ever signed in.
@@ -110,6 +115,29 @@ service cloud.firestore {
         || (resource.data.get('status', 'draft') != 'approved'
             && (request.resource.data.get('status', 'draft') != 'approved' || canApprove()));
     }
+    // ---- Calendar (IV Workspace) ----
+    // Calendar access is its own setting on the role doc: cal is
+    // 'none' | 'view' | 'edit' | 'national' (missing = 'view'); the
+    // admin tiers are always 'national'. calLead:true on a regional
+    // user lets them give View or Edit calendar access to people in
+    // their own region (see userroles and pendingroles below).
+    function myCal() {
+      return isAdminTier() ? 'national' : get(rolePath()).data.get('cal', 'view');
+    }
+    function calOn() {
+      return hasRole() && myCal() != 'none';
+    }
+    function calNational() {
+      return hasRole() && myCal() == 'national';
+    }
+    // Change a region's own calendar data: National anywhere, or a
+    // calendar editor in a region they can see.
+    function calEdit(slot) {
+      return calNational() || (hasRole() && myCal() == 'edit' && slot != null && canSeeSlot(slot));
+    }
+    function calLead() {
+      return hasRole() && !isAdminTier() && get(rolePath()).data.get('calLead', false) == true && myRegion() != null;
+    }
     function bootstrapOpen() {
       return !exists(/databases/$(database)/documents/appmeta/bootstrap);
     }
@@ -126,7 +154,9 @@ service cloud.firestore {
     // its own role doc to resolve access). Writable by admins only —
     // plus the one-time bootstrap create described in the header.
     match /userroles/{uid} {
-      allow read: if isAdminTier() || (signedIn() && request.auth.uid == uid);
+      allow read: if isAdminTier() || (signedIn() && request.auth.uid == uid)
+        // a calendar region lead sees the people in their own region
+        || (calLead() && resource.data.get('region', null) == myRegion());
       allow create: if isSuperAdmin()
         // An Admin may create only Reader/Editor role docs.
         || (isAdmin() && request.resource.data.role in ['reader', 'editor'])
@@ -146,7 +176,11 @@ service cloud.firestore {
             && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('sections', null)
                == request.resource.data.get('sections', null)
             && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('approve', false)
-               == request.resource.data.get('approve', false));
+               == request.resource.data.get('approve', false)
+            && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('cal', null)
+               == request.resource.data.get('cal', null)
+            && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('calLead', false)
+               == request.resource.data.get('calLead', false));
       // Update: a Super Admin may change anything. An Admin may
       // change only docs that are currently Reader/Editor (or
       // role-less) and only to Reader/Editor — never an Admin's or
@@ -160,7 +194,17 @@ service cloud.firestore {
             && request.resource.data.role in ['reader', 'editor'])
         || (isAdmin() && request.auth.uid == uid
             && request.resource.data.role == 'superadmin'
-            && !exists(/databases/$(database)/documents/appmeta/superadmin));
+            && !exists(/databases/$(database)/documents/appmeta/superadmin))
+        // A calendar region lead may change only the calendar level
+        // (none / view / edit) of a Reader or Editor in their own
+        // region who is not National and not a lead — nothing else.
+        || (calLead() && request.auth.uid != uid
+            && resource.data.get('region', null) == myRegion()
+            && resource.data.role in ['reader', 'editor']
+            && resource.data.get('cal', 'view') in ['none', 'view', 'edit']
+            && resource.data.get('calLead', false) == false
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cal', 'updatedAt'])
+            && request.resource.data.cal in ['none', 'view', 'edit']);
       allow delete: if isSuperAdmin()
         || (isAdmin() && !(resource.data.role in ['admin', 'superadmin']));
     }
@@ -183,6 +227,18 @@ service cloud.firestore {
       allow update, delete: if isSuperAdmin();
     }
 
+    // A calendar region lead may pre-assign only a Reader in their own
+    // region with calendar View or Edit: no Edit on the bulletin, no
+    // Approval, no lead rights of their own.
+    function leadPending() {
+      return calLead()
+        && request.resource.data.role == 'reader'
+        && request.resource.data.get('region', null) == myRegion()
+        && request.resource.data.get('approve', false) == false
+        && request.resource.data.get('sections', null) == null
+        && request.resource.data.get('calLead', false) == false
+        && request.resource.data.get('cal', 'view') in ['none', 'view', 'edit'];
+    }
     // Pre-assigned roles by email: one doc per email (doc id = the
     // lowercased email) written by admins from the Users page. It is
     // not an account — Firebase Auth still owns sign-up. On first
@@ -191,13 +247,21 @@ service cloud.firestore {
     // pending doc is deleted (by the new role holder or an admin).
     match /pendingroles/{email} {
       allow read: if isAdminTier()
-        || (signedIn() && request.auth.token.email.lower() == email);
+        || (signedIn() && request.auth.token.email.lower() == email)
+        || (calLead() && resource.data.get('region', null) == myRegion());
       // A Super Admin may pre-assign any role; an Admin only
       // Reader/Editor (the same cap as the Users page).
-      allow create, update: if isSuperAdmin()
-        || (isAdmin() && request.resource.data.role in ['reader', 'editor']);
+      allow create: if isSuperAdmin()
+        || (isAdmin() && request.resource.data.role in ['reader', 'editor'])
+        || leadPending();
+      allow update: if isSuperAdmin()
+        || (isAdmin() && request.resource.data.role in ['reader', 'editor'])
+        || (leadPending() && resource.data.get('region', null) == myRegion()
+            && resource.data.role == 'reader' && resource.data.get('calLead', false) == false);
       allow delete: if isSuperAdmin()
         || (isAdmin() && !(resource.data.role in ['admin', 'superadmin']))
+        || (calLead() && resource.data.get('region', null) == myRegion()
+            && resource.data.role == 'reader' && resource.data.get('calLead', false) == false)
         || (signedIn() && request.auth.token.email.lower() == email);
     }
 
@@ -247,6 +311,46 @@ service cloud.firestore {
     match /appmeta/incidentPull {
       allow read: if hasRole();
       allow write: if isAdminTier();
+    }
+
+    // ---- Calendar ----
+    // calitems: slot null = National's item (themes, national and
+    // regional events, required initiatives); slot 1-7 = a region's
+    // own item. National items are readable by anyone with calendar
+    // access; a region's own items only within that region.
+    match /calitems/{id} {
+      allow read: if calOn() && (resource.data.get('slot', null) == null || calNational() || canSeeSlot(resource.data.slot));
+      allow create: if (request.resource.data.get('slot', null) == null && calNational())
+        || (request.resource.data.get('slot', null) != null && calEdit(request.resource.data.slot));
+      allow update: if request.resource.data.get('slot', null) == resource.data.get('slot', null)
+        && ((resource.data.get('slot', null) == null && calNational())
+            || (resource.data.get('slot', null) != null && calEdit(resource.data.slot)));
+      allow delete: if (resource.data.get('slot', null) == null && calNational())
+        || (resource.data.get('slot', null) != null && calEdit(resource.data.slot));
+    }
+    // calregion/{year_slot}: a region's done marks, chosen centers and
+    // its confirmation of the year's plan.
+    match /calregion/{id} {
+      // (a region's own doc may not exist yet: reading nothing is fine)
+      allow read: if calOn() && (resource == null || calNational() || canSeeSlot(resource.data.slot));
+      allow create: if calEdit(request.resource.data.slot)
+        && id == string(request.resource.data.year) + '_' + string(request.resource.data.slot);
+      allow update: if calEdit(resource.data.slot) && request.resource.data.slot == resource.data.slot
+        && request.resource.data.year == resource.data.year;
+      allow delete: if calNational();
+    }
+    // calrequests: a region suggests a change to a National item;
+    // National approves or keeps it as planned.
+    match /calrequests/{id} {
+      allow read: if calOn() && (calNational() || canSeeSlot(resource.data.slot));
+      allow create: if calEdit(request.resource.data.slot) && request.resource.data.status == 'open';
+      allow update: if calNational();
+      allow delete: if calNational() || (calEdit(resource.data.slot) && resource.data.status == 'open');
+    }
+    // calsettings/main: work streams and which years are shared.
+    match /calsettings/{doc} {
+      allow read: if hasRole();
+      allow write: if calNational();
     }
 
     // Everything else is denied (Firestore's default, stated plainly).

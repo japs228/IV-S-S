@@ -96,3 +96,25 @@ never changed. Items are stored on `regionmeta/national`, so no rules
 change is needed.
 
 `snapshot.html` is a static copy dated December 5, 2026 and does not update.
+
+## Calendar (IV Workspace)
+
+The app is now **IV Workspace**: the bulletin is one feature, the Calendar
+another, each in its own section of the sidebar. The Calendar code is in
+`calendar.js` and `calendar.css`.
+
+- **National** plans a year in five steps (Themes, National events,
+  Regional events, Required initiatives, Review), shares it with the
+  regions, approves regions' suggested changes, and tracks which regions
+  have done what. Items can go to all regions or chosen regions and
+  centers. Month, Quarter and Year views; drag to move or resize.
+- **Each region** sees National's items for it plus its own, adds its own
+  themes and events (like camps), picks centers, marks things done,
+  suggests changes to National items, and confirms the plan.
+- **Access**: calendar access (None / View / Edit / National) sits next to
+  bulletin access on Roles & Users. A *region lead* can give View or Edit
+  calendar access to people in their own region. Admins are always
+  National. Setup › Calendar holds the work streams and their colors.
+- Data: `calitems`, `calregion`, `calrequests`, `calsettings` in
+  Firestore. **Publish the updated `firestore.rules`** in the Firebase
+  console, or the Calendar cannot load.
