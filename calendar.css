@@ -889,3 +889,7 @@
 .calx .pb-bar .odp{white-space:normal}
 .calx .db-rt{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .calx .db-rt .btn{white-space:nowrap}
+.calx .cal-pend{display:flex;align-items:center;gap:14px;justify-content:space-between;background:#fff4d6;border:1px solid #f0b84a;color:#5a3d00;position:sticky;top:calc(var(--tbh,71px) + 6px);z-index:5}
+.calx .cal-pend small{display:block;font-size:12.5px;margin-top:2px;color:#6b4e10}
+.calx .cal-pb{display:inline-flex;gap:8px;flex:none}
+@media (prefers-color-scheme: dark){ .calx .cal-pend{background:#3d2c12;border-color:#8a6a1c;color:#f3dca0} .calx .cal-pend small{color:#e6cd94} }

@@ -36,7 +36,7 @@
 var CAL={
   active:false, slot:null, year:null, tab:"dash", step:"theme", view:"year", m:0, vert:"", tf:"open",
   items:{}, regs:{}, reqs:{}, settings:null, subs:[], subKey:"", centers:{}, people:null, pending:null,
-  msg:"", undo:null, moved:null, busy:false, err:""
+  msg:"", undo:null, pend:{}, moved:null, busy:false, err:""
 };
 var CAL_VERTS=[
   {k:"iv", label:"IV", color:"#1d4a7f"},
@@ -47,7 +47,7 @@ var CAL_VERTS=[
 ];
 var CAL_TYPES={meeting:"Meeting / call", training:"Training", initiative:"Initiative"};
 var CAL_STEPS=[
-  ["theme","Themes","A theme for each month. Every region sees them."],
+  ["theme","Themes","Themes for a month or a stretch of months. Every region sees them."],
   ["national","National events","Events National runs itself, like national meetings and retreats."],
   ["regional","Regional events","Events each region runs, for all regions or chosen ones."],
   ["required","Required initiatives","What every region must do, and how often."],
@@ -104,7 +104,23 @@ function calApplies(it, r){
 function calRegionsOf(it){ return REGIONS.map(function(x){ return x.slot; }).filter(function(r){ return calApplies(it, r); }); }
 /* National items reach a region only once National shares the plan. */
 function calVisibleTo(it, r){ return calApplies(it, r) && (it.slot!=null || calShared(it.year)); }
-function calEff(it, r){ var sh=r && it.shifts && it.shifts[r]; return sh? {s:+sh.s, e:+sh.e, shifted:true, why:sh.why||""} : {s:it.s, e:it.e}; }
+/* Months as shown: a region's approved shift, else a move not saved yet, else the saved months. */
+function calSE(it){ var p=CAL.pend[it.id]; return p? {s:p.s, e:p.e, pending:true} : {s:it.s, e:it.e}; }
+function calEff(it, r){ var sh=r && it.shifts && it.shifts[r]; return sh? {s:+sh.s, e:+sh.e, shifted:true, why:sh.why||""} : calSE(it); }
+function calPendCount(){ return Object.keys(CAL.pend).length; }
+function calPendBar(){
+  var ids=Object.keys(CAL.pend); if(!ids.length) return '';
+  return '<div class="c2-moved cal-pend"><div><b>'+ids.length+' change'+(ids.length===1? '' : 's')+' not saved yet</b><small>'+ids.map(function(id){ var p=CAL.pend[id]; return esc(p.title)+': '+calSpan(p.s0,p.e0)+' \u2192 '+calSpan(p.s,p.e); }).join(' \u00b7 ')+'</small></div>'+
+    '<span class="cal-pb"><button type="button" class="btn primary small" id="cal-psave">Save changes</button><button type="button" class="btn small" id="cal-pdisc">Discard</button></span></div>';
+}
+function calSavePend(){
+  var ids=Object.keys(CAL.pend); if(!ids.length) return;
+  var b=db.batch();
+  ids.forEach(function(id){ var p=CAL.pend[id]; b.set(db.collection("calitems").doc(id), {s:p.s, e:p.e, updatedAt:serverNow(), updatedBy:(currentUser && currentUser.email)||""}, {merge:true}); });
+  var n=ids.length;
+  b.commit().then(function(){ CAL.pend={}; CAL.moved=null; CAL.msg='\u2713 Saved '+n+' change'+(n===1? '' : 's')+'.'; calRender(); }).catch(calErr);
+}
+window.addEventListener("beforeunload", function(e){ if(calPendCount()){ e.preventDefault(); e.returnValue=""; } });
 function calDone(it, r){
   if(calNatRun(it)) return !!it.done;
   var d=calReg(it.year, r).done; return !!(d && d[it.id]);
@@ -248,6 +264,7 @@ function calRender(){
     '<p class="c2-sub">'+(CAL.slot? "Your region's plan: National's items for "+esc(who)+", plus your own." : "The national plan, and how every region is doing.")+(calLevel()==="view" || (CAL.slot && !calCanEditSlot(CAL.slot)) || (!CAL.slot && !calNat())? ' <span class="aud">View only</span>' : '')+'</p></div>'+
     '<div class="cal-views" role="tablist">'+tabs.map(function(t){ return '<button type="button" data-ctab="'+t[0]+'" aria-selected="'+(CAL.tab===t[0])+'">'+t[1]+(t[2]? ' <span class="tbadge">'+t[2]+'</span>' : '')+'</button>'; }).join("")+'</div></div>';
   if(CAL.settings===null){ root.innerHTML=h+'<p class="c2-sub">Loading the calendar…</p>'; calWire(); return; }
+  h+=calPendBar();
   var body;
   try{
     if(CAL.slot) body= CAL.tab==="dash"? calRDash() : CAL.tab==="plan"? calPlanHtml() : CAL.tab==="cal"? calCalHtml() : CAL.tab==="track"? calRTrack() : CAL.tab==="people"? calPeopleHtml() : calReqHtml();
@@ -322,7 +339,7 @@ function calRDash(){
 function calMonthRows(items, chip, addKind){
   var t=calToday(), h='<div class="ml">';
   for(var m=0;m<12;m++){
-    var its=items.filter(function(x){ return (CAL.slot? calEff(x, CAL.slot).s : x.s)===m; });
+    var its=items.filter(function(x){ var f=CAL.slot? calEff(x, CAL.slot) : x; return x.step==="theme"? (f.s<=m && f.e>=m) : f.s===m; });
     h+='<div class="ml-r'+(CAL.year===t.y && m===t.m? ' now' : '')+'"><div class="ml-m">'+MONTHS[m]+'</div><div class="ml-c">'+(its.length? its.map(chip).join("") : '<span class="ml-none">Nothing yet</span>')+'</div>'+
       (addKind? '<button class="btn small ml-add" data-cadd="'+addKind+'" data-m="'+m+'">+ Add</button>' : '<span></span>')+'</div>';
   }
@@ -330,7 +347,7 @@ function calMonthRows(items, chip, addKind){
 }
 function calChip(it){
   var v=calV(it.v), f=CAL.slot? calEff(it, CAL.slot) : {s:it.s,e:it.e};
-  if(it.step==="theme") return '<button type="button" class="ch thv" style="--vc:'+esc(v.color)+'" data-cid="'+esc(it.id)+'" title="'+esc(v.label)+'"><i></i>'+esc(it.title)+(it.slot!=null? ' <span class="aud reg">'+esc(calRegLabel(it.slot))+'</span>' : '')+'</button>';
+  if(it.step==="theme") return '<button type="button" class="ch thv" style="--vc:'+esc(v.color)+'" data-cid="'+esc(it.id)+'" title="'+esc(v.label)+'"><i></i>'+esc(it.title)+(it.e!==it.s? ' <small>'+MSHORT[it.s]+' \u2013 '+MSHORT[it.e]+'</small>' : '')+(it.slot!=null? ' <span class="aud reg">'+esc(calRegLabel(it.slot))+'</span>' : '')+'</button>';
   return '<button type="button" class="ch ev'+(it.slot!=null? ' own' : '')+'" style="--vc:'+esc(v.color)+'" data-cid="'+esc(it.id)+'"><i></i>'+esc(it.title)+(f.e!==f.s? ' <small>to '+MSHORT[f.e]+'</small>' : '')+' '+calAud(it)+(f.shifted? ' <span class="odp shp" style="margin:0">↪ '+MSHORT[f.s]+'</span>' : '')+'</button>';
 }
 function calPlanHtml(){
@@ -367,6 +384,7 @@ function calNReview(all){
     var c=calReg(y, r.slot).confirmed, q=opens.filter(function(x){ return x.slot===r.slot; }).length;
     return '<div class="al-r"><span class="st '+(c? 'ok' : q? 'ch' : '')+'">'+(c? '✓' : q? '!' : '•')+'</span><b>'+esc(r.label)+'</b><span class="w">'+(c? 'Confirmed '+calWhen(c.at)+(c.name? ' by '+esc(c.name) : '') : q? q+' suggested change'+(q===1? '' : 's')+' waiting' : shared? 'Not reviewed yet' : 'Waiting for the plan')+'</span>'+(q && calNat()? '<button class="btn small" data-ctab="req">See request</button>' : '<span></span>')+'</div>'; }).join("")+'</div>';
   if(shared) h+='<div class="al-go ok"><b>'+n+' of 7 regions confirmed.</b> Shared '+calWhen(calPlan(y).sharedAt)+'. Regions add their own dates, centers and local events, like camps, on their calendars.'+(calNat()? '<button class="btn" data-cshare="0">Stop sharing</button>' : '')+'</div>';
+  if(isAdmin() && all.length) h+='<p style="margin:14px 0 0;text-align:right"><button type="button" class="btn small danger" data-cclear>Clear the whole '+y+' calendar</button></p>';
   return h;
 }
 function calRStep(k, all){
@@ -408,14 +426,12 @@ function calCalHtml(){
   var h='<div class="c2-bar"><div class="c2-nav"><button class="btn" data-cnav="-1" aria-label="Previous">‹</button><button class="btn" data-cnav="1" aria-label="Next">›</button><h2>'+title+'</h2></div>'+
     '<label class="c2-sel"><span>Work stream</span><select id="cal-fvert"><option value="">All work streams</option>'+calVertOpts(CAL.vert)+'</select></label>'+
     '<div class="cal-views" role="tablist" style="margin-left:auto">'+[["month","Month"],["quarter","Quarter"],["year","Year"]].map(function(v){ return '<button type="button" data-cview="'+v[0]+'" aria-selected="'+(CAL.view===v[0])+'">'+v[1]+'</button>'; }).join("")+'</div></div>';
-  if(CAL.msg) h+='<div class="c2-moved">'+CAL.msg+(CAL.undo? ' <button class="lnk" id="cal-undo">Undo</button>' : '')+'</div>';
+  if(CAL.msg && !calPendCount()) h+='<div class="c2-moved">'+CAL.msg+'</div>';
   return h+(CAL.view==="month"? calMonthList() : calBars());
 }
-function calThemesIn(a,b){ return calCalItems().filter(function(it){ return it.step==="theme" && it.s>=a && it.s<=b; }); }
 function calMonthList(){
   var a=CAL.m, r=CAL.slot, items=calCalItems().filter(function(it){ var f=calEff(it, r); return it.step!=="theme" && f.e>=a && f.s<=a; });
-  var th=calThemesIn(a,a), h='';
-  if(th.length) h+='<div class="ml-th"><b>Themes this month:</b> '+th.map(calChip).join("")+'</div>';
+  var h='';
   h+='<div class="nml">';
   calVerts().filter(function(v){ return !CAL.vert || CAL.vert===v.k; }).forEach(function(v){
     var l=items.filter(function(it){ return it.v===v.k; });
@@ -432,15 +448,13 @@ function calBars(){
   var h='<div class="pb n'+n+'" style="--n:'+n+'"><div class="pb-row pb-head"><div class="pb-l">'+(n===12? CAL.year : 'Q'+(a/3+1)+' '+CAL.year)+'</div>';
   for(var i=a;i<=b;i++) h+='<div class="pb-m'+(CAL.year===t.y && i===t.m? ' now' : '')+'"><button type="button" data-cmonth="'+i+'">'+(n<12? MONTHS[i] : MSHORT[i])+'</button></div>';
   h+='</div>';
-  var th=calThemesIn(a,b);
-  if(th.length) h+='<div class="pb-row pb-theme"><div class="pb-l">Monthly themes</div>'+(function(){ var c=''; for(var i=a;i<=b;i++) c+='<div class="pb-c">'+th.filter(function(x){ return x.s===i; }).map(function(x){ return '<span data-cid="'+esc(x.id)+'" style="border-left:3px solid '+esc(calV(x.v).color)+'">'+esc(x.title)+'</span>'; }).join("")+'</div>'; return c; })()+'</div>';
   calVerts().filter(function(v){ return !CAL.vert || CAL.vert===v.k; }).forEach(function(v){
     var items=calCalItems().filter(function(it){ var f=calEff(it, r); return it.v===v.k && it.step!=="theme" && f.e>=a && f.s<=b; });
     var lanes=[];
     items.forEach(function(it){ var f=calEff(it, r); for(var i=0;i<lanes.length;i++){ if(lanes[i].every(function(q){ var g=calEff(q, r); return g.e<f.s || g.s>f.e; })){ lanes[i].push(it); return; } } lanes.push([it]); });
     h+='<div class="pb-row pb-v" style="--vc:'+esc(v.color)+'"><div class="pb-l"><i></i>'+esc(v.label)+'</div><div class="pb-lanes">'+(lanes.length? lanes.map(function(l){
       return '<div class="pb-lane">'+l.map(function(it){ var f=calEff(it, r), s=Math.max(f.s,a), e=Math.min(f.e,b), cl=f.s<a, cr=f.e>b, dr=calCanDrag(it) && !f.shifted;
-        return '<button type="button" class="pb-bar '+esc(it.type||"initiative")+(it.step==="required"? ' req' : '')+(dr? ' drag' : '')+(cl? ' cl' : '')+(cr? ' cr' : '')+(CAL.moved===it.id? ' moved' : '')+'" data-cid="'+esc(it.id)+'" style="grid-column:'+(s-a+1)+' / '+(e-a+2)+'" title="'+esc((CAL_TYPES[it.type]||"")+": "+it.title)+'">'+(cl? '<span class="ar">‹ </span>' : '')+(it.step==="required"? '<span class="ic">◆</span>' : '')+esc(it.title)+(cr? '<span class="ar"> ›</span>' : '')+
+        return '<button type="button" class="pb-bar '+esc(it.type||"initiative")+(it.step==="required"? ' req' : '')+(dr? ' drag' : '')+(cl? ' cl' : '')+(cr? ' cr' : '')+(f.pending? ' moved' : '')+'" data-cid="'+esc(it.id)+'" style="grid-column:'+(s-a+1)+' / '+(e-a+2)+'" title="'+esc((CAL_TYPES[it.type]||"")+": "+it.title)+'">'+(cl? '<span class="ar">‹ </span>' : '')+(it.step==="required"? '<span class="ic">◆</span>' : '')+esc(it.title)+(cr? '<span class="ar"> ›</span>' : '')+
           (n<12? '<small class="sp">'+(f.e!==f.s? calSpan(f.s,f.e)+' · ' : '')+esc(calAudTxt(it))+'</small>' : '')+calPill(it, r)+(dr && !cr? '<span class="rs" data-rs></span>' : '')+'</button>'; }).join("")+'</div>';
     }).join("") : '<div class="pb-empty">Nothing planned</div>')+'</div></div>';
   });
@@ -456,7 +470,7 @@ function calWireDrag(root){
       if(ev.button && ev.button!==0) return;
       var it=CAL.items[bar.getAttribute("data-cid")]; if(!it) return;
       var lane=bar.parentNode, colW=lane.getBoundingClientRect().width/n;
-      var resize=!!ev.target.closest("[data-rs]"), x0=ev.clientX, m0=it.s, to0=it.e, moved=false;
+      var resize=!!ev.target.closest("[data-rs]"), x0=ev.clientX, m0=calSE(it).s, to0=calSE(it).e, moved=false;
       try{ bar.setPointerCapture(ev.pointerId); }catch(e){}
       bar.classList.add("dragging"); ev.preventDefault();
       bar.onpointermove=function(e){
@@ -467,14 +481,13 @@ function calWireDrag(root){
       bar.onpointerup=function(){
         bar.onpointermove=null; bar.onpointerup=null; bar.classList.remove("dragging");
         if(!moved){ calOpenItem(it.id); return; }
-        CAL.undo={id:it.id, s:m0, e:to0}; CAL.moved=it.id;
-        CAL.msg='<b>'+esc(it.title)+'</b> '+(resize? 'now runs' : 'moved to')+' '+calSpan(bar._m, bar._to)+'.'+(it.slot==null? ' Regions will see the new dates.' : '');
-        it.s=bar._m; it.e=bar._to; calRender();
-        calSaveItem(it.id, {s:bar._m, e:bar._to}).catch(calErr);
+        /* Not saved yet: it waits for Save changes or Discard. */
+        if(bar._m===it.s && bar._to===it.e) delete CAL.pend[it.id];
+        else CAL.pend[it.id]={s:bar._m, e:bar._to, s0:it.s, e0:it.e, title:it.title};
+        CAL.msg=""; calRender();
       };
     };
   });
-  var u=$("cal-undo"); if(u) u.onclick=function(){ var x=CAL.undo; if(!x) return; CAL.undo=null; CAL.msg=""; CAL.moved=null; calSaveItem(x.id, {s:x.s, e:x.e}).catch(calErr); };
 }
 
 /* ---------- Tracking ---------- */
@@ -616,7 +629,7 @@ function calOpenForm(it, kind, m){
   var h=calHead('<span class="vt" style="color:var(--dim)">'+esc(own? calRegLabel(R) : "National")+' · '+esc(stepLbl)+'</span>', isNew? (theme? 'Add a theme' : own? 'Add a regional event' : 'Add '+(st==="required"? 'a required initiative' : st==="national"? 'a national event' : 'a regional event')) : 'Edit '+esc(it.title))+
     '<label class="fl" for="cf-title">'+(theme? 'Theme' : 'Title')+'</label><input type="text" id="cf-title" value="'+esc(it.title)+'" placeholder="'+(theme? 'e.g. Hurricane Season Readiness' : own? 'e.g. Youth summer camp' : 'e.g. Q2 National Meeting')+'">'+
     '<div class="fgrid"><div><label class="fl" for="cf-v">Work stream</label><select id="cf-v">'+calVertOpts(it.v)+'</select></div>'+
-    (theme? '<div><label class="fl" for="cf-s">Month</label><select id="cf-s">'+calMonthOpts(it.s)+'</select></div></div>'
+    (theme? '<div></div></div><div class="fgrid"><div><label class="fl" for="cf-s">From</label><select id="cf-s">'+calMonthOpts(it.s)+'</select></div><div><label class="fl" for="cf-e">To</label><select id="cf-e">'+calMonthOpts(it.e)+'</select></div></div>'
       : '<div><label class="fl" for="cf-type">Kind</label><select id="cf-type">'+Object.keys(CAL_TYPES).map(function(k){ return '<option value="'+k+'"'+(it.type===k? ' selected' : '')+'>'+CAL_TYPES[k]+'</option>'; }).join("")+'</select></div></div>'+
         '<div class="fgrid"><div><label class="fl" for="cf-s">From</label><select id="cf-s">'+calMonthOpts(it.s)+'</select></div><div><label class="fl" for="cf-e">To</label><select id="cf-e">'+calMonthOpts(it.e)+'</select></div></div>')+
     (st==="required"? '<label class="fl" for="cf-freq">How often</label><input type="text" id="cf-freq" value="'+esc(it.freq||"")+'" placeholder="e.g. Twice a year, by the end of September">' : '')+
@@ -636,7 +649,7 @@ function calOpenForm(it, kind, m){
   }
   $("cf-save").onclick=function(){
     var title=($("cf-title").value||"").trim(); if(!title){ $("cf-st").textContent="Give it a title."; return; }
-    var s=+$("cf-s").value, e= theme? s : Math.max(s, +$("cf-e").value);
+    var s=+$("cf-s").value, e=Math.max(s, +$("cf-e").value);
     var d={year:it.year||CAL.year, title:title, v:$("cf-v").value, type: theme? "theme" : $("cf-type").value, step:st, s:s, e:e, notes:($("cf-notes").value||"").trim(), slot: own? R : null};
     if(!theme) d.bulletin=$("cf-bul").checked;
     if(st==="required") d.freq=($("cf-freq").value||"").trim();
@@ -645,7 +658,7 @@ function calOpenForm(it, kind, m){
     if(own && !theme){ var pick=box.querySelector('[data-ocm="pick"]').getAttribute("aria-selected")==="true"; var cs=pick? [].slice.call(box.querySelectorAll("[data-oc]:checked")).map(function(c){ return c.value; }) : []; var cc={}; if(cs.length) cc[R]=cs; d.centers=cs.length? cc : null; d.regions=null; }
     if(isNew){ d.shifts=null; d.skip=null; d.done=null; }
     $("cf-save").disabled=true;
-    calSaveItem(isNew? null : it.id, d).then(function(){ calCloseModal(); }).catch(function(err){ $("cf-save").disabled=false; $("cf-st").textContent="Could not save: "+err.message; });
+    calSaveItem(isNew? null : it.id, d).then(function(){ if(!isNew) delete CAL.pend[it.id]; calCloseModal(); calRender(); }).catch(function(err){ $("cf-save").disabled=false; $("cf-st").textContent="Could not save: "+err.message; });
   };
   var del=$("cf-del"); if(del) del.onclick=function(){
     if(!confirm("Delete “"+it.title+"” from the "+it.year+" calendar?")) return;
@@ -793,6 +806,7 @@ function calWire(){
     calSetRegion(CAL.year, CAL.slot, {confirmed: on? calStamp() : null}).catch(calErr); }; });
   q("[data-cshare]", function(b){ b.onclick=function(){ var on=b.getAttribute("data-cshare")==="1", p={}; p[String(CAL.year)]={shared:on, sharedAt: on? new Date().toISOString() : null, by:calName()};
     b.disabled=true; calSaveSettings({plans:p}).catch(calErr); }; });
+  q("[data-cclear]", function(b){ b.onclick=function(){ calClearYearModal(CAL.year); }; });
   q("[data-cstart]", function(b){ b.onclick=function(){ if(CAL.busy) return; b.disabled=true; b.textContent="Adding…"; calStart(b.getAttribute("data-cstart")); }; });
   q("[data-rq]", function(b){ b.onclick=function(e){ e.stopPropagation(); var r=CAL.reqs[b.getAttribute("data-rq")], d=b.getAttribute("data-do"); if(!r) return;
     if(d==="ok"){ b.disabled=true; calDecide(r, true, ""); }
@@ -812,6 +826,8 @@ function calWire(){
   q("[data-cpset]", function(s){ s.onchange=function(){ db.collection("userroles").doc(s.getAttribute("data-cpset")).update({cal:s.value, updatedAt:serverNow()}).then(function(){ CAL.people=null; calRender(); }).catch(calErr); }; });
   q("[data-cpdel]", function(b){ b.onclick=function(){ db.collection("pendingroles").doc(b.getAttribute("data-cpdel")).delete().then(function(){ CAL.people=null; calRender(); }).catch(calErr); }; });
   if(CAL.tab==="cal" && CAL.view!=="month") calWireDrag(root);
+  var ps=$("cal-psave"); if(ps) ps.onclick=function(){ ps.disabled=true; calSavePend(); };
+  var pd=$("cal-pdisc"); if(pd) pd.onclick=function(){ CAL.pend={}; CAL.msg=""; calRender(); };
 }
 
 /* ---------- opening the page ---------- */
@@ -854,9 +870,40 @@ function calApplyGate(){
   if(slot!==CAL.slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; calRender(); }
 }
 function calHeaderText(){ return (CAL.slot? calRegLabel(CAL.slot) : "National")+" · Calendar"; }
-function calSignedOut(){ calUnsub(); calLeave(); CAL.items={}; CAL.regs={}; CAL.reqs={}; CAL.settings=null; CAL.centers={}; CAL.people=null; }
+function calSignedOut(){ CAL.pend={}; calUnsub(); calLeave(); CAL.items={}; CAL.regs={}; CAL.reqs={}; CAL.settings=null; CAL.centers={}; CAL.people=null; }
 document.addEventListener("keydown",function(e){ if(e.key==="Escape" && $("cal-modal") && !$("cal-modal").hidden) calCloseModal(); });
 (function(){ var m=$("cal-modal"); if(m) m.addEventListener("click",function(e){ if(e.target===m) calCloseModal(); }); })();
+
+/* ---------- Clear a whole year (Admin / Super Admin only) ---------- */
+function calClearYearModal(y){
+  if(!isAdmin()) return;
+  var items=Object.keys(CAL.items).filter(function(id){ return CAL.items[id].year===y; });
+  var own=items.filter(function(id){ return CAL.items[id].slot!=null; }).length;
+  calModal(calHead('<span class="vt" style="color:#b42318">Admin</span>', 'Clear the whole '+y+' calendar?')+
+    '<p>This deletes everything in '+y+' for every region:</p><ul style="margin:6px 0 10px 18px;line-height:1.6">'+
+    '<li>'+(items.length-own)+' National items (themes, events, required initiatives)</li><li>'+own+' items regions added themselves</li><li>Every region\'s done marks, chosen centers and confirmation</li><li>All change requests for '+y+'</li></ul>'+
+    '<p><b>This cannot be undone.</b> Type <b>'+y+'</b> to confirm.</p><input type="text" id="cy-confirm" autocomplete="off" inputmode="numeric" placeholder="'+y+'">'+
+    '<p class="statusline" id="cy-st"></p><div class="mbtns"><button class="btn danger" id="cy-go" disabled>Clear '+y+'</button><button class="btn" data-cclose>Cancel</button></div>');
+  var inp=$("cy-confirm"), go=$("cy-go");
+  inp.oninput=function(){ go.disabled= inp.value.trim()!==String(y); };
+  go.onclick=function(){ go.disabled=true; $("cy-st").textContent="Clearing\u2026"; calClearYear(y).then(function(n){ calCloseModal(); CAL.msg='The '+y+' calendar was cleared ('+n+' records removed).'; calRender(); if($("setup-tab-calendar") && !$("setup-tab-calendar").hidden) renderCalSetup(); }).catch(function(e){ go.disabled=false; $("cy-st").textContent="Could not clear: "+e.message; }); };
+}
+function calClearYear(y){
+  if(!isAdmin()) return Promise.reject(new Error("Only an Admin or Super Admin can clear a year."));
+  return Promise.all([
+    db.collection("calitems").where("year","==",y).get(),
+    db.collection("calregion").where("year","==",y).get(),
+    db.collection("calrequests").where("year","==",y).get()
+  ]).then(function(res){
+    var refs=[]; res.forEach(function(q){ q.forEach(function(d){ refs.push(d.ref); }); });
+    var chunks=[]; for(var i=0;i<refs.length;i+=400) chunks.push(refs.slice(i,i+400));
+    return Promise.all(chunks.map(function(ch){ var b=db.batch(); ch.forEach(function(r){ b.delete(r); }); return b.commit(); })).then(function(){
+      var p={}; p[String(y)]=firebase.firestore.FieldValue.delete();
+      Object.keys(CAL.pend).forEach(function(id){ if(CAL.items[id] && CAL.items[id].year===y) delete CAL.pend[id]; });
+      return calSaveSettings({plans:p}).then(function(){ return refs.length; });
+    });
+  });
+}
 
 /* ---------- Setup > Calendar (admins) ---------- */
 function renderCalSetup(){
@@ -872,7 +919,7 @@ function renderCalSetup(){
     '<div class="mbtns" style="border-top:0"><button class="btn primary" id="cs-save">Save work streams</button><span class="statusline" id="cs-st"></span></div></section>';
   h+='<section class="card st-c"><h3>2. Planning years</h3><p class="c2-sub">National plans a year on the Calendar page (Plan tab), shares it, and each region confirms.</p>'+
     [y, y+1].map(function(yy){ var p=calPlan(yy), n=Object.keys(CAL.items).filter(function(id){ return CAL.items[id].year===yy && CAL.items[id].slot==null; }).length, c=REGIONS.filter(function(r){ return calReg(yy, r.slot).confirmed; }).length;
-      return '<div class="st-link"><div><b>'+yy+'</b><small>'+n+' national item'+(n===1? '' : 's')+' · '+(p.shared? 'shared '+calWhen(p.sharedAt)+' · '+c+' of 7 confirmed' : 'not shared yet')+'</small></div><button class="btn small" data-csyear="'+yy+'">Open</button></div>'; }).join("")+'</section>';
+      return '<div class="st-link"><div><b>'+yy+'</b><small>'+n+' national item'+(n===1? '' : 's')+' · '+(p.shared? 'shared '+calWhen(p.sharedAt)+' · '+c+' of 7 confirmed' : 'not shared yet')+'</small></div><span class="cal-pb"><button class="btn small" data-csyear="'+yy+'">Open</button>'+(n || Object.keys(CAL.items).some(function(id){ return CAL.items[id].year===yy; })? '<button class="btn small danger" data-csclear="'+yy+'">Clear year</button>' : '')+'</span></div>'; }).join("")+'</section>';
   h+='<section class="card st-c"><h3>3. Regions, centers and access</h3><p class="c2-sub">Nothing to set up twice: centers come from the JK List, and people from Roles &amp; Users.</p>'+
     '<div class="st-link"><div><b>Centers</b><small>From each region\'s JK List</small></div><button class="btn small" data-setupgo="jk">Open JK List</button></div>'+
     '<div class="st-link"><div><b>Who can see and edit the calendar</b><small>Calendar access is on Roles &amp; Users, next to bulletin access</small></div><button class="btn small" id="cs-users">Roles &amp; Users</button></div></section>';
@@ -887,6 +934,7 @@ function renderCalSetup(){
     while(work.some(function(v){ return v.k===k; })) k+="-2"; work.push({k:k, label:n, color:$("cs-col").value, security:false}); calSaveSettings({verts:work}).then(renderCalSetup).catch(function(e){ $("cs-st").textContent="Could not save: "+e.message; }); };
   host.querySelectorAll("[data-vdel]").forEach(function(b){ b.onclick=function(){ read(); work.splice(+b.getAttribute("data-vdel"),1); calSaveSettings({verts:work}).then(renderCalSetup).catch(function(e){ $("cs-st").textContent="Could not save: "+e.message; }); }; });
   host.querySelectorAll("[data-csyear]").forEach(function(b){ b.onclick=function(){ CAL.year=+b.getAttribute("data-csyear"); CAL.tab="plan"; CAL.step="review"; if(state.slot && !lockedRegion()){ setNational(true); } openCalendar(); }; });
+  host.querySelectorAll("[data-csclear]").forEach(function(b){ b.onclick=function(){ calClearYearModal(+b.getAttribute("data-csclear")); }; });
   host.querySelectorAll("[data-setupgo]").forEach(function(b){ b.onclick=function(){ var t=document.querySelector('[data-setuptab="jk"]'); if(t) t.click(); }; });
   var cu=$("cs-users"); if(cu) cu.onclick=function(){ $("dr-users").click(); };
 }
