@@ -1,5 +1,37 @@
 [
   {
+    "id": 626,
+    "category": "national",
+    "title": "After mosque attack, US lawmakers blast colleagues' Islamophobic remarks",
+    "summary": "At a Capitol news conference on Dec 15, members of Congress condemned anti-Muslim remarks by colleagues following the Dec 11 neo-Nazi attack on the Milwaukee Islamic Dawah Center that killed volunteer security guard David Alston. Rep. Ilhan Omar said the shooter had also sent her death threats. The attack and the national debate around it keep the threat level for Muslim houses of worship elevated heading into the holidays.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/16/after-mosque-attack-us-lawmakers-blast-colleagues-islamophobic-remarks",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 627,
+    "category": "national",
+    "title": "Over 100 US mosques and Islamic schools targeted in bomb threat campaign",
+    "summary": "More than 100 mosques and Islamic schools in 29 states received mass emails claiming explosives had been planted, prompting lockdowns and suspended activities; authorities have so far found the threats not credible. The wave follows earlier identical emails to at least 50 institutions in 16 states and came days after the deadly Milwaukee mosque shooting. CAIR has asked for a federal investigation, and centers should keep bomb-threat procedures ready.",
+    "sourceName": "www.newarab.com",
+    "sourceUrl": "https://www.newarab.com/news/over-100-us-mosques-islamic-schools-targeted-bomb-threats",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
     "id": 605,
     "category": "local",
     "title": "Bay Area Muslim community on high alert after Milwaukee mosque shooting; step up security at schools and places of worship",

@@ -1,5 +1,77 @@
 [
   {
+    "id": 609,
+    "category": "local",
+    "title": "North Texas men face federal charges over alleged 'kill' list targeting judges, lawmakers",
+    "summary": "Four Bedford men linked to the anti-government Republic of Texas group face federal charges over a list of about 20 federal judges, members of Congress and law enforcement officers marked \"KILL\"; 60 to 70 firearms were seized from the Bedford home. All four are in federal custody awaiting trial. Bedford is a few miles from the Mid-Cities and Tri-Cities centers, a reminder of active domestic extremist activity in the area.",
+    "sourceName": "www.fox4news.com",
+    "sourceUrl": "https://www.fox4news.com/news/bedford-republic-texas-kill-list",
+    "dateLabel": "Dec 11, 2026",
+    "locality": "Bedford, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 3
+      },
+      {
+        "id": 8,
+        "name": "Tri-Cities",
+        "miles": 4
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 19
+      },
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 20
+      },
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 27
+      }
+    ],
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 610,
+    "category": "national",
+    "title": "After mosque attack, US lawmakers blast colleagues' Islamophobic remarks",
+    "summary": "At a Capitol news conference on Dec 15, members of Congress condemned anti-Muslim remarks by colleagues following the Dec 11 neo-Nazi attack on the Milwaukee Islamic Dawah Center that killed volunteer security guard David Alston. Rep. Ilhan Omar said the shooter had also sent her death threats. The attack and the national debate around it keep the threat level for Muslim houses of worship elevated heading into the holidays.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/16/after-mosque-attack-us-lawmakers-blast-colleagues-islamophobic-remarks",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 611,
+    "category": "national",
+    "title": "Over 100 US mosques and Islamic schools targeted in bomb threat campaign",
+    "summary": "More than 100 mosques and Islamic schools in 29 states received mass emails claiming explosives had been planted, prompting lockdowns and suspended activities; authorities have so far found the threats not credible. The wave follows earlier identical emails to at least 50 institutions in 16 states and came days after the deadly Milwaukee mosque shooting. CAIR has asked for a federal investigation, and centers should keep bomb-threat procedures ready.",
+    "sourceName": "www.newarab.com",
+    "sourceUrl": "https://www.newarab.com/news/over-100-us-mosques-islamic-schools-targeted-bomb-threats",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
     "id": 573,
     "category": "local",
     "title": "Muslim council urges DFW mosques to hire armed guards amid threats",

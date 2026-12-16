@@ -1,5 +1,81 @@
 [
   {
+    "id": 617,
+    "category": "local",
+    "title": "CAIR Expresses Solidarity with Masjid Muhammad, Historic D.C. Mosque, Targeted by Mailed Bomb Threat",
+    "summary": "Masjid Muhammad in Northwest Washington, D.C., received a mailed letter claiming explosives had been placed around the building and warning recipients to \"be ready to die now.\" MPD and FBI cleared the building and found no devices; federal investigators are examining the letter. It is the latest in a string of threats against U.S. mosques since the Milwaukee attack, within about 15 miles of the Fairfax center.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-expresses-solidarity-with-masjid-muhammad-historic-d-c-mosque-targeted-by-mailed-bomb-threat/",
+    "dateLabel": "Dec 15, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 618,
+    "category": "local",
+    "title": "Philadelphia officials call for increased security at mosques after threats",
+    "summary": "At a Dec 15 City Hall news conference, Philadelphia City Commissioners Chairman Omar Sabir urged stronger security at mosques and Islamic schools and more police presence and funding for private guards. On Dec 9, threatening emails reached 17 Islamic institutions in Pennsylvania, prompting evacuations and lockdowns, including at the Masjid in West Oak Lane. Relevant to the King of Prussia center.",
+    "sourceName": "hyperlocalloop.com",
+    "sourceUrl": "https://hyperlocalloop.com/philadelphia-officials-call-for-increased-security-at-mosques-after-threats/",
+    "dateLabel": "Dec 15, 2026",
+    "locality": "Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 18
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 619,
+    "category": "national",
+    "title": "After mosque attack, US lawmakers blast colleagues' Islamophobic remarks",
+    "summary": "At a Capitol news conference on Dec 15, members of Congress condemned anti-Muslim remarks by colleagues following the Dec 11 neo-Nazi attack on the Milwaukee Islamic Dawah Center that killed volunteer security guard David Alston. Rep. Ilhan Omar said the shooter had also sent her death threats. The attack and the national debate around it keep the threat level for Muslim houses of worship elevated heading into the holidays.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/16/after-mosque-attack-us-lawmakers-blast-colleagues-islamophobic-remarks",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 620,
+    "category": "national",
+    "title": "Over 100 US mosques and Islamic schools targeted in bomb threat campaign",
+    "summary": "More than 100 mosques and Islamic schools in 29 states received mass emails claiming explosives had been planted, prompting lockdowns and suspended activities; authorities have so far found the threats not credible. The wave follows earlier identical emails to at least 50 institutions in 16 states and came days after the deadly Milwaukee mosque shooting. CAIR has asked for a federal investigation, and centers should keep bomb-threat procedures ready.",
+    "sourceName": "www.newarab.com",
+    "sourceUrl": "https://www.newarab.com/news/over-100-us-mosques-islamic-schools-targeted-bomb-threats",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
     "id": 589,
     "category": "local",
     "title": "Bomb threat made at Long Island Islamic Center",

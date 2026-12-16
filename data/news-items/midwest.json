@@ -1,5 +1,59 @@
 [
   {
+    "id": 614,
+    "category": "local",
+    "title": "Hundreds pray at the funeral for the man killed in Milwaukee mosque shooting",
+    "summary": "Hundreds attended the Dec 15 funeral of David \"Dawud\" Alston, the 21-year-old volunteer guard killed in the Dec 11 attack on the Milwaukee Islamic Dawah Center, held at the Islamic Society of Milwaukee on the city's south side. A second guard, Antonio McGee, was wounded; the 19-year-old shooter died at the scene and a document attributed to him praised Nazi ideology. Large memorial gatherings remain a security consideration for the Milwaukee center.",
+    "sourceName": "wtmj.com",
+    "sourceUrl": "https://wtmj.com/news/2026/12/15/hundreds-pray-at-the-funeral-for-the-man-killed-in-milwaukee-mosque-shooting/",
+    "dateLabel": "Dec 15, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 76,
+        "name": "Milwaukee",
+        "miles": 6
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 615,
+    "category": "national",
+    "title": "After mosque attack, US lawmakers blast colleagues' Islamophobic remarks",
+    "summary": "At a Capitol news conference on Dec 15, members of Congress condemned anti-Muslim remarks by colleagues following the Dec 11 neo-Nazi attack on the Milwaukee Islamic Dawah Center that killed volunteer security guard David Alston. Rep. Ilhan Omar said the shooter had also sent her death threats. The attack and the national debate around it keep the threat level for Muslim houses of worship elevated heading into the holidays.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/16/after-mosque-attack-us-lawmakers-blast-colleagues-islamophobic-remarks",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 616,
+    "category": "national",
+    "title": "Over 100 US mosques and Islamic schools targeted in bomb threat campaign",
+    "summary": "More than 100 mosques and Islamic schools in 29 states received mass emails claiming explosives had been planted, prompting lockdowns and suspended activities; authorities have so far found the threats not credible. The wave follows earlier identical emails to at least 50 institutions in 16 states and came days after the deadly Milwaukee mosque shooting. CAIR has asked for a federal investigation, and centers should keep bomb-threat procedures ready.",
+    "sourceName": "www.newarab.com",
+    "sourceUrl": "https://www.newarab.com/news/over-100-us-mosques-islamic-schools-targeted-bomb-threats",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
     "id": 584,
     "category": "local",
     "title": "Security increased at local mosques after Aurora security guard David Alston killed in Milwaukee Islamic center attack",

@@ -1,5 +1,79 @@
 [
   {
+    "id": 621,
+    "category": "local",
+    "title": "Group condemns anti-Muslim violence, addresses mosque security amid attacks",
+    "summary": "The Majlis As-Shura of Metro Atlanta met Dec 14 at a southwest Atlanta mosque to condemn anti-Muslim violence and said security at area mosques will be tightened. The group pointed to the Milwaukee mosque shooting, bomb threats against mosques and Islamic schools in several states, and the recent Quran burning and dead pigs left at the Loganville Islamic Center.",
+    "sourceName": "www.atlantanewsfirst.com",
+    "sourceUrl": "https://www.atlantanewsfirst.com/2026/12/14/group-expected-condemn-anti-muslim-violence-address-mosque-security-amid-attacks/",
+    "dateLabel": "Dec 14, 2026",
+    "locality": "Atlanta, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 6
+      },
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 10
+      },
+      {
+        "id": 26,
+        "name": "Atlanta South",
+        "miles": 18
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 20
+      },
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 25
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 622,
+    "category": "national",
+    "title": "After mosque attack, US lawmakers blast colleagues' Islamophobic remarks",
+    "summary": "At a Capitol news conference on Dec 15, members of Congress condemned anti-Muslim remarks by colleagues following the Dec 11 neo-Nazi attack on the Milwaukee Islamic Dawah Center that killed volunteer security guard David Alston. Rep. Ilhan Omar said the shooter had also sent her death threats. The attack and the national debate around it keep the threat level for Muslim houses of worship elevated heading into the holidays.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/16/after-mosque-attack-us-lawmakers-blast-colleagues-islamophobic-remarks",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": 623,
+    "category": "national",
+    "title": "Over 100 US mosques and Islamic schools targeted in bomb threat campaign",
+    "summary": "More than 100 mosques and Islamic schools in 29 states received mass emails claiming explosives had been planted, prompting lockdowns and suspended activities; authorities have so far found the threats not credible. The wave follows earlier identical emails to at least 50 institutions in 16 states and came days after the deadly Milwaukee mosque shooting. CAIR has asked for a federal investigation, and centers should keep bomb-threat procedures ready.",
+    "sourceName": "www.newarab.com",
+    "sourceUrl": "https://www.newarab.com/news/over-100-us-mosques-islamic-schools-targeted-bomb-threats",
+    "dateLabel": "Dec 12, 2026",
+    "locality": "Nationwide",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-16"
+  },
+  {
     "id": 596,
     "category": "local",
     "title": "'We were bracing ourselves': Nashville Muslim community reacts to Milwaukee mosque shooting",
