@@ -1,5 +1,44 @@
 [
   {
+    "id": 640,
+    "category": "local",
+    "title": "Muslims in San Diego shaken by Friday's shooting at a Milwaukee mosque",
+    "summary": "Nearly seven months after the May 18 attack that killed three at the Islamic Center of San Diego, the Milwaukee mosque shooting has congregants asking whether there are enough guards. San Diego police have increased patrols around the Islamic Center, and CAIR San Diego is calling for closer investigation of online spaces where attacks are planned.",
+    "sourceName": "kpbs.org",
+    "sourceUrl": "https://kpbs.org/news/public-safety/2026/12/14/muslims-in-san-diego-shaken-by-fridays-shooting-at-a-milwaukee-mosque",
+    "dateLabel": "Dec 14, 2026",
+    "locality": "San Diego, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 62,
+        "name": "San Diego",
+        "miles": 5
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-17"
+  },
+  {
+    "id": 641,
+    "category": "national",
+    "title": "Mapping the growing threats facing mosques across the US",
+    "summary": "Al Jazeera maps CAIR data showing 70 incidents targeting U.S. mosques from January 1 to December 3, 2026, up 112% from 33 in all of 2025, or about one every five days; CAIR's count has since reached at least 78. The total does not yet include the December 11 Milwaukee mosque shooting or the bomb threats sent to more than 100 mosques and Islamic schools in 29 states. Useful context for briefing leadership on why center security postures should stay elevated.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/16/mapping-the-growing-threats-facing-mosques-across-the-us",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-17"
+  },
+  {
     "id": 626,
     "category": "national",
     "title": "After mosque attack, US lawmakers blast colleagues' Islamophobic remarks",

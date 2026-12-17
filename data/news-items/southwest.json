@@ -1,5 +1,85 @@
 [
   {
+    "id": 637,
+    "category": "local",
+    "title": "Fort Bend increases security, protections for mosques amid anti-Muslim hate crimes",
+    "summary": "Fort Bend County Sheriff Eric Fagan announced more patrols, visibility and communication around mosques and other places of worship on Dec. 16, and said license plate reader cameras may be used if needed. No Fort Bend house of worship reported a threat that day; Sugar Land's Maryam Islamic Center says local mosques are now locking doors during the day and restricting walk-in access. Centers in Fort Bend County can ask the Sheriff's Office for added patrols and should report suspicious activity right away.",
+    "sourceName": "www.houstonpublicmedia.org",
+    "sourceUrl": "https://www.houstonpublicmedia.org/articles/news/religion/2026/12/16/569355/fort-bend-county-mosque-hate-crimes-sheriffs-office/",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "Fort Bend County, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 1
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 3
+      },
+      {
+        "id": 77,
+        "name": "Harvest Green",
+        "miles": 8
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 12
+      },
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 18
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 20
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-17"
+  },
+  {
+    "id": 638,
+    "category": "agency",
+    "title": "FBI seeks help identifying pickup truck spotted near two South Texas mosque fires",
+    "summary": "FBI San Antonio is asking the public to help identify a 1990s to early 2000s single-cab pickup (possibly a Chevrolet Silverado or GMC) seen near the Rio Grande Valley Islamic Center in Weslaco and the Al Khair Islamic Society in Edinburg around the time both were damaged by fire on Dec. 1. Mosque leaders call the fires suspected arson; CAIR offers a $10,000 reward. Tips go to 1-800-CALL-FBI.",
+    "sourceName": "www.ksat.com",
+    "sourceUrl": "https://www.ksat.com/news/local/2026/12/15/fbi-seeks-help-identifying-pickup-truck-spotted-near-two-south-texas-mosque-fires/",
+    "dateLabel": "Dec 15, 2026",
+    "locality": "Weslaco and Edinburg, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-17"
+  },
+  {
+    "id": 639,
+    "category": "national",
+    "title": "Mapping the growing threats facing mosques across the US",
+    "summary": "Al Jazeera maps CAIR data showing 70 incidents targeting U.S. mosques from January 1 to December 3, 2026, up 112% from 33 in all of 2025, or about one every five days; CAIR's count has since reached at least 78. The total does not yet include the December 11 Milwaukee mosque shooting or the bomb threats sent to more than 100 mosques and Islamic schools in 29 states. Useful context for briefing leadership on why center security postures should stay elevated.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/16/mapping-the-growing-threats-facing-mosques-across-the-us",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-17"
+  },
+  {
     "id": 624,
     "category": "national",
     "title": "After mosque attack, US lawmakers blast colleagues' Islamophobic remarks",

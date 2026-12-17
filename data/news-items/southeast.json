@@ -1,5 +1,43 @@
 [
   {
+    "id": 635,
+    "category": "local",
+    "title": "CAIR Calls on Tenn. Leaders to Repudiate State Rep. Mark White's Sharing of Anti-Muslim Post Following Milwaukee Mosque Attack",
+    "summary": "CAIR asked Tennessee political and religious leaders on Dec. 16 to condemn state Rep. Mark White (R-Memphis) for resharing an anti-Muslim conspiracy post days after the Milwaukee mosque shooting. No threat or incident was reported. It signals a heated local climate around the Memphis area that the Collierville center should keep in mind.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-calls-on-tenn-leaders-to-repudiate-state-rep-mark-whites-sharing-of-anti-muslim-post-following-milwaukee-mosque-attack/",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "Memphis, TN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 20,
+        "name": "Memphis",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-17"
+  },
+  {
+    "id": 636,
+    "category": "national",
+    "title": "Mapping the growing threats facing mosques across the US",
+    "summary": "Al Jazeera maps CAIR data showing 70 incidents targeting U.S. mosques from January 1 to December 3, 2026, up 112% from 33 in all of 2025, or about one every five days; CAIR's count has since reached at least 78. The total does not yet include the December 11 Milwaukee mosque shooting or the bomb threats sent to more than 100 mosques and Islamic schools in 29 states. Useful context for briefing leadership on why center security postures should stay elevated.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/16/mapping-the-growing-threats-facing-mosques-across-the-us",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-17"
+  },
+  {
     "id": 621,
     "category": "local",
     "title": "Group condemns anti-Muslim violence, addresses mosque security amid attacks",

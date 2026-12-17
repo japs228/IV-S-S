@@ -1,5 +1,44 @@
 [
   {
+    "id": 629,
+    "category": "local",
+    "title": "A Tampa area mosque receives threatening letter prompting a Hillsborough Sheriff's investigation",
+    "summary": "The Islamic Society of New Tampa (Masjid Daarausalam) on Morris Bridge Road in Thonotosassa received a threatening letter on Dec. 6 and temporarily closed. Hillsborough County deputies swept the site, found no devices and judged the threat not credible, but the investigation remains open. The letter was not specific to the mosque, matching the mailed threats seen at mosques in other states.",
+    "sourceName": "www.wusf.org",
+    "sourceUrl": "https://www.wusf.org/courts-law/2026-12-16/tampa-area-mosque-receives-threatening-letter-prompting-hcso-investigation",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "Thonotosassa, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 31,
+        "name": "Tampa",
+        "miles": 12
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-17"
+  },
+  {
+    "id": 630,
+    "category": "national",
+    "title": "Mapping the growing threats facing mosques across the US",
+    "summary": "Al Jazeera maps CAIR data showing 70 incidents targeting U.S. mosques from January 1 to December 3, 2026, up 112% from 33 in all of 2025, or about one every five days; CAIR's count has since reached at least 78. The total does not yet include the December 11 Milwaukee mosque shooting or the bomb threats sent to more than 100 mosques and Islamic schools in 29 states. Useful context for briefing leadership on why center security postures should stay elevated.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/16/mapping-the-growing-threats-facing-mosques-across-the-us",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-17"
+  },
+  {
     "id": 612,
     "category": "national",
     "title": "After mosque attack, US lawmakers blast colleagues' Islamophobic remarks",
