@@ -1,5 +1,128 @@
 [
   {
+    "id": 649,
+    "category": "local",
+    "title": "Minneapolis, St. Paul police to increase mosque patrols following deadly Milwaukee attack",
+    "summary": "Minneapolis and St. Paul police are increasing patrols and presence at mosques for Friday prayers after the Dec 11 Milwaukee mosque attack; Plymouth is also adding patrols, and the BCA, for the Minnesota Fusion Center, urged agencies to stay vigilant around houses of worship. CAIR-Minnesota reports 12 anti-Islamic hate crime incidents statewide this year and is running security training for mosque leaders. No specific credible threat to a Minnesota mosque was reported.",
+    "sourceName": "www.mprnews.org",
+    "sourceUrl": "https://www.mprnews.org/story/2026/12/18/mosque-police-patrols-to-increase-following-milwaukee-attack",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "Minneapolis, MN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 75,
+        "name": "Minneapolis",
+        "miles": 8
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": 650,
+    "category": "local",
+    "title": "LATEST UPDATES: Muslim school reopens after deadly Milwaukee mosque shooting",
+    "summary": "Clara Mohammad School in Milwaukee reopened Dec 16 after canceling classes following the Dec 11 shooting at the Islamic Dawah Center, and thousands attended the funeral prayer for slain volunteer guard David Alston at the Islamic Society of Milwaukee. Police and the FBI are jointly investigating; the 19-year-old shooter, who reportedly planned the attack for months and left a race-based grievance document, is dead. Police said they are preparing for possible demonstrations.",
+    "sourceName": "www.wisn.com",
+    "sourceUrl": "https://www.wisn.com/article/milwaukee-shooting-mosque-fitterer-islamic-center-updates/74708155",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 76,
+        "name": "Milwaukee",
+        "miles": 7
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": 651,
+    "category": "local",
+    "title": "Milwaukee mosque attack 'hit home' for Chicago-area Muslims as centers bolster security",
+    "summary": "Chicago-area mosques held safety town halls after the Milwaukee attack, including at the Muslim Educational Center in Morton Grove and the Islamic Foundation School in Villa Park. The Morton Grove center changed entrance and door-closing procedures with local police, and the Islamic Community Center of Illinois added armed guards, cameras and stronger doors and locks. A practical checklist for the Glenview and Chicago centers, which are close by.",
+    "sourceName": "chicago.suntimes.com",
+    "sourceUrl": "https://chicago.suntimes.com/news/2026/12/13/milwaukee-mosque-attack-hits-home-for-chicago-area-muslims-as-centers-bolster-security",
+    "dateLabel": "Dec 13, 2026",
+    "locality": "Morton Grove and Villa Park, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 3
+      },
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 8
+      },
+      {
+        "id": 72,
+        "name": "Naperville",
+        "miles": 13
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": 652,
+    "category": "national",
+    "title": "Muslim leaders urge more mosque security amid rising threats but are getting turned down for grants",
+    "summary": "An Associated Press report (Dec 17) says mosques have largely missed out on security grants: CAIR counts Muslim groups receiving only 3.8% of $850 million in DHS Nonprofit Security Grant funds from 2017 to May 2026, and has asked DHS for emergency funding after the Dec 11 Milwaukee mosque shooting that killed volunteer guard David Alston. Mosques in Dearborn Heights, MI and San Diego say repeated applications were turned down. Relevant for centers planning grant applications and interim security budgets.",
+    "sourceName": "www.clickondetroit.com",
+    "sourceUrl": "https://www.clickondetroit.com/news/national/2026/12/17/muslim-leaders-urge-more-mosque-security-amid-rising-threats-but-are-getting-turned-down-for-grants/",
+    "dateLabel": "Dec 17, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": 653,
+    "category": "national",
+    "title": "Anti-Muslim Incitement Floods X After Milwaukee Mosque Attack",
+    "summary": "The Center for the Study of Organized Hate reviewed 44,873 posts on X in the three days after the Dec 11 Milwaukee mosque attack and found 14,091 that called for violence, praised the attacker, demanded bans, or claimed mosques store weapons, drawing 26.3 million views. The false claim that mosques stockpile weapons was the largest theme, with about 77% of all views. Elevated online incitement often precedes copycat threats, so centers should keep heightened vigilance through the holidays.",
+    "sourceName": "www.csohate.org",
+    "sourceUrl": "https://www.csohate.org/2026/12/16/x-incitement-milwaukee-mosque-attack/",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": 654,
+    "category": "national",
+    "title": "Ilhan Omar Blasts Trump Over Muslim Rhetoric: What Hate Crime Data Shows",
+    "summary": "Newsweek summarizes the latest hate crime figures alongside Rep. Ilhan Omar's criticism of anti-Muslim rhetoric: FBI data show 10,881 reported hate crimes in 2025, down 7% from 2024, with 191 anti-Islamic incidents (260 in 2024, 283 in 2023). CAIR logged 8,683 civil rights complaints in 2025, 198 of them described as hate crimes. Useful baseline numbers for leadership briefings, noting that FBI totals undercount incidents and do not yet reflect the late-2026 surge against mosques.",
+    "sourceName": "www.newsweek.com",
+    "sourceUrl": "https://www.newsweek.com/ilhan-omar-blasts-trump-for-rise-in-islamophobia-hateful-rhetoric-12831171",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-18"
+  },
+  {
     "id": 631,
     "category": "local",
     "title": "Muslim communities in Metro Detroit increase security after Milwaukee mosque shooting, bomb threats",

@@ -1,5 +1,114 @@
 [
   {
+    "id": 655,
+    "category": "local",
+    "title": "Hate crimes against Jews in NYC are up. A wave of recent incidents is prompting calls for action.",
+    "summary": "The Forward lists a December wave of antisemitic incidents in New York City: menorahs knocked down or damaged in Manhattan Beach and Prospect Heights (Brooklyn), Tompkins Square Park (Manhattan) and Riverdale (Bronx), a bomb-threat evacuation of an Upper East Side Jewish day school on Dec 4, and an assault on a Columbia student. NYPD figures show overall hate crimes up 13.3% and anti-Jewish crimes up 5.2% year to date. Signals continued elevated risk to faith sites across the city.",
+    "sourceName": "forward.com",
+    "sourceUrl": "https://forward.com/news/868734/menorah-vandalism-antisemitism-attacks-hanukkah/",
+    "dateLabel": "Dec 15, 2026",
+    "locality": "New York, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 2
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 4
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 14
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": 656,
+    "category": "local",
+    "title": "Stay vigilant: Mosques in Massachusetts beef up security after Milwaukee shooting",
+    "summary": "Massachusetts mosques are adding security after the Milwaukee attack: the Islamic Society of Boston posted guards at its Roxbury and Cambridge sites with Boston and Cambridge police cruisers outside, and the Islamic Center of Boston in Wayland is adding cameras and has applied for state security grants. State Police are coordinating with local and federal partners after death threats against Masjid Al Ehsan in Dartmouth.",
+    "sourceName": "www.bostonglobe.com",
+    "sourceUrl": "https://www.bostonglobe.com/2026/12/15/metro/massachusetts-mosques-winconsin-shooting/",
+    "dateLabel": "Dec 15, 2026",
+    "locality": "Boston, MA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 2
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": 657,
+    "category": "national",
+    "title": "Muslim leaders urge more mosque security amid rising threats but are getting turned down for grants",
+    "summary": "An Associated Press report (Dec 17) says mosques have largely missed out on security grants: CAIR counts Muslim groups receiving only 3.8% of $850 million in DHS Nonprofit Security Grant funds from 2017 to May 2026, and has asked DHS for emergency funding after the Dec 11 Milwaukee mosque shooting that killed volunteer guard David Alston. Mosques in Dearborn Heights, MI and San Diego say repeated applications were turned down. Relevant for centers planning grant applications and interim security budgets.",
+    "sourceName": "www.clickondetroit.com",
+    "sourceUrl": "https://www.clickondetroit.com/news/national/2026/12/17/muslim-leaders-urge-more-mosque-security-amid-rising-threats-but-are-getting-turned-down-for-grants/",
+    "dateLabel": "Dec 17, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": 658,
+    "category": "national",
+    "title": "Anti-Muslim Incitement Floods X After Milwaukee Mosque Attack",
+    "summary": "The Center for the Study of Organized Hate reviewed 44,873 posts on X in the three days after the Dec 11 Milwaukee mosque attack and found 14,091 that called for violence, praised the attacker, demanded bans, or claimed mosques store weapons, drawing 26.3 million views. The false claim that mosques stockpile weapons was the largest theme, with about 77% of all views. Elevated online incitement often precedes copycat threats, so centers should keep heightened vigilance through the holidays.",
+    "sourceName": "www.csohate.org",
+    "sourceUrl": "https://www.csohate.org/2026/12/16/x-incitement-milwaukee-mosque-attack/",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": 659,
+    "category": "national",
+    "title": "Ilhan Omar Blasts Trump Over Muslim Rhetoric: What Hate Crime Data Shows",
+    "summary": "Newsweek summarizes the latest hate crime figures alongside Rep. Ilhan Omar's criticism of anti-Muslim rhetoric: FBI data show 10,881 reported hate crimes in 2025, down 7% from 2024, with 191 anti-Islamic incidents (260 in 2024, 283 in 2023). CAIR logged 8,683 civil rights complaints in 2025, 198 of them described as hate crimes. Useful baseline numbers for leadership briefings, noting that FBI totals undercount incidents and do not yet reflect the late-2026 surge against mosques.",
+    "sourceName": "www.newsweek.com",
+    "sourceUrl": "https://www.newsweek.com/ilhan-omar-blasts-trump-for-rise-in-islamophobia-hateful-rhetoric-12831171",
+    "dateLabel": "Dec 16, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-18"
+  },
+  {
     "id": 633,
     "category": "local",
     "title": "CAIR-Philadelphia Calls for Hate Crime Probe of Pork Sent to Center City Mosque in Philadelphia",
