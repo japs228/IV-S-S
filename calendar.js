@@ -266,9 +266,9 @@ function calRender(){
   if(CAL.err) h+='<div class="ro-note" style="background:#fdecea;color:#8a1c12">Something went wrong: '+esc(CAL.err)+' <button type="button" class="lnk" id="cal-errx">Dismiss</button></div>';
   var regPick= calNat()? '<label class="cal-regpick">View <select id="cal-regpick" aria-label="Which calendar to view"><option value="national"'+(CAL.slot? '' : ' selected')+'>National</option>'+
     REGIONS.map(function(r){ return '<option value="'+r.slot+'"'+(CAL.slot===r.slot? ' selected' : '')+'>'+esc(r.label)+'</option>'; }).join("")+'</select></label>' : '';
-  h+='<div class="c2-hd cal-top"><div><h3 class="cal-h">'+esc(who)+' calendar '+regPick+'<span class="cal-yr"><button type="button" class="btn small" data-cy="-1" aria-label="Previous year">‹</button><b>'+CAL.year+'</b><button type="button" class="btn small" data-cy="1" aria-label="Next year">›</button></span></h3>'+
+  h+='<div class="c2-hd cal-top"><div><h3 class="cal-h">'+esc(who)+' calendar <span class="cal-yr"><button type="button" class="btn small" data-cy="-1" aria-label="Previous year">‹</button><b>'+CAL.year+'</b><button type="button" class="btn small" data-cy="1" aria-label="Next year">›</button></span></h3>'+
     '<p class="c2-sub">'+(CAL.slot? "Your region's plan: National's items for "+esc(who)+", plus your own." : "The national plan, and how every region is doing.")+(calLevel()==="view" || (CAL.slot && !calCanEditSlot(CAL.slot)) || (!CAL.slot && !calNat())? ' <span class="aud">View only</span>' : '')+'</p></div>'+
-    '<div class="cal-views" role="tablist">'+tabs.map(function(t){ return '<button type="button" data-ctab="'+t[0]+'" aria-selected="'+(CAL.tab===t[0])+'">'+t[1]+(t[2]? ' <span class="tbadge">'+t[2]+'</span>' : '')+'</button>'; }).join("")+'</div></div>';
+    '<div class="cal-topr">'+regPick+'<div class="cal-views" role="tablist">'+tabs.map(function(t){ return '<button type="button" data-ctab="'+t[0]+'" aria-selected="'+(CAL.tab===t[0])+'">'+t[1]+(t[2]? ' <span class="tbadge">'+t[2]+'</span>' : '')+'</button>'; }).join("")+'</div></div></div>';
   if(CAL.settings===null){ root.innerHTML=h+'<p class="c2-sub">Loading the calendar…</p>'; calWire(); return; }
   h+=calPendBar();
   var body;

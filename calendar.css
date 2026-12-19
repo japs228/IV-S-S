@@ -865,6 +865,7 @@
 .calx button.ch.thv{border:0;cursor:pointer;min-height:0;font-family:inherit}
 .calx .cal-top{align-items:flex-start;margin-bottom:12px}
 .calx .cal-h{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.calx .cal-topr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .calx .cal-regpick{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--dim)}
 .calx .cal-regpick select{font-size:14px;font-weight:700;padding:4px 8px;min-height:34px;border-radius:8px;width:auto}
 .calx .cal-yr{display:inline-flex;align-items:center;gap:4px;font-size:18px}
@@ -888,7 +889,7 @@
 .calx .ac-tr select{width:auto}
 .calx .ac-tbl .ac-th,.calx .ac-tbl .ac-tr{grid-template-columns:1.6fr 1fr 1fr auto}
 .calx .cr-b .cr-st{align-self:center;margin-right:6px}
-@media (max-width:760px){ .calx .db-top.db-r4{grid-template-columns:1fr 1fr} .calx .fgrid{grid-template-columns:1fr} .calx .cal-top{flex-direction:column} .calx .ac-tbl .ac-tr{grid-template-columns:1fr auto} }
+@media (max-width:760px){ .calx .db-top.db-r4{grid-template-columns:1fr 1fr} .calx .fgrid{grid-template-columns:1fr} .calx .cal-top{flex-direction:column} .calx .cal-topr{align-items:flex-start;width:100%} .calx .ac-tbl .ac-tr{grid-template-columns:1fr auto} }
 .calx .pb-row > *{min-width:0}
 .calx .pb-bar .odp{white-space:normal}
 .calx .db-rt{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
