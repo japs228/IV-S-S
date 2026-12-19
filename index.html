@@ -534,7 +534,9 @@
   details.srcdir > summary span{font-weight:400;color:var(--dim);font-size:13.5px}
   .srcdir .in{border-top:1px solid var(--border);padding:6px 16px 16px}
   .srcdir h4{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin:16px 0 4px}
-  .srcrow{padding:7px 0;border-bottom:1px solid var(--border)}
+  .srcrow{padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .srcrow .srcmain{flex:1;min-width:0}
+  .srcrow>[data-srcdel]{flex-shrink:0;margin-left:auto}
   .srcpill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;line-height:18px;border:1px solid transparent;vertical-align:1px;margin-left:6px;cursor:default}
   .srcpill.ok{background:#e7f6ec;color:#17663a;border-color:#bfe5cc}
   .srcpill.broken{background:#fdecec;color:#b42318;border-color:#f5c2c0}
@@ -12006,8 +12008,8 @@ function renderSources(){
   var groups={}; shown.forEach(function(s){ (groups[s.group||"Sources"]=groups[s.group||"Sources"]||[]).push(s); });
   host.innerHTML=Object.keys(groups).sort().map(function(g){
     return "<h4>"+esc(g)+"</h4>"+groups[g].map(function(s){
-      return '<div class="srcrow"><span class="tp">'+esc(s.kind)+'</span><span class="nm">'+esc(s.name)+'</span>'+srcPill(s)+'<br><a href="'+esc(s.url)+'" target="_blank" rel="noreferrer">'+esc(s.url)+'</a>'+(s.note?'<div class="nt">'+esc(s.note)+'</div>':"")+
-      (canWrite()? ' <button type="button" class="btn small danger" data-srcdel="'+s.id+'">Remove</button>' : '')+'</div>';
+      return '<div class="srcrow"><div class="srcmain"><span class="tp">'+esc(s.kind)+'</span><span class="nm">'+esc(s.name)+'</span>'+srcPill(s)+'<br><a href="'+esc(s.url)+'" target="_blank" rel="noreferrer">'+esc(s.url)+'</a>'+(s.note?'<div class="nt">'+esc(s.note)+'</div>':"")+'</div>'+
+      (canWrite()? '<button type="button" class="btn small danger" data-srcdel="'+s.id+'" aria-label="Remove '+esc(s.name)+'">Remove</button>' : '')+'</div>';
     }).join("");
   }).join("") || '<p style="color:var(--dim)">'+(state.srcFilter && state.sources.length? 'No sources match this filter.' : 'No sources yet for this region.')+'</p>';
   host.querySelectorAll("[data-srcdel]").forEach(function(b){
