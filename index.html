@@ -5333,7 +5333,8 @@ function renderRolesMatrix(){
   /* Grouped by area: Access, Bulletin, Calendar, Setup, Users. */
   var groups=[
     ["Access",[
-      ["Region","Which regions they can open.",O("One or all"),O("One or all"),"One","All","All"]
+      ["Region","Which regions they can open.",O("One or all"),O("One or all"),"One","All","All"],
+      ["Switch regions on the bulletin","The View region dropdown on the bulletin page. Shown only to people with access to all regions.",O("If all regions"),O("If all regions"),N,Y,Y]
     ]],
     ["Bulletin",[
       ["Preview bulletins","See bulletin previews, draft or approved; download, print and email.",Y,Y,Y,Y,Y],
@@ -5342,7 +5343,8 @@ function renderRolesMatrix(){
       ["Status by Region and Analytics","The all-region bulletin pages.",N,N,N,Y,Y]
     ]],
     ["Calendar",[
-      ["Calendar","None, View, Edit or National; a Region lead can give calendar access in their region.",O("As set"),O("As set"),O("As set"),"National","National"]
+      ["Calendar","None, View, Edit or National; a Region lead can give calendar access in their region.",O("As set"),O("As set"),O("As set"),"National","National"],
+      ["Switch regions on the calendar","The View region dropdown on the Calendar. Shown only to people with National calendar access.",O("If National"),O("If National"),O("If National"),Y,Y]
     ]],
     ["Setup",[
       ["JK List, news sources and calendar setup","The region's Setup tabs.",N,N,O("Own region"),Y,Y],
