@@ -713,6 +713,9 @@
   .bh-pick select{width:170px;min-height:2.3rem}
   .bh-pick[hidden]{display:none}
   .topbar .bh-pick{flex:0 0 auto;margin-left:auto}
+  #cal-pickslot:empty,body:not(.cal-active) #cal-pickslot{display:none}
+  body.cal-active #bul-head,body.nat-active #bul-head,body.ana-active #bul-head{display:none !important} /* the bulletin heading belongs to the bulletin page only */
+  #cal-pickslot .bh-pick{margin:0}
   .bh-opts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
   @media (max-width:700px){ .bh-r{align-items:stretch;width:100%} .bh-pick select{flex:1;width:auto} .bh-opts{justify-content:flex-start} }
   @media (max-width:560px){ .tb-t{font-size:22px} }
@@ -1410,7 +1413,7 @@
   @media (max-width:700px){ .ana-tiles{grid-template-columns:repeat(2,1fr)} .ana-wlist{grid-template-columns:1fr} .ana-big{font-size:26px} .ana-row{grid-template-columns:96px 1fr 24px 64px} }
   @media (max-width:460px){ .ana-multi{grid-template-columns:1fr} }
 </style>
-<link rel="stylesheet" href="calendar.css?v=2026-12-19d">
+<link rel="stylesheet" href="calendar.css?v=2026-12-19e">
 <style>
   /* Sidebar sections (IV Workspace): Calendar, Bulletin, Admin. Each folds open or shut. */
   #drawer .dr-sec{display:flex;align-items:center;width:100%;border:0;background:none;margin:10px 0 2px;padding:6px 10px;min-height:0;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);cursor:pointer;border-radius:8px}
@@ -1587,6 +1590,7 @@
       <div class="tb-sub" id="hdr-sub">Select a region</div>
       <div class="tb-s" id="hdr-covers"></div>
     </div>
+    <div class="bh-pick" id="cal-pickslot"></div>
     <div class="draftswitch" id="draft-switch" role="group" aria-label="Bulletins in progress"></div>
     <div class="views" role="tablist" aria-label="View">
       <button type="button" role="tab" data-view="editor" aria-selected="false">Edit</button>
@@ -4528,7 +4532,7 @@ function syncHeaderRegion(){
   /* The subheading names whose page it is: a region, or National. */
   var rl=function(sl){ return sl? regionBySlot(+sl).label : "National"; };
   if(onSettingsPage()){ setHeader("Settings", state.view==="users"? (isRegionAdmin()? rl(myRegion) : "National") : (state.slot? rl(state.slot) : "National")); return; }
-  if(typeof CAL!=="undefined" && CAL.active){ setHeader("Calendar", rl(CAL.slot)); return; }
+  if(typeof CAL!=="undefined" && CAL.active){ setHeader("Calendar", ""); return; } /* the Calendar's page heading names the region */
   if(ANA.active && isAdmin()){ setHeader("Bulletin", rl(state.slot)); return; }
   if(NAT.active){ setHeader("Bulletin", "National"); return; }
   if(state.slot){ setHeader("Bulletin", (state.view==="editor" || state.view==="preview")? "" : rl(state.slot)); return; } /* the page heading already names the region */
@@ -12508,6 +12512,6 @@ $("btn-refresh").addEventListener("click",function(){
 })(window);
 })();
 </script>
-<script src="calendar.js?v=2026-12-19d"></script>
+<script src="calendar.js?v=2026-12-19e"></script>
 </body>
 </html>
