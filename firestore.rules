@@ -13,7 +13,14 @@ rules_version = '2';
 //
 // The model (mirrors the app):
 //   userroles/{uid}      {email, displayName, role, region} — role is one of
-//                        "superadmin" | "admin" | "editor" | "reader"
+//                        "superadmin" | "admin" | "regionadmin" | "editor" | "reader"
+//                        ("admin" is shown as National Admin. A
+//                        "regionadmin" — Regional Admin — must carry a
+//                        region: they edit and approve that region,
+//                        run its Setup, and manage its Readers and
+//                        Editors. A National Admin can make Regional
+//                        Admins; only a Super Admin makes National
+//                        Admins and Super Admins.)
 //                        (Part E tiers: superadmin > admin > editor >
 //                        reader). A signed-in user with NO role doc
 //                        has no access at all. A Super Admin can
@@ -74,7 +81,7 @@ service cloud.firestore {
       return isAdmin() || isSuperAdmin();
     }
     function isWriter() {
-      return hasRole() && (myRole() == 'editor' || myRole() == 'admin' || myRole() == 'superadmin');
+      return hasRole() && (myRole() in ['editor', 'regionadmin', 'admin', 'superadmin']);
     }
     // Regional users: the role doc's optional region limits which
     // region's data a Reader/Editor can reach. Admin tiers and users
@@ -84,6 +91,20 @@ service cloud.firestore {
     }
     function canSeeSlot(slot) {
       return isAdminTier() || myRegion() == null || myRegion() == slot;
+    }
+    // Regional Admin: an admin for one region (their role doc's region).
+    function isRegionAdmin() {
+      return hasRole() && myRole() == 'regionadmin' && myRegion() != null;
+    }
+    // A Reader / Editor of the Regional Admin's own region, as written.
+    function raTarget() {
+      return request.resource.data.role in ['reader', 'editor']
+        && request.resource.data.get('region', null) == myRegion();
+    }
+    // ...and as it stands now.
+    function raOwns() {
+      return resource.data.role in ['reader', 'editor']
+        && resource.data.get('region', null) == myRegion();
     }
     // Section-limited editors: an Editor whose role doc carries a
     // "sections" list (e.g. ['counts','glance','stories']) may change
@@ -105,7 +126,7 @@ service cloud.firestore {
     // (any role), or any admin tier. Approving or un-approving a
     // bulletin — a status change to or from 'approved' — needs it.
     function canApprove() {
-      return isAdminTier() || (hasRole() && get(rolePath()).data.get('approve', false) == true);
+      return isAdminTier() || isRegionAdmin() || (hasRole() && get(rolePath()).data.get('approve', false) == true);
     }
     // Approving needs Approval (or an admin tier); reopening an
     // approved bulletin (approved -> review/draft) needs an admin tier.
@@ -145,7 +166,7 @@ service cloud.firestore {
     // Directory: a user may create/update only their own entry;
     // admins (Users panel) and the entry's owner may read it.
     match /userdirectory/{uid} {
-      allow read: if isAdminTier() || (signedIn() && request.auth.uid == uid);
+      allow read: if isAdminTier() || isRegionAdmin() || (signedIn() && request.auth.uid == uid);
       allow create, update: if signedIn() && request.auth.uid == uid;
       allow delete: if isAdminTier();
     }
@@ -155,11 +176,17 @@ service cloud.firestore {
     // plus the one-time bootstrap create described in the header.
     match /userroles/{uid} {
       allow read: if isAdminTier() || (signedIn() && request.auth.uid == uid)
+        // a Regional Admin sees the people of their own region
+        || (isRegionAdmin() && resource.data.get('region', null) == myRegion())
         // a calendar region lead sees the people in their own region
         || (calLead() && resource.data.get('region', null) == myRegion());
       allow create: if isSuperAdmin()
-        // An Admin may create only Reader/Editor role docs.
-        || (isAdmin() && request.resource.data.role in ['reader', 'editor'])
+        // A National Admin may create Reader/Editor/Regional Admin role
+        // docs (a Regional Admin always with a region).
+        || (isAdmin() && (request.resource.data.role in ['reader', 'editor']
+            || (request.resource.data.role == 'regionadmin' && request.resource.data.get('region', null) != null)))
+        // A Regional Admin: a Reader/Editor of their own region only.
+        || (isRegionAdmin() && request.auth.uid != uid && raTarget())
         // Fresh-directory bootstrap: the first claimant becomes
         // Super Admin directly (the app writes "superadmin").
         || (signedIn() && request.auth.uid == uid
@@ -191,7 +218,9 @@ service cloud.firestore {
       // writes that sentinel in the same batch as the promotion).
       allow update: if isSuperAdmin()
         || (isAdmin() && !(resource.data.role in ['admin', 'superadmin'])
-            && request.resource.data.role in ['reader', 'editor'])
+            && (request.resource.data.role in ['reader', 'editor']
+                || (request.resource.data.role == 'regionadmin' && request.resource.data.get('region', null) != null)))
+        || (isRegionAdmin() && request.auth.uid != uid && raOwns() && raTarget())
         || (isAdmin() && request.auth.uid == uid
             && request.resource.data.role == 'superadmin'
             && !exists(/databases/$(database)/documents/appmeta/superadmin))
@@ -206,7 +235,8 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cal', 'updatedAt'])
             && request.resource.data.cal in ['none', 'view', 'edit']);
       allow delete: if isSuperAdmin()
-        || (isAdmin() && !(resource.data.role in ['admin', 'superadmin']));
+        || (isAdmin() && !(resource.data.role in ['admin', 'superadmin']))
+        || (isRegionAdmin() && request.auth.uid != uid && raOwns());
     }
 
     // Bootstrap sentinel: readable by any signed-in user (the app
@@ -247,19 +277,26 @@ service cloud.firestore {
     // pending doc is deleted (by the new role holder or an admin).
     match /pendingroles/{email} {
       allow read: if isAdminTier()
+        || (isRegionAdmin() && resource.data.get('region', null) == myRegion())
         || (signedIn() && request.auth.token.email.lower() == email)
         || (calLead() && resource.data.get('region', null) == myRegion());
       // A Super Admin may pre-assign any role; an Admin only
       // Reader/Editor (the same cap as the Users page).
       allow create: if isSuperAdmin()
-        || (isAdmin() && request.resource.data.role in ['reader', 'editor'])
+        || (isAdmin() && (request.resource.data.role in ['reader', 'editor']
+            || (request.resource.data.role == 'regionadmin' && request.resource.data.get('region', null) != null)))
+        || (isRegionAdmin() && raTarget())
         || leadPending();
       allow update: if isSuperAdmin()
-        || (isAdmin() && request.resource.data.role in ['reader', 'editor'])
+        || (isAdmin() && !(resource.data.role in ['admin', 'superadmin'])
+            && (request.resource.data.role in ['reader', 'editor']
+                || (request.resource.data.role == 'regionadmin' && request.resource.data.get('region', null) != null)))
+        || (isRegionAdmin() && raOwns() && raTarget())
         || (leadPending() && resource.data.get('region', null) == myRegion()
             && resource.data.role == 'reader' && resource.data.get('calLead', false) == false);
       allow delete: if isSuperAdmin()
         || (isAdmin() && !(resource.data.role in ['admin', 'superadmin']))
+        || (isRegionAdmin() && raOwns())
         || (calLead() && resource.data.get('region', null) == myRegion()
             && resource.data.role == 'reader' && resource.data.get('calLead', false) == false)
         || (signedIn() && request.auth.token.email.lower() == email);
