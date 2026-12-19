@@ -45,10 +45,9 @@ var CAL_VERTS=[
   {k:"dmt", label:"DMT", color:"#0f766e"},
   {k:"tech", label:"Technology", color:"#0369a1"}
 ];
-/* Kinds of calendar item. Items saved before these four existed carry
-   type "initiative" (shown as Program) or "meeting"; calType() maps them. */
-var CAL_TYPES={program:"Program", training:"Training", event:"Event", meeting:"Meeting"};
-function calType(it){ var t=(it && it.type)||""; if(t==="initiative" || !CAL_TYPES[t]) return "program"; return t; }
+/* Kinds of calendar item; anything unknown or missing counts as an Initiative. */
+var CAL_TYPES={initiative:"Initiative", training:"Training", event:"Event", meeting:"Meeting"};
+function calType(it){ var t=(it && it.type)||""; return CAL_TYPES[t]? t : "initiative"; }
 function calTypeOk(it){ return !CAL.ftype || calType(it)===CAL.ftype; }
 var CAL_STEPS=[
   ["theme","Themes","Themes for a month or a stretch of months. Every region sees them."],
@@ -466,7 +465,7 @@ function calBars(){
     }).join("") : '<div class="pb-empty">Nothing planned</div>')+'</div></div>';
   });
   var canAny= CAL.slot? calCanEditSlot(CAL.slot) : calNat();
-  h+='</div><div class="pb-key"><span><i class="k program"></i>Program (can span months)</span><span><i class="k training"></i>Training</span><span><i class="k event"></i>Event</span><span><i class="k meeting"></i>Meeting</span><span>◆ Required for every region</span><span>'+
+  h+='</div><div class="pb-key"><span><i class="k initiative"></i>Initiative (can span months)</span><span><i class="k training"></i>Training</span><span><i class="k event"></i>Event</span><span><i class="k meeting"></i>Meeting</span><span>◆ Required for every region</span><span>'+
     (!canAny? 'Click an item for details' : CAL.slot? 'Click an item for details · drag your own '+esc(calRegLabel(CAL.slot))+' items to move them · National items are fixed (suggest a change instead)' : 'Click an item for details · drag to move it · drag its right edge to change how long it runs')+'</span></div>';
   return h;
 }
@@ -630,7 +629,7 @@ function calReadWho(box){
 /* Add or edit form. kind = theme | national | regional | required. */
 function calOpenForm(it, kind, m){
   var R=CAL.slot, isNew=!it, own=!!R;
-  it=it||{title:"", v:(calVerts()[0]||{}).k, type:"program", step:kind, s:m||0, e:m||0, regions:null, centers:null, freq:"", bulletin:false, notes:""};
+  it=it||{title:"", v:(calVerts()[0]||{}).k, type:"initiative", step:kind, s:m||0, e:m||0, regions:null, centers:null, freq:"", bulletin:false, notes:""};
   var st=it.step, theme=st==="theme";
   var stepLbl=(CAL_STEPS.filter(function(s){ return s[0]===st; })[0]||["","Item"])[1];
   var h=calHead('<span class="vt" style="color:var(--dim)">'+esc(own? calRegLabel(R) : "National")+' · '+esc(stepLbl)+'</span>', isNew? (theme? 'Add a theme' : own? 'Add a regional event' : 'Add '+(st==="required"? 'a required initiative' : st==="national"? 'a national event' : 'a regional event')) : 'Edit '+esc(it.title))+
