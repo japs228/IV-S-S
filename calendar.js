@@ -79,10 +79,10 @@ function calNat(){ return calLevel()==="national"; }
 function calCanEditSlot(slot){
   if(calNat()) return true;
   if(calLevel()!=="edit" || !slot) return false;
-  var lr=lockedRegion(); return !lr || lr===slot;
+  return canSeeRegion(slot);
 }
 function calIsLead(){ return !isAdmin() && !!(typeof myCalLead!=="undefined" && myCalLead) && !!lockedRegion(); }
-function calBroad(){ return calNat() || !lockedRegion(); } /* may read every region's data */
+function calBroad(){ return calNat() || !regionLimited(); } /* may read every region's data */
 
 /* ---------- small helpers ---------- */
 function calVerts(){ var v=CAL.settings && Array.isArray(CAL.settings.verts) && CAL.settings.verts.length? CAL.settings.verts : CAL_VERTS; return v; }
@@ -232,8 +232,8 @@ function calUnsub(){ CAL.subs.forEach(function(u){ try{ u(); }catch(e){} }); CAL
 function calSubscribe(){
   if(!currentUser || !calOn()) return;
   var t=calToday(), years=[CAL.year, t.y, t.y+1].filter(function(y,i,a){ return a.indexOf(y)===i; });
-  var lr=lockedRegion(), broad=calBroad();
-  var key=years.join(",")+"|"+(broad? "all" : lr)+"|"+calLevel();
+  var mine=allowedRegions()||[], broad=calBroad();
+  var key=years.join(",")+"|"+(broad? "all" : mine.join("+"))+"|"+calLevel();
   if(key===CAL.subKey) return;
   calUnsub(); CAL.subKey=key; CAL.items={}; CAL.regs={}; CAL.reqs={};
   var buckets={};
@@ -245,12 +245,17 @@ function calSubscribe(){
       CAL.subs.push(db.collection("calregion").where("year","==",y).onSnapshot(function(snap){ snap.docChanges().forEach(function(c){ if(c.type==="removed") delete CAL.regs[c.doc.id]; else CAL.regs[c.doc.id]=c.doc.data(); }); calRender(); }, calErr));
     } else {
       CAL.subs.push(db.collection("calitems").where("year","==",y).where("slot","==",null).onSnapshot(itemsSnap("n"+y), calErr));
-      CAL.subs.push(db.collection("calitems").where("year","==",y).where("slot","==",lr).onSnapshot(itemsSnap("r"+y), calErr));
-      CAL.subs.push(db.collection("calregion").doc(y+"_"+lr).onSnapshot(function(s){ if(s.exists) CAL.regs[s.id]=s.data(); else delete CAL.regs[s.id]; calRender(); }, calErr));
+      mine.forEach(function(lr){
+        CAL.subs.push(db.collection("calitems").where("year","==",y).where("slot","==",lr).onSnapshot(itemsSnap("r"+y+"_"+lr), calErr));
+        CAL.subs.push(db.collection("calregion").doc(y+"_"+lr).onSnapshot(function(s){ if(s.exists) CAL.regs[s.id]=s.data(); else delete CAL.regs[s.id]; calRender(); }, calErr));
+      });
     }
   });
-  var rq= broad? db.collection("calrequests") : db.collection("calrequests").where("slot","==",lr);
-  CAL.subs.push(rq.onSnapshot(function(snap){ CAL.reqs={}; snap.forEach(function(d){ var x=d.data(); x.id=d.id; CAL.reqs[d.id]=x; }); calRender(); renderCalBadge(); }, calErr));
+  var rqs= broad? [db.collection("calrequests")] : mine.map(function(lr){ return db.collection("calrequests").where("slot","==",lr); }), rqb={};
+  rqs.forEach(function(rq, i){
+    CAL.subs.push(rq.onSnapshot(function(snap){ var b=rqb[i]={}; snap.forEach(function(d){ var x=d.data(); x.id=d.id; b[d.id]=x; });
+      CAL.reqs={}; Object.keys(rqb).forEach(function(k){ Object.keys(rqb[k]).forEach(function(id){ CAL.reqs[id]=rqb[k][id]; }); }); calRender(); renderCalBadge(); }, calErr));
+  });
   CAL.subs.push(db.collection("calsettings").doc("main").onSnapshot(function(s){ CAL.settings=s.exists? s.data() : {}; calRender(); }, calErr));
 }
 function calLoadCenters(slot){
@@ -296,10 +301,12 @@ function calRender(){
   if(!calOn()){ root.innerHTML='<section class="card"><h3>Calendar</h3><p class="c2-sub">You do not have calendar access yet. Ask your region lead or an admin.</p></section>'; return; }
   var who= CAL.slot? calRegLabel(CAL.slot) : "National";
   var tabs=calTabsFor(); if(!tabs.some(function(t){ return t[0]===CAL.tab; })) CAL.tab="dash";
+  calSetHeader();
   var h='';
   if(CAL.err) h+='<div class="ro-note" style="background:#fdecea;color:#8a1c12">Something went wrong: '+esc(CAL.err)+' <button type="button" class="lnk" id="cal-errx">Dismiss</button></div>';
-  var regPick= calNat()? '<label class="cal-regpick">View <select id="cal-regpick" aria-label="Which calendar to view"><option value="national"'+(CAL.slot? '' : ' selected')+'>National</option>'+
-    REGIONS.map(function(r){ return '<option value="'+r.slot+'"'+(CAL.slot===r.slot? ' selected' : '')+'>'+esc(r.label)+'</option>'; }).join("")+'</select></label>' : '';
+  var pickAl= calNat()? null : allowedRegions(), pickList= REGIONS.filter(function(r){ return !pickAl || pickAl.indexOf(r.slot)>=0; });
+  var regPick= (calNat() || (pickAl && pickAl.length>1))? '<label class="cal-regpick">View <select id="cal-regpick" aria-label="Which calendar to view">'+(calNat()? '<option value="national"'+(CAL.slot? '' : ' selected')+'>National</option>' : '')+
+    pickList.map(function(r){ return '<option value="'+r.slot+'"'+(CAL.slot===r.slot? ' selected' : '')+'>'+esc(r.label)+'</option>'; }).join("")+'</select></label>' : '';
   h+='<div class="c2-hd cal-top"><div><h3 class="cal-h">'+esc(who)+' calendar <span class="cal-yr"><button type="button" class="btn small" data-cy="-1" aria-label="Previous year">‹</button><b>'+CAL.year+'</b><button type="button" class="btn small" data-cy="1" aria-label="Next year">›</button></span></h3>'+
     '<p class="c2-sub">'+(CAL.slot? "Your region's plan: National's items for "+esc(who)+", plus your own." : "The national plan, and how every region is doing.")+(calLevel()==="view" || (CAL.slot && !calCanEditSlot(CAL.slot)) || (!CAL.slot && !calNat())? ' <span class="aud">View only</span>' : '')+'</p></div>'+
     '<div class="cal-topr">'+regPick+'<div class="cal-views" role="tablist">'+tabs.map(function(t){ return '<button type="button" data-ctab="'+t[0]+'" aria-selected="'+(CAL.tab===t[0])+'">'+t[1]+(t[2]? ' <span class="tbadge">'+t[2]+'</span>' : '')+'</button>'; }).join("")+'</div></div></div>';
@@ -828,10 +835,11 @@ function calWire(){
   if(rp) rp.onchange=function(){
     var v=rp.value, slot= v==="national"? null : +v;
     if(calPendCount()){ rp.value= CAL.slot? String(CAL.slot) : "national"; calAskPend(function(){ rp.value=v; rp.onchange(); }); return; }
+    if(!calNat()){ if(slot) switchRegion(slot); return; } /* a user with a few regions: the calendar follows their region */
     CAL.pickBase= (NAT.active || !state.slot)? null : state.slot;
     CAL.pick=slot;
     if(slot!==CAL.slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; }
-    var hr=$("hdr-region"); if(hr) hr.textContent=calHeaderText();
+    calSetHeader();
     calRender();
   };
   var root=$("cal-root"); if(!root) return;
@@ -887,8 +895,8 @@ function calWire(){
 /* The calendar follows the drawer's region picker: National (or no
    region) shows the national calendar, a region shows that region's. */
 function calModeFromPicker(){
-  var lr=lockedRegion();
-  if(lr) return lr;
+  var al=allowedRegions();
+  if(al && !calNat()) return al.indexOf(state.slot)>=0? state.slot : al[0]; /* a regional user sees their own region(s) */
   /* A National-level user can switch to any region's calendar from the
      "View" menu in the calendar header (CAL.pick); null = National. */
   var base= (NAT.active || !state.slot)? null : state.slot;
@@ -930,7 +938,11 @@ function calApplyGate(){
   var slot=calModeFromPicker();
   if(slot!==CAL.slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; calRender(); }
 }
-function calHeaderText(){ return (CAL.slot? calRegLabel(CAL.slot) : "National")+" · Calendar"; }
+function calHeaderText(){ return CAL.slot? calRegLabel(CAL.slot) : "National"; }
+function calSetHeader(){
+  var hr=$("hdr-region"), sb=$("hdr-sub"); if(!hr || !CAL.active) return;
+  hr.textContent="Calendar"; if(sb){ sb.textContent=calHeaderText(); sb.hidden=false; }
+}
 function calSignedOut(){ CAL.pend={}; calUnsub(); calLeave(); CAL.items={}; CAL.regs={}; CAL.reqs={}; CAL.settings=null; CAL.centers={}; CAL.people=null; }
 document.addEventListener("keydown",function(e){ if(e.key==="Escape" && $("cal-modal") && !$("cal-modal").hidden) calCloseModal(); });
 (function(){ var m=$("cal-modal"); if(m) m.addEventListener("click",function(e){ if(e.target===m) calCloseModal(); }); })();
@@ -994,7 +1006,7 @@ function renderCalSetup(){
   $("cs-add").onclick=function(){ var n=($("cs-new").value||"").trim(); if(!n) return; read(); var k=n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||("ws"+Date.now());
     while(work.some(function(v){ return v.k===k; })) k+="-2"; work.push({k:k, label:n, color:$("cs-col").value, security:false}); calSaveSettings({verts:work}).then(renderCalSetup).catch(function(e){ $("cs-st").textContent="Could not save: "+e.message; }); };
   host.querySelectorAll("[data-vdel]").forEach(function(b){ b.onclick=function(){ read(); work.splice(+b.getAttribute("data-vdel"),1); calSaveSettings({verts:work}).then(renderCalSetup).catch(function(e){ $("cs-st").textContent="Could not save: "+e.message; }); }; });
-  host.querySelectorAll("[data-csyear]").forEach(function(b){ b.onclick=function(){ CAL.year=+b.getAttribute("data-csyear"); CAL.tab="plan"; CAL.step="review"; if(state.slot && !lockedRegion()){ setNational(true); } openCalendar(); }; });
+  host.querySelectorAll("[data-csyear]").forEach(function(b){ b.onclick=function(){ CAL.year=+b.getAttribute("data-csyear"); CAL.tab="plan"; CAL.step="review"; if(state.slot && !regionLimited()){ setNational(true); } openCalendar(); }; });
   host.querySelectorAll("[data-csclear]").forEach(function(b){ b.onclick=function(){ calClearYearModal(+b.getAttribute("data-csclear")); }; });
   host.querySelectorAll("[data-setupgo]").forEach(function(b){ b.onclick=function(){ var t=document.querySelector('[data-setuptab="jk"]'); if(t) t.click(); }; });
   var cu=$("cs-users"); if(cu) cu.onclick=function(){ $("dr-users").click(); };

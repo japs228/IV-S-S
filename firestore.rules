@@ -32,7 +32,8 @@ rules_version = '2';
 //                        Optional sections (list of bulletin section
 //                        keys) on an Editor limits which sections they
 //                        may change; see sectionsAllow().
-//                        Optional region (slot 1-7) on a Reader/Editor
+//                        Optional region (slot 1-7), or a "regions" list
+//                        for a few regions, on a Reader/Editor
 //                        makes them a regional user: they can read and
 //                        write only that region's data. No region, or
 //                        any admin tier, means every region.
@@ -89,8 +90,18 @@ service cloud.firestore {
     function myRegion() {
       return get(rolePath()).data.get('region', null);
     }
+    // A few regions: a Reader/Editor's role doc may carry a "regions"
+    // list instead of one region; they reach only those regions.
+    function myRegions() {
+      return get(rolePath()).data.get('regions', null);
+    }
+    function allRegions() {
+      return isAdminTier() || (myRegion() == null && myRegions() == null);
+    }
     function canSeeSlot(slot) {
-      return isAdminTier() || myRegion() == null || myRegion() == slot;
+      return allRegions()
+        || (myRegion() != null && myRegion() == slot)
+        || (myRegions() != null && myRegions().hasAny([slot]));
     }
     // Regional Admin: an admin for one region (their role doc's region).
     function isRegionAdmin() {
@@ -99,7 +110,8 @@ service cloud.firestore {
     // A Reader / Editor of the Regional Admin's own region, as written.
     function raTarget() {
       return request.resource.data.role in ['reader', 'editor']
-        && request.resource.data.get('region', null) == myRegion();
+        && request.resource.data.get('region', null) == myRegion()
+        && request.resource.data.get('regions', null) == null;
     }
     // ...and as it stands now.
     function raOwns() {
@@ -200,6 +212,8 @@ service cloud.firestore {
                == request.resource.data.role
             && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('region', null)
                == request.resource.data.get('region', null)
+            && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('regions', null)
+               == request.resource.data.get('regions', null)
             && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('sections', null)
                == request.resource.data.get('sections', null)
             && get(/databases/$(database)/documents/pendingroles/$(request.auth.token.email.lower())).data.get('approve', false)
@@ -264,6 +278,7 @@ service cloud.firestore {
       return calLead()
         && request.resource.data.role == 'reader'
         && request.resource.data.get('region', null) == myRegion()
+        && request.resource.data.get('regions', null) == null
         && request.resource.data.get('approve', false) == false
         && request.resource.data.get('sections', null) == null
         && request.resource.data.get('calLead', false) == false
@@ -332,8 +347,8 @@ service cloud.firestore {
       allow delete: if isWriter() && canSeeSlot(resource.data.get('slot', null));
     }
     match /regionmeta/{doc} {
-      allow read: if hasRole() && (isAdminTier() || myRegion() == null || doc == 'slot_' + string(myRegion()));
-      allow write: if isWriter() && (isAdminTier() || myRegion() == null || doc == 'slot_' + string(myRegion()));
+      allow read: if hasRole() && (allRegions() || (doc.matches('slot_[0-9]+') && canSeeSlot(int(doc.split('_')[1]))));
+      allow write: if isWriter() && (allRegions() || (doc.matches('slot_[0-9]+') && canSeeSlot(int(doc.split('_')[1]))));
     }
 
     // Incident reports pulled from the regional incident portal by the
