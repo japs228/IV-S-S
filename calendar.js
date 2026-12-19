@@ -481,7 +481,10 @@ function calCalHtml(){
 }
 function calMonthList(){
   var a=CAL.m, r=CAL.slot, items=calCalItems().filter(function(it){ var f=calEff(it, r); return it.step!=="theme" && f.e>=a && f.s<=a; });
-  var h='';
+  var vcol={}; calVerts().forEach(function(v){ vcol[v.k]=v.color; });
+  var thm=calCalItems().filter(function(it){ var f=calEff(it, r); return it.step==="theme" && (!CAL.vert || it.v===CAL.vert) && f.e>=a && f.s<=a; });
+  var h= thm.length? '<div class="nml-thm"><span class="nml-thl">★ Themes</span>'+thm.map(function(it){ var f=calEff(it, r);
+    return '<button type="button" class="pb-pill" data-cid="'+esc(it.id)+'" style="--vc:'+esc(vcol[it.v]||"#8a6d1f")+'">'+esc(it.title)+(f.e!==f.s? ' <small>'+calSpan(f.s,f.e)+'</small>' : '')+'</button>'; }).join("")+'</div>' : '';
   h+='<div class="nml">';
   calVerts().filter(function(v){ return !CAL.vert || CAL.vert===v.k; }).forEach(function(v){
     var l=items.filter(function(it){ return it.v===v.k; });
@@ -498,6 +501,17 @@ function calBars(){
   var h='<div class="pb n'+n+'" style="--n:'+n+'"><div class="pb-row pb-head"><div class="pb-l">'+(n===12? CAL.year : 'Q'+(a/3+1)+' '+CAL.year)+'</div>';
   for(var i=a;i<=b;i++) h+='<div class="pb-m'+(CAL.year===t.y && i===t.m? ' now' : '')+'"><button type="button" data-cmonth="'+i+'">'+(n<12? MONTHS[i] : MSHORT[i])+'</button></div>';
   h+='</div>';
+  /* Themes (holidays, awareness months, main events) ride on top as
+     pills that stretch across the months they cover. */
+  var vcol={}; calVerts().forEach(function(v){ vcol[v.k]=v.color; });
+  var thm=calCalItems().filter(function(it){ var f=calEff(it, r); return it.step==="theme" && (!CAL.vert || it.v===CAL.vert) && f.e>=a && f.s<=b; })
+    .sort(function(x,y){ var fx=calEff(x, r), fy=calEff(y, r); return fx.s-fy.s || (fy.e-fy.s)-(fx.e-fx.s); });
+  var tl=[];
+  thm.forEach(function(it){ var f=calEff(it, r); for(var i=0;i<tl.length;i++){ if(tl[i].every(function(q){ var g=calEff(q, r); return g.e<f.s || g.s>f.e; })){ tl[i].push(it); return; } } tl.push([it]); });
+  h+='<div class="pb-row pb-v pb-thm"><div class="pb-l"><i class="thi">★</i>Themes</div><div class="pb-lanes">'+(tl.length? tl.map(function(l){
+    return '<div class="pb-lane">'+l.map(function(it){ var f=calEff(it, r), s=Math.max(f.s,a), e=Math.min(f.e,b), cl=f.s<a, cr=f.e>b;
+      return '<button type="button" class="pb-pill" data-cid="'+esc(it.id)+'" style="--vc:'+esc(vcol[it.v]||"#8a6d1f")+';grid-column:'+(s-a+1)+' / '+(e-a+2)+'" title="Theme: '+esc(it.title)+(f.e!==f.s? ' ('+calSpan(f.s,f.e)+')' : '')+'">'+(cl? '‹ ' : '')+esc(it.title)+(cr? ' ›' : '')+'</button>'; }).join("")+'</div>';
+  }).join("") : '<div class="pb-empty">No themes</div>')+'</div></div>';
   calVerts().filter(function(v){ return !CAL.vert || CAL.vert===v.k; }).forEach(function(v){
     var items=calCalItems().filter(function(it){ var f=calEff(it, r); return it.v===v.k && it.step!=="theme" && f.e>=a && f.s<=b; });
     var lanes=[];
