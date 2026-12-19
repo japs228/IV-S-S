@@ -783,6 +783,11 @@
   .rmatrix .y{color:#1baf7a;font-weight:800}
   .rmatrix .o{color:var(--dim);font-size:12px;font-weight:600}
   .rmatrix tr.rmgroup th{text-align:left;background:#f1f4f9;color:#1d3b66;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:7px 8px}
+  .rmatrix .rmtoggle{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:24px}
+  .rmatrix .rmtoggle small{font-weight:700;color:var(--dim);letter-spacing:0}
+  .rmatrix .rmcaret{display:inline-block;transition:transform .15s}
+  .rmatrix tr.shut .rmcaret{transform:rotate(-90deg)}
+  .rmatrix .rmtoggle:focus-visible{outline:2px solid #1d3b66;outline-offset:2px;border-radius:4px}
   .rmatrix .n{color:var(--dim)}
   .rmwrap{overflow-x:auto}
   #leave-modal .box{background:var(--surface);color:var(--text);border-radius:14px;padding:22px 24px;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
@@ -1632,7 +1637,7 @@
         <p class="statusline" id="claim-super-status"></p>
       </div>
       <div class="card">
-        <h3>Roles &amp; permissions</h3>
+        <div class="cardhead"><h3>Roles &amp; permissions</h3><button type="button" class="btn small" id="rm-collapse-all">Collapse all</button></div>
         <p style="font-size:13px;color:var(--dim);margin:0 0 10px">What each role can do. A person’s role and extras (sections, Approval, Calendar, region) are set with <strong>Change access</strong> on the Users page, or when they are added.</p>
         <div id="roles-matrix"></div>
       </div>
@@ -5266,6 +5271,7 @@ document.querySelectorAll("[data-userstab]").forEach(function(b){
   b.addEventListener("click",function(){ usersTab=b.getAttribute("data-userstab"); renderUsersTab(); });
 });
 $("users-roles-link").addEventListener("click",function(e){ e.preventDefault(); usersTab="roles"; renderUsersTab(); window.scrollTo(0,0); });
+var rmCollapsed={}; /* permission groups folded on Roles & permissions */
 function renderRolesMatrix(){
   var host=$("roles-matrix"); if(!host) return;
   var Y='<span class="y" aria-label="Yes">✓</span>', N='<span class="n" aria-label="No">—</span>', O=function(t){ return '<span class="o">'+t+'</span>'; };
@@ -5296,8 +5302,15 @@ function renderRolesMatrix(){
     ]]
   ];
   host.innerHTML='<div class="rmwrap"><table class="rmatrix"><thead><tr><th>Permission</th><th>Reader<small>'+counts.reader+' people</small></th><th>Editor<small>'+counts.editor+' people</small></th><th>Regional Admin<small>'+counts.regionadmin+' people</small></th><th>National Admin<small>'+counts.admin+' people</small></th><th>Super Admin<small>'+counts.superadmin+' people</small></th></tr></thead><tbody>'+
-    groups.map(function(g){ return '<tr class="rmgroup"><th colspan="6" scope="colgroup">'+g[0]+'</th></tr>'+g[1].map(function(r){ return '<tr><td><strong>'+r[0]+'</strong><small>'+r[1]+'</small></td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td></tr>'; }).join(""); }).join("")+
+    groups.map(function(g){ var shut=!!rmCollapsed[g[0]]; return '<tr class="rmgroup'+(shut? ' shut' : '')+'"><th colspan="6" scope="colgroup"><button type="button" class="rmtoggle" data-rmgroup="'+g[0]+'" aria-expanded="'+!shut+'"><span class="rmcaret" aria-hidden="true">▾</span>'+g[0]+' <small>'+g[1].length+'</small></button></th></tr>'+g[1].map(function(r){ return '<tr data-rmin="'+g[0]+'"'+(shut? ' hidden' : '')+'><td><strong>'+r[0]+'</strong><small>'+r[1]+'</small></td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td></tr>'; }).join(""); }).join("")+
     '</tbody></table></div>';
+  host.querySelectorAll("[data-rmgroup]").forEach(function(b){ b.addEventListener("click",function(){
+    var g=b.getAttribute("data-rmgroup"); rmCollapsed[g]=!rmCollapsed[g]; renderRolesMatrix();
+  }); });
+  var ca=$("rm-collapse-all");
+  if(ca){ var allShut=groups.every(function(g){ return rmCollapsed[g[0]]; });
+    ca.textContent= allShut? "Expand all" : "Collapse all";
+    ca.onclick=function(){ groups.forEach(function(g){ rmCollapsed[g[0]]=!allShut; }); renderRolesMatrix(); }; }
 }
 function claimPendingRole(user){
   var email=String(user.email||"").toLowerCase();
