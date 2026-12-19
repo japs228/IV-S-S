@@ -711,6 +711,8 @@
   .bh-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
   .bh-pick{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--dim);margin:0}
   .bh-pick select{width:170px;min-height:2.3rem}
+  .bh-pick[hidden]{display:none}
+  .topbar .bh-pick{flex:0 0 auto;margin-left:auto}
   .bh-opts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
   @media (max-width:700px){ .bh-r{align-items:stretch;width:100%} .bh-pick select{flex:1;width:auto} .bh-opts{justify-content:flex-start} }
   .tb-sub{font-size:13.5px;font-weight:600;color:var(--dim);line-height:1.3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4526,7 +4528,7 @@ function syncHeaderRegion(){
   if(typeof CAL!=="undefined" && CAL.active){ setHeader("Calendar", rl(CAL.slot)); return; }
   if(ANA.active && isAdmin()){ setHeader("Bulletin", rl(state.slot)); return; }
   if(NAT.active){ setHeader("Bulletin", "National"); return; }
-  if(state.slot){ setHeader("Bulletin", rl(state.slot)); return; }
+  if(state.slot){ setHeader("Bulletin", (state.view==="editor" || state.view==="preview")? "" : rl(state.slot)); return; } /* the page heading already names the region */
   setHeader("Bulletin", isAdmin()? "National" : "Select a region");
 }
 function renderDrawer(){
@@ -8930,6 +8932,8 @@ function syncTopbar(){
   if(ds) opts.appendChild(ds);
   if(vw) opts.appendChild(vw);
   if(cv) $("bh-subslot").appendChild(cv);
+  /* the region View dropdown sits in the top header row, on the right */
+  var pw0=$("bh-pickwrap"), tb=document.querySelector(".topbar"); if(pw0 && tb) tb.appendChild(pw0);
   sel.addEventListener("change",function(){
     var v=+sel.value; if(!v || v===state.slot){ return; }
     sel.value=String(state.slot||"");
@@ -8946,7 +8950,8 @@ function syncTopbar(){
 function paintBulHead(){
   var h=$("bul-head"); if(!h) return;
   var on= !!(state.slot && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active) && (state.view==="editor" || state.view==="preview"));
-  h.hidden=!on; if(!on) return;
+  h.hidden=!on;
+  var pwx=$("bh-pickwrap"); if(!on){ if(pwx) pwx.hidden=true; return; }
   $("bh-title").textContent=regionBySlot(state.slot).label; /* the page heading names the region */
   var sel=$("bh-region"), pw=$("bh-pickwrap");
   var al=allowedRegions(), list=REGIONS.filter(function(r){ return !al || al.indexOf(r.slot)>=0; });
