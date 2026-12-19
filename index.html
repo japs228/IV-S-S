@@ -782,6 +782,7 @@
   .rmatrix td small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
   .rmatrix .y{color:#1baf7a;font-weight:800}
   .rmatrix .o{color:var(--dim);font-size:12px;font-weight:600}
+  .rmatrix tr.rmgroup th{text-align:left;background:#f1f4f9;color:#1d3b66;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:7px 8px}
   .rmatrix .n{color:var(--dim)}
   .rmwrap{overflow-x:auto}
   #leave-modal .box{background:var(--surface);color:var(--text);border-radius:14px;padding:22px 24px;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
@@ -5270,20 +5271,32 @@ function renderRolesMatrix(){
   var Y='<span class="y" aria-label="Yes">✓</span>', N='<span class="n" aria-label="No">—</span>', O=function(t){ return '<span class="o">'+t+'</span>'; };
   var counts={reader:0,editor:0,regionadmin:0,admin:0,superadmin:0};
   Object.keys(usersRoles||{}).forEach(function(k){ var r=(usersRoles[k]||{}).role; if(counts[r]!==undefined) counts[r]++; });
-  var rows=[
-    ["Preview bulletins","See bulletin previews, draft or approved; download, print and email.",Y,Y,Y,Y,Y],
-    ["Edit bulletin sections","Edit the bulletin, all sections or only the ones ticked.",N,Y,Y,Y,Y],
-    ["Approve a month","Approve a bulletin, which locks that month.",O("If ticked"),O("If ticked"),Y,Y,Y],
-    ["Region","Which regions they can open.",O("One or all"),O("One or all"),"One","All","All"],
-    ["Calendar","None, View, Edit or National; a Region lead can give calendar access in their region.",O("As set"),O("As set"),O("As set"),"National","National"],
-    ["Setup","JK List, news sources and calendar setup.",N,N,O("Own region"),Y,Y],
-    ["Status by Region, Analytics, System","The all-region pages and the sync / import tools.",N,N,N,Y,Y],
-    ["Manage Readers and Editors","Add users and change or remove Reader and Editor access.",N,N,O("Own region"),Y,Y],
-    ["Manage Regional Admins","Make or remove Regional Admins.",N,N,N,Y,Y],
-    ["Manage National Admins and Super Admins","Make or remove National Admins and Super Admins.",N,N,N,N,Y]
+  /* Grouped by area: Access, Bulletin, Calendar, Setup, Users. */
+  var groups=[
+    ["Access",[
+      ["Region","Which regions they can open.",O("One or all"),O("One or all"),"One","All","All"]
+    ]],
+    ["Bulletin",[
+      ["Preview bulletins","See bulletin previews, draft or approved; download, print and email.",Y,Y,Y,Y,Y],
+      ["Edit bulletin sections","Edit the bulletin, all sections or only the ones ticked.",N,Y,Y,Y,Y],
+      ["Approve a month","Approve a bulletin, which locks that month.",O("If ticked"),O("If ticked"),Y,Y,Y],
+      ["Status by Region and Analytics","The all-region bulletin pages.",N,N,N,Y,Y]
+    ]],
+    ["Calendar",[
+      ["Calendar","None, View, Edit or National; a Region lead can give calendar access in their region.",O("As set"),O("As set"),O("As set"),"National","National"]
+    ]],
+    ["Setup",[
+      ["JK List, news sources and calendar setup","The region's Setup tabs.",N,N,O("Own region"),Y,Y],
+      ["System","Sync and import tools.",N,N,N,Y,Y]
+    ]],
+    ["Users",[
+      ["Manage Readers and Editors","Add users and change or remove Reader and Editor access.",N,N,O("Own region"),Y,Y],
+      ["Manage Regional Admins","Make or remove Regional Admins.",N,N,N,Y,Y],
+      ["Manage National Admins and Super Admins","Make or remove National Admins and Super Admins.",N,N,N,N,Y]
+    ]]
   ];
   host.innerHTML='<div class="rmwrap"><table class="rmatrix"><thead><tr><th>Permission</th><th>Reader<small>'+counts.reader+' people</small></th><th>Editor<small>'+counts.editor+' people</small></th><th>Regional Admin<small>'+counts.regionadmin+' people</small></th><th>National Admin<small>'+counts.admin+' people</small></th><th>Super Admin<small>'+counts.superadmin+' people</small></th></tr></thead><tbody>'+
-    rows.map(function(r){ return '<tr><td><strong>'+r[0]+'</strong><small>'+r[1]+'</small></td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td></tr>'; }).join("")+
+    groups.map(function(g){ return '<tr class="rmgroup"><th colspan="6" scope="colgroup">'+g[0]+'</th></tr>'+g[1].map(function(r){ return '<tr><td><strong>'+r[0]+'</strong><small>'+r[1]+'</small></td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td></tr>'; }).join(""); }).join("")+
     '</tbody></table></div>';
 }
 function claimPendingRole(user){
