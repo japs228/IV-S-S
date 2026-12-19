@@ -145,6 +145,27 @@
   .urow select{max-width:150px}
   /* Admin home: bulletin status by region */
   #home-status h3{margin:0 0 2px}
+  #home-status h3{margin:0 0 4px;font-size:20px}
+  .htiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+  .htile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+  .htile b{display:block;font-size:24px;line-height:1.15;color:var(--text)}
+  .htile span{display:block;font-size:12.5px;font-weight:700;color:var(--dim)}
+  .htile small{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
+  .htile.approved b{color:#0b7a5c} .htile.inreview b{color:#9a5b12}
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .hcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px 12px;box-shadow:var(--shadow);border-top:4px solid #cfd6e1}
+  .hcard.st-approved{border-top-color:#1baf7a} .hcard.st-inreview{border-top-color:#e08a1e} .hcard.st-draft{border-top-color:#5b7fb5}
+  .hcard h4{margin:0 0 10px;font-size:17px}
+  .hslot{border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-top:8px;background:#f8fafc}
+  .hslot-top,.hslot-bot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hslot-bot{margin-top:6px}
+  .hwhich{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--dim)}
+  .hwhich small{display:block;font-size:14px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--text);margin-top:1px}
+  .hslot .statuspill{white-space:nowrap;flex:none}
+  .hupd{font-size:12.5px;color:var(--dim)}
+  .hslot .btn.small{min-height:30px;padding:3px 12px}
+  @media (prefers-color-scheme: dark){ .hslot{background:transparent} }
+  @media (max-width:640px){ .htiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
   #home-status .homesub{color:var(--dim);font-size:13.5px;margin:0 0 10px}
   #home-status .homesum{font-size:13.5px;margin:0 0 8px;color:var(--dim)}
   #home-status .homesum strong{color:var(--text)}
@@ -1585,10 +1606,10 @@
     <!-- Admin home: every region's bulletin for this month (the one
          going out now, covering last month) with its status.
          renderHome() paints it; admins only. -->
-    <div class="card" id="home-status" hidden>
+    <div id="home-status" hidden>
       <h3 id="home-title">Bulletin status by region</h3>
       <p class="homesub" id="home-sub"></p>
-      <p class="homesum" id="home-sum"></p>
+      <div class="homesum" id="home-sum"></div>
       <div id="home-list"></div>
     </div>
     <div class="card" id="noregion-pick" style="text-align:center;padding:34px 20px">
@@ -6377,6 +6398,8 @@ function applyRegionGate(){
    keep the plain "Select a region" page. */
 var homeUnsub=null, homeMk=null, homeDocs=null, homeErr="";
 function homeMonthKey(){ var n=new Date(); return monthKey(n.getFullYear(), n.getMonth()+1); }
+/* The Next Month Bulletin is the calendar month after the current one. */
+function homeNextKey(mk){ var p=mk.split("-"), y=+p[0], m=+p[1]; return m===12? monthKey(y+1,1) : monthKey(y,m+1); }
 function stopHome(){ if(homeUnsub){ try{ homeUnsub(); }catch(e){} } homeUnsub=null; homeMk=null; homeDocs=null; homeErr=""; }
 function renderHome(){
   var card=$("home-status"), pick=$("noregion-pick");
@@ -6388,9 +6411,9 @@ function renderHome(){
   if(homeMk!==mk){
     stopHome();
     homeMk=mk;
-    homeUnsub=db.collection("bulletins").where("monthKey","==",mk).onSnapshot(function(snap){
+    homeUnsub=db.collection("bulletins").where("monthKey","in",[mk, homeNextKey(mk)]).onSnapshot(function(snap){
       homeDocs={}; homeErr="";
-      snap.forEach(function(d){ var b=d.data(); if(b && b.slot) homeDocs[b.slot]=b; });
+      snap.forEach(function(d){ var b=d.data(); if(b && b.slot) homeDocs[b.slot+"|"+b.monthKey]=b; });
       paintHome();
     }, function(e){ homeErr=e.message||String(e); paintHome(); });
   }
@@ -6403,36 +6426,39 @@ function homeUpdated(b){
   if(!d || isNaN(d)) return "";
   return "Last updated "+MSHORT[d.getMonth()]+" "+d.getDate()+(d.getFullYear()!==new Date().getFullYear()? ", "+d.getFullYear() : "");
 }
+/* Status by Region: one card per region with its Current Month and
+   Next Month bulletin side by side, each with its status and an Open
+   button; the tiles on top count the current month's statuses. */
 function paintHome(){
   var list=$("home-list"); if(!list || !homeMk) return;
-  var p=homeMk.split("-"), y=+p[0], m=+p[1];
-  var covers=coversLabel({year:y, month:m});
-  $("home-title").textContent="Current Month Bulletin by region \u00b7 "+MONTHS[m-1]+" "+y;
-  $("home-sub").textContent="The Current Month Bulletin goes out this month and covers "+covers+". Open a region to review or approve its bulletin.";
-  if(homeErr){ $("home-sum").textContent=""; list.innerHTML='<p class="statusline err">Could not load bulletin status: '+esc(homeErr)+'</p>'; return; }
-  if(!homeDocs){ $("home-sum").textContent=""; list.innerHTML='<p style="color:var(--dim)">Loading\u2026</p>'; return; }
-  var n={approved:0, inreview:0, draft:0, none:0};
-  list.innerHTML=REGIONS.map(function(r){
-    var b=homeDocs[r.slot], s=b? bulletinStatus(b) : "none";
-    n[s]++;
-    var label= b? statusWord(b) : "Not started";
-    var sub= b? homeUpdated(b) : "No "+MONTHS[m-1]+" bulletin yet";
-    return '<div class="hrow"><div class="hname">'+esc(r.label)+(sub? '<span>'+esc(sub)+'</span>' : '')+'</div>'+
-      '<span class="statuspill '+s+'">'+esc(label)+'</span>'+
-      '<button type="button" class="btn small" data-home-open="'+r.slot+'">Open</button></div>';
-  }).join("");
-  var parts=[];
-  if(n.approved) parts.push("<strong>"+n.approved+"</strong> approved");
-  if(n.inreview) parts.push("<strong>"+n.inreview+"</strong> review pending");
-  if(n.draft) parts.push("<strong>"+n.draft+"</strong> draft");
-  if(n.none) parts.push("<strong>"+n.none+"</strong> not started");
-  $("home-sum").innerHTML=parts.join(" · ")+" — of "+REGIONS.length+" regions";
+  var nk=homeNextKey(homeMk);
+  function lab(mk){ var p=mk.split("-"); return MONTHS[+p[1]-1]+" "+p[0]; }
+  $("home-title").textContent="Bulletin status by region";
+  $("home-sub").textContent="Current Month ("+lab(homeMk)+") goes out this month; Next Month ("+lab(nk)+") is being prepared. Open a bulletin to review or approve it.";
+  if(homeErr){ $("home-sum").innerHTML=""; list.innerHTML='<p class="statusline err">Could not load bulletin status: '+esc(homeErr)+'</p>'; return; }
+  if(!homeDocs){ $("home-sum").innerHTML=""; list.innerHTML='<p style="color:var(--dim)">Loading\u2026</p>'; return; }
+  var n={approved:0, inreview:0, draft:0, none:0}, nn={approved:0, inreview:0, draft:0, none:0};
+  function slotHtml(r, mk, which){
+    var b=homeDocs[r.slot+"|"+mk], s=b? bulletinStatus(b) : "none";
+    (which==="cur"? n : nn)[s]++;
+    return '<div class="hslot '+s+'"><div class="hslot-top"><span class="hwhich">'+(which==="cur"? "Current month" : "Next month")+'<small>'+esc(lab(mk))+'</small></span>'+
+      '<span class="statuspill '+s+'">'+esc(b? statusWord(b) : "Not started")+'</span></div>'+
+      '<div class="hslot-bot"><span class="hupd">'+esc(b? (homeUpdated(b)||"") : "No bulletin yet")+'</span>'+
+      '<button type="button" class="btn small" data-home-open="'+r.slot+'" data-home-mk="'+mk+'">Open</button></div></div>';
+  }
+  list.innerHTML='<div class="hgrid">'+REGIONS.map(function(r){
+    var cb=homeDocs[r.slot+"|"+homeMk], cs=cb? bulletinStatus(cb) : "none";
+    return '<section class="hcard st-'+cs+'"><h4>'+esc(r.label)+'</h4>'+slotHtml(r, homeMk, "cur")+slotHtml(r, nk, "next")+'</section>';
+  }).join("")+'</div>';
+  function tile(k,label){ return '<div class="htile '+k+'"><b>'+n[k]+'</b><span>'+label+'</span><small>Next: '+nn[k]+'</small></div>'; }
+  $("home-sum").innerHTML='<div class="htiles">'+tile("approved","Approved")+tile("inreview","In review")+tile("draft","Draft")+tile("none","Not started")+'</div>';
   list.querySelectorAll("[data-home-open]").forEach(function(btn){
-    btn.addEventListener("click",function(){ openRegionFromHome(+btn.getAttribute("data-home-open")); });
+    btn.addEventListener("click",function(){ openRegionFromHome(+btn.getAttribute("data-home-open"), btn.getAttribute("data-home-mk")); });
   });
 }
-function openRegionFromHome(slot){
-  if(homeDocs && homeDocs[slot]) state.pendingOpenMk=homeMk; /* open this month's bulletin, not just the newest on file */
+function openRegionFromHome(slot, mk){
+  mk=mk||homeMk;
+  if(homeDocs && homeDocs[slot+"|"+mk]) state.pendingOpenMk=mk; /* open that month's bulletin, not just the newest on file */
   switchRegion(slot);
   setView("preview");
 }
