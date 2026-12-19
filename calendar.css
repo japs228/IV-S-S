@@ -919,3 +919,5 @@
 .calx .pb-hthm .pb-lane{grid-template-columns:repeat(var(--n,12),minmax(0,1fr))}
 .calx .pb-hthm .pb-pill{align-self:start}
 .calx .pb-hthm{align-self:start}
+.calx .pb-row.pb-head{background:var(--surface)}
+.calx .pb-head .pb-m,.calx .pb-head .pb-l{background:var(--surface2)}
