@@ -747,6 +747,16 @@
   .umodal .ufoot{position:sticky;bottom:0;z-index:1;background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:12px 0 16px;border-top:1px solid var(--border)}
   .umodal .ufoot .btns{display:flex;gap:8px;margin-left:auto}
   .umodal .jkbox{max-width:620px}
+  .umodal .winbox{max-width:620px}
+  .umodal .np-winbox{max-width:860px;padding-bottom:16px}
+  .umodal .np-winhead{margin-bottom:-34px;position:relative;z-index:2}
+  .umodal .np-form{border:0;box-shadow:none;padding:0;margin:0}
+  .wingrid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .wingrid3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+  .umodal textarea{width:100%;box-sizing:border-box}
+  .cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .cardhead h3{margin:0}
+  @media (max-width:560px){ .wingrid2,.wingrid3{grid-template-columns:1fr} }
   .jkgrid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:10px}
   @media (max-width:640px){ .jkgrid3{grid-template-columns:1fr 1fr} .jkgrid3>div:first-child{grid-column:1/-1} }
   .jkhead{position:relative}
@@ -1405,6 +1415,54 @@
 </div>
 
 <!-- ============ UNSAVED-CHANGES REMINDER ============ -->
+<!-- Add windows: every "+ Add …" button opens its form in a window
+     (data-win); Save adds the item and closes it, Cancel / × / Escape /
+     a click outside closes it without saving. -->
+<div id="ns-modal" class="umodal" data-win role="dialog" aria-modal="true" aria-labelledby="ns-title" hidden>
+  <div class="box winbox">
+    <div class="uhead"><h3 id="ns-title">Add a source</h3><button type="button" class="btn small" data-winclose aria-label="Close">&#10005;</button></div>
+    <p class="usub" id="ns-sub">Added to this region's News Sources. Its link is checked the next morning.</p>
+    <div class="afield"><label class="alab" for="ns-name">Name</label><input type="text" id="ns-name" placeholder="e.g. Dallas Morning News – crime" /></div>
+    <div class="wingrid2">
+      <div class="afield"><label class="alab" for="ns-kind">Type</label><select id="ns-kind"><option>RSS FEED</option><option>PAGE</option><option>X</option></select></div>
+      <div class="afield"><label class="alab" for="ns-cat">Category</label><select id="ns-cat"><option value="agency">Agency Alerts</option><option value="national">National News</option><option value="local">Regional / Local News</option><option value="weather">Weather Emergency</option></select></div>
+    </div>
+    <div class="afield" style="margin-top:10px"><label class="alab" for="ns-url">URL</label><input type="url" id="ns-url" placeholder="https://" /></div>
+    <div class="afield" style="margin-top:10px"><label class="alab" for="ns-note">Note (optional)</label><input type="text" id="ns-note" /></div>
+    <p class="statusline err" id="ns-error"></p>
+    <div class="ufoot"><span></span><div class="btns"><button type="button" class="btn" data-winclose>Cancel</button><button type="button" class="btn primary" id="ns-add">Save source</button></div></div>
+  </div>
+</div>
+<div id="ni-modal" class="umodal" data-win role="dialog" aria-modal="true" aria-labelledby="ni-title-h" hidden>
+  <div class="box winbox">
+    <div class="uhead"><h3 id="ni-title-h">Add a news item</h3><button type="button" class="btn small" data-winclose aria-label="Close">&#10005;</button></div>
+    <p class="usub">It lands in this region's News Feed as pending, like a pulled story.</p>
+    <div class="wingrid3">
+      <div class="afield"><label class="alab" for="ni-cat">Category</label><select id="ni-cat">
+        <option value="national">National News</option><option value="local">Regional / Local News</option>
+        <option value="weather">Weather Emergency</option><option value="agency">Agency Alerts</option></select></div>
+      <div class="afield"><label class="alab" for="ni-date">Date</label><input type="date" id="ni-date" /></div>
+      <div class="afield"><label class="alab" for="ni-source">Source</label><input type="text" id="ni-source" /></div>
+    </div>
+    <div class="afield" style="margin-top:10px"><label class="alab" for="ni-title">Headline</label><input type="text" id="ni-title" /></div>
+    <div class="afield" style="margin-top:10px"><label class="alab" for="ni-summary">Summary</label><textarea id="ni-summary" rows="3"></textarea></div>
+    <div class="afield" style="margin-top:10px"><label class="alab" for="ni-url">Link (optional)</label><input type="url" id="ni-url" placeholder="https://" /></div>
+    <p class="statusline err" id="ni-error"></p>
+    <div class="ufoot"><span></span><div class="btns"><button type="button" class="btn" data-winclose>Cancel</button><button type="button" class="btn primary" id="ni-add">Save item</button></div></div>
+  </div>
+</div>
+<div id="metro-modal" class="umodal" data-win role="dialog" aria-modal="true" aria-labelledby="metro-title" hidden>
+  <div class="box winbox" style="max-width:440px">
+    <div class="uhead"><h3 id="metro-title">Add a metro</h3><button type="button" class="btn small" data-winclose aria-label="Close">&#10005;</button></div>
+    <p class="usub">Centers can then pick it in the Add center window.</p>
+    <div class="afield"><label class="alab" for="jk-metro-new">Metro name</label><input type="text" id="jk-metro-new" placeholder="e.g. Austin" /></div>
+    <p class="statusline err" id="jk-metro-error"></p>
+    <div class="ufoot"><span></span><div class="btns"><button type="button" class="btn" data-winclose>Cancel</button><button type="button" class="btn primary" id="jk-metro-add">Save metro</button></div></div>
+  </div>
+</div>
+<div id="np-modal" class="umodal" data-win role="dialog" aria-modal="true" aria-label="National item" hidden>
+  <div class="box winbox np-winbox" id="np-modal-body"></div>
+</div>
 <!-- Add / edit a JK center: a window opened from "+ Add center" or a
      center's Edit button on Setup → JK List. -->
 <div id="jk-modal" class="umodal" role="dialog" aria-modal="true" aria-labelledby="jk-form-title" hidden>
@@ -1595,21 +1653,12 @@
     <div id="setup-tab-jk"></div>
     <div id="setup-tab-sources" hidden>
       <div class="card">
-        <h3>News sources — <span id="sources-region"></span></h3>
+        <div class="cardhead"><h3>News sources — <span id="sources-region"></span></h3><button type="button" class="btn primary" id="ns-open">+ Add source</button></div>
         <p style="font-size:13px;color:var(--dim);margin:0 0 10px">The directory of feeds, pages and channels this region's News Feed pulls from. The Refresh feed button on the News Feed reads exactly this list.</p>
         <div class="srcchecks" id="src-check-sum" role="group" aria-label="Link check results"></div>
         <div class="srcdir" id="srcdir">
           <div id="source-list"></div>
           <div id="src-retired"></div>
-          <h4>Add a source</h4>
-          <div class="rowflex">
-            <div><label class="fl">Name</label><input type="text" id="ns-name" /></div>
-            <div><label class="fl">Type</label><select id="ns-kind"><option>RSS FEED</option><option>PAGE</option><option>X</option></select></div>
-            <div><label class="fl">Category</label><select id="ns-cat"><option value="agency">Agency Alerts</option><option value="national">National News</option><option value="local">Regional / Local News</option><option value="weather">Weather Emergency</option></select></div>
-          </div>
-          <label class="fl">URL</label><input type="url" id="ns-url" />
-          <label class="fl">Note (optional)</label><input type="text" id="ns-note" />
-          <button type="button" class="btn small primary" id="ns-add" style="margin-top:8px">Add source</button>
         </div>
       </div>
     </div>
@@ -1781,6 +1830,7 @@
       <label for="news-month">News month</label>
       <select id="news-month"></select>
       <button type="button" class="btn primary" id="btn-refresh">Refresh feed</button>
+      <button type="button" class="btn" id="ni-open">+ Add news item</button>
       <span style="font-size:13px;color:var(--dim)">Lists news by the month the incident happened, or the story is dated.</span>
     </div>
     <p class="statusline" id="refresh-status"></p>
@@ -1793,21 +1843,6 @@
     <details style="margin-top:22px">
       <summary style="font-weight:700;cursor:pointer;min-height:2.75rem;padding-top:10px">Dismissed</summary>
       <div id="news-dismissed" style="padding-bottom:6px"><p style="color:var(--dim);font-size:14px;margin:6px 0 0">Nothing dismissed.</p></div>
-    </details>
-    <details class="card addcard" id="ni-card">
-      <summary><h3>Add a news item by hand</h3></summary>
-      <div class="rowflex">
-        <div><label class="fl">Category</label><select id="ni-cat">
-          <option value="national">National News</option><option value="local">Regional / Local News</option>
-          <option value="weather">Weather Emergency</option><option value="agency">Agency Alerts</option></select></div>
-        <div><label class="fl">Date</label><input type="date" id="ni-date" /></div>
-        <div><label class="fl">Source</label><input type="text" id="ni-source" /></div>
-      </div>
-      <label class="fl">Headline</label><input type="text" id="ni-title" />
-      <label class="fl">Summary</label><textarea id="ni-summary" rows="2"></textarea>
-      <label class="fl">Link (optional)</label><input type="url" id="ni-url" />
-      <button type="button" class="btn primary" id="ni-add" style="margin-top:10px">Add item</button>
-      <p class="statusline err" id="ni-error"></p>
     </details>
     <p style="font-size:13px;color:var(--dim);margin:14px 0 0">The source directory now lives under <strong>Setup → News Sources</strong>.</p>
   </section>
@@ -4351,8 +4386,8 @@ function applyRoleUI(){
   disp("btn-refresh", w);
   disp("jk-metros", w);
   disp("jk-add-btn", w);
-  disp("ni-card", w);
-  disp("ns-add", w);
+  disp("ni-open", w);
+  disp("ns-open", w);
   var edTab=document.querySelector('[data-view="editor"]');
   if(edTab) edTab.style.display= w? "" : "none";
   var ub=$("btn-users"); if(ub) ub.hidden=!canManage();
@@ -4952,7 +4987,7 @@ function renderUsersRegion(){
   sel.value=usersRegion;
   var rs=$("users-role");
   if(rs){
-    rs.innerHTML=[["","Any role"],["has","Has access"],["superadmin","Super Admin"],["admin","National Admin"],["regionadmin","Regional Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"]].map(function(o){
+    rs.innerHTML=[["","Any role"],["has","Has access"],["superadmin","Super Admin"],["admin","National Admin"],["regionadmin","Regional Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"],["pending","Pending sign-in"]].map(function(o){
       return '<option value="'+o[0]+'">'+o[1]+'</option>';
     }).join("");
     rs.value=usersRole;
@@ -4976,6 +5011,7 @@ function userMatchesFilters(u, r){
   var role=r.role||"", all=(role==="admin" || role==="superadmin" || !r.region);
   if(usersRegion==="all"){ if(!role || !all) return false; }
   else if(usersRegion){ if(!role || all || String(r.region)!==usersRegion) return false; }
+  if(usersRole==="pending") return false; /* only people who have not signed in yet */
   if(usersRole==="none"){ if(role) return false; }
   else if(usersRole==="has"){ if(!role) return false; }
   else if(usersRole && role!==usersRole) return false;
@@ -4991,7 +5027,7 @@ function renderUserStats(){
   var roles=usersCache.roles||{}, users=usersCache.users||[], pending=usersCache.pending||[];
   var total=users.filter(function(u){ return roles[u.uid] && roles[u.uid].role; }).length;
   var req=users.length-total;
-  var tile=function(k,n,l,warn){ return '<button type="button" class="ustat'+(warn && n? ' warn':'')+'" data-ustat="'+k+'" aria-pressed="'+((k==="req" && usersRole==="none") || (k==="total" && usersRole==="has"))+'"><b>'+n+'</b><span>'+l+'</span></button>'; };
+  var tile=function(k,n,l,warn){ return '<button type="button" class="ustat'+(warn && n? ' warn':'')+'" data-ustat="'+k+'" aria-pressed="'+((k==="req" && usersRole==="none") || (k==="total" && usersRole==="has") || (k==="pending" && usersRole==="pending"))+'"><b>'+n+'</b><span>'+l+'</span></button>'; };
   host.innerHTML= tile("total",total,"Total users")+tile("pending",pending.length,"Pending sign-in")+(isRegionAdmin()? "" : tile("req",req,"Requests",true));
   host.querySelectorAll("[data-ustat]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -4999,7 +5035,7 @@ function renderUserStats(){
       usersTab="users"; renderUsersTab();
       if(k==="req"){ usersRole= usersRole==="none"? "" : "none"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
       else if(k==="total"){ usersRole= usersRole==="has"? "" : "has"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
-      else { usersRole=""; usersQuery=""; rerenderUsers(); renderUserStats(); var pl=$("pending-list"); if(pl) pl.scrollIntoView({behavior:"smooth",block:"center"}); }
+      else { usersRole= usersRole==="pending"? "" : "pending"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
     });
   });
 }
@@ -5044,7 +5080,12 @@ function renderUsersPanel(users, roles){
   var shown=users.filter(function(u){ return userMatchesFilters(u, roles[u.uid]); });
   var filtered=!!(usersRegion || usersRole || usersQuery.trim());
   var cnt=$("users-count"); if(cnt) cnt.textContent= filtered? "Showing "+shown.length+" of "+users.length : users.length+" "+(users.length===1? "person" : "people");
-  if(!users.length) host.innerHTML='<p style="color:var(--dim)">No one has signed in yet.</p>';
+  if(usersRole==="pending"){
+    var np=(usersCache && usersCache.pending || []).length;
+    if(cnt) cnt.textContent=np+" waiting for first sign-in";
+    host.innerHTML= np? "" : '<p style="color:var(--dim);font-size:13.5px;margin:6px 0">No one is waiting for their first sign-in.</p>';
+  }
+  else if(!users.length) host.innerHTML='<p style="color:var(--dim)">No one has signed in yet.</p>';
   else if(!shown.length) host.innerHTML='<p style="color:var(--dim);font-size:13.5px;margin:6px 0">No one matches these filters.</p>';
   else host.innerHTML=shown.map(rowHtml).join("");
   host.querySelectorAll("[data-acc-open]").forEach(function(b){
@@ -5138,7 +5179,7 @@ function renderPendingList(pending){
     if(usersRegion==="all" && p.region && p.role!=="admin" && p.role!=="superadmin") return false;
     if(/^\d+$/.test(usersRegion) && (!p.region || p.role==="admin" || p.role==="superadmin" || String(p.region)!==usersRegion)) return false;
     if(usersRole==="none") return false;
-    if(usersRole && (p.role||"reader")!==usersRole) return false;
+    if(usersRole && usersRole!=="pending" && (p.role||"reader")!==usersRole) return false;
     var q=usersQuery.trim().toLowerCase();
     return !q || String(p.email||"").toLowerCase().indexOf(q)>=0;
   });
@@ -11139,7 +11180,6 @@ function npFormHtml(){
 }
 function npCardHtml(it){
   var ty=NP_TYPES[it.type];
-  if(NP.editing===it.id) return npFormHtml();
   return '<article class="np-card" style="--np-c:'+ty.color+'"><div class="np-top"><span class="np-type">'+esc(ty.label)+'</span><span class="np-sec">→ '+esc(ty.sec)+'</span>'+
     '<span class="np-acts"><button type="button" class="btn small" data-npedit="'+esc(it.id)+'">Edit</button><button type="button" class="btn small ghostdanger" data-npdel="'+esc(it.id)+'">Delete</button></span></div>'+
     npBodyHtml(it)+'<p class="np-meta" style="margin-top:6px">'+esc(npWho(it))+'</p>'+npPickerHtml(it)+'</article>';
@@ -11153,7 +11193,6 @@ function renderNatPush(){
   var h='<div class="np-head"><div><h2>Push to regions</h2><p>Write national news, a trend or alert, a recommended action or an event once, then add it to the Current or Next Month Bulletin of any set of regions. It lands in the matching section with a National tag, and each region can still edit it in their editor. Approved bulletins are locked and skipped.</p></div>'+
     '<div class="np-new">'+NP_ORDER.map(function(k){ return '<button type="button" class="btn small'+(k==="news"? ' primary' : '')+'" data-npnew="'+k+'">+ '+esc(NP_TYPES[k].label)+'</button>'; }).join("")+'</div></div>';
   if(NP.msg) h+='<p class="np-msg'+(NP.msg.cls==="err"? " err" : "")+'" aria-live="polite">'+esc(NP.msg.text)+'</p>';
-  if(NP.editing==="new") h+=npFormHtml();
   if(NP.err) h+='<p class="np-msg err">Couldn’t load national items: '+esc(NP.err)+'</p>';
   else if(!NP.loaded) h+='<p class="np-meta" style="color:var(--dim)">Loading national items…</p>';
   else {
@@ -11164,6 +11203,12 @@ function renderNatPush(){
       '<div class="np-empty">'+(list.length? "Nothing of this kind yet." : "No national items yet. Start with one of the buttons above.")+'</div>';
   }
   host.innerHTML=h;
+  /* The add / edit form opens in a window instead of inside the list. */
+  var mb=$("np-modal-body");
+  if(NP.editing && NP.draft){
+    mb.innerHTML='<div class="uhead np-winhead"><span></span><button type="button" class="btn small" data-winclose aria-label="Close">&#10005;</button></div>'+npFormHtml();
+    $("np-modal").hidden=false;
+  } else if(!$("np-modal").hidden){ $("np-modal").hidden=true; mb.innerHTML=""; }
   npWire(host);
   bpWire(host);
 }
@@ -11174,7 +11219,7 @@ function npReadForm(){
 function npWire(host){
   host.querySelectorAll("[data-npnew]").forEach(function(b){ b.addEventListener("click",function(){
     NP.msg=null; NP.editing="new"; NP.draft={ type:b.getAttribute("data-npnew"), risk:"mon", tone:0, kind:"gathering" }; renderNatPush();
-    var t=$("np-f-title"); if(t){ t.focus(); $("np-form").scrollIntoView({ block:"nearest" }); }
+    var t=$("np-f-title"); if(t) t.focus();
   }); });
   host.querySelectorAll("[data-npfilter]").forEach(function(b){ b.addEventListener("click",function(){ NP.filter=b.getAttribute("data-npfilter"); renderNatPush(); }); });
   host.querySelectorAll("[data-npedit]").forEach(function(b){ b.addEventListener("click",function(){
@@ -11244,6 +11289,33 @@ function npDelete(id){
 
 /* ================= JK List tab ================= */
 var STATE_NAMES={TX:"Texas",NM:"New Mexico",CO:"Colorado",AR:"Arkansas",OK:"Oklahoma",GA:"Georgia",AL:"Alabama",TN:"Tennessee",SC:"South Carolina",FL:"Florida",PA:"Pennsylvania",NY:"New York",VA:"Virginia",MA:"Massachusetts",NJ:"New Jersey",CT:"Connecticut",CA:"California",NV:"Nevada",AZ:"Arizona",OR:"Oregon",WA:"Washington",IL:"Illinois",OH:"Ohio",MI:"Michigan",KS:"Kansas",WI:"Wisconsin",MN:"Minnesota"};
+/* ----- Add windows -----
+   Every "+ Add …" button opens its form in a window (.umodal[data-win]).
+   [data-winclose] buttons, a click on the backdrop and Escape close it;
+   winOnClose lets a window reset its own state when it closes. */
+var winOnClose={};
+winOnClose["np-modal"]=function(){ if(NP.editing){ NP.editing=null; NP.draft=null; $("np-modal-body").innerHTML=""; renderNatPush(); } };
+function winOpen(id, focusId){
+  var m=$(id); if(!m) return;
+  m.hidden=false;
+  if(focusId) setTimeout(function(){ var f=$(focusId); if(f) f.focus(); },0);
+}
+function winClose(id){
+  var m=$(id); if(!m || m.hidden) return;
+  m.hidden=true;
+  if(winOnClose[id]) winOnClose[id]();
+}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.classList && t.classList.contains("umodal") && t.hasAttribute("data-win")){ winClose(t.id); return; }
+  var c=t.closest && t.closest("[data-winclose]");
+  if(c){ var m=c.closest(".umodal"); if(m) winClose(m.id); }
+});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape") return;
+  var open=[].slice.call(document.querySelectorAll(".umodal[data-win]")).filter(function(m){ return !m.hidden; });
+  if(open.length) winClose(open[open.length-1].id);
+});
 /* Setup never hard-deletes a center or a news source: removing one marks
    the document retired (who and when), which hides it from the live
    lists while bulletins, news items and analytics that refer to it stay
@@ -11394,9 +11466,8 @@ function renderMetroList(){
       '<button type="button" class="mico del" data-metrodelete="'+i+'" title="Delete metro '+esc(name)+'" aria-label="Delete metro '+esc(name)+'">✕</button>' : '')+'</span>';
   }).join("");
   html+='<span class="mchip muted" title="Centers with no metro"><strong>Unassigned</strong><em>'+unassigned+'</em></span>';
-  if(w) html+='<span class="madd"><input type="text" id="jk-metro-new" placeholder="New metro" aria-label="New metro name" /><button type="button" class="btn small" id="jk-metro-add">Add</button></span>';
+  if(w) html+='<span class="madd"><button type="button" class="btn small" id="jk-metro-open">+ Add metro</button></span>';
   html+='</div>';
-  html+='<p class="statusline err" id="jk-metro-error"></p>';
   host.innerHTML=html;
   host.querySelectorAll("[data-metrorename]").forEach(function(b){ b.addEventListener("click",function(){
     var oldName=list[+b.getAttribute("data-metrorename")]; if(!oldName) return;
@@ -11426,18 +11497,21 @@ function renderMetroList(){
     Promise.all(jobs).then(function(){ renderMetros(); })
       .catch(function(e){ setMetroError("Delete failed: "+e.message); alert("Delete failed: "+e.message); });
   }); });
-  var addBtn=$("jk-metro-add"), newInput=$("jk-metro-new");
-  if(addBtn && newInput) addBtn.addEventListener("click",function(){
-    var name=newInput.value.trim();
-    if(!name){ setMetroError("Metro name can't be blank."); alert("Metro name can't be blank."); return; }
-    var clash=list.some(function(x){ return x.toLowerCase()===name.toLowerCase(); });
-    if(clash){ setMetroError("There is already a metro named \u201C"+name+"\u201D in this region."); alert("There is already a metro named \u201C"+name+"\u201D in this region."); return; }
-    var next=list.concat([name]);
-    next.sort(function(a,b){ return a.localeCompare(b); });
-    persistMetroList(next).then(function(){ renderMetros(); })
-      .catch(function(e){ setMetroError("Add failed: "+e.message); alert("Add failed: "+e.message); });
-  });
+  var openBtn=$("jk-metro-open");
+  if(openBtn) openBtn.addEventListener("click",function(){ $("jk-metro-new").value=""; setMetroError(""); winOpen("metro-modal","jk-metro-new"); });
 }
+$("jk-metro-add").addEventListener("click",function(){
+  if(!requireWrite()) return;
+  var list=regionMetroList(), name=$("jk-metro-new").value.trim();
+  if(!name){ setMetroError("Metro name can't be blank."); return; }
+  var clash=list.some(function(x){ return x.toLowerCase()===name.toLowerCase(); });
+  if(clash){ setMetroError("There is already a metro named \u201C"+name+"\u201D in this region."); return; }
+  var next=list.concat([name]);
+  next.sort(function(a,b){ return a.localeCompare(b); });
+  persistMetroList(next).then(function(){ winClose("metro-modal"); renderMetros(); })
+    .catch(function(e){ setMetroError("Add failed: "+e.message); });
+});
+$("jk-metro-new").addEventListener("keydown",function(e){ if(e.key==="Enter") $("jk-metro-add").click(); });
 function renderMetros(){
   renderMetroList();
   var sel=$("jk-metro"); if(!sel) return;
@@ -12010,6 +12084,11 @@ function newsStrip(b, title){
   return b.stories.length+b.chips.length<n;
 }
 $("news-month").addEventListener("change",function(){ state.newsMonthTouched=true; state.newsMonth=$("news-month").value; renderNews(); });
+$("ni-open").addEventListener("click",function(){
+  if(!requireWrite()) return;
+  $("ni-error").textContent="";
+  winOpen("ni-modal","ni-title");
+});
 $("ni-add").addEventListener("click",function(){
   if(!requireWrite()) return;
   var d=$("ni-date").value, err=$("ni-error"); err.textContent="";
@@ -12018,7 +12097,7 @@ $("ni-add").addEventListener("click",function(){
   db.collection("newsitems").add({ slot:state.slot, category:$("ni-cat").value, dateISO:d,
     source:$("ni-source").value.trim(), title:title, summary:$("ni-summary").value.trim(),
     url:$("ni-url").value.trim(), status:"pending", usedMonth:"", updatedAt:serverNow() })
-    .then(function(){ $("ni-title").value=""; $("ni-summary").value=""; $("ni-url").value=""; $("ni-source").value=""; })
+    .then(function(){ $("ni-title").value=""; $("ni-summary").value=""; $("ni-url").value=""; $("ni-source").value=""; winClose("ni-modal"); })
     .catch(function(e){ err.textContent="Add failed: "+e.message; });
 });
 
@@ -12074,14 +12153,20 @@ function renderSources(){
     b.addEventListener("click",function(){ if(!requireWrite()) return; if(confirm("Remove this source from the list?\n\nNews items already pulled from it, and past bulletins, are kept. You can restore it later from Removed sources.")) retireDoc("newssources", b.getAttribute("data-srcdel"), true).catch(function(e){ alert("Remove failed: "+e.message); }); });
   });
 }
+$("ns-open").addEventListener("click",function(){
+  if(!requireWrite()) return;
+  ["ns-name","ns-url","ns-note"].forEach(function(id){ $(id).value=""; }); $("ns-error").textContent="";
+  $("ns-sub").textContent=regionBySlot(state.slot).label+" Region \u00b7 added to this region's News Sources. Its link is checked the next morning.";
+  winOpen("ns-modal","ns-name");
+});
 $("ns-add").addEventListener("click",function(){
   if(!requireWrite()) return;
-  var name=$("ns-name").value.trim(), url=$("ns-url").value.trim();
-  if(!name||!url){ alert("Source name and URL are required."); return; }
+  var name=$("ns-name").value.trim(), url=$("ns-url").value.trim(), err=$("ns-error"); err.textContent="";
+  if(!name||!url){ err.textContent="Source name and URL are required."; return; }
   db.collection("newssources").add({ slot:state.slot, group:regionBySlot(state.slot).label+" — added sources",
     kind:$("ns-kind").value, category:$("ns-cat").value, name:name, url:url, note:$("ns-note").value.trim(), updatedAt:serverNow() })
-    .then(function(){ $("ns-name").value=""; $("ns-url").value=""; $("ns-note").value=""; })
-    .catch(function(e){ alert("Add failed: "+e.message); });
+    .then(function(){ winClose("ns-modal"); })
+    .catch(function(e){ err.textContent="Add failed: "+e.message; });
 });
 
 /* ----- Refresh: browser feed fetch; CORS-blocked feeds fall back to relays ----- */
