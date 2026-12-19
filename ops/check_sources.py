@@ -97,6 +97,8 @@ def main():
     jobs = {}
     for d in docs:
         s = d.to_dict() or {}
+        if s.get("retired"):
+            continue  # removed on Setup → News Sources; kept for history, not checked
         k = ((s.get("url") or "").strip(), s.get("kind") or "")
         jobs.setdefault(k, []).append(d.reference)
 
@@ -126,8 +128,8 @@ def main():
         batch.commit()
 
     summary = ["## News source link check (%s)" % now, "",
-               "%d sources, %d distinct links: %d verified, %d not working, %d can't verify%s." % (
-                   len(docs), len(jobs), counts["ok"], counts["broken"], counts["unverifiable"],
+               "%d active sources, %d distinct links: %d verified, %d not working, %d can't verify%s." % (
+                   sum(len(v) for v in jobs.values()), len(jobs), counts["ok"], counts["broken"], counts["unverifiable"],
                    " (dry run, nothing written)" if dry else ""), ""]
     if lines:
         summary += ["| Result | Link | Why |", "|---|---|---|"] + sorted(lines)

@@ -460,6 +460,11 @@
   .jkhead h2{font-family:'Inter',sans-serif;font-size:clamp(22px,5vw,30px);font-weight:800;margin:2px 0 2px;color:var(--text)}
   .jkhead .sub{color:#c0362c;font-weight:600;font-size:14px}
   .jkgrid{display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:start}
+  .retiredbox{margin-top:12px;border:1px dashed var(--border);border-radius:10px;padding:8px 14px;background:transparent}
+  .retiredbox summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--dim);min-height:28px;line-height:28px}
+  .retrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--border)}
+  .retrow strong{font-size:14px;margin-right:8px}
+  .retrow span{font-size:12.5px;color:var(--dim)}
   .jkcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
   .jkrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:7px 14px;border-bottom:1px solid var(--border)}
   .jkrow:last-child{border-bottom:0}
@@ -1595,6 +1600,7 @@
         <div class="srcchecks" id="src-check-sum" role="group" aria-label="Link check results"></div>
         <div class="srcdir" id="srcdir">
           <div id="source-list"></div>
+          <div id="src-retired"></div>
           <h4>Add a source</h4>
           <div class="rowflex">
             <div><label class="fl">Name</label><input type="text" id="ns-name" /></div>
@@ -1762,7 +1768,7 @@
     </div>
     <div class="card jkmetros" id="jk-metros" aria-label="Metros in this region"></div>
     <div class="jkgrid">
-      <div class="jkcard" id="jk-list"></div>
+      <div><div class="jkcard" id="jk-list"></div><div id="jk-retired"></div></div>
       <aside class="summary" id="jk-summary" aria-label="JK list summary"></aside>
     </div>
   </section>
@@ -4160,8 +4166,10 @@ var state={
   slot:null, view:"editor", /* no region selected until the user picks one in the drawer dropdown */
   bulletins:{},        /* monthKey -> bulletin doc data */
   jk:[],               /* jk centers for current slot */
+  jkRetired:[],        /* removed (retired) centers, kept for history */
   news:[],             /* news items for current slot */
   sources:[],          /* news sources for current slot */
+  sourcesRetired:[],   /* removed (retired) sources, kept for history */
   cur:null,            /* bulletin currently in the editor */
   jkEditId:null,
   newsMonth:"all", newsMonthTouched:false, newsFilter:null, collapsed:{},
@@ -5421,7 +5429,7 @@ function markSnap(key){
 function subscribeAll(){
   clearSubs();
   var slot=state.slot;
-  if(!slot){ state.bulletins={}; state.jk=[]; state.news=[]; state.sources=[]; return; } /* no region picked yet: nothing to subscribe to */
+  if(!slot){ state.bulletins={}; state.jk=[]; state.jkRetired=[]; state.news=[]; state.sources=[]; state.sourcesRetired=[]; return; } /* no region picked yet: nothing to subscribe to */
   seedCheck={ slot:slot, done:false, ready:{bulletins:false, jk:false, news:false, sources:false} };
   /* The region's incident history: the bulletins' incident numbers are
      worked out from it (incHistoryView). */
@@ -5435,8 +5443,12 @@ function subscribeAll(){
     scheduleDraftAutoRefresh();
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("jkcenters").where("slot","==",slot).onSnapshot(function(snap){
-    state.jk=[];
-    snap.forEach(function(d){ var c=d.data(); c.id=d.id; state.jk.push(c); });
+    /* A center removed on the JK List is kept as a document with
+       retired:true (see retireJK), so its history stays intact; it is
+       left out of everything that uses the live list. */
+    state.jk=[]; state.jkRetired=[];
+    snap.forEach(function(d){ var c=d.data(); c.id=d.id; (c.retired? state.jkRetired : state.jk).push(c); });
+    state.jkRetired.sort(function(a,b){ return (a.name||"").localeCompare(b.name||""); });
     state.jk.sort(function(a,b){ return a.name.localeCompare(b.name); });
     renderJK(); renderSeedBox(); renderSyncControl();
     markSnap("jk");
@@ -5449,8 +5461,8 @@ function subscribeAll(){
     markSnap("news");
   }, function(e){ console.error(e); }));
   unsubs.push(db.collection("newssources").where("slot","==",slot).onSnapshot(function(snap){
-    state.sources=[];
-    snap.forEach(function(d){ var s=d.data(); s.id=d.id; state.sources.push(s); });
+    state.sources=[]; state.sourcesRetired=[];
+    snap.forEach(function(d){ var s=d.data(); s.id=d.id; (s.retired? state.sourcesRetired : state.sources).push(s); });
     renderSources(); renderSeedBox();
     markSnap("sources");
   }, function(e){ console.error(e); }));
@@ -6005,7 +6017,9 @@ function syncJKMetrosFromSpace(reg, slot){
       if(!Array.isArray(entries)) return;
       function norm(s){ return (s==null?"":String(s)).trim().toLowerCase(); }
       var byNameCity={}, byName={};
-      state.jk.forEach(function(c){
+      /* Removed (retired) centers are matched too, so the export never
+         re-creates a center someone removed on the JK List. */
+      state.jk.concat(state.jkRetired||[]).forEach(function(c){
         var nk=norm(c.name)+"|"+norm(c.city), nn=norm(c.name);
         (byNameCity[nk]=byNameCity[nk]||[]).push(c);
         (byName[nn]=byName[nn]||[]).push(c);
@@ -11230,6 +11244,40 @@ function npDelete(id){
 
 /* ================= JK List tab ================= */
 var STATE_NAMES={TX:"Texas",NM:"New Mexico",CO:"Colorado",AR:"Arkansas",OK:"Oklahoma",GA:"Georgia",AL:"Alabama",TN:"Tennessee",SC:"South Carolina",FL:"Florida",PA:"Pennsylvania",NY:"New York",VA:"Virginia",MA:"Massachusetts",NJ:"New Jersey",CT:"Connecticut",CA:"California",NV:"Nevada",AZ:"Arizona",OR:"Oregon",WA:"Washington",IL:"Illinois",OH:"Ohio",MI:"Michigan",KS:"Kansas",WI:"Wisconsin",MN:"Minnesota"};
+/* Setup never hard-deletes a center or a news source: removing one marks
+   the document retired (who and when), which hides it from the live
+   lists while bulletins, news items and analytics that refer to it stay
+   intact, and lets it be restored. Approved and in-review bulletins are
+   never changed by Setup edits (see setupRefresh). */
+function retireDoc(col, id, retired){
+  if(!requireWrite()) return Promise.resolve();
+  var u = retired? { retired:true, retiredAt:serverNow(), retiredBy:(currentUser && currentUser.email)||"", updatedAt:serverNow() }
+                 : { retired:firebase.firestore.FieldValue.delete(), retiredAt:firebase.firestore.FieldValue.delete(), retiredBy:firebase.firestore.FieldValue.delete(), updatedAt:serverNow() };
+  return db.collection(col).doc(id).update(u);
+}
+function retiredWhen(x){
+  var t=x.retiredAt; var d= t && t.toDate? t.toDate() : (t && t.seconds? new Date(t.seconds*1000) : (t? new Date(t) : null));
+  return d && !isNaN(d)? d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}) : "";
+}
+function retiredSectionHtml(list, kind, attr){
+  if(!list || !list.length) return "";
+  return '<details class="retiredbox"><summary>Removed '+kind+' ('+list.length+') \u00b7 kept for history</summary>'+
+    list.map(function(x){
+      var when=retiredWhen(x), who=x.retiredBy||"";
+      return '<div class="retrow"><div><strong>'+esc(x.name||"")+'</strong><span>'+esc([x.city&&x.state? x.city+", "+x.state : (x.url||""), when? "removed "+when : "", who? "by "+who : ""].filter(Boolean).join(" \u00b7 "))+'</span></div>'+
+        (canWrite()? '<button type="button" class="btn small" '+attr+'="'+esc(x.id)+'">Restore</button>' : '')+'</div>';
+    }).join("")+'</details>';
+}
+function wireRestore(host, attr, col){
+  host.querySelectorAll("["+attr+"]").forEach(function(b){ b.addEventListener("click",function(){
+    retireDoc(col, b.getAttribute(attr), false).catch(function(e){ alert("Restore failed: "+e.message); });
+  }); });
+}
+function renderJKRetired(){
+  var h=$("jk-retired"); if(!h) return;
+  h.innerHTML=retiredSectionHtml(state.jkRetired, "centers", "data-jkrestore");
+  wireRestore(h, "data-jkrestore", "jkcenters");
+}
 function renderJK(){
   var reg=regionBySlot(state.slot);
   var sub=$("jk-sub"), list=$("jk-list"), sum=$("jk-summary");
@@ -11237,6 +11285,7 @@ function renderJK(){
     sub.textContent=reg.label+" Region";
     list.innerHTML='<div style="padding:18px"><p style="margin:0;color:var(--dim)">No centers yet for this region. Add the first one with + Add center — it will also appear in the Editor\'s KPI grid.</p></div>';
     sum.innerHTML='<div class="big">0</div><div style="color:var(--dim);font-size:13px">Jamatkhanas</div>';
+    renderJKRetired();
     renderMetros();
     return;
   }
@@ -11259,13 +11308,14 @@ function renderJK(){
   list.querySelectorAll("[data-jkdel]").forEach(function(b){ b.addEventListener("click",function(){
     var c=state.jk.filter(function(x){ return x.id===b.getAttribute("data-jkdel"); })[0]; if(!c) return;
     if(!requireWrite()) return;
-    if(confirm("Delete "+c.name+"? This can't be undone.")){
-      db.collection("jkcenters").doc(c.id).delete().catch(function(e){ alert("Delete failed: "+e.message); });
+    if(confirm("Remove "+c.name+" from the JK List?\n\nPast bulletins, reports and analytics keep it exactly as they are. You can restore it later from Removed centers.")){
+      retireDoc("jkcenters", c.id, true).catch(function(e){ alert("Remove failed: "+e.message); });
     }
   }); });
   var rows=Object.keys(states).sort(function(a,b){ return states[b]-states[a]; }).map(function(st){
     return '<div class="srow"><span>'+esc(STATE_NAMES[st]||st)+'</span><strong>'+states[st]+'</strong></div>';
   }).join("");
+  renderJKRetired();
   sum.innerHTML='<div class="big">'+state.jk.length+'</div><div style="color:var(--dim);font-size:13px">Jamatkhanas in '+nStates+' state'+(nStates===1?"":"s")+'</div><h3>By state</h3>'+rows;
   renderMetros();
 }
@@ -11872,7 +11922,7 @@ function bulletinHasNews(b, title){
 }
 function jkRowsFor(slot){
   return db.collection("jkcenters").where("slot","==",slot).get().then(function(snap){
-    var list=[]; snap.forEach(function(d){ var c=d.data(); c.id=d.id; list.push(c); });
+    var list=[]; snap.forEach(function(d){ var c=d.data(); c.id=d.id; if(!c.retired) list.push(c); });
     list.sort(function(a,b){ return (a.name||"").localeCompare(b.name||""); });
     return list.map(function(c){ return { name:c.name, metro:c.metro||"Unassigned", counts:zeroCounts(), fromJK:true, jkId:c.id }; });
   }).catch(function(){ return []; });
@@ -12018,8 +12068,10 @@ function renderSources(){
       (canWrite()? '<button type="button" class="btn small danger" data-srcdel="'+s.id+'" aria-label="Remove '+esc(s.name)+'">Remove</button>' : '')+'</div>';
     }).join("");
   }).join("") || '<p style="color:var(--dim)">'+(state.srcFilter && state.sources.length? 'No sources match this filter.' : 'No sources yet for this region.')+'</p>';
+  var rh=$("src-retired");
+  if(rh){ rh.innerHTML=retiredSectionHtml(state.sourcesRetired, "sources", "data-srcrestore"); wireRestore(rh, "data-srcrestore", "newssources"); }
   host.querySelectorAll("[data-srcdel]").forEach(function(b){
-    b.addEventListener("click",function(){ if(!requireWrite()) return; if(confirm("Remove this source?")) db.collection("newssources").doc(b.getAttribute("data-srcdel")).delete(); });
+    b.addEventListener("click",function(){ if(!requireWrite()) return; if(confirm("Remove this source from the list?\n\nNews items already pulled from it, and past bulletins, are kept. You can restore it later from Removed sources.")) retireDoc("newssources", b.getAttribute("data-srcdel"), true).catch(function(e){ alert("Remove failed: "+e.message); }); });
   });
 }
 $("ns-add").addEventListener("click",function(){
