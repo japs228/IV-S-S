@@ -925,3 +925,4 @@
 .calx .pb-tgrid .pb-pill{grid-row:1;align-self:start}
 .calx .pb-row.pb-head{background:var(--brand-soft)}
 .calx .pb-hthm{--border:var(--brand-line)}
+.calx .pb-head .pb-hthm{border-left:1px solid var(--border)}
