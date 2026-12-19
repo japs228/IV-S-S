@@ -279,8 +279,9 @@
   .moveto label{font-size:13px;font-weight:700}
   .moveto select{width:auto}
   .newsctl select{width:auto}
-  .jkcard .jkrow{grid-template-columns:34px 1fr auto}
-  .jkrow .acts{white-space:nowrap;padding-top:1px}
+  .jkcard .jkrow{grid-template-columns:26px minmax(0,1fr) auto auto}
+  .jkrow .acts{white-space:nowrap;display:flex;gap:6px}
+  .jkrow .acts .btn.small{min-height:30px;padding:3px 10px}
   .jkrow .meta .mtr{font-weight:600;color:var(--body)}
   .seedbox{border:2px dashed var(--coral);border-radius:10px;padding:14px 16px;background:var(--surface);margin-bottom:14px}
   /* ---------- Bulletin document (matches the original PDF bulletin) ---------- */
@@ -460,11 +461,15 @@
   .jkhead .sub{color:#c0362c;font-weight:600;font-size:14px}
   .jkgrid{display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:start}
   .jkcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-  .jkrow{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:11px 14px;border-bottom:1px solid var(--border)}
+  .jkrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:7px 14px;border-bottom:1px solid var(--border)}
   .jkrow:last-child{border-bottom:0}
-  .jkrow .no{color:var(--dim);font-size:13px;padding-top:1px}
-  .jkrow .nm{font-weight:700}
-  .jkrow .ad{color:var(--body);font-size:14px}
+  .jkrow .no{color:var(--dim);font-size:12.5px}
+  .jkrow .jkinfo{display:grid;grid-template-columns:minmax(100px,170px) minmax(0,1fr);gap:2px 14px;align-items:baseline;min-width:0}
+  .jkrow .nm{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jkrow .ad{color:var(--dim);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jkrow .mtrpill{justify-self:end;white-space:nowrap;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:#eaf0f8;color:#1d3b66;border:1px solid #d3deee}
+  .jkrow .mtrpill.none{background:transparent;color:var(--dim);border-style:dashed}
+  @media (max-width:700px){ .jkrow .jkinfo{grid-template-columns:1fr} .jkcard .jkrow{grid-template-columns:22px minmax(0,1fr) auto} .jkrow .mtrpill{grid-column:2;grid-row:2;justify-self:start;font-size:11px;padding:0 8px} .jkrow .acts{grid-column:3;grid-row:1} }
   .jkrow .meta{color:var(--dim);font-size:13px}
   .summary{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
   .summary .big{font-family:'Inter',sans-serif;font-size:30px;font-weight:800;line-height:1}
@@ -11239,8 +11244,9 @@ function renderJK(){
   var nStates=Object.keys(states).length;
   sub.textContent=state.jk.length+" Jamatkhanas · "+nStates+" state"+(nStates===1?"":"s")+" · "+reg.label+" Region";
   list.innerHTML=state.jk.map(function(c,i){
-    return '<div class="jkrow"><div class="no">'+(i+1)+'</div><div><div class="nm">'+esc(c.name)+'</div><div class="ad">'+esc(c.address)+'</div>'+
-      '<div class="meta">'+esc(c.city)+", "+esc(c.state)+" "+esc(c.zip)+' · <span class="mtr">'+esc(c.metro||"Unassigned")+'</span></div></div>'+
+    var addr=[c.address, c.city, (c.state||"")+" "+(c.zip||"")].map(function(x){ return (x||"").trim(); }).filter(Boolean).join(", ");
+    return '<div class="jkrow"><div class="no">'+(i+1)+'</div><div class="jkinfo"><span class="nm">'+esc(c.name)+'</span><span class="ad" title="'+esc(addr)+'">'+esc(addr)+'</span></div>'+
+      '<span class="mtrpill'+(c.metro? '' : ' none')+'">'+esc(c.metro||"Unassigned")+'</span>'+
       (canWrite()? '<div class="acts"><button type="button" class="btn small" data-jkedit="'+c.id+'">Edit</button> <button type="button" class="btn small danger" data-jkdel="'+c.id+'" aria-label="Delete '+esc(c.name)+'">✕</button></div>' : '')+'</div>';
   }).join("");
   list.querySelectorAll("[data-jkedit]").forEach(function(b){ b.addEventListener("click",function(){
