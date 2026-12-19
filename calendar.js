@@ -472,7 +472,9 @@ function calCanDrag(it){ return CAL.slot? (it.slot===CAL.slot && calCanEditSlot(
 function calCalHtml(){
   var R=calRange(), t=calToday();
   var title=CAL.view==="month"? MONTHS[CAL.m]+" "+CAL.year : CAL.view==="quarter"? "Q"+(R[0]/3+1)+" "+CAL.year+' <small>'+MSHORT[R[0]]+' – '+MSHORT[R[1]]+'</small>' : String(CAL.year);
-  var h='<div class="c2-bar"><div class="c2-nav"><button class="btn" data-cnav="-1" aria-label="Previous">‹</button><button class="btn" data-cnav="1" aria-label="Next">›</button><h2>'+title+'</h2></div>'+
+  /* In Year view the year is already stepped next to the region name, so
+     the bar skips its own year control and keeps just the filters. */
+  var h='<div class="c2-bar">'+(CAL.view==="year"? '' : '<div class="c2-nav"><button class="btn" data-cnav="-1" aria-label="Previous">‹</button><button class="btn" data-cnav="1" aria-label="Next">›</button><h2>'+title+'</h2></div>')+
     '<label class="c2-sel"><span>Work stream</span><select id="cal-fvert"><option value="">All work streams</option>'+calVertOpts(CAL.vert)+'</select></label>'+
     '<label class="c2-sel"><span>Type</span><select id="cal-ftype"><option value="">All types</option>'+Object.keys(CAL_TYPES).map(function(k){ return '<option value="'+k+'"'+(CAL.ftype===k? ' selected' : '')+'>'+CAL_TYPES[k]+'</option>'; }).join("")+'</select></label>'+
     '<div class="cal-views" role="tablist" style="margin-left:auto">'+[["month","Month"],["quarter","Quarter"],["year","Year"]].map(function(v){ return '<button type="button" data-cview="'+v[0]+'" aria-selected="'+(CAL.view===v[0])+'">'+v[1]+'</button>'; }).join("")+'</div></div>';
