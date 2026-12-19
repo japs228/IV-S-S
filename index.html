@@ -720,6 +720,7 @@
   .bh-opts .views{display:inline-flex;gap:2px;border:1px solid var(--border);background:var(--surface2);border-radius:10px;padding:3px;margin:0;flex-wrap:nowrap}
   .bh-opts .views button{border:0;border-radius:7px;min-height:2.1rem;padding:4px 16px;font-size:14px;color:var(--body);margin:0}
   .bh-opts .views button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(16,30,50,.14)}
+  .bh-opts .views [data-view="editor"][aria-selected="true"]{background:#c62828;color:#fff;box-shadow:0 1px 3px rgba(198,40,40,.35)} /* Edit mode stands out in red */
   .bh-opts .views [data-view="news"]{display:none} /* News Feed is its own page in the sidebar */
   body:not(.view-editor):not(.view-preview) .bh-opts .views{display:none !important}
   #app .topbar .who{display:none}
