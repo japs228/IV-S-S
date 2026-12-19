@@ -1,5 +1,63 @@
 [
   {
+    "id": 677,
+    "category": "local",
+    "title": "Benson calls for security funding at houses of worship after deadly mosque shooting",
+    "summary": "Speaking Dec 18 at Historic Masjid Wali Muhammad in Detroit, Michigan Governor-elect Jocelyn Benson pledged to work with legislators so religious groups do not have to pay for their own protection. Detroit, Dearborn and Dearborn Heights police have increased patrols around mosques since the Dec 11 Milwaukee mosque shooting. State security funding for houses of worship could become available to Michigan centers.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/benson-calls-security-funding-houses-190515477.html",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "Detroit, MI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 69,
+        "name": "Detroit",
+        "miles": 14
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-19"
+  },
+  {
+    "id": 678,
+    "category": "local",
+    "title": "Muslim groups urge increased mosque security after Milwaukee shooting",
+    "summary": "The Milwaukee Journal Sentinel reports that national Muslim groups are urging mosques to request police at Friday prayers after the Dec 11 shooting at the Islamic Da'wah Center on N. Teutonia Ave., which killed volunteer guard David Alston, 21, and wounded Antonio McGee, 40. Police Chief Jeffrey Norman called it a targeted attack on the Muslim community. The paper has asked Milwaukee police whether local mosques have requested extra Friday patrols.",
+    "sourceName": "www.jsonline.com",
+    "sourceUrl": "https://www.jsonline.com/story/news/local/2026/12/17/muslim-groups-urge-mosque-security-after-milwaukee-shooting/93288610007/",
+    "dateLabel": "Dec 17, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 76,
+        "name": "Milwaukee",
+        "miles": 6
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-19"
+  },
+  {
+    "id": 679,
+    "category": "national",
+    "title": "CAIR and NAIT Urge Mosques to Request Police Presence at Friday Prayers, Enhance Private Security",
+    "summary": "On Dec 17, CAIR and the North American Islamic Trust urged mosques nationwide to ask local police for a presence at Friday prayers through the end of December and to strengthen their own security. The call follows the Dec 11 deadly shooting at the Milwaukee Islamic Da'wah Center and a wave of threats and vandalism against mosques and Islamic schools. The groups announced regional self-defense trainings and a fund to help mosques pay for security upgrades; centers may want to coordinate with local police on Friday coverage.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-encourages-mosques-to-request-police-presence-at-friday-prayers-enhance-private-security/",
+    "dateLabel": "Dec 17, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-19"
+  },
+  {
     "id": 649,
     "category": "local",
     "title": "Minneapolis, St. Paul police to increase mosque patrols following deadly Milwaukee attack",

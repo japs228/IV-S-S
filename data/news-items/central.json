@@ -1,5 +1,73 @@
 [
   {
+    "id": 672,
+    "category": "local",
+    "title": "Plano mosque vandalism stemmed from traffic-related incident, not a hate crime, police say",
+    "summary": "Plano police say the brick thrown through a glass door at Masjid Salahadeen on Split Trail Road early on Dec 14 grew out of a traffic dispute with a driver who works at the mosque, and they do not consider it a hate crime. A McKinney man, Elrick Lopez Jr., has been jailed and served a warrant for criminal mischief at a place of worship. This updates the earlier report on the Plano mosque damage.",
+    "sourceName": "www.fox4news.com",
+    "sourceUrl": "https://www.fox4news.com/news/plano-mosque-vandalism-was-traffic-related-not-hate-crime-police-say",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "Plano, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 3
+      },
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 12
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 16
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-19"
+  },
+  {
+    "id": 673,
+    "category": "local",
+    "title": "Colorado Muslim leaders call for local vigil, support after Milwaukee mosque shooting",
+    "summary": "Colorado Muslim leaders, including Aurora state Sen. Iman Jodeh, urged officials to condemn the Dec 11 Milwaukee mosque shooting and a rise in anti-Muslim incidents, citing a recent assault on a Muslim woman in a Denver park. They asked state and local officials to fund mosque security and held a vigil at the Colorado Muslim Society in Denver on Friday, Dec 18. No specific threat to a Colorado mosque was reported.",
+    "sourceName": "sentinelcolorado.com",
+    "sourceUrl": "https://sentinelcolorado.com/metro/colorado-muslim-leaders-call-for-support-after-milwaukee-mosque-shooting-vigil-at-metro-center/",
+    "dateLabel": "Dec 15, 2026",
+    "locality": "Aurora, CO",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 2,
+        "name": "Denver",
+        "miles": 12
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-19"
+  },
+  {
+    "id": 674,
+    "category": "national",
+    "title": "CAIR and NAIT Urge Mosques to Request Police Presence at Friday Prayers, Enhance Private Security",
+    "summary": "On Dec 17, CAIR and the North American Islamic Trust urged mosques nationwide to ask local police for a presence at Friday prayers through the end of December and to strengthen their own security. The call follows the Dec 11 deadly shooting at the Milwaukee Islamic Da'wah Center and a wave of threats and vandalism against mosques and Islamic schools. The groups announced regional self-defense trainings and a fund to help mosques pay for security upgrades; centers may want to coordinate with local police on Friday coverage.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-encourages-mosques-to-request-police-presence-at-friday-prayers-enhance-private-security/",
+    "dateLabel": "Dec 17, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-19"
+  },
+  {
     "id": 642,
     "category": "local",
     "title": "Police investigating vandalism incident at Plano mosque",

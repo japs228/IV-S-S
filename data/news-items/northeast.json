@@ -1,5 +1,42 @@
 [
   {
+    "id": 680,
+    "category": "local",
+    "title": "'We are brothers and sisters in humanity': Philly religious leaders and officials condemn threats to Muslims",
+    "summary": "Muslim, Jewish and Christian leaders and State Rep. Ben Waxman gathered outside Center City Mosque on Walnut Street on Dec 18 to condemn a mailed package of apparent pork with a derogatory note received Dec 16. Two other Islamic centers in the Philadelphia region received similar threats, one with pork and one with a wine bottle and an expletive-filled note. Police and the FBI are investigating.",
+    "sourceName": "www.inquirer.com",
+    "sourceUrl": "https://www.inquirer.com/news/philadelphia/center-city-mosque-anti-muslim-hate-crimes-20261218.html",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 18
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-19"
+  },
+  {
+    "id": 681,
+    "category": "national",
+    "title": "CAIR and NAIT Urge Mosques to Request Police Presence at Friday Prayers, Enhance Private Security",
+    "summary": "On Dec 17, CAIR and the North American Islamic Trust urged mosques nationwide to ask local police for a presence at Friday prayers through the end of December and to strengthen their own security. The call follows the Dec 11 deadly shooting at the Milwaukee Islamic Da'wah Center and a wave of threats and vandalism against mosques and Islamic schools. The groups announced regional self-defense trainings and a fund to help mosques pay for security upgrades; centers may want to coordinate with local police on Friday coverage.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-encourages-mosques-to-request-police-presence-at-friday-prayers-enhance-private-security/",
+    "dateLabel": "Dec 17, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-19"
+  },
+  {
     "id": 655,
     "category": "local",
     "title": "Hate crimes against Jews in NYC are up. A wave of recent incidents is prompting calls for action.",

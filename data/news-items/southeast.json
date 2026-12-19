@@ -1,5 +1,42 @@
 [
   {
+    "id": 682,
+    "category": "local",
+    "title": "Islamic centers stiffen security as anti-Muslim incidents rise",
+    "summary": "Alabama Islamic centers are tightening security after an emailed bomb threat to sites in 29 states and the Dec 11 Milwaukee mosque shooting, according to the Alabama Political Reporter. The report cites the earlier firebombing of a Gadsden mosque (an arrest has been made), opposition to a planned Auburn mosque, and hostile rhetoric at an event in Trussville, near Birmingham. CAIR counts 70 incidents targeting U.S. mosques in 2026, up 112 percent from last year.",
+    "sourceName": "www.alreporter.com",
+    "sourceUrl": "https://www.alreporter.com/2026/12/14/islamic-centers-stiffen-security-as-anti-muslim-incidents-rise",
+    "dateLabel": "Dec 14, 2026",
+    "locality": "Birmingham, AL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 17,
+        "name": "Birmingham",
+        "miles": 18
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-19"
+  },
+  {
+    "id": 683,
+    "category": "national",
+    "title": "CAIR and NAIT Urge Mosques to Request Police Presence at Friday Prayers, Enhance Private Security",
+    "summary": "On Dec 17, CAIR and the North American Islamic Trust urged mosques nationwide to ask local police for a presence at Friday prayers through the end of December and to strengthen their own security. The call follows the Dec 11 deadly shooting at the Milwaukee Islamic Da'wah Center and a wave of threats and vandalism against mosques and Islamic schools. The groups announced regional self-defense trainings and a fund to help mosques pay for security upgrades; centers may want to coordinate with local police on Friday coverage.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-encourages-mosques-to-request-police-presence-at-friday-prayers-enhance-private-security/",
+    "dateLabel": "Dec 17, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-19"
+  },
+  {
     "id": 660,
     "category": "local",
     "title": "Atlanta Muslim leaders urge unity against anti-Muslim hate after Milwaukee attack",
