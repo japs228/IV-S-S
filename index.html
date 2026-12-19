@@ -135,6 +135,12 @@
   .urow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line,#e3e6ea)}
   .urow .uinfo{flex:1;min-width:0;font-size:14px}
   .urow .uinfo span{color:var(--dim);font-size:13px}
+  .ufilters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 8px;padding:0 0 10px;border-bottom:1px solid var(--line,#e3e6ea)}
+  .ufilters label{display:inline-flex;align-items:center;gap:7px;font:600 13px 'Inter',sans-serif;color:var(--dim);max-width:100%;min-width:0}
+  .ufilters .uq input{width:190px;max-width:100%}
+  .ufilters .ucount{margin-left:auto;font-size:12.5px;color:var(--dim)}
+  @media (max-width:640px){ .urow{flex-wrap:wrap} .urow .uinfo{flex:1 1 100%} .ufilters label{flex:1 1 100%} .ufilters select,.ufilters .uq input{flex:1;width:auto;max-width:none} .ufilters .ucount{margin-left:0} }
+  .urow .utag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--text);background:var(--surface2,#eef1f5);border:1px solid var(--border,#e3e6ea);vertical-align:1px}
   .urow select{max-width:150px}
   /* Admin home: bulletin status by region */
   #home-status h3{margin:0 0 2px}
@@ -167,7 +173,7 @@
   .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px}
   .card h3{margin:0 0 8px;font-size:15px}
   label.fl{display:block;font-size:12.5px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 4px}
-  input[type="text"],input[type="email"],input[type="password"],input[type="url"],input[type="date"],select,textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--surface);color:var(--text)}
+  input[type="text"],input[type="email"],input[type="search"],input[type="password"],input[type="url"],input[type="date"],select,textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--surface);color:var(--text)}
   textarea{resize:vertical}
   .rowflex{display:flex;flex-wrap:wrap;gap:10px}
   .rowflex>div{flex:1 1 160px}
@@ -667,7 +673,7 @@
   .card{border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);scroll-margin-top:calc(var(--tbh,71px) + 60px)}
   .card h3{font-size:16px;font-weight:800;margin-bottom:10px}
   label.fl{font-size:11.5px;letter-spacing:.5px;margin:8px 0 4px}
-  input[type="text"],input[type="email"],input[type="password"],input[type="url"],input[type="date"],select,textarea{border-radius:8px;padding:8px 10px;transition:border-color .12s,box-shadow .12s}
+  input[type="text"],input[type="email"],input[type="search"],input[type="password"],input[type="url"],input[type="date"],select,textarea{border-radius:8px;padding:8px 10px;transition:border-color .12s,box-shadow .12s}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
   /* --- Editor: section jump bar, compact repeatable items, sticky save bar --- */
   .ednav{position:sticky;top:var(--tbh,71px);z-index:700;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 10px;margin-bottom:6px;background:var(--bg)}
@@ -1385,7 +1391,6 @@
   <section class="panel" id="panel-users" hidden>
     <div class="pagehead">
       <h2 class="disp">Roles &amp; Users</h2>
-      <label class="regpick" for="users-region">Region <select id="users-region"></select></label>
     </div>
     <div class="card" id="claim-super-card" hidden>
       <h3>Claim Super Admin</h3>
@@ -1396,6 +1401,12 @@
     <div class="card">
       <h3 id="users-title">Users &amp; roles</h3>
       <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Everyone who has ever signed in, plus everyone holding access. <strong>Preview</strong>: see bulletins, draft or approved. <strong>Edit</strong>: edit the ticked sections. <strong>Approval</strong>: approve a month. <strong>Admin</strong>: Setup and managing Preview/Edit/Approval users. <strong>Super Admin</strong>: all access. “No access yet” means they signed in but have nothing; <strong>Remove access</strong> sends them back to the waiting screen.</p>
+      <div class="ufilters">
+        <label for="users-region">Region <select id="users-region"></select></label>
+        <label for="users-role">Role <select id="users-role"></select></label>
+        <label for="users-q" class="uq">Search <input type="search" id="users-q" placeholder="Name or email" autocomplete="off" /></label>
+        <span class="ucount" id="users-count"></span>
+      </div>
       <div id="users-list"></div>
       <p class="statusline" id="users-status"></p>
     </div>
@@ -4219,8 +4230,16 @@ $("btn-users").addEventListener("click",function(){
    the System tab carries the GitHub Sync control), and the drawer
    lives inside #app, so a signed-in user with no role — the
    waiting screen — never gets a hamburger at all. */
+/* Roles & Users is a settings page, not a region page: while it is
+   open the header reads "Settings", no region is shown, and the
+   region gate never hides it. The region picked before stays
+   remembered underneath for when a region page is opened again. */
+function onSettingsPage(){
+  return state.view==="users" && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active);
+}
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
+  if(onSettingsPage()){ el.textContent="Settings"; return; }
   if(typeof CAL!=="undefined" && CAL.active){ el.textContent=calHeaderText(); return; }
   if(ANA.active && isAdmin()){ el.textContent="Analytics — "+(state.slot? regionBySlot(state.slot).label : "National"); return; }
   el.textContent= NAT.active? (typeof NP!=="undefined" && NP.tab==="push"? "National — push to regions" : "National — compiled view") : state.slot? regionBySlot(state.slot).label+(state.cur? " · "+state.cur.monthLabel : "") : isAdmin()? (ANA.active? "Analytics" : "All regions") : "Select a region";
@@ -4230,7 +4249,7 @@ function renderDrawer(){
   if(rp){
     var lr=lockedRegion();
     [].forEach.call(rp.options,function(o){ var off= !!lr && o.value!==String(lr); o.hidden=off; o.disabled=off; });
-    rp.value= NAT.active? "national" : (state.slot? String(state.slot) : "");
+    rp.value= NAT.active? "national" : (state.slot && !onSettingsPage()? String(state.slot) : "");
   }
   var calOn_=(typeof CAL!=="undefined" && CAL.active);
   var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active && !calOn_) hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
@@ -4435,7 +4454,9 @@ $("dr-setup").addEventListener("click",function(){
 $("dr-users").addEventListener("click",function(){
   if(!isAdmin()) return;
   closeDrawer();
-  usersRegion= state.slot && !NAT.active? String(state.slot) : ""; /* opens on the region picked in the drawer; none picked = everyone */
+  if(NAT.active) setNational(false); /* a settings page: no region and no National view behind it */
+  /* One global list: the page always opens on everyone; the Region /
+     Role / Search filters narrow it without moving the app's region. */
   setView("users"); /* the Roles & Users page (Part B) */
 });
 /* ================= Setup page (Part 1) =================
@@ -4721,27 +4742,56 @@ function setUserAccess(uid, acc, region, prevRole){
   }).then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
     .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
 }
-/* Roles & Users region switcher. "" = All regions (everyone, as
-   before). A region shows the people limited to that region first,
-   then everyone else who can also open it (admins and all-region
-   readers/editors), then anyone still waiting for a role. Picking a
-   region here also moves the app to it, like the Setup switcher. */
-var usersRegion="", usersCache=null;
+/* Roles & Users filters. The page is one global list of everyone;
+   the filters only narrow what is shown and never move the app to
+   another region. Region: "" = everyone, a slot = people limited to
+   that region, "all" = people whose access covers every region
+   (admins and unrestricted readers/editors). Role: "" = any, "none" =
+   signed in but no access yet, else the role key. */
+var usersRegion="", usersRole="", usersQuery="", usersCache=null;
 function renderUsersRegion(){
   var sel=$("users-region"); if(!sel) return;
   sel.innerHTML='<option value="">All regions</option>'+REGIONS.map(function(r){
     return '<option value="'+r.slot+'">'+esc(r.label)+'</option>';
-  }).join("");
+  }).join("")+'<option value="all">Every region (no limit)</option>';
   sel.value=usersRegion;
-  var t=$("users-title"); if(t) t.textContent= usersRegion? "Users & roles — "+regionBySlot(+usersRegion).label+" Region" : "Users & roles — all regions";
-  var pr=$("pu-region"); if(pr && !$("pu-email").value) pr.value=usersRegion; /* Give access by email defaults to this region */
+  var rs=$("users-role");
+  if(rs){
+    rs.innerHTML=[["","Any role"],["superadmin","Super Admin"],["admin","Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"]].map(function(o){
+      return '<option value="'+o[0]+'">'+o[1]+'</option>';
+    }).join("");
+    rs.value=usersRole;
+  }
+  var qi=$("users-q"); if(qi && qi.value!==usersQuery) qi.value=usersQuery;
+  var t=$("users-title"); if(t) t.textContent="Users & roles";
+  var pr=$("pu-region"); if(pr && !$("pu-email").value) pr.value= /^\d+$/.test(usersRegion)? usersRegion : ""; /* Give access by email defaults to the filtered region */
 }
-$("users-region").addEventListener("change",function(){
-  usersRegion=this.value;
-  if(usersRegion && +usersRegion!==state.slot) switchRegion(+usersRegion);
+function rerenderUsers(){
   renderUsersRegion();
   if(usersCache){ renderUsersPanel(usersCache.users, usersCache.roles); renderPendingList(usersCache.pending); }
+}
+$("users-region").addEventListener("change",function(){ usersRegion=this.value; rerenderUsers(); });
+$("users-role").addEventListener("change",function(){ usersRole=this.value; rerenderUsers(); });
+$("users-q").addEventListener("input",function(){
+  usersQuery=this.value;
+  if(usersCache){ renderUsersPanel(usersCache.users, usersCache.roles); renderPendingList(usersCache.pending); }
 });
+function userMatchesFilters(u, r){
+  r=r||{};
+  var role=r.role||"", all=(role==="admin" || role==="superadmin" || !r.region);
+  if(usersRegion==="all"){ if(!role || !all) return false; }
+  else if(usersRegion){ if(!role || all || String(r.region)!==usersRegion) return false; }
+  if(usersRole==="none"){ if(role) return false; }
+  else if(usersRole && role!==usersRole) return false;
+  var q=usersQuery.trim().toLowerCase();
+  if(q && String((u.displayName||"")+" "+(u.email||"")).toLowerCase().indexOf(q)<0) return false;
+  return true;
+}
+function userRegionTag(r){
+  if(!r || !r.role) return "";
+  var all=(r.role==="admin" || r.role==="superadmin" || !r.region);
+  return '<span class="utag">'+(all? "All regions" : esc(regionBySlot(+r.region).label))+'</span>';
+}
 function renderUsersPanel(users, roles){
   var host=$("users-list"); if(!host) return;
   usersRoles=roles||{};
@@ -4771,25 +4821,16 @@ function renderUsersPanel(users, roles){
         '<div data-access-form>'+accessFormHtml(accessFromDoc(rd))+'</div>'+
         '<div class="rowflex" style="align-items:center;justify-content:space-between"><span class="accsum" data-acc-sum></span>'+
         '<div style="flex:0 0 auto;display:flex;gap:8px"><button type="button" class="btn small" data-acc-cancel>Cancel</button><button type="button" class="btn small primary" data-acc-save>Save access</button></div></div></div>' : '';
-    return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+roleNote+'<br><span>'+esc(u.email||"")+'</span></div>'+
+    return '<div class="urow"><div class="uinfo"><strong>'+esc(u.displayName||u.email||u.uid)+'</strong>'+(isSelf?' (you)':'')+userRegionTag(rd)+roleNote+'<br><span>'+esc(u.email||"")+'</span></div>'+
       '<button type="button" class="btn small" data-acc-open="'+esc(u.uid)+'" aria-expanded="'+open+'"'+dis+'>Change access</button>'+
       '<button type="button" class="btn small danger" data-remove-for="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'"'+dis+'>Remove access</button></div>'+form;
   }
+  var shown=users.filter(function(u){ return userMatchesFilters(u, roles[u.uid]); });
+  var filtered=!!(usersRegion || usersRole || usersQuery.trim());
+  var cnt=$("users-count"); if(cnt) cnt.textContent= filtered? "Showing "+shown.length+" of "+users.length : users.length+" "+(users.length===1? "person" : "people");
   if(!users.length) host.innerHTML='<p style="color:var(--dim)">No one has signed in yet.</p>';
-  else if(!usersRegion) host.innerHTML=users.map(rowHtml).join("");
-  else{
-    var rl=regionBySlot(+usersRegion).label, only=[], every=[], waiting=[];
-    users.forEach(function(u){
-      var r=roles[u.uid]||{};
-      if(!r.role) waiting.push(u);
-      else if(r.region && String(r.region)===usersRegion) only.push(u);
-      else if(!r.region || r.role==="admin" || r.role==="superadmin") every.push(u);
-    });
-    var grp=function(title, list, empty){ return '<h4 class="ugroup">'+title+' ('+list.length+')</h4>'+(list.length? list.map(rowHtml).join("") : '<p style="color:var(--dim);font-size:13.5px;margin:4px 0">'+empty+'</p>'); };
-    host.innerHTML= grp(esc(rl)+" only", only, "No one is limited to "+esc(rl)+" yet.")
-      + grp("All regions (can also open "+esc(rl)+")", every, "None.")
-      + (waiting.length? grp("No role yet", waiting, "") : "");
-  }
+  else if(!shown.length) host.innerHTML='<p style="color:var(--dim);font-size:13.5px;margin:6px 0">No one matches these filters.</p>';
+  else host.innerHTML=shown.map(rowHtml).join("");
   host.querySelectorAll("[data-acc-open]").forEach(function(b){
     b.addEventListener("click",function(){
       var uid=b.getAttribute("data-acc-open");
@@ -4884,7 +4925,14 @@ function setUserRegion(uid, value){
 var directoryUsers=[];
 function renderPendingList(pending){
   var host=$("pending-list"); if(!host) return;
-  if(usersRegion) pending=pending.filter(function(p){ return !p.region || String(p.region)===usersRegion; });
+  pending=pending.filter(function(p){
+    if(usersRegion==="all" && p.region && p.role!=="admin" && p.role!=="superadmin") return false;
+    if(/^\d+$/.test(usersRegion) && (!p.region || p.role==="admin" || p.role==="superadmin" || String(p.region)!==usersRegion)) return false;
+    if(usersRole==="none") return false;
+    if(usersRole && (p.role||"reader")!==usersRole) return false;
+    var q=usersQuery.trim().toLowerCase();
+    return !q || String(p.email||"").toLowerCase().indexOf(q)>=0;
+  });
   host.innerHTML= pending.length? '<h4 style="margin:8px 0 4px">Waiting for first sign-in</h4>'+pending.map(function(p){
     return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">On first sign-in: '+esc(accessSummary({role:p.role||"reader", approve:p.approve, sections:p.sections, region:p.region, cal:p.cal, calLead:p.calLead}, true))+'</span></div>'+
       '<button type="button" class="btn small danger" data-pending-remove="'+esc(p.email)+'">Remove</button></div>';
@@ -5920,12 +5968,9 @@ function switchRegion(slot){
   subscribeAll();
   renderDrawer();
   applyRegionGate();
-  /* keep an open Setup / Roles & Users page's switcher on the region */
+  /* keep an open Setup page's switcher on the region (Roles & Users
+     is one global list with its own filters, so it stays as it is) */
   if(state.view==="setup") renderSetupRegion();
-  if(state.view==="users" && usersRegion!==String(slot)){
-    usersRegion=String(slot); renderUsersRegion();
-    if(usersCache){ renderUsersPanel(usersCache.users, usersCache.roles); renderPendingList(usersCache.pending); }
-  }
 }
 /* The no-region gate: until a region is picked, the main page is a
    simple empty state and the region surfaces (tabs, panels, seed
@@ -5934,7 +5979,7 @@ function switchRegion(slot){
    toggles and at the end of setView so no path can unhide a region
    surface early. */
 function applyRegionGate(){
-  var gated=!state.slot && !NAT.active;
+  var gated=!state.slot && !NAT.active && !onSettingsPage();
   var nr=$("panel-noregion"); if(nr) nr.hidden=!gated;
   var vb=document.querySelector(".views");
   var ss=$("seed-slot");
@@ -5942,6 +5987,11 @@ function applyRegionGate(){
     ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden=true; });
     if(vb) vb.style.display="none";
     if(ss) ss.style.display="none";
+  } else if(onSettingsPage()){
+    if(vb) vb.style.display="none";
+    if(ss) ss.style.display="none";
+    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="users"; });
+    placeJK();
   } else if(!NAT.active){
     if(vb) vb.style.display="";
     if(ss) ss.style.display="";
@@ -6045,6 +6095,7 @@ function goHome(){
   if(edDirty){ guardLeave(goHome, function(){ renderDrawer(); }); return; }
   if(NAT.active) setNational(false);
   state.slot=null; state.cur=null; state.curIsPlaceholder=false; state.pendingOpenMk=null;
+  if(state.view==="users"){ state.view="preview"; markActiveView(); } /* leave the Roles & Users settings page for the home page */
   ANA.active=false;
   if(typeof calLeave==="function") calLeave();
   subscribeAll();
@@ -8273,6 +8324,7 @@ function setView(view){
   if(view==="users" && !isAdmin()) view="preview"; /* Roles & Users is admin only, same rule */
   ANA.active=false; /* every other page leaves Analytics; the region (or National) stays */
   if(typeof calLeave==="function") calLeave(); /* ...and the Calendar */
+  var wasUsers= state.view==="users";
   state.view=view;
   markActiveView();
   document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x.getAttribute("data-view")===view? "true":"false"); });
@@ -8284,6 +8336,7 @@ function setView(view){
   placeJK();
   applyRegionGate();
   syncTopbar();
+  if(view==="users" || wasUsers) renderDrawer(); /* the header and region picker switch between "Settings" and the region */
 }
 /* Two bulletins are always in progress: e.g. the December bulletin
    (covering November's incidents and news) and the one after or before
@@ -8329,7 +8382,7 @@ function renderDraftSwitch(){
   var host=$("draft-switch"), cv=$("hdr-covers"); if(!host) return;
   if(cv){
     var ph=coverPhase(state.cur), cl=coversLabel(state.cur);
-    cv.innerHTML= (!NAT.active && state.slot && state.cur)?
+    cv.innerHTML= (!NAT.active && state.slot && state.cur && !onSettingsPage())?
       (ph==="live"? '<span class="phase live">Live</span> Collecting '+esc(cl)+' data as it arrives'
        : ph==="closed"? '<span class="phase closed">Data complete</span> Covers '+esc(cl)+' · ready to finish and submit'
        : 'Covers '+esc(cl)) : "";
