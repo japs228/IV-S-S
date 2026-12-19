@@ -909,3 +909,11 @@
 .calx .pb-pill small{font-weight:600;opacity:.85}
 .calx .nml-thm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:color-mix(in srgb,#f5b301 6%,var(--surface))}
 .calx .nml-thl{font-size:12px;font-weight:800;color:#7a4f00;margin-right:4px}
+
+/* Theme pills sit inside the month header, right under the month names */
+.calx .pb-head .pb-l{grid-row:span 2}
+.calx .pb-hthm{grid-column:2 / -1;padding:2px 0 8px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/var(--n,12) - 1px),var(--border) calc(100%/var(--n,12) - 1px),var(--border) calc(100%/var(--n,12)))}
+.calx .pb-hthm .pb-lanes{display:flex;flex-direction:column;gap:4px}
+.calx .pb-hthm .pb-lane{grid-template-columns:repeat(var(--n,12),minmax(0,1fr))}
+.calx .pb-hthm .pb-pill{align-self:start}
+.calx .pb-hthm{align-self:start;padding-bottom:10px}
