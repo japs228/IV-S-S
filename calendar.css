@@ -863,6 +863,8 @@
 .calx button.ch.thv{border:0;cursor:pointer;min-height:0;font-family:inherit}
 .calx .cal-top{align-items:flex-start;margin-bottom:12px}
 .calx .cal-h{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.calx .cal-regpick{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--dim)}
+.calx .cal-regpick select{font-size:14px;font-weight:700;padding:4px 8px;min-height:34px;border-radius:8px;width:auto}
 .calx .cal-yr{display:inline-flex;align-items:center;gap:4px;font-size:18px}
 .calx .cal-yr .btn{min-height:1.8rem;padding:0 9px}
 .calx .c2-sub .aud{margin-left:6px}

@@ -260,7 +260,9 @@ function calRender(){
   var tabs=calTabsFor(); if(!tabs.some(function(t){ return t[0]===CAL.tab; })) CAL.tab="dash";
   var h='';
   if(CAL.err) h+='<div class="ro-note" style="background:#fdecea;color:#8a1c12">Something went wrong: '+esc(CAL.err)+' <button type="button" class="lnk" id="cal-errx">Dismiss</button></div>';
-  h+='<div class="c2-hd cal-top"><div><h3 class="cal-h">'+esc(who)+' calendar <span class="cal-yr"><button type="button" class="btn small" data-cy="-1" aria-label="Previous year">‹</button><b>'+CAL.year+'</b><button type="button" class="btn small" data-cy="1" aria-label="Next year">›</button></span></h3>'+
+  var regPick= (!lockedRegion() && calBroad())? '<label class="cal-regpick">View <select id="cal-regpick" aria-label="Which calendar to view"><option value="national"'+(CAL.slot? '' : ' selected')+'>National</option>'+
+    REGIONS.map(function(r){ return '<option value="'+r.slot+'"'+(CAL.slot===r.slot? ' selected' : '')+'>'+esc(r.label)+'</option>'; }).join("")+'</select></label>' : '';
+  h+='<div class="c2-hd cal-top"><div><h3 class="cal-h">'+esc(who)+' calendar '+regPick+'<span class="cal-yr"><button type="button" class="btn small" data-cy="-1" aria-label="Previous year">‹</button><b>'+CAL.year+'</b><button type="button" class="btn small" data-cy="1" aria-label="Next year">›</button></span></h3>'+
     '<p class="c2-sub">'+(CAL.slot? "Your region's plan: National's items for "+esc(who)+", plus your own." : "The national plan, and how every region is doing.")+(calLevel()==="view" || (CAL.slot && !calCanEditSlot(CAL.slot)) || (!CAL.slot && !calNat())? ' <span class="aud">View only</span>' : '')+'</p></div>'+
     '<div class="cal-views" role="tablist">'+tabs.map(function(t){ return '<button type="button" data-ctab="'+t[0]+'" aria-selected="'+(CAL.tab===t[0])+'">'+t[1]+(t[2]? ' <span class="tbadge">'+t[2]+'</span>' : '')+'</button>'; }).join("")+'</div></div>';
   if(CAL.settings===null){ root.innerHTML=h+'<p class="c2-sub">Loading the calendar…</p>'; calWire(); return; }
@@ -783,6 +785,15 @@ function calStart(how){
 
 /* ---------- wiring ---------- */
 function calWire(){
+  var rp=$("cal-regpick");
+  if(rp) rp.onchange=function(){
+    var v=rp.value, slot= v==="national"? null : +v;
+    CAL.pickBase= (NAT.active || !state.slot)? null : state.slot;
+    CAL.pick=slot;
+    if(slot!==CAL.slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; }
+    if(typeof syncHeaderRegion==="function") syncHeaderRegion();
+    calRender();
+  };
   var root=$("cal-root"); if(!root) return;
   var q=function(sel, fn){ root.querySelectorAll(sel).forEach(fn); };
   var ex=$("cal-errx"); if(ex) ex.onclick=function(){ CAL.err=""; calRender(); };
@@ -836,8 +847,14 @@ function calWire(){
 function calModeFromPicker(){
   var lr=lockedRegion();
   if(lr) return lr;
-  if(NAT.active || !state.slot) return null;
-  return state.slot;
+  /* A National-level user can switch to any region's calendar from the
+     "View" menu in the calendar header (CAL.pick); null = National. */
+  var base= (NAT.active || !state.slot)? null : state.slot;
+  if(CAL.pick!==undefined){
+    if(CAL.pickBase===base) return CAL.pick;
+    CAL.pick=undefined; /* the drawer's region changed since: follow it again */
+  }
+  return base;
 }
 function openCalendar(){
   if(!calOn()) return;
@@ -845,6 +862,7 @@ function openCalendar(){
   if(typeof edDirty!=="undefined" && edDirty && typeof guardLeave==="function"){ guardLeave(openCalendar, function(){ renderDrawer(); }); return; }
   ANA.active=false;
   CAL.active=true;
+  CAL.pick=undefined; /* opening from the drawer starts on the drawer's region */
   var slot=calModeFromPicker();
   if(CAL.slot!==slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; }
   if(CAL.year==null){ var t=calToday(); CAL.year=t.y; CAL.m=t.m; if(window.innerWidth<700) CAL.view="month"; } /* phones open on the Month list */
