@@ -854,6 +854,12 @@
   .acalrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
   @media (prefers-color-scheme: dark){ .agroup h4{color:#9cc3ec} }
   .afield{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .rgfew{margin:8px 0 10px;display:flex;flex-direction:column;gap:6px}
+  .rgfew[hidden]{display:none}
+  .rgchips{display:flex;flex-wrap:wrap;gap:6px}
+  .rgchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600;cursor:pointer;background:var(--surface);color:var(--body)}
+  .rgchip input{margin:0}
+  .rgchip.on{border-color:#1d4a7f;background:var(--brand-soft);color:var(--text)}
   .alab{font:700 11.5px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--dim)}
   .rtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
   .rtile{position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;background:var(--surface);transition:border-color .12s,background .12s}
@@ -1382,7 +1388,7 @@
   @media (max-width:700px){ .ana-tiles{grid-template-columns:repeat(2,1fr)} .ana-wlist{grid-template-columns:1fr} .ana-big{font-size:26px} .ana-row{grid-template-columns:96px 1fr 24px 64px} }
   @media (max-width:460px){ .ana-multi{grid-template-columns:1fr} }
 </style>
-<link rel="stylesheet" href="calendar.css?v=2026-12-19a">
+<link rel="stylesheet" href="calendar.css?v=2026-12-19d">
 <style>
   /* Sidebar sections (IV Workspace): Calendar, Bulletin, Admin. Each folds open or shut. */
   #drawer .dr-sec{display:flex;align-items:center;width:100%;border:0;background:none;margin:10px 0 2px;padding:6px 10px;min-height:0;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);cursor:pointer;border-radius:8px}
@@ -1530,6 +1536,7 @@
       <div class="afield"><label class="alab" for="pu-email">Email</label><input type="email" id="pu-email" autocomplete="off" placeholder="name@example.org" /></div>
       <div class="afield"><label class="alab" for="pu-region">Region</label><select id="pu-region"></select></div>
     </div>
+    <div class="rgfew" id="pu-region-few" hidden></div>
     <div id="pu-access" data-access-form="new"></div>
     <p class="statusline" id="pu-status"></p>
     <div class="ufoot">
@@ -4300,7 +4307,7 @@ $("btn-signout-wait").addEventListener("click",function(){ auth.signOut(); });
    Roles gate the UI here AND the write paths below (requireWrite);
    firestore.rules in this repo carries the same model for server-side
    enforcement once it is deployed in the Firebase Console. */
-var currentUser=null, myRole=null, myRegion=null, mySections=null, myApprove=false, roleUnsub=null, landedRegion=false;
+var currentUser=null, myRole=null, myRegion=null, myRegions=null, mySections=null, myApprove=false, roleUnsub=null, landedRegion=false;
 /* Calendar access (IV Workspace): cal is none | view | edit | national on the
    role doc (admins are always national); calLead lets a regional user give
    View or Edit calendar access to people in their own region. */
@@ -4310,10 +4317,21 @@ var myCal=null, myCalLead=false;
    the region dropdown offers only it, and National is not offered.
    No region (or any admin tier) means every region, as before.
    firestore.rules enforces the same limit on the region data. */
-function lockedRegion(){
+/* A user's regions: null = every region; otherwise the list they may
+   open. One region is the role doc's "region"; a few regions are its
+   "regions" list (Reader / Editor only). */
+function allowedRegions(){
   if(isAdmin()) return null;
+  if(Array.isArray(myRegions) && myRegions.length) return myRegions.map(Number).filter(function(r){ return r>=1 && r<=REGIONS.length; });
   var r=+myRegion;
-  return (r>=1 && r<=REGIONS.length)? r : null;
+  return (r>=1 && r<=REGIONS.length)? [r] : null;
+}
+function regionLimited(){ return !!allowedRegions(); }
+function canSeeRegion(slot){ var a=allowedRegions(); return !a || a.indexOf(+slot)>=0; }
+/* The one region a single-region user is tied to (null for a few or all). */
+function lockedRegion(){
+  var a=allowedRegions();
+  return a && a.length===1? a[0] : null;
 }
 /* Role tiers (Part E): superadmin > admin > editor > reader.
    isAdmin() is the admin TIER (admin or superadmin) — it gates the
@@ -4349,10 +4367,10 @@ function requireWrite(){
 }
 function enterApp(){
   showScreen("app");
-  var lr=lockedRegion();
-  if(lr && NAT.active) setNational(false);
-  if(lr && state.slot!==lr){ state.slot=lr; state.cur=null; state.curIsPlaceholder=false; }
-  if(lr && !landedRegion){ landedRegion=true; state.view="preview"; } /* a regional user lands on their region's bulletin */
+  var al=allowedRegions();
+  if(al && NAT.active) setNational(false);
+  if(al && al.indexOf(state.slot)<0){ state.slot=al[0]; state.cur=null; state.curIsPlaceholder=false; }
+  if(al && !landedRegion){ landedRegion=true; state.view="preview"; } /* a regional user lands on their region's bulletin */
   subscribeAll();
   checkSyncStatus();
   applyRoleUI();
@@ -4377,6 +4395,7 @@ function resolveRole(user){
     var d=snap.exists? snap.data() : null;
     myRole=(d && d.role)? d.role : null;
     myRegion=(d && d.region)? +d.region : null;
+    myRegions=(d && Array.isArray(d.regions) && d.regions.length)? d.regions.map(Number) : null;
     mySections=(d && Array.isArray(d.sections))? d.sections : null;
     myApprove=!!(d && d.approve===true);
     myCal=(d && d.cal)? d.cal : null;
@@ -4495,8 +4514,8 @@ function syncHeaderRegion(){
 function renderDrawer(){
   var rp=$("dr-region");
   if(rp){
-    var lr=lockedRegion();
-    [].forEach.call(rp.options,function(o){ var off= !!lr && o.value!==String(lr); o.hidden=off; o.disabled=off; });
+    var lim=regionLimited();
+    [].forEach.call(rp.options,function(o){ var off= lim && (!/^\d+$/.test(o.value) || !canSeeRegion(+o.value)); o.hidden=off; o.disabled=off; });
     rp.value= NAT.active? "national" : (state.slot && !onSettingsPage()? String(state.slot) : "");
   }
   var calOn_=(typeof CAL!=="undefined" && CAL.active);
@@ -4766,7 +4785,7 @@ function lastRegion(){
 function renderSetupRegion(){
   var sel=$("setup-region"); if(!sel) return;
   var lr=lockedRegion();
-  sel.innerHTML=REGIONS.filter(function(r){ return !lr || r.slot===lr; }).map(function(r){
+  sel.innerHTML=REGIONS.filter(function(r){ return canSeeRegion(r.slot); }).map(function(r){
     return '<option value="'+r.slot+'">'+esc(r.label)+'</option>';
   }).join("");
   if(state.slot) sel.value=String(state.slot);
@@ -4888,11 +4907,41 @@ $("btn-claim-super").addEventListener("click",function(){
 /* Region choices for Reader / Editor rows: "All regions" (no limit)
    or one region, which makes the person a regional user (see
    lockedRegion). Admin tiers always see every region. */
-function regionOptionsHtml(cur){
+/* Region choice on the access forms: All regions, one region, or
+   "A few regions…" which shows a chip per region to tick. */
+function regionFewHtml(list){
+  list=Array.isArray(list)? list.map(Number) : [];
+  return '<span class="alab">Pick the regions</span><div class="rgchips">'+REGIONS.map(function(r){ var on=list.indexOf(r.slot)>=0;
+    return '<label class="rgchip'+(on? ' on' : '')+'"><input type="checkbox" value="'+r.slot+'"'+(on? ' checked' : '')+'>'+esc(r.label)+'</label>'; }).join("")+'</div>';
+}
+/* null = all regions, a number = one, an array = a few ([] = none ticked yet). */
+function readRegionChoice(sel, few){
+  if(!sel) return null;
+  if(sel.value==="few"){
+    var a=few? [].map.call(few.querySelectorAll("input:checked"),function(i){ return +i.value; }) : [];
+    return a.length===1? a[0] : a;
+  }
+  return sel.value? +sel.value : null;
+}
+function wireRegionChoice(sel, few, onChange){
+  function sync(){ few.hidden= sel.value!=="few"; }
+  sel.addEventListener("change",function(){ sync(); if(onChange) onChange(); });
+  few.addEventListener("change",function(e){ var l=e.target.closest(".rgchip"); if(l) l.classList.toggle("on", e.target.checked); if(onChange) onChange(); });
+  sync();
+}
+function regionChoiceOf(d){ d=d||{}; return (Array.isArray(d.regions) && d.regions.length)? d.regions.map(Number) : (d.region? +d.region : null); }
+function regionText(d){
+  var c=regionChoiceOf(d);
+  if(Array.isArray(c)) return c.length>3? c.length+" regions" : c.map(function(x){ return regionBySlot(x).label; }).join(", ");
+  return c? regionBySlot(c).label+" only" : "All regions";
+}
+function regionOptionsHtml(cur, few){
+  if(Array.isArray(cur)) return regionOptionsHtml("", true).replace(' selected','').replace('value="few">','value="few" selected>');
   cur=cur? String(cur) : "";
+  if(few===undefined) few=true;
   return '<option value=""'+(cur===""?" selected":"")+'>All regions</option>'+REGIONS.map(function(r){
     return '<option value="'+r.slot+'"'+(cur===String(r.slot)?" selected":"")+'>'+esc(r.label)+' only</option>';
-  }).join("");
+  }).join("")+(few? '<option value="few">A few regions…</option>' : '');
 }
 var usersRoles={};
 /* ----- Access (Preview / Edit + sections / Approval / Admin / Super Admin) -----
@@ -4922,7 +4971,7 @@ function accessSummary(d, withRegion){
     parts=["Preview"];
     if(r==="editor") parts.push("Edit ("+(Array.isArray(d.sections)? d.sections.length+" of "+SECTIONS.length+" sections" : "all sections")+")");
     if(d.approve===true) parts.push("Approval");
-    if(withRegion) parts.push(d.region? regionBySlot(+d.region).label+" only" : "All regions");
+    if(withRegion) parts.push(regionText(d));
   }
   var cl=(r==="admin" || r==="superadmin")? "national" : (d.cal||"view");
   parts.push("Calendar: "+({none:"None",view:"View",edit:"Edit",national:"National"}[cl]||cl)+(d.calLead===true && r!=="admin" && r!=="superadmin"? " (region lead)" : ""));
@@ -5006,10 +5055,18 @@ function wireAccessForm(host, onChange){
     if(onChange) onChange(readAccessForm(host));
   });
 }
+/* Role-doc region fields from a region choice: one region -> region,
+   a few -> regions (Reader / Editor only), all -> neither. */
+function regionFields(role, choice){
+  var regional=(role==="reader" || role==="editor" || role==="regionadmin");
+  if(!regional) return {region:null, regions:null};
+  if(Array.isArray(choice)) return (role==="regionadmin")? {region:null, regions:null} : {region:null, regions:choice.slice().sort()};
+  return {region: choice||null, regions:null};
+}
 function updatePendingSummary(){
   var pa=$("pu-access"), sm=$("pu-summary"); if(!pa || !sm || !pa.firstChild) return;
   var ps=$("pu-status"); if(ps) ps.textContent="";
-  var a=readAccessForm(pa); a.region=$("pu-region").value? +$("pu-region").value : null;
+  var a=readAccessForm(pa), rf=regionFields(a.role, readRegionChoice($("pu-region"), $("pu-region-few"))); a.region=rf.region; a.regions=rf.regions;
   sm.textContent="Summary: "+accessSummary(a,true);
 }
 function setUserAccess(uid, acc, region, prevRole){
@@ -5017,15 +5074,17 @@ function setUserAccess(uid, acc, region, prevRole){
   if(currentUser && uid===currentUser.uid) return; /* self-protection */
   if(!canGrantRole(prevRole||"") || !canGrantRole(acc.role)) return;
   if(isRegionAdmin()) region=+myRegion; /* a Regional Admin manages their own region only */
-  if(acc.role==="regionadmin" && !region){ $("users-status").textContent="Pick a region for a Regional Admin."; return; }
+  if(acc.role==="regionadmin" && (!region || Array.isArray(region))){ $("users-status").textContent="Pick one region for a Regional Admin."; return; }
+  if(Array.isArray(region) && !region.length){ $("users-status").textContent="Tick at least one region."; return; }
+  var rf=regionFields(acc.role, region);
   var ref=db.collection("userroles").doc(uid);
   db.collection("userdirectory").doc(uid).get().then(function(s){
     var d=s.exists? (s.data()||{}) : {};
     var regional=(acc.role==="reader" || acc.role==="editor" || acc.role==="regionadmin");
     return ref.set({ email:d.email||"", displayName:d.displayName||"", role:acc.role,
-      region: regional? (region||null) : null,
+      region: rf.region, regions: rf.regions,
       sections: acc.role==="editor"? (acc.sections||null) : null,
-      approve: !!acc.approve, cal: acc.cal||"view", calLead: !!acc.calLead && regional && !!region, updatedAt:serverNow() });
+      approve: !!acc.approve, cal: acc.cal||"view", calLead: !!acc.calLead && regional && !!rf.region, updatedAt:serverNow() });
   }).then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
     .catch(function(e){ $("users-status").textContent="Save failed: "+e.message; });
 }
@@ -5065,9 +5124,8 @@ $("users-q").addEventListener("input",function(){
 });
 function userMatchesFilters(u, r){
   r=r||{};
-  var role=r.role||"", all=(role==="admin" || role==="superadmin" || !r.region);
-  if(usersRegion==="all"){ if(!role || !all) return false; }
-  else if(usersRegion){ if(!role || all || String(r.region)!==usersRegion) return false; }
+  var role=r.role||"";
+  if(usersRegion){ if(!role || !regionFilterOk(r, usersRegion)) return false; }
   if(usersRole==="pending") return false; /* only people who have not signed in yet */
   if(usersRole==="none"){ if(role) return false; }
   else if(usersRole==="has"){ if(!role) return false; }
@@ -5101,8 +5159,17 @@ function renderUserStats(){
 }
 function userRegionTag(r){
   if(!r || !r.role) return "";
-  var all=(r.role==="admin" || r.role==="superadmin" || !r.region);
-  return '<span class="utag">'+(all? "All regions" : esc(regionBySlot(+r.region).label))+'</span>';
+  var c=(r.role==="admin" || r.role==="superadmin")? null : regionChoiceOf(r);
+  return '<span class="utag">'+(c==null? "All regions" : Array.isArray(c)? esc(regionText(r)) : esc(regionBySlot(c).label))+'</span>';
+}
+/* Does a role doc (or pending record) reach this region filter? "all" =
+   people with every region; a slot = people who can open that region. */
+function regionFilterOk(r, f){
+  if(!f) return true;
+  var adm=(r.role==="admin" || r.role==="superadmin"), c=adm? null : regionChoiceOf(r);
+  if(f==="all") return c==null;
+  if(c==null) return false;
+  return Array.isArray(c)? c.indexOf(+f)>=0 : String(c)===f;
 }
 function renderUsersPanel(users, roles){
   var host=$("users-list"); if(!host) return;
@@ -5129,7 +5196,8 @@ function renderUsersPanel(users, roles){
     var roleNote=' <span style="color:var(--dim);font-size:12.5px">· '+esc(role? accessSummary(rd,true) : "No access yet")+'</span>';
     var open=(usersAccessOpen===u.uid && !locked);
     var form= open? '<div class="accedit" data-acc-host="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'">'+
-        '<div class="rowflex" style="align-items:end;margin-bottom:6px"'+(isRegionAdmin()?' hidden':'')+'><div><label class="fl">Region</label><select data-acc-region>'+regionOptionsHtml(isRegionAdmin()? myRegion : rd.region)+'</select></div></div>'+
+        '<div class="rowflex" style="align-items:end;margin-bottom:6px"'+(isRegionAdmin()?' hidden':'')+'><div><label class="fl">Region</label><select data-acc-region>'+regionOptionsHtml(isRegionAdmin()? myRegion : regionChoiceOf(rd))+'</select></div></div>'+
+        '<div class="rgfew" data-acc-few hidden>'+regionFewHtml(rd.regions)+'</div>'+
         '<div data-access-form>'+accessFormHtml(accessFromDoc(rd))+'</div>'+
         '<div class="rowflex" style="align-items:center;justify-content:space-between"><span class="accsum" data-acc-sum></span>'+
         '<div style="flex:0 0 auto;display:flex;gap:8px"><button type="button" class="btn small" data-acc-cancel>Cancel</button><button type="button" class="btn small primary" data-acc-save>Save access</button></div></div></div>' : '';
@@ -5157,12 +5225,13 @@ function renderUsersPanel(users, roles){
   });
   host.querySelectorAll("[data-acc-host]").forEach(function(box){
     var uid=box.getAttribute("data-acc-host"), f=box.querySelector("[data-access-form]"), sum=box.querySelector("[data-acc-sum]"), rg=box.querySelector("[data-acc-region]");
-    function upd(){ var a=readAccessForm(f); a.region=rg.value? +rg.value : null; sum.textContent="Summary: "+accessSummary(a,true); }
-    wireAccessForm(f, upd); rg.addEventListener("change",upd); upd();
+    var few=box.querySelector("[data-acc-few]");
+    function upd(){ var a=readAccessForm(f), rf=regionFields(a.role, readRegionChoice(rg, few)); a.region=rf.region; a.regions=rf.regions; sum.textContent="Summary: "+accessSummary(a,true); }
+    wireAccessForm(f, upd); wireRegionChoice(rg, few, upd); upd();
     box.querySelector("[data-acc-cancel]").addEventListener("click",function(){ usersAccessOpen=null; renderUsersPanel(users, roles); });
     box.querySelector("[data-acc-save]").addEventListener("click",function(){
       usersAccessOpen=null;
-      setUserAccess(uid, readAccessForm(f), rg.value? +rg.value : null, box.getAttribute("data-cur-role")||"");
+      setUserAccess(uid, readAccessForm(f), readRegionChoice(rg, few), box.getAttribute("data-cur-role")||"");
     });
   });
   host.querySelectorAll("[data-remove-for]").forEach(function(b){
@@ -5188,11 +5257,11 @@ function setUserRole(uid, role, prevRole, region){
       var d=s.exists? (s.data()||{}) : {};
       /* A regional limit carries over a Reader <-> Editor change; it is
          dropped for the admin tiers, which always see every region. */
-      var keep=(role==="reader" || role==="editor")? ((usersRoles[uid] && usersRoles[uid].region) || null) : null;
+      var keep=(role==="reader" || role==="editor")? regionChoiceOf(usersRoles[uid]) : null;
       if(region!==undefined) keep=region;
-      var prev=usersRoles[uid]||{};
-      return ref.set({ email:d.email||"", displayName:d.displayName||"", role:role, region:keep,
-        cal: prev.cal||"view", calLead: prev.calLead===true && !!keep, updatedAt:serverNow() });
+      var prev=usersRoles[uid]||{}, rf=regionFields(role, keep);
+      return ref.set({ email:d.email||"", displayName:d.displayName||"", role:role, region:rf.region, regions:rf.regions,
+        cal: prev.cal||"view", calLead: prev.calLead===true && !!rf.region, updatedAt:serverNow() });
     });
   }
   p.then(function(){ $("users-status").textContent="Saved."; loadUsersPanel(); })
@@ -5236,15 +5305,14 @@ var directoryUsers=[];
 function renderPendingList(pending){
   var host=$("pending-list"); if(!host) return;
   pending=pending.filter(function(p){
-    if(usersRegion==="all" && p.region && p.role!=="admin" && p.role!=="superadmin") return false;
-    if(/^\d+$/.test(usersRegion) && (!p.region || p.role==="admin" || p.role==="superadmin" || String(p.region)!==usersRegion)) return false;
+    if(usersRegion && !regionFilterOk(p, usersRegion)) return false;
     if(usersRole==="none") return false;
     if(usersRole && usersRole!=="pending" && (p.role||"reader")!==usersRole) return false;
     var q=usersQuery.trim().toLowerCase();
     return !q || String(p.email||"").toLowerCase().indexOf(q)>=0;
   });
   host.innerHTML= pending.length? '<h4 style="margin:8px 0 4px">Waiting for first sign-in</h4>'+pending.map(function(p){
-    return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">On first sign-in: '+esc(accessSummary({role:p.role||"reader", approve:p.approve, sections:p.sections, region:p.region, cal:p.cal, calLead:p.calLead}, true))+'</span></div>'+
+    return '<div class="purow"><div class="puinfo"><strong>'+esc(p.email)+'</strong><br><span style="color:var(--dim);font-size:13px">On first sign-in: '+esc(accessSummary({role:p.role||"reader", approve:p.approve, sections:p.sections, region:p.region, regions:p.regions, cal:p.cal, calLead:p.calLead}, true))+'</span></div>'+
       '<button type="button" class="btn small danger" data-pending-remove="'+esc(p.email)+'">Remove</button></div>';
   }).join("") : "";
   host.querySelectorAll("[data-pending-remove]").forEach(function(b){
@@ -5260,8 +5328,10 @@ $("pu-add").addEventListener("click",function(){
   if(!canManage()) return;
   var st=$("pu-status");
   var email=($("pu-email").value||"").trim().toLowerCase(), acc=readAccessForm($("pu-access")), role=acc.role;
-  var region=(role==="reader" || role==="editor" || role==="regionadmin") && $("pu-region").value? +$("pu-region").value : null;
+  var region=(role==="reader" || role==="editor" || role==="regionadmin")? readRegionChoice($("pu-region"), $("pu-region-few")) : null;
   if(isRegionAdmin()) region=+myRegion;
+  if(Array.isArray(region) && !region.length){ st.textContent="Tick at least one region."; return; }
+  if(role==="regionadmin" && Array.isArray(region)){ st.textContent="A Regional Admin runs one region: pick one."; return; }
   if(!email || email.indexOf("@")<1){ st.textContent="Enter a valid email address."; return; }
   if(!canGrantRole(role)){ st.textContent="You can't give "+roleLabel(role)+" access."; return; }
   if(role==="regionadmin" && !region){ st.textContent="Pick a region for a Regional Admin."; return; }
@@ -5278,11 +5348,12 @@ $("pu-add").addEventListener("click",function(){
     $("users-status").textContent=email+" is already in the list — their access was changed directly.";
     return;
   }
-  db.collection("pendingroles").doc(email).set({ email:email, role:role, region:region,
+  var prf=regionFields(role, region);
+  db.collection("pendingroles").doc(email).set({ email:email, role:role, region:prf.region, regions:prf.regions,
       sections: role==="editor"? (acc.sections||null) : null, approve: !!acc.approve,
-      cal: acc.cal||"view", calLead: !!acc.calLead && !!region,
+      cal: acc.cal||"view", calLead: !!acc.calLead && !!prf.region,
       updatedAt:serverNow(), assignedBy:(currentUser && currentUser.email)||"" })
-    .then(function(){ closeAddUser(); $("users-status").textContent="Saved — "+email+" gets "+accessSummary({role:role, approve:acc.approve, sections:acc.sections, region:region, cal:acc.cal, calLead:acc.calLead}, true)+" on first sign-in. They are listed under Waiting for first sign-in."; loadUsersPanel(); })
+    .then(function(){ closeAddUser(); $("users-status").textContent="Saved — "+email+" gets "+accessSummary({role:role, approve:acc.approve, sections:acc.sections, region:prf.region, regions:prf.regions, cal:acc.cal, calLead:acc.calLead}, true)+" on first sign-in. They are listed under Waiting for first sign-in."; loadUsersPanel(); })
     .catch(function(e){ st.textContent="Save failed: "+e.message; });
 });
 /* ----- Add user window -----
@@ -5295,10 +5366,11 @@ function openAddUser(){
   $("pu-email").value=""; $("pu-status").textContent="";
   $("pu-region").value= isRegionAdmin()? String(myRegion) : (/^\d+$/.test(usersRegion)? usersRegion : "");
   $("pu-region").disabled=isRegionAdmin();
+  $("pu-region-few").innerHTML=regionFewHtml([]); $("pu-region-few").hidden=true;
   var pa=$("pu-access");
   pa.setAttribute("data-tier", myRole||"");
   pa.innerHTML=accessFormHtml({ role:"reader", approve:false, sections:null });
-  if(!pa.getAttribute("data-wired")){ pa.setAttribute("data-wired","1"); wireAccessForm(pa, updatePendingSummary); $("pu-region").addEventListener("change",updatePendingSummary); }
+  if(!pa.getAttribute("data-wired")){ pa.setAttribute("data-wired","1"); wireAccessForm(pa, updatePendingSummary); wireRegionChoice($("pu-region"), $("pu-region-few"), updatePendingSummary); }
   updatePendingSummary();
   m.hidden=false;
   setTimeout(function(){ $("pu-email").focus(); },0);
@@ -5331,8 +5403,8 @@ function renderRolesMatrix(){
   /* Grouped by area: Access, Bulletin, Calendar, Setup, Users. */
   var groups=[
     ["Access",[
-      ["Region","Which regions they can open.",O("One or all"),O("One or all"),"One","All","All"],
-      ["Switch regions on the bulletin","The View region dropdown on the bulletin page. Shown only to people with access to all regions.",O("If all regions"),O("If all regions"),N,Y,Y]
+      ["Region","Which regions they can open: one, a few, or all.",O("One, a few or all"),O("One, a few or all"),"One","All","All"],
+      ["Switch regions on the bulletin","The View region dropdown on the bulletin page. Shown to people with more than one region; it lists only their regions.",O("If more than one"),O("If more than one"),N,Y,Y]
     ]],
     ["Bulletin",[
       ["Preview bulletins","See bulletin previews, draft or approved; download, print and email.",Y,Y,Y,Y,Y],
@@ -5342,7 +5414,7 @@ function renderRolesMatrix(){
     ]],
     ["Calendar",[
       ["Calendar","None, View, Edit or National; a Region lead can give calendar access in their region.",O("As set"),O("As set"),O("As set"),"National","National"],
-      ["Switch regions on the calendar","The View region dropdown on the Calendar. Shown only to people with National calendar access.",O("If National"),O("If National"),O("If National"),Y,Y]
+      ["Switch regions on the calendar","The View region dropdown on the Calendar. National calendar access lists every region; people with a few regions see only theirs.",O("If National or a few"),O("If National or a few"),O("If National"),Y,Y]
     ]],
     ["Setup",[
       ["JK List, news sources and calendar setup","The region's Setup tabs.",N,N,O("Own region"),Y,Y],
@@ -5376,6 +5448,7 @@ function claimPendingRole(user){
       if(!d.role) return;
       return db.collection("userroles").doc(user.uid).set({
         email:user.email||"", displayName:user.displayName||"", role:d.role, region:d.region||null,
+        regions: Array.isArray(d.regions) && d.regions.length? d.regions : null,
         sections: Array.isArray(d.sections)? d.sections : null, approve: d.approve===true,
         cal: d.cal||null, calLead: d.calLead===true, updatedAt:serverNow()
       }).then(function(){
@@ -5388,7 +5461,7 @@ auth.onAuthStateChanged(function(user){
   if(!user){
     clearSubs();
     if(roleUnsub){ roleUnsub(); roleUnsub=null; }
-    currentUser=null; myRole=null; myRegion=null; mySections=null; myApprove=false; landedRegion=false; myCal=null; myCalLead=false;
+    currentUser=null; myRole=null; myRegion=null; myRegions=null; mySections=null; myApprove=false; landedRegion=false; myCal=null; myCalLead=false;
     if(typeof calSignedOut==="function") calSignedOut();
     stopHome();
     state.slot=null; state.cur=null;
@@ -6359,8 +6432,7 @@ function seedRegion(){
    regional panels for the compiled view and back. renderDrawer()
    keeps the dropdown showing the current selection. */
 function switchRegion(slot){
-  var lr=lockedRegion();
-  if(lr && slot!==lr) return; /* a regional user stays in their own region */
+  if(!canSeeRegion(slot)) return; /* a regional user stays in their own regions */
   if(edDirty && slot!==state.slot){ guardLeave(function(){ switchRegion(slot); }, function(){ renderDrawer(); renderSetupRegion(); }); return; }
   if(NAT.active) setNational(false);
   state.slot=slot; state.cur=null; state.openCurrent=false;
@@ -7032,8 +7104,7 @@ function bpMonths(extraMk, extraLabel){
   return list;
 }
 function bpAllowedSlots(){
-  if(isAdmin() || !myRegion) return REGIONS.map(function(r){ return r.slot; });
-  return [+myRegion];
+  return allowedRegions() || REGIONS.map(function(r){ return r.slot; });
 }
 var BP={ seq:0, opts:{}, st:{} };
 /* "✓ In the Current Month Bulletin (Central, West) and the Next Month
@@ -8837,7 +8908,6 @@ function syncTopbar(){
   if(ds) opts.appendChild(ds);
   if(vw) opts.appendChild(vw);
   if(cv) $("bh-subslot").appendChild(cv);
-  REGIONS.forEach(function(r){ var o=document.createElement("option"); o.value=String(r.slot); o.textContent=r.label; sel.appendChild(o); });
   sel.addEventListener("change",function(){
     var v=+sel.value; if(!v || v===state.slot){ return; }
     sel.value=String(state.slot||"");
@@ -8850,8 +8920,13 @@ function paintBulHead(){
   h.hidden=!on; if(!on) return;
   $("bh-title").textContent="Bulletin";
   var sel=$("bh-region"), pw=$("bh-pickwrap");
-  if(pw) pw.hidden=!!lockedRegion();
-  if(sel) sel.value=String(state.slot);
+  var al=allowedRegions(), list=REGIONS.filter(function(r){ return !al || al.indexOf(r.slot)>=0; });
+  if(pw) pw.hidden= list.length<2;
+  if(sel){
+    var key=list.map(function(r){ return r.slot; }).join(",");
+    if(sel.getAttribute("data-k")!==key){ sel.setAttribute("data-k",key); sel.innerHTML=list.map(function(r){ return '<option value="'+r.slot+'">'+esc(r.label)+'</option>'; }).join(""); }
+    sel.value=String(state.slot);
+  }
 }
 document.querySelectorAll("[data-view]").forEach(function(b){
   b.addEventListener("click",function(){ setView(b.getAttribute("data-view")); });
@@ -10726,7 +10801,7 @@ function natTotals(b){
   return { tot:tot, grand:tot.reduce(function(a,x){ return a+x; },0) };
 }
 function setNational(on){
-  if(on && lockedRegion()) return; /* National compiles every region: not for a regional user */
+  if(on && regionLimited()) return; /* National compiles every region: not for a regional user */
   if(on && edDirty){ guardLeave(function(){ setNational(true); }, function(){ renderDrawer(); }); return; }
   NAT.active=!!on;
   document.body.classList.toggle("nat-active", NAT.active);
@@ -12390,12 +12465,12 @@ $("btn-refresh").addEventListener("click",function(){
       return k==="myRole"? myRole : k==="myRegion"? myRegion : k==="myCal"? myCal : k==="myCalLead"? myCalLead : k==="currentUser"? currentUser : edDirty; }});
   });
   var share={ $:$, esc:esc, db:db, REGIONS:REGIONS, MONTHS:MONTHS, MSHORT:MSHORT, state:state, NAT:NAT, ANA:ANA, ALL_VIEWS:ALL_VIEWS,
-    isAdmin:isAdmin, lockedRegion:lockedRegion, switchRegion:switchRegion, setNational:setNational, closeDrawer:closeDrawer,
+    isAdmin:isAdmin, lockedRegion:lockedRegion, allowedRegions:allowedRegions, regionLimited:regionLimited, canSeeRegion:canSeeRegion, switchRegion:switchRegion, setNational:setNational, closeDrawer:closeDrawer,
     renderDrawer:renderDrawer, applyRegionGate:applyRegionGate, serverNow:serverNow, regionBySlot:regionBySlot, guardLeave:guardLeave };
   Object.keys(share).forEach(function(k){ w[k]=share[k]; });
 })(window);
 })();
 </script>
-<script src="calendar.js?v=2026-12-19a"></script>
+<script src="calendar.js?v=2026-12-19d"></script>
 </body>
 </html>
