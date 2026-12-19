@@ -4987,7 +4987,7 @@ function renderUsersRegion(){
   sel.value=usersRegion;
   var rs=$("users-role");
   if(rs){
-    rs.innerHTML=[["","Any role"],["has","Has access"],["superadmin","Super Admin"],["admin","National Admin"],["regionadmin","Regional Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"]].map(function(o){
+    rs.innerHTML=[["","Any role"],["has","Has access"],["superadmin","Super Admin"],["admin","National Admin"],["regionadmin","Regional Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"],["pending","Pending sign-in"]].map(function(o){
       return '<option value="'+o[0]+'">'+o[1]+'</option>';
     }).join("");
     rs.value=usersRole;
@@ -5011,6 +5011,7 @@ function userMatchesFilters(u, r){
   var role=r.role||"", all=(role==="admin" || role==="superadmin" || !r.region);
   if(usersRegion==="all"){ if(!role || !all) return false; }
   else if(usersRegion){ if(!role || all || String(r.region)!==usersRegion) return false; }
+  if(usersRole==="pending") return false; /* only people who have not signed in yet */
   if(usersRole==="none"){ if(role) return false; }
   else if(usersRole==="has"){ if(!role) return false; }
   else if(usersRole && role!==usersRole) return false;
@@ -5026,7 +5027,7 @@ function renderUserStats(){
   var roles=usersCache.roles||{}, users=usersCache.users||[], pending=usersCache.pending||[];
   var total=users.filter(function(u){ return roles[u.uid] && roles[u.uid].role; }).length;
   var req=users.length-total;
-  var tile=function(k,n,l,warn){ return '<button type="button" class="ustat'+(warn && n? ' warn':'')+'" data-ustat="'+k+'" aria-pressed="'+((k==="req" && usersRole==="none") || (k==="total" && usersRole==="has"))+'"><b>'+n+'</b><span>'+l+'</span></button>'; };
+  var tile=function(k,n,l,warn){ return '<button type="button" class="ustat'+(warn && n? ' warn':'')+'" data-ustat="'+k+'" aria-pressed="'+((k==="req" && usersRole==="none") || (k==="total" && usersRole==="has") || (k==="pending" && usersRole==="pending"))+'"><b>'+n+'</b><span>'+l+'</span></button>'; };
   host.innerHTML= tile("total",total,"Total users")+tile("pending",pending.length,"Pending sign-in")+(isRegionAdmin()? "" : tile("req",req,"Requests",true));
   host.querySelectorAll("[data-ustat]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -5034,7 +5035,7 @@ function renderUserStats(){
       usersTab="users"; renderUsersTab();
       if(k==="req"){ usersRole= usersRole==="none"? "" : "none"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
       else if(k==="total"){ usersRole= usersRole==="has"? "" : "has"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
-      else { usersRole=""; usersQuery=""; rerenderUsers(); renderUserStats(); var pl=$("pending-list"); if(pl) pl.scrollIntoView({behavior:"smooth",block:"center"}); }
+      else { usersRole= usersRole==="pending"? "" : "pending"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
     });
   });
 }
@@ -5079,7 +5080,12 @@ function renderUsersPanel(users, roles){
   var shown=users.filter(function(u){ return userMatchesFilters(u, roles[u.uid]); });
   var filtered=!!(usersRegion || usersRole || usersQuery.trim());
   var cnt=$("users-count"); if(cnt) cnt.textContent= filtered? "Showing "+shown.length+" of "+users.length : users.length+" "+(users.length===1? "person" : "people");
-  if(!users.length) host.innerHTML='<p style="color:var(--dim)">No one has signed in yet.</p>';
+  if(usersRole==="pending"){
+    var np=(usersCache && usersCache.pending || []).length;
+    if(cnt) cnt.textContent=np+" waiting for first sign-in";
+    host.innerHTML= np? "" : '<p style="color:var(--dim);font-size:13.5px;margin:6px 0">No one is waiting for their first sign-in.</p>';
+  }
+  else if(!users.length) host.innerHTML='<p style="color:var(--dim)">No one has signed in yet.</p>';
   else if(!shown.length) host.innerHTML='<p style="color:var(--dim);font-size:13.5px;margin:6px 0">No one matches these filters.</p>';
   else host.innerHTML=shown.map(rowHtml).join("");
   host.querySelectorAll("[data-acc-open]").forEach(function(b){
@@ -5173,7 +5179,7 @@ function renderPendingList(pending){
     if(usersRegion==="all" && p.region && p.role!=="admin" && p.role!=="superadmin") return false;
     if(/^\d+$/.test(usersRegion) && (!p.region || p.role==="admin" || p.role==="superadmin" || String(p.region)!==usersRegion)) return false;
     if(usersRole==="none") return false;
-    if(usersRole && (p.role||"reader")!==usersRole) return false;
+    if(usersRole && usersRole!=="pending" && (p.role||"reader")!==usersRole) return false;
     var q=usersQuery.trim().toLowerCase();
     return !q || String(p.email||"").toLowerCase().indexOf(q)>=0;
   });
