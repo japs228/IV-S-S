@@ -718,10 +718,13 @@
   #leave-modal[hidden]{display:none}
   .umodal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:3000;padding:16px}
   .umodal[hidden]{display:none}
-  .umodal .box{background:var(--surface);color:var(--text);border-radius:14px;padding:20px 24px 0;max-width:680px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .umodal .box{background:var(--surface);color:var(--text);border-radius:16px;padding:20px 24px 0;max-width:820px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
   .umodal .box h3{margin:0}
   .umodal .ufoot{position:sticky;bottom:0;z-index:1;background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:12px 0 16px;border-top:1px solid var(--border)}
   .umodal .ufoot .btns{display:flex;gap:8px;margin-left:auto}
+  .umodal .usub{font-size:13px;color:var(--dim);margin:-2px 0 12px}
+  .umodal .arow1{display:grid;grid-template-columns:3fr 2fr;gap:12px}
+  @media (max-width:640px){ .umodal .arow1{grid-template-columns:1fr} }
   .uhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
   .uhead h3{margin:0}
   .rmatrix{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -752,6 +755,46 @@
   .accsecs .secall{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;margin-bottom:8px}
   .accsecs .secall input{width:auto}
   .accsum{font-size:13.5px;color:#1d4a7f;font-weight:600}
+  .aform{display:flex;flex-direction:column;gap:12px;margin:10px 0 4px}
+  .afield{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .alab{font:700 11.5px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--dim)}
+  .rtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .rtile{position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;background:var(--surface);transition:border-color .12s,background .12s}
+  .rtile input{position:absolute;opacity:0;pointer-events:none}
+  .rtile b{font-size:13.5px}
+  .rtile small{font-size:11.5px;color:var(--dim);line-height:1.3}
+  .rtile.on{border-color:#1d4a7f;background:rgba(29,74,127,.07);box-shadow:inset 0 0 0 1px #1d4a7f}
+  .rtile.off{opacity:.45;cursor:not-allowed}
+  .rtile:focus-within{outline:2px solid #1d4a7f;outline-offset:1px}
+  .acchips{display:flex;flex-wrap:wrap;gap:6px}
+  .acchip{position:relative;cursor:pointer;background:none;padding:0;border-radius:0}
+  .acchip input{position:absolute;opacity:0;pointer-events:none}
+  .acchip span{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;font-weight:600;color:var(--dim);background:var(--surface)}
+  .acchip input:checked+span{border-color:#1d4a7f;color:#1d4a7f;background:rgba(29,74,127,.08)}
+  .acchip input:disabled+span{opacity:.7;cursor:default}
+  .acchip.all input:checked+span{background:#1d4a7f;color:#fff}
+  .acchip:focus-within span{outline:2px solid #1d4a7f;outline-offset:1px}
+  .arow2{flex-direction:row;flex-wrap:wrap;gap:12px 24px}
+  .arow2>div{display:flex;flex-direction:column;gap:6px}
+  .asegs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+  .aseg{position:relative;cursor:pointer}
+  .aseg input{position:absolute;opacity:0;pointer-events:none}
+  .aseg span{display:block;padding:6px 14px;font-size:13px;font-weight:600;color:var(--dim);border-left:1px solid var(--border)}
+  .aseg:first-child span{border-left:0}
+  .aseg.on span{background:#1d4a7f;color:#fff}
+  .aseg input:disabled+span{cursor:not-allowed}
+  .aseg:not(.on) input:disabled+span{opacity:.45}
+  .aseg:focus-within span{outline:2px solid #1d4a7f;outline-offset:-2px}
+  .aswitches{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:4px}
+  .aswitch{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer}
+  .aswitch input{position:absolute;opacity:0;pointer-events:none}
+  .aswitch i{position:relative;width:34px;height:20px;border-radius:999px;background:#c5ccd6;flex:none;transition:background .12s}
+  .aswitch i:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .12s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .aswitch input:checked+i{background:#1d4a7f}
+  .aswitch input:checked+i:after{left:16px}
+  .aswitch.dis{opacity:.55;cursor:default}
+  .aswitch:focus-within i{outline:2px solid #1d4a7f;outline-offset:2px}
+  @media (max-width:640px){ .rtiles{grid-template-columns:repeat(2,minmax(0,1fr))} .rtile small{display:none} }
   .accedit{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:2px 0 10px}
   @media (prefers-color-scheme: dark){ .secsum,.accsum{color:#9cc3ec} }
   /* --- News triage --- */
@@ -1316,10 +1359,10 @@
 <div id="adduser-modal" class="umodal" role="dialog" aria-modal="true" aria-labelledby="adduser-title" hidden>
   <div class="box">
     <div class="uhead"><h3 id="adduser-title">Add user</h3><button type="button" class="btn small" id="pu-close" aria-label="Close">&#10005;</button></div>
-    <p style="font-size:13px;color:var(--dim);margin:0 0 10px">Set what someone can do <em>before</em> they first sign in. When they sign in with this email, the access is theirs automatically. This does not create an account or a password. If the email already belongs to someone in the list, their access changes directly.</p>
-    <div class="rowflex" style="align-items:end">
-      <div><label class="fl" for="pu-email">Email</label><input type="email" id="pu-email" autocomplete="off" /></div>
-      <div><label class="fl" for="pu-region">Region</label><select id="pu-region"></select></div>
+    <p class="usub">Their access starts when they first sign in with this email. No password is created.</p>
+    <div class="arow1">
+      <div class="afield"><label class="alab" for="pu-email">Email</label><input type="email" id="pu-email" autocomplete="off" placeholder="name@example.org" /></div>
+      <div class="afield"><label class="alab" for="pu-region">Region</label><select id="pu-region"></select></div>
     </div>
     <div id="pu-access" data-access-form="new"></div>
     <p class="statusline" id="pu-status"></p>
@@ -4138,13 +4181,27 @@ function lockedRegion(){
    user-management limits (an admin cannot grant Admin / Super
    Admin, nor touch an Admin's or Super Admin's access) live in
    renderUsersPanel / setUserRole. */
-function canWrite(){ return myRole==="editor" || myRole==="admin" || myRole==="superadmin"; }
+function canWrite(){ return myRole==="editor" || myRole==="regionadmin" || myRole==="admin" || myRole==="superadmin"; }
+/* Regional Admin: an admin for ONE region (their role doc's region).
+   Edit + Approval there, Setup for that region, and managing the
+   Readers and Editors of that region. National Admin is the "admin"
+   role (every region); Super Admin is above both. */
+function isRegionAdmin(){ return myRole==="regionadmin" && !!myRegion; }
+function canManage(){ return isAdmin() || isRegionAdmin(); }
+/* Which roles the signed-in manager may give, and whose access they
+   may change (prev = the person's current role, "" = none). */
+function canGrantRole(r){
+  if(isSuperAdmin()) return true;
+  if(isAdmin()) return r!=="admin" && r!=="superadmin";
+  if(isRegionAdmin()) return !r || r==="reader" || r==="editor";
+  return false;
+}
 function isSuperAdmin(){ return myRole==="superadmin"; }
 function isAdmin(){ return myRole==="admin" || myRole==="superadmin"; }
 /* Approval is its own permission (userroles.approve): any role can be
    given it; the admin tiers always have it. */
-function canApprove(){ return isAdmin() || (!!myRole && myApprove); }
-function roleLabel(r){ return r==="superadmin"? "Super Admin" : r? r.charAt(0).toUpperCase()+r.slice(1) : ""; }
+function canApprove(){ return isAdmin() || isRegionAdmin() || (!!myRole && myApprove); }
+function roleLabel(r){ return ({superadmin:"Super Admin",admin:"National Admin",regionadmin:"Regional Admin",editor:"Editor",reader:"Reader"})[r] || (r? r.charAt(0).toUpperCase()+r.slice(1) : ""); }
 function requireWrite(){
   if(canWrite()) return true;
   alert("Your account has read-only access — ask an admin for the editor role to make changes.");
@@ -4238,20 +4295,20 @@ function applyRoleUI(){
   disp("ns-add", w);
   var edTab=document.querySelector('[data-view="editor"]');
   if(edTab) edTab.style.display= w? "" : "none";
-  var ub=$("btn-users"); if(ub) ub.hidden=!isAdmin();
+  var ub=$("btn-users"); if(ub) ub.hidden=!canManage();
   if(!w && state.view==="editor"){
     var pv=document.querySelector('[data-view="preview"]');
     if(pv) pv.click();
   }
-  if(!isAdmin() && state.view==="users"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); }
-  if(isAdmin() && state.view==="users") loadUsersPanel(); /* role changed under the open page (e.g. the Super Admin claim): re-render with the new tier's controls */
-  if(!isAdmin() && state.view==="setup"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); placeJK(); }
+  if(!canManage() && state.view==="users"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); }
+  if(canManage() && state.view==="users") loadUsersPanel(); /* role changed under the open page (e.g. the Super Admin claim): re-render with the new tier's controls */
+  if(!canManage() && state.view==="setup"){ state.view="preview"; ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="preview"; }); placeJK(); }
   if(typeof syncNatTabs==="function") syncNatTabs();
   renderDrawer();
 }
 /* ================= Users page (admin only) ================= */
 $("btn-users").addEventListener("click",function(){
-  if(!isAdmin()) return;
+  if(!canManage()) return;
   setView("users"); /* a page now, not a toggle panel (Part B) */
 });
 
@@ -4291,7 +4348,7 @@ function renderDrawer(){
     rp.value= NAT.active? "national" : (state.slot && !onSettingsPage()? String(state.slot) : "");
   }
   var calOn_=(typeof CAL!=="undefined" && CAL.active);
-  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active && !calOn_) hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
+  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active && !calOn_ && state.view!=="users") hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
   var an=$("dr-analytics"); if(an){ an.hidden=!isAdmin(); if(isAdmin() && ANA.active && !calOn_) an.setAttribute("aria-current","page"); else an.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
   /* Next Month + Current Month carry their month as a small sub-label and
      their status as a pill; Archive deliberately carries
@@ -4310,11 +4367,11 @@ function renderDrawer(){
     var nm= currentUser? (currentUser.displayName || (currentUser.email||"").split("@")[0]) : "";
     fn.textContent= nm + (myRole? " · "+roleLabel(myRole) : "");
   }
-  var uu=$("dr-users"); if(uu) uu.hidden=!isAdmin();
-  var su=$("dr-setup"); if(su) su.hidden=!isAdmin(); /* Setup (JK List, news sources, sync) is Admin / Super Admin only */
+  var uu=$("dr-users"); if(uu) uu.hidden=!canManage();
+  var su=$("dr-setup"); if(su) su.hidden=!canManage(); /* Setup (JK List, news sources, sync) is Admin / Super Admin only */
   var dcal=$("dr-calendar"), calOk= typeof calOn==="function" && !!myRole && calOn();
   if(dcal) dcal.hidden=!calOk;
-  var sadm=$("dr-sec-admin"); if(sadm) sadm.hidden=!isAdmin();
+  var sadm=$("dr-sec-admin"); if(sadm) sadm.hidden=!canManage();
   if(typeof renderCalBadge==="function") renderCalBadge();
   applyDrawerSections();
   markActiveView();
@@ -4484,14 +4541,14 @@ $("dr-logout").addEventListener("click",function(){
 });
 $("btn-pick-region").addEventListener("click",function(){ $("btn-menu").click(); });
 $("dr-setup").addEventListener("click",function(){
-  if(!isAdmin()) return; /* Setup is Admin / Super Admin only */
+  if(!canManage()) return; /* Setup is Admin / Super Admin only */
   closeDrawer();
   if(NAT.active) setNational(false);
   if(!state.slot) switchRegion(lockedRegion() || lastRegion()); /* Setup is per region: with none picked yet it opens on the last one used */
   setView("setup"); /* the Setup page, JK List tab first */
 });
 $("dr-users").addEventListener("click",function(){
-  if(!isAdmin()) return;
+  if(!canManage()) return;
   closeDrawer();
   if(NAT.active) setNational(false); /* a settings page: no region and no National view behind it */
   usersTab="users"; renderUsersTab();
@@ -4525,6 +4582,7 @@ function placeJK(){
   }
 }
 function setSetupTab(tab){
+  if(tab==="system" && !isAdmin()) tab="jk";
   setupTab=tab;
   document.querySelectorAll("[data-setuptab]").forEach(function(b){
     b.setAttribute("aria-selected", b.getAttribute("data-setuptab")===tab? "true":"false");
@@ -4532,6 +4590,7 @@ function setSetupTab(tab){
   $("setup-tab-jk").hidden= tab!=="jk";
   $("setup-tab-sources").hidden= tab!=="sources";
   $("setup-tab-system").hidden= tab!=="system";
+  var stb=document.querySelector('[data-setuptab="system"]'); if(stb) stb.hidden=!isAdmin(); /* System (sync, imports) is national only */
   $("setup-tab-calendar").hidden= tab!=="calendar";
   if(tab==="calendar" && typeof renderCalSetup==="function") renderCalSetup();
   if(tab==="sources"){ var sr=$("sources-region"); if(sr && state.slot) sr.textContent=regionBySlot(state.slot).label+" Region"; renderSources(); }
@@ -4610,8 +4669,11 @@ $("sys-sync-update").addEventListener("click",function(){
   $("btn-sync-update").click(); /* the header sync control: the same pull, guards and status */
 });
 function loadUsersPanel(){
-  if(!isAdmin()) return;
-  Promise.all([ db.collection("userdirectory").get(), db.collection("userroles").get(), db.collection("pendingroles").get() ])
+  if(!canManage()) return;
+  var ra=!isAdmin(); /* a Regional Admin reads only their own region's role holders and invites */
+  Promise.all([ db.collection("userdirectory").get(),
+    ra? db.collection("userroles").where("region","==",+myRegion).get() : db.collection("userroles").get(),
+    ra? db.collection("pendingroles").where("region","==",+myRegion).get() : db.collection("pendingroles").get() ])
   .then(function(res){
     var roles={};
     res[1].forEach(function(d){ roles[d.id]=d.data()||{}; });
@@ -4624,6 +4686,9 @@ function loadUsersPanel(){
     /* The complete directory (Part E): everyone who has signed in
        UNION everyone holding a role — a role holder who somehow has
        no directory entry still appears, from their role doc. */
+    /* A Regional Admin's list is their region's people only (the
+       directory alone cannot tell who holds a role elsewhere). */
+    if(ra) users=users.filter(function(u){ return !!roles[u.uid]; });
     var seen={};
     users.forEach(function(u){ seen[u.uid]=true; });
     Object.keys(roles).forEach(function(uid){
@@ -4689,16 +4754,17 @@ var usersRoles={};
 var usersAccessOpen=null;
 function accessFromDoc(d){
   d=d||{};
-  var r=d.role||"reader";
-  return { role:r, approve:(r==="admin" || r==="superadmin" || d.approve===true),
+  var r=d.role||"reader", adm=(r==="admin" || r==="superadmin");
+  return { role:r, approve:(adm || r==="regionadmin" || d.approve===true),
            sections:(r==="editor" && Array.isArray(d.sections))? d.sections.slice() : null,
-           cal:(r==="admin" || r==="superadmin")? "national" : (d.cal||"view"), calLead: d.calLead===true };
+           cal: adm? "national" : (d.cal||"view"), calLead: d.calLead===true };
 }
 function accessSummary(d, withRegion){
   if(!d || !d.role) return "No access yet";
   var r=d.role, parts;
   if(r==="superadmin") parts=["Super Admin (all access)"];
-  else if(r==="admin") parts=["Admin","Edit","Approval"];
+  else if(r==="admin") parts=["National Admin","Edit","Approval"];
+  else if(r==="regionadmin"){ parts=["Regional Admin","Edit","Approval"]; if(withRegion) parts.push(d.region? regionBySlot(+d.region).label+" only" : "No region yet"); }
   else{
     parts=["Preview"];
     if(r==="editor") parts.push("Edit ("+(Array.isArray(d.sections)? d.sections.length+" of "+SECTIONS.length+" sections" : "all sections")+")");
@@ -4709,51 +4775,67 @@ function accessSummary(d, withRegion){
   parts.push("Calendar: "+({none:"None",view:"View",edit:"Edit",national:"National"}[cl]||cl)+(d.calLead===true && r!=="admin" && r!=="superadmin"? " (region lead)" : ""));
   return parts.join(" · ");
 }
+/* The access form (Add user window and Change access): one compact
+   screen. Role is a row of tiles; Approval and Region lead are
+   switches; an Editor's sections are chips; Calendar is a segmented
+   choice. Admin roles carry Edit + Approval themselves. */
+var ROLE_INFO=[
+  ["reader","Reader","Preview bulletins"],
+  ["editor","Editor","Edit bulletin sections"],
+  ["regionadmin","Regional Admin","Runs one region: edit, approve, Setup, its users"],
+  ["admin","National Admin","Every region, Setup and users"],
+  ["superadmin","Super Admin","All access, makes admins"]
+];
 function accessFormHtml(acc){
-  var su=isSuperAdmin(), r=acc.role||"reader", adm=(r==="admin" || r==="superadmin"), secs=acc.sections;
-  function row(name,title,desc,checked,disabled){
-    return '<label class="prow"><input type="checkbox" data-acc="'+name+'"'+(checked?" checked":"")+(disabled?" disabled":"")+'><span><strong>'+title+'</strong><span class="pd">'+desc+'</span></span></label>';
-  }
-  return '<div class="plist">'+
-    row("preview","Preview","See bulletin previews, draft or approved. Download, print and email. Everyone with access has this.",true,true)+
-    row("edit","Edit","Edit the bulletin sections ticked below, section by section.",r==="editor" || adm, adm)+
-    '<div class="secpick accsecs"'+(r==="editor"?"":" hidden")+'><label class="secall"><input type="checkbox" data-acc-all'+(secs?"":" checked")+'> All sections</label><div class="grid2">'+
-      SECTIONS.map(function(sec){ return '<label><input type="checkbox" data-acc-sec value="'+sec[0]+'"'+((!secs || secs.indexOf(sec[0])>=0)?" checked":"")+(secs?"":" disabled")+'> '+esc(sec[1])+'</label>'; }).join("")+'</div></div>'+
-    row("approve","Approval","Approve a bulletin, which locks that month.",acc.approve || adm, adm)+
-    row("admin","Admin","Setup (JK List, news sources, sync) and managing other users' access. Includes Edit and Approval."+(su?"":" Only a Super Admin can grant it."),adm, !su || r==="superadmin")+
-    row("superadmin","Super Admin","All access, including making Admins and Super Admins."+(su?"":" Only a Super Admin can grant it."),r==="superadmin", !su)+
-  '</div>'+calAccessHtml(acc, adm);
-}
-/* Calendar access sits on the same page as bulletin access (IV Workspace). */
-function calAccessHtml(acc, adm){
+  var r=acc.role||"reader", adm=(r==="admin" || r==="superadmin"), anyAdm=(adm || r==="regionadmin"), secs=acc.sections;
+  var tiles=ROLE_INFO.map(function(x){
+    var ok=canGrantRole(x[0]) || x[0]===r, on=(x[0]===r);
+    return '<label class="rtile'+(on?' on':'')+(ok?'':' off')+'"><input type="radio" name="acc-role-'+accFormSeq+'" data-acc-role value="'+x[0]+'"'+(on?' checked':'')+(ok?'':' disabled')+'><b>'+x[1]+'</b><small>'+x[2]+'</small></label>';
+  }).join("");
+  var sw=function(name,label,checked,disabled,title){ return '<label class="aswitch'+(disabled?' dis':'')+'" title="'+esc(title||"")+'"><input type="checkbox" data-acc="'+name+'"'+(checked?' checked':'')+(disabled?' disabled':'')+'><i></i>'+label+'</label>'; };
+  var chips= r!=="editor"? "" : '<div class="afield"><span class="alab">Sections</span><div class="acchips">'+
+    '<label class="acchip all"><input type="checkbox" data-acc-all'+(secs?'':' checked')+'><span>All sections</span></label>'+
+    SECTIONS.map(function(sec){ return '<label class="acchip"><input type="checkbox" data-acc-sec value="'+sec[0]+'"'+((!secs || secs.indexOf(sec[0])>=0)?' checked':'')+(secs?'':' disabled')+'><span>'+esc(sec[1])+'</span></label>'; }).join("")+'</div></div>';
   var c= adm? "national" : (acc.cal||"view");
-  var grp='<div class="plist acc-cal"><h4 style="margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--dim)">Calendar</h4>';
-  var name="acc-cal-"+Date.now()+Math.floor(Math.random()*1e6);
-  var o=function(v,t,d){ return '<label class="prow"><input type="radio" name="'+name+'" data-acc-cal value="'+v+'"'+(c===v?" checked":"")+(adm?" disabled":"")+'><span><strong>'+t+'</strong><span class="pd">'+d+'</span></span></label>'; };
-  return grp+o("none","None","No calendar.")+o("view","View","Sees the calendar for their region (or every region).")+o("edit","Edit","Adds their region's themes and events, marks things done, confirms the plan and suggests changes.")+o("national","National","Plans the national calendar, approves regions' changes and sees every region."+(adm?" Admins always have it.":""))+
-    '<label class="prow"><input type="checkbox" data-acc="callead"'+(acc.calLead && !adm?" checked":"")+(adm?" disabled":"")+'><span><strong>Region lead</strong><span class="pd">Can give View or Edit calendar access to people in their own region (needs a region below or above). Cannot give admin or National.</span></span></label></div>';
+  var seg=[["none","None"],["view","View"],["edit","Edit"],["national","National"]].map(function(o){
+    var dis= adm || (o[0]==="national" && !isAdmin());
+    return '<label class="aseg'+(c===o[0]?' on':'')+'"><input type="radio" name="acc-cal-'+accFormSeq+'" data-acc-cal value="'+o[0]+'"'+(c===o[0]?' checked':'')+(dis?' disabled':'')+'><span>'+o[1]+'</span></label>';
+  }).join("");
+  accFormSeq++;
+  return '<div class="aform">'+
+    '<div class="afield"><span class="alab">Role</span><div class="rtiles">'+tiles+'</div></div>'+
+    chips+
+    '<div class="afield arow2">'+
+      '<div><span class="alab">Calendar</span><div class="asegs">'+seg+'</div></div>'+
+      '<div><span class="alab">Extras</span><div class="aswitches">'+
+        sw("approve","Can approve a month", acc.approve || anyAdm, anyAdm, anyAdm? "Admins always approve" : "Approve a bulletin, which locks that month")+
+        sw("callead","Calendar region lead", acc.calLead && !adm, adm, "Can give View or Edit calendar access to people in their own region")+
+      '</div></div>'+
+    '</div>'+
+  '</div>';
 }
+var accFormSeq=1;
 function readAccessForm(host){
   function on(n){ var el=host.querySelector('[data-acc="'+n+'"]'); return !!(el && el.checked); }
-  var role= on("superadmin")? "superadmin" : on("admin")? "admin" : on("edit")? "editor" : "reader";
+  var rr=host.querySelector("[data-acc-role]:checked"), role= rr? rr.value : "reader";
   var sections=null, all=host.querySelector("[data-acc-all]");
   if(role==="editor" && all && !all.checked)
     sections=[].slice.call(host.querySelectorAll("[data-acc-sec]")).filter(function(c){ return c.checked; }).map(function(c){ return c.value; });
   var cr=host.querySelector("[data-acc-cal]:checked"), adm=(role==="admin" || role==="superadmin");
-  return { role:role, approve:adm? true : on("approve"), sections:sections,
+  return { role:role, approve:(adm || role==="regionadmin")? true : on("approve"), sections:sections,
     cal: adm? "national" : (cr? cr.value : "view"), calLead: !adm && on("callead") };
 }
-/* Ticking Admin / Super Admin / Edit redraws the checklist (admin
-   tiers force Edit + Approval on); "All sections" unlocks the list. */
+/* Picking a role redraws the form (admin roles force Approval on,
+   only an Editor has sections); "All sections" unlocks the chips. */
 function wireAccessForm(host, onChange){
   host.addEventListener("change",function(e){
     var t=e.target;
-    if(t.matches('[data-acc="superadmin"],[data-acc="admin"],[data-acc="edit"]')){
+    if(t.matches("[data-acc-role]")){
       var a=readAccessForm(host);
-      if(t.matches('[data-acc="superadmin"]') && !t.checked) a.role="admin";
-      if(t.matches('[data-acc="admin"]') && !t.checked){ a.role="editor"; a.approve=true; }
+      if(a.role==="reader" || a.role==="editor") a.approve=false;
       host.innerHTML=accessFormHtml(a);
     }
+    if(t.matches("[data-acc-cal]")){ host.querySelectorAll(".asegs .aseg").forEach(function(l){ l.classList.toggle("on", l.querySelector("input").checked); }); }
     if(t.matches("[data-acc-all]")){
       host.querySelectorAll("[data-acc-sec]").forEach(function(c){ c.disabled=t.checked; c.checked=true; });
     }
@@ -4762,20 +4844,20 @@ function wireAccessForm(host, onChange){
 }
 function updatePendingSummary(){
   var pa=$("pu-access"), sm=$("pu-summary"); if(!pa || !sm || !pa.firstChild) return;
+  var ps=$("pu-status"); if(ps) ps.textContent="";
   var a=readAccessForm(pa); a.region=$("pu-region").value? +$("pu-region").value : null;
   sm.textContent="Summary: "+accessSummary(a,true);
 }
 function setUserAccess(uid, acc, region, prevRole){
-  if(!isAdmin()) return;
+  if(!canManage()) return;
   if(currentUser && uid===currentUser.uid) return; /* self-protection */
-  if(!isSuperAdmin()){
-    if(prevRole==="admin" || prevRole==="superadmin") return;
-    if(acc.role==="admin" || acc.role==="superadmin") return;
-  }
+  if(!canGrantRole(prevRole||"") || !canGrantRole(acc.role)) return;
+  if(isRegionAdmin()) region=+myRegion; /* a Regional Admin manages their own region only */
+  if(acc.role==="regionadmin" && !region){ $("users-status").textContent="Pick a region for a Regional Admin."; return; }
   var ref=db.collection("userroles").doc(uid);
   db.collection("userdirectory").doc(uid).get().then(function(s){
     var d=s.exists? (s.data()||{}) : {};
-    var regional=(acc.role==="reader" || acc.role==="editor");
+    var regional=(acc.role==="reader" || acc.role==="editor" || acc.role==="regionadmin");
     return ref.set({ email:d.email||"", displayName:d.displayName||"", role:acc.role,
       region: regional? (region||null) : null,
       sections: acc.role==="editor"? (acc.sections||null) : null,
@@ -4798,13 +4880,14 @@ function renderUsersRegion(){
   sel.value=usersRegion;
   var rs=$("users-role");
   if(rs){
-    rs.innerHTML=[["","Any role"],["superadmin","Super Admin"],["admin","Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"]].map(function(o){
+    rs.innerHTML=[["","Any role"],["superadmin","Super Admin"],["admin","National Admin"],["regionadmin","Regional Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"]].map(function(o){
       return '<option value="'+o[0]+'">'+o[1]+'</option>';
     }).join("");
     rs.value=usersRole;
   }
   var qi=$("users-q"); if(qi && qi.value!==usersQuery) qi.value=usersQuery;
-  var t=$("users-title"); if(t) t.textContent="Users";
+  var t=$("users-title"); if(t) t.textContent= isRegionAdmin()? "Users — "+regionBySlot(+myRegion).label : "Users";
+  var rl=sel.parentNode; if(rl) rl.hidden=isRegionAdmin(); /* a Regional Admin's list is one region already */
 }
 function rerenderUsers(){
   renderUsersRegion();
@@ -4851,13 +4934,13 @@ function renderUsersPanel(users, roles){
        demote or remove themselves and lock everyone out. An Admin
        likewise cannot modify or remove an Admin's or a Super
        Admin's access — those rows are disabled for them. */
-    var locked= isSelf || (!isSuperAdmin() && (role==="admin" || role==="superadmin"));
+    var locked= isSelf || !canGrantRole(role);
     var dis=locked? " disabled" : "";
     var rd=roles[u.uid]||{};
     var roleNote=' <span style="color:var(--dim);font-size:12.5px">· '+esc(role? accessSummary(rd,true) : "No access yet")+'</span>';
     var open=(usersAccessOpen===u.uid && !locked);
     var form= open? '<div class="accedit" data-acc-host="'+esc(u.uid)+'" data-cur-role="'+esc(role)+'">'+
-        '<div class="rowflex" style="align-items:end;margin-bottom:6px"><div><label class="fl">Region</label><select data-acc-region>'+regionOptionsHtml(rd.region)+'</select></div></div>'+
+        '<div class="rowflex" style="align-items:end;margin-bottom:6px"'+(isRegionAdmin()?' hidden':'')+'><div><label class="fl">Region</label><select data-acc-region>'+regionOptionsHtml(isRegionAdmin()? myRegion : rd.region)+'</select></div></div>'+
         '<div data-access-form>'+accessFormHtml(accessFromDoc(rd))+'</div>'+
         '<div class="rowflex" style="align-items:center;justify-content:space-between"><span class="accsum" data-acc-sum></span>'+
         '<div style="flex:0 0 auto;display:flex;gap:8px"><button type="button" class="btn small" data-acc-cancel>Cancel</button><button type="button" class="btn small primary" data-acc-save>Save access</button></div></div></div>' : '';
@@ -4894,7 +4977,8 @@ function renderUsersPanel(users, roles){
   updatePendingSummary();
 }
 function setUserRole(uid, role, prevRole, region){
-  if(!isAdmin()) return;
+  if(!canManage()) return;
+  if(!canGrantRole(prevRole||"") || !canGrantRole(role)) return;
   if(currentUser && uid===currentUser.uid) return; /* self-protection, enforced in code too */
   if(!isSuperAdmin()){
     /* Tier limits, enforced in code as well as in the UI (Part E):
@@ -4925,7 +5009,7 @@ function setUserRole(uid, role, prevRole, region){
    firestore.rules sectionsAllow). */
 var usersSecsOpen=null;
 function setUserSections(uid, list){
-  if(!isAdmin()) return;
+  if(!canManage()) return;
   if(currentUser && uid===currentUser.uid) return;
   var cur=usersRoles[uid]||{};
   if(cur.role!=="editor") return;
@@ -4971,7 +5055,7 @@ function renderPendingList(pending){
   }).join("") : "";
   host.querySelectorAll("[data-pending-remove]").forEach(function(b){
     b.addEventListener("click",function(){
-      if(!isAdmin()) return;
+      if(!canManage()) return;
       db.collection("pendingroles").doc(b.getAttribute("data-pending-remove")).delete()
         .then(function(){ $("pending-status").textContent="Removed."; loadUsersPanel(); })
         .catch(function(e){ $("pending-status").textContent="Remove failed: "+e.message; });
@@ -4979,18 +5063,22 @@ function renderPendingList(pending){
   });
 }
 $("pu-add").addEventListener("click",function(){
-  if(!isAdmin()) return;
+  if(!canManage()) return;
   var st=$("pu-status");
   var email=($("pu-email").value||"").trim().toLowerCase(), acc=readAccessForm($("pu-access")), role=acc.role;
-  var region=(role==="reader" || role==="editor") && $("pu-region").value? +$("pu-region").value : null;
+  var region=(role==="reader" || role==="editor" || role==="regionadmin") && $("pu-region").value? +$("pu-region").value : null;
+  if(isRegionAdmin()) region=+myRegion;
   if(!email || email.indexOf("@")<1){ st.textContent="Enter a valid email address."; return; }
-  if((role==="admin" || role==="superadmin") && !isSuperAdmin()){ st.textContent="Only a Super Admin can give "+roleLabel(role)+" access."; return; }
+  if(!canGrantRole(role)){ st.textContent="You can't give "+roleLabel(role)+" access."; return; }
+  if(role==="regionadmin" && !region){ st.textContent="Pick a region for a Regional Admin."; return; }
   if(role==="editor" && acc.sections && !acc.sections.length){ st.textContent="Tick at least one section for Edit, or untick Edit."; return; }
   /* Already signed in before? Then they are in the directory and
      their access changes directly — no pending record needed. */
   var known=(directoryUsers||[]).filter(function(u){ return String(u.email||"").toLowerCase()===email; })[0];
   if(known){
     if(currentUser && known.uid===currentUser.uid){ st.textContent="That is your own email — your access cannot be changed here."; return; }
+    var kr=(usersRoles[known.uid] && usersRoles[known.uid].role) || "";
+    if(!canGrantRole(kr)){ st.textContent="That person is a "+roleLabel(kr)+"; you can't change their access."; return; }
     setUserAccess(known.uid, acc, region, (usersRoles[known.uid] && usersRoles[known.uid].role) || "");
     closeAddUser();
     $("users-status").textContent=email+" is already in the list — their access was changed directly.";
@@ -5008,10 +5096,11 @@ $("pu-add").addEventListener("click",function(){
    Save user writes it (pendingroles, or the role doc directly when
    the email has signed in before) and closes it. */
 function openAddUser(){
-  if(!isAdmin()) return;
+  if(!canManage()) return;
   var m=$("adduser-modal"); if(!m) return;
   $("pu-email").value=""; $("pu-status").textContent="";
-  $("pu-region").value= /^\d+$/.test(usersRegion)? usersRegion : "";
+  $("pu-region").value= isRegionAdmin()? String(myRegion) : (/^\d+$/.test(usersRegion)? usersRegion : "");
+  $("pu-region").disabled=isRegionAdmin();
   var pa=$("pu-access");
   pa.setAttribute("data-tier", myRole||"");
   pa.innerHTML=accessFormHtml({ role:"reader", approve:false, sections:null });
@@ -5042,20 +5131,22 @@ $("users-roles-link").addEventListener("click",function(e){ e.preventDefault(); 
 function renderRolesMatrix(){
   var host=$("roles-matrix"); if(!host) return;
   var Y='<span class="y" aria-label="Yes">✓</span>', N='<span class="n" aria-label="No">—</span>', O=function(t){ return '<span class="o">'+t+'</span>'; };
-  var counts={reader:0,editor:0,admin:0,superadmin:0};
+  var counts={reader:0,editor:0,regionadmin:0,admin:0,superadmin:0};
   Object.keys(usersRoles||{}).forEach(function(k){ var r=(usersRoles[k]||{}).role; if(counts[r]!==undefined) counts[r]++; });
   var rows=[
-    ["Preview bulletins","See bulletin previews, draft or approved; download, print and email.",Y,Y,Y,Y],
-    ["Edit bulletin sections","Edit the bulletin, all sections or only the ones ticked.",N,Y,Y,Y],
-    ["Approve a month","Approve a bulletin, which locks that month.",O("If ticked"),O("If ticked"),Y,Y],
-    ["Region","Readers and Editors can be limited to one region.",O("One or all"),O("One or all"),"All","All"],
-    ["Calendar","None, View, Edit or National; a Region lead can give calendar access in their region.",O("As set"),O("As set"),"National","National"],
-    ["Setup","JK List, news sources, calendar setup and sync.",N,N,Y,Y],
-    ["Manage Readers and Editors","Add users and change or remove Reader and Editor access.",N,N,Y,Y],
-    ["Manage Admins and Super Admins","Make or remove Admins and Super Admins.",N,N,N,Y]
+    ["Preview bulletins","See bulletin previews, draft or approved; download, print and email.",Y,Y,Y,Y,Y],
+    ["Edit bulletin sections","Edit the bulletin, all sections or only the ones ticked.",N,Y,Y,Y,Y],
+    ["Approve a month","Approve a bulletin, which locks that month.",O("If ticked"),O("If ticked"),Y,Y,Y],
+    ["Region","Which regions they can open.",O("One or all"),O("One or all"),"One","All","All"],
+    ["Calendar","None, View, Edit or National; a Region lead can give calendar access in their region.",O("As set"),O("As set"),O("As set"),"National","National"],
+    ["Setup","JK List, news sources and calendar setup.",N,N,O("Own region"),Y,Y],
+    ["Status by Region, Analytics, System","The all-region pages and the sync / import tools.",N,N,N,Y,Y],
+    ["Manage Readers and Editors","Add users and change or remove Reader and Editor access.",N,N,O("Own region"),Y,Y],
+    ["Manage Regional Admins","Make or remove Regional Admins.",N,N,N,Y,Y],
+    ["Manage National Admins and Super Admins","Make or remove National Admins and Super Admins.",N,N,N,N,Y]
   ];
-  host.innerHTML='<div class="rmwrap"><table class="rmatrix"><thead><tr><th>Permission</th><th>Reader<small>'+counts.reader+' people</small></th><th>Editor<small>'+counts.editor+' people</small></th><th>Admin<small>'+counts.admin+' people</small></th><th>Super Admin<small>'+counts.superadmin+' people</small></th></tr></thead><tbody>'+
-    rows.map(function(r){ return '<tr><td><strong>'+r[0]+'</strong><small>'+r[1]+'</small></td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>'; }).join("")+
+  host.innerHTML='<div class="rmwrap"><table class="rmatrix"><thead><tr><th>Permission</th><th>Reader<small>'+counts.reader+' people</small></th><th>Editor<small>'+counts.editor+' people</small></th><th>Regional Admin<small>'+counts.regionadmin+' people</small></th><th>National Admin<small>'+counts.admin+' people</small></th><th>Super Admin<small>'+counts.superadmin+' people</small></th></tr></thead><tbody>'+
+    rows.map(function(r){ return '<tr><td><strong>'+r[0]+'</strong><small>'+r[1]+'</small></td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td></tr>'; }).join("")+
     '</tbody></table></div>';
 }
 function claimPendingRole(user){
@@ -8407,8 +8498,8 @@ function openCurrentIfReady(final){
 var ALL_VIEWS=["editor","preview","jk","news","archives","setup","users"];
 function setView(view){
   if(state.view==="editor" && view!=="editor" && edDirty){ guardLeave(function(){ setView(view); }); return; } /* unsaved edits: ask first */
-  if(view==="setup" && !isAdmin()) view="preview"; /* Setup is Admin / Super Admin only, enforced here as well as in the drawer */
-  if(view==="users" && !isAdmin()) view="preview"; /* Roles & Users is admin only, same rule */
+  if(view==="setup" && !canManage()) view="preview"; /* Setup is Admin / Super Admin only, enforced here as well as in the drawer */
+  if(view==="users" && !canManage()) view="preview"; /* Roles & Users is admin only, same rule */
   ANA.active=false; /* every other page leaves Analytics; the region (or National) stays */
   if(typeof calLeave==="function") calLeave(); /* ...and the Calendar */
   var wasUsers= state.view==="users";
