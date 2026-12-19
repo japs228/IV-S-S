@@ -735,6 +735,7 @@
   .bt-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto;border-left:1px solid var(--border);padding-left:12px}
   /* a break between the approval steps and the tools on the right */
   #ed-statusbar .setuprefresh{margin-left:auto;position:relative}
+  body.view-preview #btn-setup-refresh{display:none} /* Refresh from setup is an Edit tool; Download / Email are Preview tools */
   #ed-statusbar .setuprefresh::before{content:"";position:absolute;left:-12px;top:15%;bottom:15%;border-left:1px solid var(--border)}
   @media (max-width:700px){ .bt-actions{border-left:0;padding-left:0} #ed-statusbar .setuprefresh{margin-left:0} #ed-statusbar .setuprefresh::before{display:none} }
   .bt-actions[hidden]{display:none}
