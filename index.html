@@ -116,6 +116,7 @@
      region picked in the drawer; this dropdown changes it in place. */
   .pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
   .pagehead h2{margin:0;font-size:20px}
+  .pagehead .setup-sub{font-size:.55em;font-weight:600;color:var(--dim);vertical-align:middle}
   .pagehead .regpick{display:inline-flex;align-items:center;gap:8px;font:600 13px 'Inter',sans-serif;color:var(--dim)}
   .pagehead .regpick select{width:auto;min-width:11rem;padding:7px 10px;font-weight:700;font-size:14.5px}
   .ugroup{margin:14px 0 2px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--dim)}
@@ -725,6 +726,13 @@
   .umodal .usub{font-size:13px;color:var(--dim);margin:-2px 0 12px}
   .umodal .arow1{display:grid;grid-template-columns:3fr 2fr;gap:12px}
   @media (max-width:640px){ .umodal .arow1{grid-template-columns:1fr} }
+  .ustats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .ustat{display:flex;flex-direction:column;align-items:flex-start;min-width:108px;padding:8px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer;text-align:left;font:inherit}
+  .ustat b{font-size:22px;line-height:1.1}
+  .ustat span{font-size:12px;font-weight:600;color:var(--dim)}
+  .ustat.warn b{color:#c2410c}
+  .ustat[aria-pressed="true"]{border-color:#1d4a7f;box-shadow:inset 0 0 0 1px #1d4a7f}
+  @media (max-width:640px){ .ustats{width:100%;margin-left:0} .ustat{flex:1;min-width:0} }
   .uhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
   .uhead h3{margin:0}
   .rmatrix{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -1480,6 +1488,7 @@
   <section class="panel" id="panel-users" hidden>
     <div class="pagehead">
       <h2 class="disp">Roles &amp; Users</h2>
+      <div class="ustats" id="users-stats" aria-label="User counts"></div>
     </div>
     <!-- Two pages: Users (everyone saved, with filters and Add user)
          and Roles & permissions (what each role can do). -->
@@ -1524,7 +1533,7 @@
   <!-- ===== SETUP PAGE (editor/admin only) ===== -->
   <section class="panel" id="panel-setup" hidden>
     <div class="pagehead">
-      <h2 class="disp">Setup — <span id="setup-region-name"></span></h2>
+      <h2 class="disp">Setup <span class="setup-sub" id="setup-region-name"></span></h2>
       <label class="regpick" for="setup-region">Region <select id="setup-region"></select></label>
     </div>
     <div class="setuptabs" role="tablist" aria-label="Setup">
@@ -4343,7 +4352,7 @@ $("btn-users").addEventListener("click",function(){
    region gate never hides it. The region picked before stays
    remembered underneath for when a region page is opened again. */
 function onSettingsPage(){
-  return state.view==="users" && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active);
+  return (state.view==="users" || state.view==="setup") && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active);
 }
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
@@ -4360,7 +4369,7 @@ function renderDrawer(){
     rp.value= NAT.active? "national" : (state.slot && !onSettingsPage()? String(state.slot) : "");
   }
   var calOn_=(typeof CAL!=="undefined" && CAL.active);
-  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active && !calOn_ && state.view!=="users") hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
+  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active && !calOn_ && state.view!=="users" && state.view!=="setup") hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
   var an=$("dr-analytics"); if(an){ an.hidden=!isAdmin(); if(isAdmin() && ANA.active && !calOn_) an.setAttribute("aria-current","page"); else an.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
   /* Next Month + Current Month carry their month as a small sub-label and
      their status as a pill; Archive deliberately carries
@@ -4631,7 +4640,7 @@ function renderSetupRegion(){
   }).join("");
   if(state.slot) sel.value=String(state.slot);
   sel.disabled=!!lr;
-  var nm=$("setup-region-name"); if(nm) nm.textContent= state.slot? regionBySlot(state.slot).label+" Region" : "";
+  var nm=$("setup-region-name"); if(nm) nm.textContent= state.slot? "· editing "+regionBySlot(state.slot).label : "";
 }
 $("setup-region").addEventListener("change",function(){
   var slot=+this.value; if(!slot || slot===state.slot) return;
@@ -4712,6 +4721,7 @@ function loadUsersPanel(){
     renderUsersRegion();
     renderUsersPanel(users, roles);
     renderPendingList(pending);
+    renderUserStats();
     if(usersTab==="roles") renderRolesMatrix();
     refreshClaimSuper();
   }).catch(function(e){ $("users-status").textContent="Could not load users: "+e.message; });
@@ -4903,7 +4913,7 @@ function renderUsersRegion(){
   sel.value=usersRegion;
   var rs=$("users-role");
   if(rs){
-    rs.innerHTML=[["","Any role"],["superadmin","Super Admin"],["admin","National Admin"],["regionadmin","Regional Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"]].map(function(o){
+    rs.innerHTML=[["","Any role"],["has","Has access"],["superadmin","Super Admin"],["admin","National Admin"],["regionadmin","Regional Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"]].map(function(o){
       return '<option value="'+o[0]+'">'+o[1]+'</option>';
     }).join("");
     rs.value=usersRole;
@@ -4917,7 +4927,7 @@ function rerenderUsers(){
   if(usersCache){ renderUsersPanel(usersCache.users, usersCache.roles); renderPendingList(usersCache.pending); }
 }
 $("users-region").addEventListener("change",function(){ usersRegion=this.value; rerenderUsers(); });
-$("users-role").addEventListener("change",function(){ usersRole=this.value; rerenderUsers(); });
+$("users-role").addEventListener("change",function(){ usersRole=this.value; rerenderUsers(); renderUserStats(); });
 $("users-q").addEventListener("input",function(){
   usersQuery=this.value;
   if(usersCache){ renderUsersPanel(usersCache.users, usersCache.roles); renderPendingList(usersCache.pending); }
@@ -4928,10 +4938,31 @@ function userMatchesFilters(u, r){
   if(usersRegion==="all"){ if(!role || !all) return false; }
   else if(usersRegion){ if(!role || all || String(r.region)!==usersRegion) return false; }
   if(usersRole==="none"){ if(role) return false; }
+  else if(usersRole==="has"){ if(!role) return false; }
   else if(usersRole && role!==usersRole) return false;
   var q=usersQuery.trim().toLowerCase();
   if(q && String((u.displayName||"")+" "+(u.email||"")).toLowerCase().indexOf(q)<0) return false;
   return true;
+}
+/* Counts on the right of the page head: everyone with access, people
+   added who have not signed in yet, and requests (signed in, no
+   access yet). Clicking one jumps to that part of the list. */
+function renderUserStats(){
+  var host=$("users-stats"); if(!host || !usersCache) return;
+  var roles=usersCache.roles||{}, users=usersCache.users||[], pending=usersCache.pending||[];
+  var total=users.filter(function(u){ return roles[u.uid] && roles[u.uid].role; }).length;
+  var req=users.length-total;
+  var tile=function(k,n,l,warn){ return '<button type="button" class="ustat'+(warn && n? ' warn':'')+'" data-ustat="'+k+'" aria-pressed="'+((k==="req" && usersRole==="none") || (k==="total" && usersRole==="has"))+'"><b>'+n+'</b><span>'+l+'</span></button>'; };
+  host.innerHTML= tile("total",total,"Total users")+tile("pending",pending.length,"Pending sign-in")+(isRegionAdmin()? "" : tile("req",req,"Requests",true));
+  host.querySelectorAll("[data-ustat]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-ustat");
+      usersTab="users"; renderUsersTab();
+      if(k==="req"){ usersRole= usersRole==="none"? "" : "none"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
+      else if(k==="total"){ usersRole= usersRole==="has"? "" : "has"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
+      else { usersRole=""; usersQuery=""; rerenderUsers(); renderUserStats(); var pl=$("pending-list"); if(pl) pl.scrollIntoView({behavior:"smooth",block:"center"}); }
+    });
+  });
 }
 function userRegionTag(r){
   if(!r || !r.role) return "";
@@ -6191,7 +6222,7 @@ function applyRegionGate(){
   } else if(onSettingsPage()){
     if(vb) vb.style.display="none";
     if(ss) ss.style.display="none";
-    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="users"; });
+    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
     placeJK();
   } else if(!NAT.active){
     if(vb) vb.style.display="";
@@ -6296,7 +6327,7 @@ function goHome(){
   if(edDirty){ guardLeave(goHome, function(){ renderDrawer(); }); return; }
   if(NAT.active) setNational(false);
   state.slot=null; state.cur=null; state.curIsPlaceholder=false; state.pendingOpenMk=null;
-  if(state.view==="users"){ state.view="preview"; markActiveView(); } /* leave the Roles & Users settings page for the home page */
+  if(state.view==="users" || state.view==="setup"){ state.view="preview"; markActiveView(); } /* leave the Roles & Users settings page for the home page */
   ANA.active=false;
   if(typeof calLeave==="function") calLeave();
   subscribeAll();
@@ -8525,7 +8556,7 @@ function setView(view){
   if(view==="users" && !canManage()) view="preview"; /* Roles & Users is admin only, same rule */
   ANA.active=false; /* every other page leaves Analytics; the region (or National) stays */
   if(typeof calLeave==="function") calLeave(); /* ...and the Calendar */
-  var wasUsers= state.view==="users";
+  var wasUsers= state.view==="users" || state.view==="setup";
   state.view=view;
   markActiveView();
   document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x.getAttribute("data-view")===view? "true":"false"); });
@@ -8537,7 +8568,7 @@ function setView(view){
   placeJK();
   applyRegionGate();
   syncTopbar();
-  if(view==="users" || wasUsers) renderDrawer(); /* the header and region picker switch between "Settings" and the region */
+  if(view==="users" || view==="setup" || wasUsers) renderDrawer(); /* the header and region picker switch between "Settings" and the region */
 }
 /* Two bulletins are always in progress: e.g. the December bulletin
    (covering November's incidents and news) and the one after or before
@@ -8612,7 +8643,7 @@ function markActiveView(){
     var el=$(id); if(!el) return;
     var target=VIEW_NAV[state.view];
     if(target==="dr-live" && state.cur && typeof liveDraftBulletin==="function"){ var lb=liveDraftBulletin(); if(lb && lb.monthKey!==state.cur.monthKey) target="dr-prev"; }
-    if(!NAT.active && state.slot && target===id && !(typeof CAL!=="undefined" && CAL.active)) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");
+    if(!NAT.active && (state.slot || onSettingsPage()) && target===id && !(typeof CAL!=="undefined" && CAL.active)) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");
   });
   var dc=$("dr-calendar"); if(dc){ if(typeof CAL!=="undefined" && CAL.active) dc.setAttribute("aria-current","page"); else dc.removeAttribute("aria-current"); }
 }
