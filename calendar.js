@@ -45,7 +45,11 @@ var CAL_VERTS=[
   {k:"dmt", label:"DMT", color:"#0f766e"},
   {k:"tech", label:"Technology", color:"#0369a1"}
 ];
-var CAL_TYPES={meeting:"Meeting / call", training:"Training", initiative:"Initiative"};
+/* Kinds of calendar item. Items saved before these four existed carry
+   type "initiative" (shown as Program) or "meeting"; calType() maps them. */
+var CAL_TYPES={program:"Program", training:"Training", event:"Event", meeting:"Meeting"};
+function calType(it){ var t=(it && it.type)||""; if(t==="initiative" || !CAL_TYPES[t]) return "program"; return t; }
+function calTypeOk(it){ return !CAL.ftype || calType(it)===CAL.ftype; }
 var CAL_STEPS=[
   ["theme","Themes","Themes for a month or a stretch of months. Every region sees them."],
   ["national","National events","Events National runs itself, like national meetings and retreats."],
@@ -260,7 +264,7 @@ function calRender(){
   var tabs=calTabsFor(); if(!tabs.some(function(t){ return t[0]===CAL.tab; })) CAL.tab="dash";
   var h='';
   if(CAL.err) h+='<div class="ro-note" style="background:#fdecea;color:#8a1c12">Something went wrong: '+esc(CAL.err)+' <button type="button" class="lnk" id="cal-errx">Dismiss</button></div>';
-  var regPick= (!lockedRegion() && calBroad())? '<label class="cal-regpick">View <select id="cal-regpick" aria-label="Which calendar to view"><option value="national"'+(CAL.slot? '' : ' selected')+'>National</option>'+
+  var regPick= calNat()? '<label class="cal-regpick">View <select id="cal-regpick" aria-label="Which calendar to view"><option value="national"'+(CAL.slot? '' : ' selected')+'>National</option>'+
     REGIONS.map(function(r){ return '<option value="'+r.slot+'"'+(CAL.slot===r.slot? ' selected' : '')+'>'+esc(r.label)+'</option>'; }).join("")+'</select></label>' : '';
   h+='<div class="c2-hd cal-top"><div><h3 class="cal-h">'+esc(who)+' calendar '+regPick+'<span class="cal-yr"><button type="button" class="btn small" data-cy="-1" aria-label="Previous year">‹</button><b>'+CAL.year+'</b><button type="button" class="btn small" data-cy="1" aria-label="Next year">›</button></span></h3>'+
     '<p class="c2-sub">'+(CAL.slot? "Your region's plan: National's items for "+esc(who)+", plus your own." : "The national plan, and how every region is doing.")+(calLevel()==="view" || (CAL.slot && !calCanEditSlot(CAL.slot)) || (!CAL.slot && !calNat())? ' <span class="aud">View only</span>' : '')+'</p></div>'+
@@ -297,11 +301,11 @@ function calNDash(){
     '<section class="db-c alert"><h4>Could use support</h4><div class="db-big">'+late.length+'</div><p>items still open in at least one region</p><button class="btn small" data-ctab="track">See where to help ›</button></section>'+
     '<section class="db-c"><h4>This month</h4><div class="db-big">'+now.length+'</div><p>items in '+MONTHS[t.m]+'</p></section>'+
     '<section class="db-c"><h4>Next quarter</h4><div class="db-big">'+nqItems.length+'</div><p>starting '+MSHORT[nq[0].m]+' – '+MSHORT[nq[2].m]+' '+nq[2].y+'</p></section></div>';
-  h+='<div class="db-cols"><section class="card db-l"><h3>This month · '+MONTHS[t.m]+'</h3>'+(now.length? now.map(function(it){ return calRow(it, (it.step==="theme"? "Theme" : CAL_TYPES[it.type]||"")+" · "+calSpan(it.s,it.e), calNatRun(it)? calPill(it) : calTracker(it)); }).join("") : '<p class="ml-none">Nothing planned for this month.</p>')+'</section>'+
+  h+='<div class="db-cols"><section class="card db-l"><h3>This month · '+MONTHS[t.m]+'</h3>'+(now.length? now.map(function(it){ return calRow(it, (it.step==="theme"? "Theme" : CAL_TYPES[calType(it)]||"")+" · "+calSpan(it.s,it.e), calNatRun(it)? calPill(it) : calTracker(it)); }).join("") : '<p class="ml-none">Nothing planned for this month.</p>')+'</section>'+
     '<section class="card db-l"><h3>Next quarter · '+MSHORT[nq[0].m]+' – '+MSHORT[nq[2].m]+' '+nq[2].y+'</h3>';
   var any=false;
   nq.forEach(function(q){ var l=nqItems.filter(function(it){ return it.year===q.y && it.s===q.m; }); if(!l.length) return; any=true;
-    h+='<div class="db-m">'+MONTHS[q.m]+'</div>'+l.map(function(it){ return calRow(it, (it.step==="theme"? "Theme" : CAL_TYPES[it.type]||"")+(it.e!==it.s? " · "+calSpan(it.s,it.e) : ""), calAud(it)); }).join(""); });
+    h+='<div class="db-m">'+MONTHS[q.m]+'</div>'+l.map(function(it){ return calRow(it, (it.step==="theme"? "Theme" : CAL_TYPES[calType(it)]||"")+(it.e!==it.s? " · "+calSpan(it.s,it.e) : ""), calAud(it)); }).join(""); });
   if(!any) h+='<p class="ml-none">Nothing planned yet. '+(calNat()? 'Open <button type="button" class="lnk" data-ctab="plan">Plan</button> to add it.' : '')+'</p>';
   h+='</section></div>';
   h+='<section class="card"><h3>Regions at a glance</h3><div class="db-regs">'+REGIONS.map(function(r){
@@ -363,7 +367,7 @@ function calPlanHtml(){
     '<div class="stp-nav">'+(i>0? '<button class="btn" data-cstep="'+steps[i-1][0]+'">‹ Back</button>' : '<span></span>')+(i<steps.length-1? '<button class="btn primary" data-cstep="'+steps[i+1][0]+'">Next: '+steps[i+1][1]+' ›</button>' : '<button class="btn primary" data-ctab="cal">See the calendar</button>')+'</div></section>';
   return h;
 }
-function calByStep(all, k){ return all.filter(function(it){ return it.step===k && (!CAL.vert || it.v===CAL.vert); }); }
+function calByStep(all, k){ return all.filter(function(it){ return it.step===k && (!CAL.vert || it.v===CAL.vert) && (k==="theme" || calTypeOk(it)); }); }
 function calNStep(k, all){
   var can=calNat();
   if(k==="review") return calNReview(all);
@@ -420,13 +424,14 @@ function calStartHtml(y){
 
 /* ---------- Calendar: Month / Quarter / Year ---------- */
 function calRange(){ return CAL.view==="month"? [CAL.m,CAL.m] : CAL.view==="quarter"? [Math.floor(CAL.m/3)*3, Math.floor(CAL.m/3)*3+2] : [0,11]; }
-function calCalItems(){ var y=CAL.year; return CAL.slot? calRItems(y) : calItemsOf(y).filter(function(it){ return it.slot==null; }); }
+function calCalItems(){ var y=CAL.year; return (CAL.slot? calRItems(y) : calItemsOf(y).filter(function(it){ return it.slot==null; })).filter(function(it){ return it.step==="theme" || calTypeOk(it); }); }
 function calCanDrag(it){ return CAL.slot? (it.slot===CAL.slot && calCanEditSlot(CAL.slot)) : (it.slot==null && calNat()); }
 function calCalHtml(){
   var R=calRange(), t=calToday();
   var title=CAL.view==="month"? MONTHS[CAL.m]+" "+CAL.year : CAL.view==="quarter"? "Q"+(R[0]/3+1)+" "+CAL.year+' <small>'+MSHORT[R[0]]+' – '+MSHORT[R[1]]+'</small>' : String(CAL.year);
   var h='<div class="c2-bar"><div class="c2-nav"><button class="btn" data-cnav="-1" aria-label="Previous">‹</button><button class="btn" data-cnav="1" aria-label="Next">›</button><h2>'+title+'</h2></div>'+
     '<label class="c2-sel"><span>Work stream</span><select id="cal-fvert"><option value="">All work streams</option>'+calVertOpts(CAL.vert)+'</select></label>'+
+    '<label class="c2-sel"><span>Type</span><select id="cal-ftype"><option value="">All types</option>'+Object.keys(CAL_TYPES).map(function(k){ return '<option value="'+k+'"'+(CAL.ftype===k? ' selected' : '')+'>'+CAL_TYPES[k]+'</option>'; }).join("")+'</select></label>'+
     '<div class="cal-views" role="tablist" style="margin-left:auto">'+[["month","Month"],["quarter","Quarter"],["year","Year"]].map(function(v){ return '<button type="button" data-cview="'+v[0]+'" aria-selected="'+(CAL.view===v[0])+'">'+v[1]+'</button>'; }).join("")+'</div></div>';
   if(CAL.msg && !calPendCount()) h+='<div class="c2-moved">'+CAL.msg+'</div>';
   return h+(CAL.view==="month"? calMonthList() : calBars());
@@ -440,7 +445,7 @@ function calMonthList(){
     h+='<section class="nml-v" style="--vc:'+esc(v.color)+'"><h4><i></i>'+esc(v.label)+' <small>'+l.length+'</small></h4>';
     if(!l.length) h+='<p class="pb-empty">Nothing planned this month</p>';
     l.forEach(function(it){ var f=calEff(it, r);
-      h+='<button type="button" class="nml-i '+esc(it.type||"initiative")+'" data-cid="'+esc(it.id)+'"><span class="t">'+(it.step==="required"? '<span class="ic">◆</span>' : '')+esc(it.title)+'</span><span class="m">'+calAud(it)+' '+esc(CAL_TYPES[it.type]||"")+' · '+calSpan(f.s,f.e)+'</span>'+calPill(it, r)+(r || calNatRun(it)? '' : calTracker(it))+'</button>'; });
+      h+='<button type="button" class="nml-i '+calType(it)+'" data-cid="'+esc(it.id)+'"><span class="t">'+(it.step==="required"? '<span class="ic">◆</span>' : '')+esc(it.title)+'</span><span class="m">'+calAud(it)+' '+esc(CAL_TYPES[calType(it)]||"")+' · '+calSpan(f.s,f.e)+'</span>'+calPill(it, r)+(r || calNatRun(it)? '' : calTracker(it))+'</button>'; });
     h+='</section>';
   });
   return h+'</div>';
@@ -456,12 +461,12 @@ function calBars(){
     items.forEach(function(it){ var f=calEff(it, r); for(var i=0;i<lanes.length;i++){ if(lanes[i].every(function(q){ var g=calEff(q, r); return g.e<f.s || g.s>f.e; })){ lanes[i].push(it); return; } } lanes.push([it]); });
     h+='<div class="pb-row pb-v" style="--vc:'+esc(v.color)+'"><div class="pb-l"><i></i>'+esc(v.label)+'</div><div class="pb-lanes">'+(lanes.length? lanes.map(function(l){
       return '<div class="pb-lane">'+l.map(function(it){ var f=calEff(it, r), s=Math.max(f.s,a), e=Math.min(f.e,b), cl=f.s<a, cr=f.e>b, dr=calCanDrag(it) && !f.shifted;
-        return '<button type="button" class="pb-bar '+esc(it.type||"initiative")+(it.step==="required"? ' req' : '')+(dr? ' drag' : '')+(cl? ' cl' : '')+(cr? ' cr' : '')+(f.pending? ' moved' : '')+'" data-cid="'+esc(it.id)+'" style="grid-column:'+(s-a+1)+' / '+(e-a+2)+'" title="'+esc((CAL_TYPES[it.type]||"")+": "+it.title)+'">'+(cl? '<span class="ar">‹ </span>' : '')+(it.step==="required"? '<span class="ic">◆</span>' : '')+esc(it.title)+(cr? '<span class="ar"> ›</span>' : '')+
+        return '<button type="button" class="pb-bar '+calType(it)+(it.step==="required"? ' req' : '')+(dr? ' drag' : '')+(cl? ' cl' : '')+(cr? ' cr' : '')+(f.pending? ' moved' : '')+'" data-cid="'+esc(it.id)+'" style="grid-column:'+(s-a+1)+' / '+(e-a+2)+'" title="'+esc((CAL_TYPES[calType(it)]||"")+": "+it.title)+'">'+(cl? '<span class="ar">‹ </span>' : '')+(it.step==="required"? '<span class="ic">◆</span>' : '')+esc(it.title)+(cr? '<span class="ar"> ›</span>' : '')+
           (n<12? '<small class="sp">'+(f.e!==f.s? calSpan(f.s,f.e)+' · ' : '')+esc(calAudTxt(it))+'</small>' : '')+calPill(it, r)+(dr && !cr? '<span class="rs" data-rs></span>' : '')+'</button>'; }).join("")+'</div>';
     }).join("") : '<div class="pb-empty">Nothing planned</div>')+'</div></div>';
   });
   var canAny= CAL.slot? calCanEditSlot(CAL.slot) : calNat();
-  h+='</div><div class="pb-key"><span><i class="k initiative"></i>Initiative (can span months)</span><span><i class="k training"></i>Training</span><span><i class="k meeting"></i>Meeting / call</span><span>◆ Required for every region</span><span>'+
+  h+='</div><div class="pb-key"><span><i class="k program"></i>Program (can span months)</span><span><i class="k training"></i>Training</span><span><i class="k event"></i>Event</span><span><i class="k meeting"></i>Meeting</span><span>◆ Required for every region</span><span>'+
     (!canAny? 'Click an item for details' : CAL.slot? 'Click an item for details · drag your own '+esc(calRegLabel(CAL.slot))+' items to move them · National items are fixed (suggest a change instead)' : 'Click an item for details · drag to move it · drag its right edge to change how long it runs')+'</span></div>';
   return h;
 }
@@ -625,14 +630,14 @@ function calReadWho(box){
 /* Add or edit form. kind = theme | national | regional | required. */
 function calOpenForm(it, kind, m){
   var R=CAL.slot, isNew=!it, own=!!R;
-  it=it||{title:"", v:(calVerts()[0]||{}).k, type:"initiative", step:kind, s:m||0, e:m||0, regions:null, centers:null, freq:"", bulletin:false, notes:""};
+  it=it||{title:"", v:(calVerts()[0]||{}).k, type:"program", step:kind, s:m||0, e:m||0, regions:null, centers:null, freq:"", bulletin:false, notes:""};
   var st=it.step, theme=st==="theme";
   var stepLbl=(CAL_STEPS.filter(function(s){ return s[0]===st; })[0]||["","Item"])[1];
   var h=calHead('<span class="vt" style="color:var(--dim)">'+esc(own? calRegLabel(R) : "National")+' · '+esc(stepLbl)+'</span>', isNew? (theme? 'Add a theme' : own? 'Add a regional event' : 'Add '+(st==="required"? 'a required initiative' : st==="national"? 'a national event' : 'a regional event')) : 'Edit '+esc(it.title))+
     '<label class="fl" for="cf-title">'+(theme? 'Theme' : 'Title')+'</label><input type="text" id="cf-title" value="'+esc(it.title)+'" placeholder="'+(theme? 'e.g. Hurricane Season Readiness' : own? 'e.g. Youth summer camp' : 'e.g. Q2 National Meeting')+'">'+
     '<div class="fgrid"><div><label class="fl" for="cf-v">Work stream</label><select id="cf-v">'+calVertOpts(it.v)+'</select></div>'+
     (theme? '<div></div></div><div class="fgrid"><div><label class="fl" for="cf-s">From</label><select id="cf-s">'+calMonthOpts(it.s)+'</select></div><div><label class="fl" for="cf-e">To</label><select id="cf-e">'+calMonthOpts(it.e)+'</select></div></div>'
-      : '<div><label class="fl" for="cf-type">Kind</label><select id="cf-type">'+Object.keys(CAL_TYPES).map(function(k){ return '<option value="'+k+'"'+(it.type===k? ' selected' : '')+'>'+CAL_TYPES[k]+'</option>'; }).join("")+'</select></div></div>'+
+      : '<div><label class="fl" for="cf-type">Kind</label><select id="cf-type">'+Object.keys(CAL_TYPES).map(function(k){ return '<option value="'+k+'"'+(calType(it)===k? ' selected' : '')+'>'+CAL_TYPES[k]+'</option>'; }).join("")+'</select></div></div>'+
         '<div class="fgrid"><div><label class="fl" for="cf-s">From</label><select id="cf-s">'+calMonthOpts(it.s)+'</select></div><div><label class="fl" for="cf-e">To</label><select id="cf-e">'+calMonthOpts(it.e)+'</select></div></div>')+
     (st==="required"? '<label class="fl" for="cf-freq">How often</label><input type="text" id="cf-freq" value="'+esc(it.freq||"")+'" placeholder="e.g. Twice a year, by the end of September">' : '')+
     (!own && st!=="national"? calWhoHtml(it) : '')+
@@ -808,6 +813,7 @@ function calWire(){
     else { var step=CAL.view==="quarter"? 3 : 1, m=CAL.m+step*n; if(m<0){ CAL.year--; m+=12; calSubscribe(); } else if(m>11){ CAL.year++; m-=12; calSubscribe(); } CAL.m=m; }
     CAL.msg=""; CAL.undo=null; calRender(); }; });
   var fv=$("cal-fvert"); if(fv) fv.onchange=function(){ CAL.vert=fv.value; calRender(); };
+  var ft=$("cal-ftype"); if(ft) ft.onchange=function(){ CAL.ftype=ft.value; calRender(); };
   q("[data-ctf]", function(b){ b.onclick=function(){ CAL.tf=b.getAttribute("data-ctf"); calRender(); }; });
   q("[data-cid]", function(b){ if(b.classList.contains("drag")) return; b.onclick=function(e){ e.stopPropagation(); calOpenItem(b.getAttribute("data-cid")); }; });
   q("[data-cadd]", function(b){ b.onclick=function(){ calOpenForm(null, b.getAttribute("data-cadd"), +b.getAttribute("data-m")||0); }; });
@@ -850,6 +856,7 @@ function calModeFromPicker(){
   /* A National-level user can switch to any region's calendar from the
      "View" menu in the calendar header (CAL.pick); null = National. */
   var base= (NAT.active || !state.slot)? null : state.slot;
+  if(CAL.pick!==undefined && !calNat()) CAL.pick=undefined; /* only National-level users can switch */
   if(CAL.pick!==undefined){
     if(CAL.pickBase===base) return CAL.pick;
     CAL.pick=undefined; /* the drawer's region changed since: follow it again */
