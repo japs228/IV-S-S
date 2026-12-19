@@ -114,15 +114,50 @@ function calPendCount(){ return Object.keys(CAL.pend).length; }
 function calPendBar(){
   var ids=Object.keys(CAL.pend); if(!ids.length) return '';
   return '<div class="c2-moved cal-pend"><div><b>'+ids.length+' change'+(ids.length===1? '' : 's')+' not saved yet</b><small>'+ids.map(function(id){ var p=CAL.pend[id]; return esc(p.title)+': '+calSpan(p.s0,p.e0)+' \u2192 '+calSpan(p.s,p.e); }).join(' \u00b7 ')+'</small></div>'+
-    '<span class="cal-pb"><button type="button" class="btn primary small" id="cal-psave">Save changes</button><button type="button" class="btn small" id="cal-pdisc">Discard</button></span></div>';
+    '<span class="cal-pb"><button type="button" class="btn primary small" id="cal-psave">Save</button>'+(calCanShare()? '<button type="button" class="btn small" id="cal-pshare">Share for approval</button>' : '')+'<button type="button" class="btn small" id="cal-pdisc">Discard</button></span></div>';
 }
 function calSavePend(){
-  var ids=Object.keys(CAL.pend); if(!ids.length) return;
+  var ids=Object.keys(CAL.pend); if(!ids.length) return Promise.resolve();
   var b=db.batch();
   ids.forEach(function(id){ var p=CAL.pend[id]; b.set(db.collection("calitems").doc(id), {s:p.s, e:p.e, updatedAt:serverNow(), updatedBy:(currentUser && currentUser.email)||""}, {merge:true}); });
   var n=ids.length;
-  b.commit().then(function(){ CAL.pend={}; CAL.moved=null; CAL.msg='\u2713 Saved '+n+' change'+(n===1? '' : 's')+'.'; calRender(); }).catch(calErr);
+  return b.commit().then(function(){ CAL.pend={}; CAL.moved=null; CAL.msg='\u2713 Saved '+n+' change'+(n===1? '' : 's')+'.'; calRender(); }).catch(function(e){ calErr(e); throw e; });
 }
+/* A region's changes can go to National as change requests instead of
+   being saved straight away ("Share for approval"); National approves
+   them on its Requests tab. National itself has no one to ask. */
+function calCanShare(){ return !!CAL.slot && !calNat(); }
+function calSharePend(){
+  var ids=Object.keys(CAL.pend); if(!ids.length) return Promise.resolve();
+  var n=ids.length, jobs=ids.map(function(id){ var p=CAL.pend[id], it=CAL.items[id]||{};
+    return db.collection("calrequests").add({year:it.year||CAL.year, slot:CAL.slot, itemId:id, itemTitle:p.title||it.title||"", kind:"move", s:p.s, e:p.e, note:"", why:"Changed on the calendar", status:"open",
+      at:new Date().toISOString(), by:(currentUser && currentUser.uid)||"", byName:calName(), createdAt:serverNow()}); });
+  return Promise.all(jobs).then(function(){ CAL.pend={}; CAL.moved=null; CAL.msg='\u2713 Sent '+n+' change'+(n===1? '' : 's')+' to National for approval.'; calRender(); }).catch(function(e){ calErr(e); throw e; });
+}
+/* Leaving the Calendar with unsaved changes asks what to do with them. */
+var calGuardSkip=false;
+function calAskPend(cont){
+  var n=calPendCount();
+  calModal(calHead('<span class="vt" style="color:var(--dim)">Calendar</span>', n+' unsaved change'+(n===1? '' : 's'))+
+    '<p class="c2-sub" style="margin:4px 0 14px">You changed '+(n===1? 'an item' : n+' items')+' on the calendar without saving. What should happen to '+(n===1? 'it' : 'them')+'?</p>'+
+    '<div class="mbtns pend-choices"><button type="button" class="btn primary" data-pch="save">Save and close</button>'+(calCanShare()? '<button type="button" class="btn" data-pch="share">Share for approval</button>' : '')+
+    '<button type="button" class="btn" data-pch="discard">Discard</button><button type="button" class="btn" data-pch="stay">Keep editing</button></div>');
+  $("cal-modal-box").querySelectorAll("[data-pch]").forEach(function(b){ b.onclick=function(){
+    var k=b.getAttribute("data-pch"); calCloseModal();
+    if(k==="stay") return;
+    var go=function(){ if(cont) cont(); };
+    if(k==="save") calSavePend().then(go, function(){});
+    else if(k==="share") calSharePend().then(go, function(){});
+    else { CAL.pend={}; CAL.moved=null; CAL.msg=""; calRender(); go(); }
+  }; });
+}
+document.addEventListener("click", function(e){
+  if(calGuardSkip || !CAL.active || !calPendCount()) return;
+  var t=e.target.closest && e.target.closest(".drawer-item, [data-cy]");
+  if(!t || t.id==="dr-calendar") return;
+  e.preventDefault(); e.stopPropagation();
+  calAskPend(function(){ calGuardSkip=true; try{ t.click(); } finally{ calGuardSkip=false; } });
+}, true);
 window.addEventListener("beforeunload", function(e){ if(calPendCount()){ e.preventDefault(); e.returnValue=""; } });
 function calDone(it, r){
   if(calNatRun(it)) return !!it.done;
@@ -792,6 +827,7 @@ function calWire(){
   var rp=$("cal-regpick");
   if(rp) rp.onchange=function(){
     var v=rp.value, slot= v==="national"? null : +v;
+    if(calPendCount()){ rp.value= CAL.slot? String(CAL.slot) : "national"; calAskPend(function(){ rp.value=v; rp.onchange(); }); return; }
     CAL.pickBase= (NAT.active || !state.slot)? null : state.slot;
     CAL.pick=slot;
     if(slot!==CAL.slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; }
@@ -842,7 +878,8 @@ function calWire(){
   q("[data-cpset]", function(s){ s.onchange=function(){ db.collection("userroles").doc(s.getAttribute("data-cpset")).update({cal:s.value, updatedAt:serverNow()}).then(function(){ CAL.people=null; calRender(); }).catch(calErr); }; });
   q("[data-cpdel]", function(b){ b.onclick=function(){ db.collection("pendingroles").doc(b.getAttribute("data-cpdel")).delete().then(function(){ CAL.people=null; calRender(); }).catch(calErr); }; });
   if(CAL.tab==="cal" && CAL.view!=="month") calWireDrag(root);
-  var ps=$("cal-psave"); if(ps) ps.onclick=function(){ ps.disabled=true; calSavePend(); };
+  var ps=$("cal-psave"); if(ps) ps.onclick=function(){ ps.disabled=true; calSavePend().catch(function(){ ps.disabled=false; }); };
+  var psh=$("cal-pshare"); if(psh) psh.onclick=function(){ psh.disabled=true; calSharePend().catch(function(){ psh.disabled=false; }); };
   var pd=$("cal-pdisc"); if(pd) pd.onclick=function(){ CAL.pend={}; CAL.msg=""; calRender(); };
 }
 
