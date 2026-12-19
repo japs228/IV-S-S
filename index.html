@@ -1620,7 +1620,7 @@
        Preview on the right. -->
   <div id="bul-head" class="bul-head no-print" hidden>
     <div class="bh-l"><h3 class="bh-t" id="bh-title"></h3><div class="bh-sub" id="bh-subslot"></div></div>
-    <div class="bh-r"><label class="bh-pick" id="bh-pickwrap">View <select id="bh-region" aria-label="Which region's bulletin to view"></select></label><div class="bh-opts" id="bh-opts"></div></div>
+    <div class="bh-r"><div class="bh-opts" id="bh-opts"></div><label class="bh-pick" id="bh-pickwrap">View <select id="bh-region" aria-label="Which region's bulletin to view"></select></label></div>
   </div>
   <div id="bulletin-topbar" class="no-print" hidden>
     <div class="rowflex" id="ed-statusbar" style="align-items:center;gap:10px"></div>
@@ -8918,7 +8918,7 @@ function paintBulHead(){
   var h=$("bul-head"); if(!h) return;
   var on= !!(state.slot && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active) && (state.view==="editor" || state.view==="preview"));
   h.hidden=!on; if(!on) return;
-  $("bh-title").textContent="Bulletin";
+  $("bh-title").textContent=regionBySlot(state.slot).label; /* the page heading names the region */
   var sel=$("bh-region"), pw=$("bh-pickwrap");
   var al=allowedRegions(), list=REGIONS.filter(function(r){ return !al || al.indexOf(r.slot)>=0; });
   if(pw) pw.hidden= list.length<2;
