@@ -759,6 +759,13 @@
   .agroup{border:1px solid var(--border);border-radius:12px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}
   .agroup h4{margin:0;font:700 12px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#1d4a7f}
   .agroup .anote{margin:0;font-size:13px;color:var(--dim)}
+  .asechead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .aselall{display:inline-flex;gap:12px}
+  .linkbtn{border:0;background:none;padding:0;font:600 12.5px 'Inter',sans-serif;color:#1d4a7f;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .linkbtn:disabled{color:var(--dim);opacity:.5;cursor:default;text-decoration:none}
+  @media (prefers-color-scheme: dark){ .linkbtn{color:#9cc3ec} }
+  .acchips.locked .acchip{cursor:default}
+  .acchips.locked .acchip span{opacity:.55}
   .acalrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
   @media (prefers-color-scheme: dark){ .agroup h4{color:#9cc3ec} }
   .afield{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -775,7 +782,7 @@
   .acchip{position:relative;cursor:pointer;background:none;padding:0;border-radius:0}
   .acchip input{position:absolute;opacity:0;pointer-events:none}
   .acchip span{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;font-weight:600;color:var(--dim);background:var(--surface)}
-  .acchip input:checked+span{border-color:#1d4a7f;color:#1d4a7f;background:rgba(29,74,127,.08)}
+  .acchip input:checked+span{border-color:#1d4a7f;color:#fff;background:#1d4a7f}
   .acchip input:disabled+span{opacity:.7;cursor:default}
   .acchip.all input:checked+span{background:#1d4a7f;color:#fff}
   .acchip:focus-within span{outline:2px solid #1d4a7f;outline-offset:1px}
@@ -4798,26 +4805,31 @@ function accessFormHtml(acc){
     return '<label class="rtile'+(on?' on':'')+(ok?'':' off')+'"><input type="radio" name="acc-role-'+accFormSeq+'" data-acc-role value="'+x[0]+'"'+(on?' checked':'')+(ok?'':' disabled')+'><b>'+x[1]+'</b><small>'+x[2]+'</small></label>';
   }).join("");
   var sw=function(name,label,checked,disabled,title){ return '<label class="aswitch'+(disabled?' dis':'')+'" title="'+esc(title||"")+'"><input type="checkbox" data-acc="'+name+'"'+(checked?' checked':'')+(disabled?' disabled':'')+'><i></i>'+label+'</label>'; };
-  var chips= r!=="editor"? "" : '<div class="afield"><span class="alab">Sections</span><div class="acchips">'+
-    '<label class="acchip all"><input type="checkbox" data-acc-all'+(secs?'':' checked')+'><span>All sections</span></label>'+
-    SECTIONS.map(function(sec){ return '<label class="acchip"><input type="checkbox" data-acc-sec value="'+sec[0]+'"'+((!secs || secs.indexOf(sec[0])>=0)?' checked':'')+'><span>'+esc(sec[1])+'</span></label>'; }).join("")+'</div></div>';
+  /* The same layout for every role, so the window never changes size:
+     the chips show for all roles but only an Editor can change them
+     (a Reader edits none, the admin roles edit all). */
+  var ed=(r==="editor"), lk=ed? '' : ' disabled', allOn= ed? !secs : r!=="reader";
+  var chips='<div class="afield"><div class="asechead"><span class="alab">Sections they can edit</span>'+
+      '<span class="aselall"><button type="button" class="linkbtn" data-acc-selall'+lk+'>Select all</button><button type="button" class="linkbtn" data-acc-clrall'+lk+'>Clear all</button></span></div>'+
+    '<div class="acchips'+(ed?'':' locked')+'">'+
+    SECTIONS.map(function(sec){ var on= ed? (!secs || secs.indexOf(sec[0])>=0) : r!=="reader"; return '<label class="acchip"><input type="checkbox" data-acc-sec value="'+sec[0]+'"'+(on?' checked':'')+lk+'><span>'+esc(sec[1])+'</span></label>'; }).join("")+'</div></div>';
   var c= adm? "national" : (acc.cal||"view");
   var seg=[["none","None"],["view","View"],["edit","Edit"],["national","National"]].map(function(o){
     var dis= adm || (o[0]==="national" && !isAdmin());
     return '<label class="aseg'+(c===o[0]?' on':'')+'"><input type="radio" name="acc-cal-'+accFormSeq+'" data-acc-cal value="'+o[0]+'"'+(c===o[0]?' checked':'')+(dis?' disabled':'')+'><span>'+o[1]+'</span></label>';
   }).join("");
   accFormSeq++;
-  var bulNote= r==="reader"? "Preview only: see, download, print and email bulletins." : r==="editor"? "" : "Edits every section.";
+  var bulNote= r==="reader"? "Readers preview bulletins only. Pick Editor to choose sections." : r==="editor"? "Click a section to turn it on or off, or use Select all / Clear all." : "Admins edit every section.";
   return '<div class="aform">'+
     '<section class="agroup"><h4>Role</h4><div class="rtiles">'+tiles+'</div></section>'+
     '<section class="agroup"><h4>Bulletin</h4>'+
-      (r==="editor"? chips.replace('<span class="alab">Sections</span>','<span class="alab">Sections they can edit</span>') : '<p class="anote">'+bulNote+'</p>')+
+      chips+'<p class="anote">'+bulNote+'</p>'+
       '<div class="aswitches">'+sw("approve","Can approve a month", acc.approve || anyAdm, anyAdm, anyAdm? "Admins always approve" : "Approve a bulletin, which locks that month")+'</div>'+
     '</section>'+
     '<section class="agroup"><h4>Calendar</h4>'+
       '<div class="acalrow"><div class="asegs">'+seg+'</div>'+
       '<div class="aswitches">'+sw("callead","Region lead (can give calendar access in their region)", acc.calLead && !adm, adm, "Can give View or Edit calendar access to people in their own region")+'</div></div>'+
-      (adm? '<p class="anote">Admins always have National calendar access.</p>' : '')+
+      '<p class="anote">'+(adm? 'National and Super Admins always have National calendar access.' : 'National calendar access is for National and Super Admins.')+'</p>'+
     '</section>'+
   '</div>';
 }
@@ -4825,9 +4837,8 @@ var accFormSeq=1;
 function readAccessForm(host){
   function on(n){ var el=host.querySelector('[data-acc="'+n+'"]'); return !!(el && el.checked); }
   var rr=host.querySelector("[data-acc-role]:checked"), role= rr? rr.value : "reader";
-  var sections=null, all=host.querySelector("[data-acc-all]");
-  if(role==="editor" && all && !all.checked)
-    sections=[].slice.call(host.querySelectorAll("[data-acc-sec]")).filter(function(c){ return c.checked; }).map(function(c){ return c.value; });
+  var sections=null, secBoxes=[].slice.call(host.querySelectorAll("[data-acc-sec]")), secOn=secBoxes.filter(function(c){ return c.checked; });
+  if(role==="editor" && secOn.length<secBoxes.length) sections=secOn.map(function(c){ return c.value; }); /* every section ticked = the whole bulletin (null) */
   var cr=host.querySelector("[data-acc-cal]:checked"), adm=(role==="admin" || role==="superadmin");
   return { role:role, approve:(adm || role==="regionadmin")? true : on("approve"), sections:sections,
     cal: adm? "national" : (cr? cr.value : "view"), calLead: !adm && on("callead") };
@@ -4835,25 +4846,22 @@ function readAccessForm(host){
 /* Picking a role redraws the form (admin roles force Approval on,
    only an Editor has sections); "All sections" unlocks the chips. */
 function wireAccessForm(host, onChange){
+  /* Select all / Clear all for an Editor's sections. */
+  host.addEventListener("click",function(e){
+    var bt=e.target.closest("[data-acc-selall],[data-acc-clrall]"); if(!bt || bt.disabled) return;
+    var on=bt.hasAttribute("data-acc-selall");
+    host.querySelectorAll("[data-acc-sec]").forEach(function(c){ if(!c.disabled) c.checked=on; });
+    if(onChange) onChange(readAccessForm(host));
+  });
   host.addEventListener("change",function(e){
     var t=e.target;
     if(t.matches("[data-acc-role]")){
       var a=readAccessForm(host);
       if(a.role==="reader" || a.role==="editor") a.approve=false;
+      if(a.role==="editor" && !host.querySelector(".acchips:not(.locked)")) a.sections=null; /* becoming an Editor starts with every section */
       host.innerHTML=accessFormHtml(a);
     }
     if(t.matches("[data-acc-cal]")){ host.querySelectorAll(".asegs .aseg").forEach(function(l){ l.classList.toggle("on", l.querySelector("input").checked); }); }
-    /* Sections: every chip is clickable. "All sections" ticks them all;
-       unticking it clears them to pick a few; clicking a chip toggles
-       just that one, and ticking every chip turns All back on. */
-    if(t.matches("[data-acc-all]")){ /* All on: every chip; All off: clear them, to pick a few */
-      host.querySelectorAll("[data-acc-sec]").forEach(function(c){ c.disabled=false; c.checked=t.checked; });
-    }
-    if(t.matches("[data-acc-sec]")){
-      var boxes=[].slice.call(host.querySelectorAll("[data-acc-sec]")), allBox=host.querySelector("[data-acc-all]");
-      var nOn=boxes.filter(function(c){ return c.checked; }).length;
-      if(allBox) allBox.checked=(nOn===boxes.length);
-    }
     if(onChange) onChange(readAccessForm(host));
   });
 }
@@ -5086,7 +5094,7 @@ $("pu-add").addEventListener("click",function(){
   if(!email || email.indexOf("@")<1){ st.textContent="Enter a valid email address."; return; }
   if(!canGrantRole(role)){ st.textContent="You can't give "+roleLabel(role)+" access."; return; }
   if(role==="regionadmin" && !region){ st.textContent="Pick a region for a Regional Admin."; return; }
-  if(role==="editor" && acc.sections && !acc.sections.length){ st.textContent="Tick at least one section for Edit, or untick Edit."; return; }
+  if(role==="editor" && acc.sections && !acc.sections.length){ st.textContent="Pick at least one section, or choose another role."; return; }
   /* Already signed in before? Then they are in the directory and
      their access changes directly — no pending record needed. */
   var known=(directoryUsers||[]).filter(function(u){ return String(u.email||"").toLowerCase()===email; })[0];
