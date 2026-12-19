@@ -296,6 +296,7 @@ function calRender(){
   if(!calOn()){ root.innerHTML='<section class="card"><h3>Calendar</h3><p class="c2-sub">You do not have calendar access yet. Ask your region lead or an admin.</p></section>'; return; }
   var who= CAL.slot? calRegLabel(CAL.slot) : "National";
   var tabs=calTabsFor(); if(!tabs.some(function(t){ return t[0]===CAL.tab; })) CAL.tab="dash";
+  calSetHeader();
   var h='';
   if(CAL.err) h+='<div class="ro-note" style="background:#fdecea;color:#8a1c12">Something went wrong: '+esc(CAL.err)+' <button type="button" class="lnk" id="cal-errx">Dismiss</button></div>';
   var regPick= calNat()? '<label class="cal-regpick">View <select id="cal-regpick" aria-label="Which calendar to view"><option value="national"'+(CAL.slot? '' : ' selected')+'>National</option>'+
@@ -831,7 +832,7 @@ function calWire(){
     CAL.pickBase= (NAT.active || !state.slot)? null : state.slot;
     CAL.pick=slot;
     if(slot!==CAL.slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; }
-    var hr=$("hdr-region"); if(hr) hr.textContent=calHeaderText();
+    calSetHeader();
     calRender();
   };
   var root=$("cal-root"); if(!root) return;
@@ -930,7 +931,14 @@ function calApplyGate(){
   var slot=calModeFromPicker();
   if(slot!==CAL.slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; calRender(); }
 }
-function calHeaderText(){ return (CAL.slot? calRegLabel(CAL.slot) : "National")+" · Calendar"; }
+function calHeaderText(){
+  var tab=calTabsFor().filter(function(t){ return t[0]===CAL.tab; })[0];
+  return (CAL.slot? calRegLabel(CAL.slot) : "National")+" · "+(tab? tab[1] : "Dashboard");
+}
+function calSetHeader(){
+  var hr=$("hdr-region"), sb=$("hdr-sub"); if(!hr || !CAL.active) return;
+  hr.textContent="Calendar"; if(sb){ sb.textContent=calHeaderText(); sb.hidden=false; }
+}
 function calSignedOut(){ CAL.pend={}; calUnsub(); calLeave(); CAL.items={}; CAL.regs={}; CAL.reqs={}; CAL.settings=null; CAL.centers={}; CAL.people=null; }
 document.addEventListener("keydown",function(e){ if(e.key==="Escape" && $("cal-modal") && !$("cal-modal").hidden) calCloseModal(); });
 (function(){ var m=$("cal-modal"); if(m) m.addEventListener("click",function(e){ if(e.target===m) calCloseModal(); }); })();
