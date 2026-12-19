@@ -755,7 +755,12 @@
   .accsecs .secall{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;margin-bottom:8px}
   .accsecs .secall input{width:auto}
   .accsum{font-size:13.5px;color:#1d4a7f;font-weight:600}
-  .aform{display:flex;flex-direction:column;gap:12px;margin:10px 0 4px}
+  .aform{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px}
+  .agroup{border:1px solid var(--border);border-radius:12px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}
+  .agroup h4{margin:0;font:700 12px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#1d4a7f}
+  .agroup .anote{margin:0;font-size:13px;color:var(--dim)}
+  .acalrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+  @media (prefers-color-scheme: dark){ .agroup h4{color:#9cc3ec} }
   .afield{display:flex;flex-direction:column;gap:6px;min-width:0}
   .alab{font:700 11.5px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--dim)}
   .rtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -4802,16 +4807,18 @@ function accessFormHtml(acc){
     return '<label class="aseg'+(c===o[0]?' on':'')+'"><input type="radio" name="acc-cal-'+accFormSeq+'" data-acc-cal value="'+o[0]+'"'+(c===o[0]?' checked':'')+(dis?' disabled':'')+'><span>'+o[1]+'</span></label>';
   }).join("");
   accFormSeq++;
+  var bulNote= r==="reader"? "Preview only: see, download, print and email bulletins." : r==="editor"? "" : "Edits every section.";
   return '<div class="aform">'+
-    '<div class="afield"><span class="alab">Role</span><div class="rtiles">'+tiles+'</div></div>'+
-    chips+
-    '<div class="afield arow2">'+
-      '<div><span class="alab">Calendar</span><div class="asegs">'+seg+'</div></div>'+
-      '<div><span class="alab">Extras</span><div class="aswitches">'+
-        sw("approve","Can approve a month", acc.approve || anyAdm, anyAdm, anyAdm? "Admins always approve" : "Approve a bulletin, which locks that month")+
-        sw("callead","Calendar region lead", acc.calLead && !adm, adm, "Can give View or Edit calendar access to people in their own region")+
-      '</div></div>'+
-    '</div>'+
+    '<section class="agroup"><h4>Role</h4><div class="rtiles">'+tiles+'</div></section>'+
+    '<section class="agroup"><h4>Bulletin</h4>'+
+      (r==="editor"? chips.replace('<span class="alab">Sections</span>','<span class="alab">Sections they can edit</span>') : '<p class="anote">'+bulNote+'</p>')+
+      '<div class="aswitches">'+sw("approve","Can approve a month", acc.approve || anyAdm, anyAdm, anyAdm? "Admins always approve" : "Approve a bulletin, which locks that month")+'</div>'+
+    '</section>'+
+    '<section class="agroup"><h4>Calendar</h4>'+
+      '<div class="acalrow"><div class="asegs">'+seg+'</div>'+
+      '<div class="aswitches">'+sw("callead","Region lead (can give calendar access in their region)", acc.calLead && !adm, adm, "Can give View or Edit calendar access to people in their own region")+'</div></div>'+
+      (adm? '<p class="anote">Admins always have National calendar access.</p>' : '')+
+    '</section>'+
   '</div>';
 }
 var accFormSeq=1;
