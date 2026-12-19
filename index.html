@@ -725,6 +725,13 @@
   .umodal .usub{font-size:13px;color:var(--dim);margin:-2px 0 12px}
   .umodal .arow1{display:grid;grid-template-columns:3fr 2fr;gap:12px}
   @media (max-width:640px){ .umodal .arow1{grid-template-columns:1fr} }
+  .ustats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .ustat{display:flex;flex-direction:column;align-items:flex-start;min-width:108px;padding:8px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer;text-align:left;font:inherit}
+  .ustat b{font-size:22px;line-height:1.1}
+  .ustat span{font-size:12px;font-weight:600;color:var(--dim)}
+  .ustat.warn b{color:#c2410c}
+  .ustat[aria-pressed="true"]{border-color:#1d4a7f;box-shadow:inset 0 0 0 1px #1d4a7f}
+  @media (max-width:640px){ .ustats{width:100%;margin-left:0} .ustat{flex:1;min-width:0} }
   .uhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
   .uhead h3{margin:0}
   .rmatrix{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -1480,6 +1487,7 @@
   <section class="panel" id="panel-users" hidden>
     <div class="pagehead">
       <h2 class="disp">Roles &amp; Users</h2>
+      <div class="ustats" id="users-stats" aria-label="User counts"></div>
     </div>
     <!-- Two pages: Users (everyone saved, with filters and Add user)
          and Roles & permissions (what each role can do). -->
@@ -4712,6 +4720,7 @@ function loadUsersPanel(){
     renderUsersRegion();
     renderUsersPanel(users, roles);
     renderPendingList(pending);
+    renderUserStats();
     if(usersTab==="roles") renderRolesMatrix();
     refreshClaimSuper();
   }).catch(function(e){ $("users-status").textContent="Could not load users: "+e.message; });
@@ -4903,7 +4912,7 @@ function renderUsersRegion(){
   sel.value=usersRegion;
   var rs=$("users-role");
   if(rs){
-    rs.innerHTML=[["","Any role"],["superadmin","Super Admin"],["admin","National Admin"],["regionadmin","Regional Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"]].map(function(o){
+    rs.innerHTML=[["","Any role"],["has","Has access"],["superadmin","Super Admin"],["admin","National Admin"],["regionadmin","Regional Admin"],["editor","Editor"],["reader","Reader"],["none","No access yet"]].map(function(o){
       return '<option value="'+o[0]+'">'+o[1]+'</option>';
     }).join("");
     rs.value=usersRole;
@@ -4917,7 +4926,7 @@ function rerenderUsers(){
   if(usersCache){ renderUsersPanel(usersCache.users, usersCache.roles); renderPendingList(usersCache.pending); }
 }
 $("users-region").addEventListener("change",function(){ usersRegion=this.value; rerenderUsers(); });
-$("users-role").addEventListener("change",function(){ usersRole=this.value; rerenderUsers(); });
+$("users-role").addEventListener("change",function(){ usersRole=this.value; rerenderUsers(); renderUserStats(); });
 $("users-q").addEventListener("input",function(){
   usersQuery=this.value;
   if(usersCache){ renderUsersPanel(usersCache.users, usersCache.roles); renderPendingList(usersCache.pending); }
@@ -4928,10 +4937,31 @@ function userMatchesFilters(u, r){
   if(usersRegion==="all"){ if(!role || !all) return false; }
   else if(usersRegion){ if(!role || all || String(r.region)!==usersRegion) return false; }
   if(usersRole==="none"){ if(role) return false; }
+  else if(usersRole==="has"){ if(!role) return false; }
   else if(usersRole && role!==usersRole) return false;
   var q=usersQuery.trim().toLowerCase();
   if(q && String((u.displayName||"")+" "+(u.email||"")).toLowerCase().indexOf(q)<0) return false;
   return true;
+}
+/* Counts on the right of the page head: everyone with access, people
+   added who have not signed in yet, and requests (signed in, no
+   access yet). Clicking one jumps to that part of the list. */
+function renderUserStats(){
+  var host=$("users-stats"); if(!host || !usersCache) return;
+  var roles=usersCache.roles||{}, users=usersCache.users||[], pending=usersCache.pending||[];
+  var total=users.filter(function(u){ return roles[u.uid] && roles[u.uid].role; }).length;
+  var req=users.length-total;
+  var tile=function(k,n,l,warn){ return '<button type="button" class="ustat'+(warn && n? ' warn':'')+'" data-ustat="'+k+'" aria-pressed="'+((k==="req" && usersRole==="none") || (k==="total" && usersRole==="has"))+'"><b>'+n+'</b><span>'+l+'</span></button>'; };
+  host.innerHTML= tile("total",total,"Total users")+tile("pending",pending.length,"Pending sign-in")+(isRegionAdmin()? "" : tile("req",req,"Requests",true));
+  host.querySelectorAll("[data-ustat]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-ustat");
+      usersTab="users"; renderUsersTab();
+      if(k==="req"){ usersRole= usersRole==="none"? "" : "none"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
+      else if(k==="total"){ usersRole= usersRole==="has"? "" : "has"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
+      else { usersRole=""; usersQuery=""; rerenderUsers(); renderUserStats(); var pl=$("pending-list"); if(pl) pl.scrollIntoView({behavior:"smooth",block:"center"}); }
+    });
+  });
 }
 function userRegionTag(r){
   if(!r || !r.role) return "";
