@@ -705,7 +705,8 @@
   .bul-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 18px;flex-wrap:wrap;margin:0 0 14px}
   .bh-l{min-width:0}
   .bh-t{margin:0 0 3px;font-size:20px;font-weight:800;letter-spacing:-.2px}
-  .bh-t .bh-m{color:var(--dim);font-weight:700}
+  .bh-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .bh-t .phase{font-size:11px;vertical-align:middle;margin:0}
   .bh-sub .tb-s{font-size:13.5px;margin:0}
   .bh-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
   .bh-pick{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--dim);margin:0}
@@ -1631,7 +1632,7 @@
        left; the region View picker, the in-progress months and Edit /
        Preview on the right. -->
   <div id="bul-head" class="bul-head no-print" hidden>
-    <div class="bh-l"><h3 class="bh-t" id="bh-title"></h3><div class="bh-sub" id="bh-subslot"></div></div>
+    <div class="bh-l"><h3 class="bh-t"><span id="bh-title"></span><span id="bh-phase"></span></h3><div class="bh-sub" id="bh-subslot"></div></div>
     <div class="bh-r"><div class="bh-opts" id="bh-opts"></div><label class="bh-pick" id="bh-pickwrap">View <select id="bh-region" aria-label="Which region's bulletin to view"></select></label></div>
   </div>
   <div id="bulletin-topbar" class="no-print" hidden>
@@ -8871,9 +8872,12 @@ function renderDraftSwitch(){
   var host=$("draft-switch"), cv=$("hdr-covers"); if(!host) return;
   if(cv){
     var ph=coverPhase(state.cur), cl=coversLabel(state.cur);
-    cv.innerHTML= (!NAT.active && state.slot && state.cur && !onSettingsPage())?
-      (ph==="live"? '<span class="phase live">Live</span> Collecting '+esc(cl)+' data as it arrives'
-       : ph==="closed"? '<span class="phase closed">Data complete</span> Covers '+esc(cl)+' · ready to finish and submit'
+    var showCv=(!NAT.active && state.slot && state.cur && !onSettingsPage());
+    /* the phase pill sits next to the region name in the page heading */
+    var bp=$("bh-phase"); if(bp) bp.innerHTML= showCv? (ph==="live"? '<span class="phase live">Live</span>' : ph==="closed"? '<span class="phase closed">Data complete</span>' : '') : "";
+    cv.innerHTML= showCv?
+      (ph==="live"? 'Collecting '+esc(cl)+' data as it arrives'
+       : ph==="closed"? 'Covers '+esc(cl)+' · ready to finish and submit'
        : 'Covers '+esc(cl)) : "";
   }
   var list=(!NAT.active && state.slot)? inProgressBulletins() : [];
