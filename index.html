@@ -729,7 +729,11 @@
      Email on the right (Preview only); kept to one slim row. */
   #bulletin-topbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:6px 12px}
   #bulletin-topbar #ed-statusbar{flex:1 1 auto;min-width:0;gap:8px !important}
-  .bt-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+  .bt-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto;border-left:1px solid var(--border);padding-left:12px}
+  /* a break between the approval steps and the tools on the right */
+  #ed-statusbar .setuprefresh{margin-left:auto;position:relative}
+  #ed-statusbar .setuprefresh::before{content:"";position:absolute;left:-12px;top:15%;bottom:15%;border-left:1px solid var(--border)}
+  @media (max-width:700px){ .bt-actions{border-left:0;padding-left:0} #ed-statusbar .setuprefresh{margin-left:0} #ed-statusbar .setuprefresh::before{display:none} }
   .bt-actions[hidden]{display:none}
   .bt-actions .bt{display:inline-flex;align-items:center;gap:6px;background:#12294a;color:#fff;border:1.5px solid #12294a;border-radius:7px;padding:5px 12px;font:600 13px 'Inter',sans-serif;cursor:pointer;text-decoration:none;min-height:2.1rem}
   .bt-actions .bt:hover{background:#1d4f86;border-color:#1d4f86}
