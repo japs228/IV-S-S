@@ -1,0 +1,41 @@
+name: Daily news source check
+
+# Every morning, open every link in Setup → News Sources and record whether
+# it works. The app shows the result as a pill on each source: Verified,
+# Not working, or Can't verify (X accounts and sites that block automated
+# checks). Not-working links are listed on the run's summary page.
+# See ops/check_sources.py for the exact rules.
+#
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT (the same one the
+# weekly news cleanup uses). Can also be started by hand from the Actions tab.
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # every day, 6 AM Central (7 AM in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install firebase-admin==6.6.0 requests==2.32.3
+
+      - name: Check news source links
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: python ops/check_sources.py
