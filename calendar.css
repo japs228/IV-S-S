@@ -923,5 +923,5 @@
 .calx .pb-head .pb-m,.calx .pb-head .pb-l{background:var(--surface2)}
 .calx .pb-tgrid{display:grid;grid-template-columns:repeat(var(--n,12),minmax(0,1fr));gap:0 6px;padding:0 3px;align-items:start}
 .calx .pb-tgrid .pb-pill{grid-row:1;align-self:start}
-.calx .pb-row.pb-head{background:#fbf6e9}
-.calx .pb-hthm{--border:#eadfc4}
+.calx .pb-row.pb-head{background:var(--brand-soft)}
+.calx .pb-hthm{--border:var(--brand-line)}
