@@ -926,3 +926,6 @@
 .calx .pb-row.pb-head{background:var(--brand-soft)}
 .calx .pb-hthm{--border:var(--brand-line)}
 .calx .pb-head .pb-hthm{border-left:1px solid var(--border)}
+.calx .cal-out{display:inline-flex;gap:6px}
+.calx .cal-out .btn{min-height:2.4rem;white-space:nowrap}
+@media (max-width:720px){.calx .cal-out{width:100%}.calx .cal-out .btn{flex:1}}

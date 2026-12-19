@@ -95,7 +95,20 @@ function calName(){ return currentUser? (currentUser.displayName || (currentUser
 function calStamp(){ return {at:new Date().toISOString(), by:(currentUser && currentUser.uid)||"", name:calName()}; }
 function calWhen(iso){ if(!iso) return ""; var d=new Date(iso); return isNaN(d)? "" : MSHORT[d.getMonth()]+" "+d.getDate(); }
 function calSpan(s,e){ return s===e? MONTHS[s] : MSHORT[s]+" – "+MSHORT[e]; }
-function calItemsOf(y){ var out=[]; Object.keys(CAL.items).forEach(function(id){ var it=CAL.items[id]; if(it.year===y) out.push(it); }); return out.sort(function(a,b){ return a.s-b.s || a.e-b.e || String(a.title).localeCompare(String(b.title)); }); }
+/* One item as the calendar shows it right now, unsaved changes included. */
+function calItem(id){
+  var it=CAL.items[id], p=CAL.pend[id];
+  if(p && p.add){ var a={id:id, _new:true}; Object.keys(p.d).forEach(function(k){ a[k]=p.d[k]; }); return a; }
+  if(!it || (p && p.del)) return null;
+  if(p && p.d){ var m={}; Object.keys(it).forEach(function(k){ m[k]=it[k]; }); Object.keys(p.d).forEach(function(k){ m[k]=p.d[k]; }); return m; }
+  return it;
+}
+function calItemsOf(y){ var out=[]; Object.keys(CAL.items).forEach(function(id){ var it=CAL.items[id], p=CAL.pend[id];
+    if(p && p.del) return;
+    if(p && p.d){ var m={}; Object.keys(it).forEach(function(k){ m[k]=it[k]; }); Object.keys(p.d).forEach(function(k){ m[k]=p.d[k]; }); it=m; }
+    if(it.year===y) out.push(it); });
+  /* items added in this session, not saved yet */
+  Object.keys(CAL.pend).forEach(function(id){ var p=CAL.pend[id]; if(p.add && p.d.year===y){ var m={id:id, _new:true}; Object.keys(p.d).forEach(function(k){ m[k]=p.d[k]; }); out.push(m); } }); return out.sort(function(a,b){ return a.s-b.s || a.e-b.e || String(a.title).localeCompare(String(b.title)); }); }
 function calReg(y,slot){ return CAL.regs[y+"_"+slot] || {}; }
 function calNatRun(it){ return it.slot==null && it.step==="national"; }
 /* Does this item belong on the region's calendar? */
@@ -111,15 +124,38 @@ function calVisibleTo(it, r){ return calApplies(it, r) && (it.slot!=null || calS
 function calSE(it){ var p=CAL.pend[it.id]; return p? {s:p.s, e:p.e, pending:true} : {s:it.s, e:it.e}; }
 function calEff(it, r){ var sh=r && it.shifts && it.shifts[r]; return sh? {s:+sh.s, e:+sh.e, shifted:true, why:sh.why||""} : calSE(it); }
 function calPendCount(){ return Object.keys(CAL.pend).length; }
+function calPendLine(id){
+  var p=CAL.pend[id];
+  if(p.add) return 'Added '+esc(p.title)+' ('+calSpan(p.s,p.e)+')';
+  if(p.del) return 'Deleted '+esc(p.title);
+  if(p.d) return 'Edited '+esc(p.title)+(p.s!==p.s0 || p.e!==p.e0? ': '+calSpan(p.s0,p.e0)+' \u2192 '+calSpan(p.s,p.e) : '');
+  return esc(p.title)+': '+calSpan(p.s0,p.e0)+' \u2192 '+calSpan(p.s,p.e);
+}
 function calPendBar(){
   var ids=Object.keys(CAL.pend); if(!ids.length) return '';
-  return '<div class="c2-moved cal-pend"><div><b>'+ids.length+' change'+(ids.length===1? '' : 's')+' not saved yet</b><small>'+ids.map(function(id){ var p=CAL.pend[id]; return esc(p.title)+': '+calSpan(p.s0,p.e0)+' \u2192 '+calSpan(p.s,p.e); }).join(' \u00b7 ')+'</small></div>'+
+  return '<div class="c2-moved cal-pend"><div><b>'+ids.length+' change'+(ids.length===1? '' : 's')+' not saved yet</b><small>'+ids.map(calPendLine).join(' \u00b7 ')+'</small></div>'+
     '<span class="cal-pb"><button type="button" class="btn primary small" id="cal-psave">Save</button>'+(calCanShare()? '<button type="button" class="btn small" id="cal-pshare">Share for approval</button>' : '')+'<button type="button" class="btn small" id="cal-pdisc">Discard</button></span></div>';
+}
+/* Stage a change: nothing is written until Save (or Share for approval). */
+var calNewSeq=0;
+function calStage(id, it, d, del){
+  var prev=CAL.pend[id]||{};
+  if(del){ var b0=CAL.items[id]||it; if(prev.add) delete CAL.pend[id]; else CAL.pend[id]={del:true, title:b0.title, s:b0.s, e:b0.e, s0:b0.s, e0:b0.e}; return; }
+  if(!id){ id="new_"+Date.now()+"_"+(++calNewSeq); CAL.pend[id]={add:true, d:d, title:d.title, s:d.s, e:d.e, s0:d.s, e0:d.e}; return; }
+  if(prev.add){ prev.d=d; prev.title=d.title; prev.s=d.s; prev.e=d.e; return; }
+  var base=CAL.items[id]||it;
+  CAL.pend[id]={d:d, title:d.title, s:d.s, e:d.e, s0:base.s, e0:base.e};
 }
 function calSavePend(){
   var ids=Object.keys(CAL.pend); if(!ids.length) return Promise.resolve();
-  var b=db.batch();
-  ids.forEach(function(id){ var p=CAL.pend[id]; b.set(db.collection("calitems").doc(id), {s:p.s, e:p.e, updatedAt:serverNow(), updatedBy:(currentUser && currentUser.email)||""}, {merge:true}); });
+  var b=db.batch(), who=(currentUser && currentUser.email)||"";
+  ids.forEach(function(id){ var p=CAL.pend[id], ref;
+    if(p.del){ b.delete(db.collection("calitems").doc(id)); return; }
+    var d={}; if(p.d) Object.keys(p.d).forEach(function(k){ d[k]=p.d[k]; });
+    d.s=p.s; d.e=p.e; d.updatedAt=serverNow(); d.updatedBy=who;
+    if(p.add){ d.createdAt=serverNow(); b.set(db.collection("calitems").doc(), d); }
+    else b.set(db.collection("calitems").doc(id), d, {merge:true});
+  });
   var n=ids.length;
   return b.commit().then(function(){ CAL.pend={}; CAL.moved=null; CAL.msg='\u2713 Saved '+n+' change'+(n===1? '' : 's')+'.'; calRender(); }).catch(function(e){ calErr(e); throw e; });
 }
@@ -130,8 +166,11 @@ function calCanShare(){ return !!CAL.slot && !calNat(); }
 function calSharePend(){
   var ids=Object.keys(CAL.pend); if(!ids.length) return Promise.resolve();
   var n=ids.length, jobs=ids.map(function(id){ var p=CAL.pend[id], it=CAL.items[id]||{};
-    return db.collection("calrequests").add({year:it.year||CAL.year, slot:CAL.slot, itemId:id, itemTitle:p.title||it.title||"", kind:"move", s:p.s, e:p.e, note:"", why:"Changed on the calendar", status:"open",
-      at:new Date().toISOString(), by:(currentUser && currentUser.uid)||"", byName:calName(), createdAt:serverNow()}); });
+    var kind= p.add? "add" : p.del? "delete" : p.d? "edit" : "move";
+    var q={year:(p.d && p.d.year)||it.year||CAL.year, slot:CAL.slot, itemId: p.add? "" : id, itemTitle:p.title||it.title||"", kind:kind, s:p.s, e:p.e, note:"", why:"Changed on the calendar", status:"open",
+      at:new Date().toISOString(), by:(currentUser && currentUser.uid)||"", byName:calName(), createdAt:serverNow()};
+    if(p.d) q.d=p.d;
+    return db.collection("calrequests").add(q); });
   return Promise.all(jobs).then(function(){ CAL.pend={}; CAL.moved=null; CAL.msg='\u2713 Sent '+n+' change'+(n===1? '' : 's')+' to National for approval.'; calRender(); }).catch(function(e){ calErr(e); throw e; });
 }
 /* Leaving the Calendar with unsaved changes asks what to do with them. */
@@ -358,7 +397,7 @@ function calNDash(){
   return h;
 }
 function calReqLine(q){
-  var kind={move:"Different month",skip:"Skip this year",centers:"Centers",other:"Other"}[q.kind]||"Change";
+  var kind={move:"Different month",skip:"Skip this year",centers:"Centers",other:"Other",add:"New item",edit:"Edit",delete:"Remove"}[q.kind]||"Change";
   return '<div class="db-a"><div><b>'+esc(calRegLabel(q.slot))+'</b> · '+esc(kind)+' · '+esc(q.itemTitle||"")+'<small>'+(q.kind==="move"? 'Move to <b>'+calSpan(+q.s,+q.e)+'</b> · ' : '')+'“'+esc(q.why||"")+'”</small></div><div class="cr-b"><button class="btn primary small" data-rq="'+esc(q.id)+'" data-do="ok">Approve</button><button class="btn small" data-rq="'+esc(q.id)+'" data-do="talk">Reply</button></div></div>';
 }
 
@@ -455,7 +494,7 @@ function calRStep(k, all){
   if(k==="required") return calLegend()+calReqList(calByStep(all, "required"));
   return calLegend()+calMonthRows(calByStep(all, k), calChip, can? k : "");
 }
-function calReqKind(q){ return {move:"Different month",skip:"Skip this year",centers:"Centers",other:"Other change"}[q.kind]||"Change"; }
+function calReqKind(q){ return {move:"Different month",skip:"Skip this year",centers:"Centers",other:"Other change",add:"New item",edit:"Edit",delete:"Remove"}[q.kind]||"Change"; }
 
 /* An empty year: start from the planning sheet or from last year. */
 function calStartHtml(y){
@@ -477,9 +516,11 @@ function calCalHtml(){
   var h='<div class="c2-bar">'+(CAL.view==="year"? '' : '<div class="c2-nav"><button class="btn" data-cnav="-1" aria-label="Previous">‹</button><button class="btn" data-cnav="1" aria-label="Next">›</button><h2>'+title+'</h2></div>')+
     '<label class="c2-sel"><span>Work stream</span><select id="cal-fvert"><option value="">All work streams</option>'+calVertOpts(CAL.vert)+'</select></label>'+
     '<label class="c2-sel"><span>Type</span><select id="cal-ftype"><option value="">All types</option>'+Object.keys(CAL_TYPES).map(function(k){ return '<option value="'+k+'"'+(CAL.ftype===k? ' selected' : '')+'>'+CAL_TYPES[k]+'</option>'; }).join("")+'</select></label>'+
-    '<div class="cal-views" role="tablist" style="margin-left:auto">'+[["month","Month"],["quarter","Quarter"],["year","Year"]].map(function(v){ return '<button type="button" data-cview="'+v[0]+'" aria-selected="'+(CAL.view===v[0])+'">'+v[1]+'</button>'; }).join("")+'</div></div>';
+    '<span class="cal-out" style="margin-left:auto"><button type="button" class="btn small" id="cal-print" title="Print this calendar" aria-label="Print">Print</button><button type="button" class="btn small" id="cal-pdf" title="Download this calendar as a PDF" aria-label="Download PDF">&#8681; PDF</button></span>'+
+    '<div class="cal-views" role="tablist">'+[["month","Month"],["quarter","Quarter"],["year","Year"]].map(function(v){ return '<button type="button" data-cview="'+v[0]+'" aria-selected="'+(CAL.view===v[0])+'">'+v[1]+'</button>'; }).join("")+'</div>'+
+    '</div>';
   if(CAL.msg && !calPendCount()) h+='<div class="c2-moved">'+CAL.msg+'</div>';
-  return h+(CAL.view==="month"? calMonthList() : calBars());
+  return h+'<div id="cal-capture">'+(CAL.view==="month"? calMonthList() : calBars())+'</div>';
 }
 function calMonthList(){
   var a=CAL.m, r=CAL.slot, items=calCalItems().filter(function(it){ var f=calEff(it, r); return it.step!=="theme" && f.e>=a && f.s<=a; });
@@ -548,7 +589,7 @@ function calWireDrag(root){
   root.querySelectorAll(".pb-bar.drag").forEach(function(bar){
     bar.onpointerdown=function(ev){
       if(ev.button && ev.button!==0) return;
-      var it=CAL.items[bar.getAttribute("data-cid")]; if(!it) return;
+      var it=calItem(bar.getAttribute("data-cid")); if(!it) return;
       var lane=bar.parentNode, colW=lane.getBoundingClientRect().width/n;
       var resize=!!ev.target.closest("[data-rs]"), x0=ev.clientX, m0=calSE(it).s, to0=calSE(it).e, moved=false;
       try{ bar.setPointerCapture(ev.pointerId); }catch(e){}
@@ -562,8 +603,10 @@ function calWireDrag(root){
         bar.onpointermove=null; bar.onpointerup=null; bar.classList.remove("dragging");
         if(!moved){ calOpenItem(it.id); return; }
         /* Not saved yet: it waits for Save changes or Discard. */
-        if(bar._m===it.s && bar._to===it.e) delete CAL.pend[it.id];
-        else CAL.pend[it.id]={s:bar._m, e:bar._to, s0:it.s, e0:it.e, title:it.title};
+        var pp=CAL.pend[it.id], base=CAL.items[it.id];
+        if(pp && (pp.add || pp.d)){ pp.s=bar._m; pp.e=bar._to; pp.d.s=bar._m; pp.d.e=bar._to; }
+        else if(base && bar._m===base.s && bar._to===base.e) delete CAL.pend[it.id];
+        else if(base) CAL.pend[it.id]={s:bar._m, e:bar._to, s0:base.s, e0:base.e, title:base.title};
         CAL.msg=""; calRender();
       };
     };
@@ -633,6 +676,9 @@ function calReqHtml(){
 function calDecide(q, ok, reply){
   var it=CAL.items[q.itemId], p=[];
   if(ok && it && q.kind==="move"){ var sh={}; sh[q.slot]={s:+q.s, e:+q.e, why:q.why||""}; p.push(calSaveItem(it.id, {shifts:sh})); }
+  if(ok && q.kind==="add" && q.d){ var nd={}; Object.keys(q.d).forEach(function(k){ nd[k]=q.d[k]; }); p.push(calSaveItem(null, nd)); }
+  if(ok && it && q.kind==="edit" && q.d){ var ed={}; Object.keys(q.d).forEach(function(k){ ed[k]=q.d[k]; }); p.push(calSaveItem(it.id, ed)); }
+  if(ok && it && q.kind==="delete") p.push(db.collection("calitems").doc(it.id).delete());
   if(ok && it && q.kind==="skip"){ var sk={}; sk[q.slot]=true; p.push(calSaveItem(it.id, {skip:sk})); }
   var patch={status: ok? "approved" : "declined", decidedAt:new Date().toISOString(), decidedBy:(currentUser && currentUser.uid)||"", decidedName:calName(), updatedAt:serverNow()};
   if(reply) patch.reply=reply;
@@ -718,7 +764,7 @@ function calOpenForm(it, kind, m){
     (!theme? '<label class="chkrow" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cf-bul"'+(it.bulletin? ' checked' : '')+'> Security related (suggest it for the bulletin)</label>' : '')+
     '<label class="fl" for="cf-notes">Notes (optional)</label><textarea id="cf-notes" rows="2" style="width:100%">'+esc(it.notes||"")+'</textarea>'+
     (own? '<p class="hint">Only '+esc(calRegLabel(R))+' sees this. National events and required initiatives are added by National.</p>' : '')+
-    '<p class="statusline" id="cf-st"></p><div class="mbtns"><button class="btn primary" id="cf-save">'+(isNew? (own? 'Add to '+esc(calRegLabel(R))+' calendar' : 'Add') : 'Save')+'</button><button class="btn" data-cclose>Cancel</button>'+(!isNew? '<button class="btn danger sp" id="cf-del">Delete</button>' : '')+'</div>';
+    '<p class="statusline" id="cf-st"></p><div class="mbtns"><button class="btn primary" id="cf-save">'+(isNew? (own? 'Add to '+esc(calRegLabel(R))+' calendar' : 'Add') : 'Done')+'</button><button class="btn" data-cclose>Cancel</button>'+(!isNew? '<button class="btn danger sp" id="cf-del">Delete</button>' : '')+'</div><p class="hint" style="margin-top:8px">Changes show on the calendar straight away and wait for <b>Save</b>, <b>Discard</b>'+(calCanShare()? ' or <b>Share for approval</b>' : '')+'.</p>';
   calModal(h);
   var box=$("cal-modal-box");
   if(!own && st!=="national") calWireWho(box, it);
@@ -737,16 +783,14 @@ function calOpenForm(it, kind, m){
     if(!own && st==="national"){ d.regions=null; d.centers=null; }
     if(own && !theme){ var pick=box.querySelector('[data-ocm="pick"]').getAttribute("aria-selected")==="true"; var cs=pick? [].slice.call(box.querySelectorAll("[data-oc]:checked")).map(function(c){ return c.value; }) : []; var cc={}; if(cs.length) cc[R]=cs; d.centers=cs.length? cc : null; d.regions=null; }
     if(isNew){ d.shifts=null; d.skip=null; d.done=null; }
-    $("cf-save").disabled=true;
-    calSaveItem(isNew? null : it.id, d).then(function(){ if(!isNew) delete CAL.pend[it.id]; calCloseModal(); calRender(); }).catch(function(err){ $("cf-save").disabled=false; $("cf-st").textContent="Could not save: "+err.message; });
+    calStage(isNew? null : it.id, it, d); calCloseModal(); calRender();
   };
   var del=$("cf-del"); if(del) del.onclick=function(){
-    if(!confirm("Delete “"+it.title+"” from the "+it.year+" calendar?")) return;
-    db.collection("calitems").doc(it.id).delete().then(calCloseModal).catch(function(err){ $("cf-st").textContent="Could not delete: "+err.message; });
+    calStage(it.id, it, null, true); calCloseModal(); calRender();
   };
 }
 function calOpenItem(id){
-  var it=CAL.items[id]; if(!it) return;
+  var it=calItem(id); if(!it) return;
   var R=CAL.slot, v=calV(it.v);
   /* Editable straight away: National's items for National users, the region's own items for its editors. */
   if(!R && it.slot==null && calNat()) return calOpenNatItem(it);
@@ -793,13 +837,14 @@ function calOpenItem(id){
   box.querySelectorAll("[data-mdone]").forEach(function(b){ b.onclick=function(){ calMarkDone(it, R, b.getAttribute("data-mdone")==="1").then(calCloseModal).catch(calErr); }; });
 }
 function calOpenOwnItem(it){ calOpenForm(it, it.step); var R=CAL.slot, mb=$("cal-modal-box").querySelector(".mbtns");
-  if(it.step!=="theme" && mb){ var d=calDone(it, R), b=document.createElement("button"); b.className="btn"+(d? '' : ' primary'); b.textContent=d? "Mark not done" : "Mark done"; b.onclick=function(){ calMarkDone(it, R, !d).then(calCloseModal).catch(calErr); }; mb.insertBefore(b, mb.children[1]); } }
+  if(it.step!=="theme" && !it._new && mb){ var d=calDone(it, R), b=document.createElement("button"); b.className="btn"+(d? '' : ' primary'); b.textContent=d? "Mark not done" : "Mark done"; b.onclick=function(){ calMarkDone(it, R, !d).then(calCloseModal).catch(calErr); }; mb.insertBefore(b, mb.children[1]); } }
 function calOpenNatItem(it){
   calOpenForm(it, it.step);
   var box=$("cal-modal-box"), mb=box.querySelector(".mbtns"), extra='';
   if(it.shifts && Object.keys(it.shifts).length) extra+='<label class="fl">Different month for some regions</label>'+Object.keys(it.shifts).map(function(k){ var x=it.shifts[k]; return '<div class="shx"><span><b>'+esc(calRegLabel(k))+'</b> → '+calSpan(+x.s,+x.e)+(x.why? ' · '+esc(x.why) : '')+'</span><button type="button" class="btn small" data-unshift="'+k+'">Back to national month</button></div>'; }).join("");
   if(it.skip && Object.keys(it.skip).length) extra+='<label class="fl">Skipping this year</label>'+Object.keys(it.skip).map(function(k){ return '<div class="shx"><span><b>'+esc(calRegLabel(k))+'</b></span><button type="button" class="btn small" data-unskip="'+k+'">Put it back</button></div>'; }).join("");
-  if(calNatRun(it)) extra+='<label class="fl">Status (National runs this)</label><div>'+(it.done? '<span class="odp ok">✓ Done '+calWhen(it.done.at)+'</span> <button type="button" class="lnk" data-ndone="0">Undo</button>' : '<button type="button" class="btn small primary" data-ndone="1">Mark done</button>')+'</div>';
+  if(it._new){}
+  else if(calNatRun(it)) extra+='<label class="fl">Status (National runs this)</label><div>'+(it.done? '<span class="odp ok">✓ Done '+calWhen(it.done.at)+'</span> <button type="button" class="lnk" data-ndone="0">Undo</button>' : '<button type="button" class="btn small primary" data-ndone="1">Mark done</button>')+'</div>';
   else if(it.step!=="theme") extra+='<label class="fl">Regions done</label>'+calTracker(it);
   if(extra){ var d=document.createElement("div"); d.innerHTML=extra; box.insertBefore(d, mb.previousElementSibling); }
   box.querySelectorAll("[data-unshift]").forEach(function(b){ b.onclick=function(){ var p={}; p[b.getAttribute("data-unshift")]=firebase.firestore.FieldValue.delete(); calSaveItem(it.id, {shifts:p}).then(calCloseModal).catch(calErr); }; });
@@ -862,6 +907,74 @@ function calStart(how){
 }
 
 /* ---------- wiring ---------- */
+/* Print or download the calendar as it is shown (view, filters, unsaved
+   changes included). It is drawn to an image at full width, so months
+   cut off by scrolling on screen still come out. */
+function calExportTitle(){
+  var R=calRange(), who= CAL.slot? calRegLabel(CAL.slot) : "National";
+  var when= CAL.view==="month"? MONTHS[CAL.m]+" "+CAL.year : CAL.view==="quarter"? "Q"+(R[0]/3+1)+" "+CAL.year : String(CAL.year);
+  var f=[]; if(CAL.vert){ var v=calV(CAL.vert); if(v && v.label) f.push(v.label); } if(CAL.ftype && CAL_TYPES[CAL.ftype]) f.push(CAL_TYPES[CAL.ftype]);
+  return {title: who+" calendar \u2014 "+when, sub: f.length? "Showing: "+f.join(", ") : "", file:(who+" calendar "+when).replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+".pdf"};
+}
+/* html2canvas cannot read color-mix() results (Chrome reports them as
+   color(srgb …)), so the copy it draws gets plain rgba() values. */
+function calFixColors(doc){
+  var rx=/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.e-]+))?\)/g;
+  var fix=function(v){ return v.replace(rx, function(_, r, g, b, a){ return "rgba("+Math.round(r*255)+","+Math.round(g*255)+","+Math.round(b*255)+","+(a==null? 1 : +a)+")"; }); };
+  var props=["color","background-color","background-image","border-top-color","border-right-color","border-bottom-color","border-left-color","outline-color","box-shadow","text-decoration-color","fill","stroke"];
+  var root=doc.getElementById("cal-capture")||doc.body, win=doc.defaultView;
+  [root].concat([].slice.call(root.querySelectorAll("*"))).forEach(function(n){
+    var cs=win.getComputedStyle(n);
+    props.forEach(function(p){ var v=cs.getPropertyValue(p); if(v && v.indexOf("color(")>=0) n.style.setProperty(p, fix(v), "important"); });
+    /* inset shadows come out as thick frames there: draw them as borders */
+    var sh=fix(cs.getPropertyValue("box-shadow")||"");
+    if(sh.indexOf("inset")>=0){
+      var m=sh.match(/(rgba?\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/);
+      if(m){ var col=m[1], x=+m[2], y=+m[3], sp=+m[5];
+        n.style.setProperty("box-shadow","none","important");
+        if(sp>0) n.style.setProperty("border", sp+"px solid "+col, "important");
+        else if(x>0) n.style.setProperty("border-left", x+"px solid "+col, "important");
+        else if(x<0) n.style.setProperty("border-right", (-x)+"px solid "+col, "important");
+        else if(y<0) n.style.setProperty("border-bottom", (-y)+"px solid "+col, "important");
+        else if(y>0) n.style.setProperty("border-top", y+"px solid "+col, "important");
+      }
+    }
+  });
+}
+function calSnap(){
+  var el=$("cal-capture"); if(!el || !window.html2canvas) return Promise.reject(new Error("The print tools are unavailable."));
+  var wide=el.querySelectorAll(".pb, .bc"), saved=[];
+  wide.forEach(function(w){ saved.push([w, w.style.width, w.style.overflow]); var sw=w.scrollWidth; w.style.width=sw+"px"; w.style.overflow="visible"; });
+  var W=Math.max(el.scrollWidth, el.offsetWidth);
+  calStackThemes();
+  return window.html2canvas(el, {scale:2, backgroundColor:"#ffffff", width:W, windowWidth:Math.max(document.documentElement.clientWidth, W+80), logging:false, onclone:calFixColors})
+    .then(function(cv){ saved.forEach(function(s){ s[0].style.width=s[1]; s[0].style.overflow=s[2]; }); calStackThemes(); return cv; },
+          function(e){ saved.forEach(function(s){ s[0].style.width=s[1]; s[0].style.overflow=s[2]; }); calStackThemes(); throw e; });
+}
+function calExport(kind, btn){
+  var t=calExportTitle(), lab=btn.innerHTML; btn.disabled=true; btn.textContent= kind==="pdf"? "Preparing\u2026" : "Preparing\u2026";
+  calSnap().then(function(cv){
+    var img=cv.toDataURL("image/png");
+    if(kind==="pdf"){
+      if(!(window.jspdf && window.jspdf.jsPDF)) throw new Error("The PDF tools are unavailable.");
+      var pdf=new window.jspdf.jsPDF({orientation:"landscape", unit:"pt", format:"letter"});
+      var pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight(), m=30, top=m+34;
+      pdf.setFont("helvetica","bold"); pdf.setFontSize(16); pdf.setTextColor(18,41,74); pdf.text(t.title, m, m+12);
+      pdf.setFont("helvetica","normal"); pdf.setFontSize(9); pdf.setTextColor(110,120,135);
+      pdf.text((t.sub? t.sub+"   \u00b7   " : "")+"Printed "+new Date().toLocaleDateString(undefined,{month:"long", day:"numeric", year:"numeric"}), m, m+26);
+      var k=Math.min((pw-2*m)/cv.width, (ph-top-m)/cv.height);
+      pdf.addImage(img, "PNG", m, top, cv.width*k, cv.height*k);
+      var blob=pdf.output("blob");
+      if(typeof saveBlobAs==="function") saveBlobAs(blob, t.file); else { var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=t.file; a.click(); }
+    } else {
+      var fr=document.createElement("iframe"); fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0"; document.body.appendChild(fr);
+      var d=fr.contentWindow.document;
+      d.open(); d.write('<!doctype html><html><head><title>'+esc(t.title)+'</title><style>@page{size:landscape;margin:12mm}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#12294a}h1{font-size:18px;margin:0 0 2px}p{font-size:11px;color:#6e7887;margin:0 0 10px}img{width:100%;height:auto;max-height:165mm;object-fit:contain;object-position:left top}</style></head><body><h1>'+esc(t.title)+'</h1>'+(t.sub? '<p>'+esc(t.sub)+'</p>' : '<p>&nbsp;</p>')+'<img src="'+img+'"></body></html>'); d.close();
+      var go=function(){ try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){} setTimeout(function(){ fr.remove(); }, 60000); };
+      var im=d.querySelector("img"); if(im.complete) setTimeout(go, 50); else im.onload=go;
+    }
+  }).catch(function(e){ calErr(e); }).then(function(){ btn.disabled=false; btn.innerHTML=lab; });
+}
 function calWire(){
   var rp=$("cal-regpick");
   if(rp) rp.onchange=function(){
@@ -918,6 +1031,8 @@ function calWire(){
   q("[data-cpset]", function(s){ s.onchange=function(){ db.collection("userroles").doc(s.getAttribute("data-cpset")).update({cal:s.value, updatedAt:serverNow()}).then(function(){ CAL.people=null; calRender(); }).catch(calErr); }; });
   q("[data-cpdel]", function(b){ b.onclick=function(){ db.collection("pendingroles").doc(b.getAttribute("data-cpdel")).delete().then(function(){ CAL.people=null; calRender(); }).catch(calErr); }; });
   if(CAL.tab==="cal" && CAL.view!=="month") calWireDrag(root);
+  var cpr=$("cal-print"); if(cpr) cpr.onclick=function(){ calExport("print", cpr); };
+  var cpd=$("cal-pdf"); if(cpd) cpd.onclick=function(){ calExport("pdf", cpd); };
   var ps=$("cal-psave"); if(ps) ps.onclick=function(){ ps.disabled=true; calSavePend().catch(function(){ ps.disabled=false; }); };
   var psh=$("cal-pshare"); if(psh) psh.onclick=function(){ psh.disabled=true; calSharePend().catch(function(){ psh.disabled=false; }); };
   var pd=$("cal-pdisc"); if(pd) pd.onclick=function(){ CAL.pend={}; CAL.msg=""; calRender(); };
