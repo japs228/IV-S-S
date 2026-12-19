@@ -863,7 +863,7 @@
 
 /* ---- additions for the live calendar ---- */
 .calx button.ch.thv{border:0;cursor:pointer;min-height:0;font-family:inherit}
-.calx .cal-top{align-items:flex-start;margin-bottom:12px}
+.calx .cal-top{align-items:flex-end;margin-bottom:12px}
 .calx .cal-h{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .calx .cal-topr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .calx .cal-regpick{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--dim)}

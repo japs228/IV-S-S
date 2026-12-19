@@ -305,11 +305,13 @@ function calRender(){
   var h='';
   if(CAL.err) h+='<div class="ro-note" style="background:#fdecea;color:#8a1c12">Something went wrong: '+esc(CAL.err)+' <button type="button" class="lnk" id="cal-errx">Dismiss</button></div>';
   var pickAl= calNat()? null : allowedRegions(), pickList= REGIONS.filter(function(r){ return !pickAl || pickAl.indexOf(r.slot)>=0; });
-  var regPick= (calNat() || (pickAl && pickAl.length>1))? '<label class="cal-regpick">View <select id="cal-regpick" aria-label="Which calendar to view">'+(calNat()? '<option value="national"'+(CAL.slot? '' : ' selected')+'>National</option>' : '')+
+  var regPick= (calNat() || (pickAl && pickAl.length>1))? '<label class="bh-pick">View <select id="cal-regpick" aria-label="Which calendar to view">'+(calNat()? '<option value="national"'+(CAL.slot? '' : ' selected')+'>National</option>' : '')+
     pickList.map(function(r){ return '<option value="'+r.slot+'"'+(CAL.slot===r.slot? ' selected' : '')+'>'+esc(r.label)+'</option>'; }).join("")+'</select></label>' : '';
-  h+='<div class="c2-hd cal-top"><div><h3 class="cal-h">'+esc(who)+' calendar <span class="cal-yr"><button type="button" class="btn small" data-cy="-1" aria-label="Previous year">‹</button><b>'+CAL.year+'</b><button type="button" class="btn small" data-cy="1" aria-label="Next year">›</button></span></h3>'+
+  /* like the bulletin: the region View dropdown sits in the top header row, the page heading names the region */
+  var ps=$("cal-pickslot"); if(ps && ps.getAttribute("data-k")!==regPick){ ps.setAttribute("data-k",regPick); ps.innerHTML=regPick; }
+  h+='<div class="c2-hd cal-top"><div><h3 class="cal-h">'+esc(who)+' <span class="cal-yr"><button type="button" class="btn small" data-cy="-1" aria-label="Previous year">‹</button><b>'+CAL.year+'</b><button type="button" class="btn small" data-cy="1" aria-label="Next year">›</button></span></h3>'+
     '<p class="c2-sub">'+(CAL.slot? "Your region's plan: National's items for "+esc(who)+", plus your own." : "The national plan, and how every region is doing.")+(calLevel()==="view" || (CAL.slot && !calCanEditSlot(CAL.slot)) || (!CAL.slot && !calNat())? ' <span class="aud">View only</span>' : '')+'</p></div>'+
-    '<div class="cal-topr">'+regPick+'<div class="cal-views" role="tablist">'+tabs.map(function(t){ return '<button type="button" data-ctab="'+t[0]+'" aria-selected="'+(CAL.tab===t[0])+'">'+t[1]+(t[2]? ' <span class="tbadge">'+t[2]+'</span>' : '')+'</button>'; }).join("")+'</div></div></div>';
+    '<div class="cal-topr"><div class="cal-views" role="tablist">'+tabs.map(function(t){ return '<button type="button" data-ctab="'+t[0]+'" aria-selected="'+(CAL.tab===t[0])+'">'+t[1]+(t[2]? ' <span class="tbadge">'+t[2]+'</span>' : '')+'</button>'; }).join("")+'</div></div></div>';
   if(CAL.settings===null){ root.innerHTML=h+'<p class="c2-sub">Loading the calendar…</p>'; calWire(); return; }
   h+=calPendBar();
   var body;
@@ -941,7 +943,7 @@ function calApplyGate(){
 function calHeaderText(){ return CAL.slot? calRegLabel(CAL.slot) : "National"; }
 function calSetHeader(){
   var hr=$("hdr-region"), sb=$("hdr-sub"); if(!hr || !CAL.active) return;
-  hr.textContent="Calendar"; if(sb){ sb.textContent=calHeaderText(); sb.hidden=false; }
+  hr.textContent="Calendar"; if(sb){ sb.textContent=""; sb.hidden=true; } /* the page heading names the region */
 }
 function calSignedOut(){ CAL.pend={}; calUnsub(); calLeave(); CAL.items={}; CAL.regs={}; CAL.reqs={}; CAL.settings=null; CAL.centers={}; CAL.people=null; }
 document.addEventListener("keydown",function(e){ if(e.key==="Escape" && $("cal-modal") && !$("cal-modal").hidden) calCloseModal(); });
