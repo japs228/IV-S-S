@@ -116,6 +116,7 @@
      region picked in the drawer; this dropdown changes it in place. */
   .pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
   .pagehead h2{margin:0;font-size:20px}
+  .pagehead .setup-sub{font-size:.55em;font-weight:600;color:var(--dim);vertical-align:middle}
   .pagehead .regpick{display:inline-flex;align-items:center;gap:8px;font:600 13px 'Inter',sans-serif;color:var(--dim)}
   .pagehead .regpick select{width:auto;min-width:11rem;padding:7px 10px;font-weight:700;font-size:14.5px}
   .ugroup{margin:14px 0 2px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--dim)}
@@ -1532,7 +1533,7 @@
   <!-- ===== SETUP PAGE (editor/admin only) ===== -->
   <section class="panel" id="panel-setup" hidden>
     <div class="pagehead">
-      <h2 class="disp">Setup — <span id="setup-region-name"></span></h2>
+      <h2 class="disp">Setup <span class="setup-sub" id="setup-region-name"></span></h2>
       <label class="regpick" for="setup-region">Region <select id="setup-region"></select></label>
     </div>
     <div class="setuptabs" role="tablist" aria-label="Setup">
@@ -4351,7 +4352,7 @@ $("btn-users").addEventListener("click",function(){
    region gate never hides it. The region picked before stays
    remembered underneath for when a region page is opened again. */
 function onSettingsPage(){
-  return state.view==="users" && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active);
+  return (state.view==="users" || state.view==="setup") && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active);
 }
 function syncHeaderRegion(){
   var el=$("hdr-region"); if(!el) return;
@@ -4368,7 +4369,7 @@ function renderDrawer(){
     rp.value= NAT.active? "national" : (state.slot && !onSettingsPage()? String(state.slot) : "");
   }
   var calOn_=(typeof CAL!=="undefined" && CAL.active);
-  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active && !calOn_ && state.view!=="users") hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
+  var hm=$("dr-home"); if(hm){ hm.hidden=!isAdmin(); if(isAdmin() && !state.slot && !NAT.active && !ANA.active && !calOn_ && state.view!=="users" && state.view!=="setup") hm.setAttribute("aria-current","page"); else hm.removeAttribute("aria-current"); }
   var an=$("dr-analytics"); if(an){ an.hidden=!isAdmin(); if(isAdmin() && ANA.active && !calOn_) an.setAttribute("aria-current","page"); else an.removeAttribute("aria-current"); } /* the dropdown always opens on the current selection (placeholder before any pick) */
   /* Next Month + Current Month carry their month as a small sub-label and
      their status as a pill; Archive deliberately carries
@@ -4639,7 +4640,7 @@ function renderSetupRegion(){
   }).join("");
   if(state.slot) sel.value=String(state.slot);
   sel.disabled=!!lr;
-  var nm=$("setup-region-name"); if(nm) nm.textContent= state.slot? regionBySlot(state.slot).label+" Region" : "";
+  var nm=$("setup-region-name"); if(nm) nm.textContent= state.slot? "· editing "+regionBySlot(state.slot).label : "";
 }
 $("setup-region").addEventListener("change",function(){
   var slot=+this.value; if(!slot || slot===state.slot) return;
@@ -6221,7 +6222,7 @@ function applyRegionGate(){
   } else if(onSettingsPage()){
     if(vb) vb.style.display="none";
     if(ss) ss.style.display="none";
-    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!=="users"; });
+    ALL_VIEWS.forEach(function(v){ $("panel-"+v).hidden = v!==state.view; });
     placeJK();
   } else if(!NAT.active){
     if(vb) vb.style.display="";
@@ -6326,7 +6327,7 @@ function goHome(){
   if(edDirty){ guardLeave(goHome, function(){ renderDrawer(); }); return; }
   if(NAT.active) setNational(false);
   state.slot=null; state.cur=null; state.curIsPlaceholder=false; state.pendingOpenMk=null;
-  if(state.view==="users"){ state.view="preview"; markActiveView(); } /* leave the Roles & Users settings page for the home page */
+  if(state.view==="users" || state.view==="setup"){ state.view="preview"; markActiveView(); } /* leave the Roles & Users settings page for the home page */
   ANA.active=false;
   if(typeof calLeave==="function") calLeave();
   subscribeAll();
@@ -8555,7 +8556,7 @@ function setView(view){
   if(view==="users" && !canManage()) view="preview"; /* Roles & Users is admin only, same rule */
   ANA.active=false; /* every other page leaves Analytics; the region (or National) stays */
   if(typeof calLeave==="function") calLeave(); /* ...and the Calendar */
-  var wasUsers= state.view==="users";
+  var wasUsers= state.view==="users" || state.view==="setup";
   state.view=view;
   markActiveView();
   document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-selected", x.getAttribute("data-view")===view? "true":"false"); });
@@ -8567,7 +8568,7 @@ function setView(view){
   placeJK();
   applyRegionGate();
   syncTopbar();
-  if(view==="users" || wasUsers) renderDrawer(); /* the header and region picker switch between "Settings" and the region */
+  if(view==="users" || view==="setup" || wasUsers) renderDrawer(); /* the header and region picker switch between "Settings" and the region */
 }
 /* Two bulletins are always in progress: e.g. the December bulletin
    (covering November's incidents and news) and the one after or before
@@ -8642,7 +8643,7 @@ function markActiveView(){
     var el=$(id); if(!el) return;
     var target=VIEW_NAV[state.view];
     if(target==="dr-live" && state.cur && typeof liveDraftBulletin==="function"){ var lb=liveDraftBulletin(); if(lb && lb.monthKey!==state.cur.monthKey) target="dr-prev"; }
-    if(!NAT.active && state.slot && target===id && !(typeof CAL!=="undefined" && CAL.active)) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");
+    if(!NAT.active && (state.slot || onSettingsPage()) && target===id && !(typeof CAL!=="undefined" && CAL.active)) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");
   });
   var dc=$("dr-calendar"); if(dc){ if(typeof CAL!=="undefined" && CAL.active) dc.setAttribute("aria-current","page"); else dc.removeAttribute("aria-current"); }
 }
