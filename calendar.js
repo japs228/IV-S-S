@@ -931,10 +931,7 @@ function calApplyGate(){
   var slot=calModeFromPicker();
   if(slot!==CAL.slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; calRender(); }
 }
-function calHeaderText(){
-  var tab=calTabsFor().filter(function(t){ return t[0]===CAL.tab; })[0];
-  return (CAL.slot? calRegLabel(CAL.slot) : "National")+" · "+(tab? tab[1] : "Dashboard");
-}
+function calHeaderText(){ return CAL.slot? calRegLabel(CAL.slot) : "National"; }
 function calSetHeader(){
   var hr=$("hdr-region"), sb=$("hdr-sub"); if(!hr || !CAL.active) return;
   hr.textContent="Calendar"; if(sb){ sb.textContent=calHeaderText(); sb.hidden=false; }

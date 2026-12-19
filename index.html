@@ -4483,17 +4483,15 @@ function setHeader(main, sub){
 function syncHeaderRegion(){
   if(!$("hdr-region")) return;
   if(typeof paintBulHead==="function") paintBulHead();
-  if(onSettingsPage()){ setHeader("Settings", state.view==="users"? "Roles & Users" : "Setup"); return; }
-  if(typeof CAL!=="undefined" && CAL.active){ setHeader("Calendar", calHeaderText()); return; }
-  if(ANA.active && isAdmin()){ setHeader("Bulletin", "Analytics · "+(state.slot? regionBySlot(state.slot).label : "National")); return; }
-  if(NAT.active){ setHeader("Bulletin", "National · "+(typeof NP!=="undefined" && NP.tab==="push"? "Push to regions" : "Compiled view")); return; }
-  if(state.slot){
-    var pg= state.view==="news"? "News Feed" : state.view==="archives"? "Archive" : (state.cur && state.cur.monthLabel) || "";
-    setHeader("Bulletin", regionBySlot(state.slot).label+(pg? " · "+pg : "")); return;
-  }
-  setHeader("Bulletin", isAdmin()? "Status by Region" : "Select a region");
+  /* The subheading names whose page it is: a region, or National. */
+  var rl=function(sl){ return sl? regionBySlot(+sl).label : "National"; };
+  if(onSettingsPage()){ setHeader("Settings", state.view==="users"? (isRegionAdmin()? rl(myRegion) : "National") : (state.slot? rl(state.slot) : "National")); return; }
+  if(typeof CAL!=="undefined" && CAL.active){ setHeader("Calendar", rl(CAL.slot)); return; }
+  if(ANA.active && isAdmin()){ setHeader("Bulletin", rl(state.slot)); return; }
+  if(NAT.active){ setHeader("Bulletin", "National"); return; }
+  if(state.slot){ setHeader("Bulletin", rl(state.slot)); return; }
+  setHeader("Bulletin", isAdmin()? "National" : "Select a region");
 }
-
 function renderDrawer(){
   var rp=$("dr-region");
   if(rp){
