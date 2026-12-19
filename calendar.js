@@ -791,7 +791,7 @@ function calWire(){
     CAL.pickBase= (NAT.active || !state.slot)? null : state.slot;
     CAL.pick=slot;
     if(slot!==CAL.slot){ CAL.slot=slot; CAL.step="theme"; CAL.tab="dash"; CAL.people=null; }
-    if(typeof syncHeaderRegion==="function") syncHeaderRegion();
+    var hr=$("hdr-region"); if(hr) hr.textContent=calHeaderText();
     calRender();
   };
   var root=$("cal-root"); if(!root) return;
