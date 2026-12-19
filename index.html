@@ -470,18 +470,20 @@
   .summary .big{font-family:'Inter',sans-serif;font-size:30px;font-weight:800;line-height:1}
   .summary h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin:14px 0 6px}
   .summary .srow{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
-  .jkmetros{margin-top:0}
-  .jkmetros input[type="text"]{width:170px;max-width:60vw}
-  .jkmetros h3{margin:0;font-size:15px}
-  .jkmetros .metrointro{margin:4px 0 4px;color:var(--dim);font-size:13.5px}
-  .metrorow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--border)}
-  .metrorow:first-of-type{margin-top:6px}
-  .metroinfo{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;min-width:0}
-  .metroinfo strong{font-size:14.5px}
-  .metroinfo span,.metrostatic{color:var(--dim);font-size:13px}
-  .metoractions{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
-  .jkmetros .statusline{margin-bottom:0}
-  @media (max-width:560px){ .metrorow{align-items:flex-start;flex-direction:column;gap:6px} }
+  .jkmetros{margin-top:0;padding:10px 14px}
+  .jkmetros h3{margin:0 4px 0 0;font-size:14px;cursor:help}
+  .jkmetros .mline{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .jkmetros .mchip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border:1px solid var(--border);border-radius:999px;background:#f6f8fb;font-size:13.5px;min-height:34px}
+  .jkmetros .mchip.muted{padding-right:12px;color:var(--dim);background:transparent;border-style:dashed}
+  .jkmetros .mchip em{font-style:normal;font-size:12px;font-weight:700;color:var(--dim);background:#fff;border:1px solid var(--border);border-radius:999px;padding:0 7px;line-height:18px}
+  .jkmetros .mico{border:0;background:transparent;cursor:pointer;color:var(--dim);font-size:13px;width:26px;height:26px;border-radius:50%;padding:0;line-height:26px}
+  .jkmetros .mico:hover{background:#e6ebf2;color:var(--ink,#12294a)}
+  .jkmetros .mico.del:hover{background:#fde8e8;color:#b42318}
+  .jkmetros .madd{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+  .jkmetros .madd input[type="text"]{width:150px;max-width:45vw;min-height:34px;padding:4px 10px}
+  .jkmetros .statusline{margin:4px 0 0}
+  .jkmetros .statusline:empty{display:none}
+  @media (max-width:560px){ .jkmetros .madd{margin-left:0;width:100%} .jkmetros .madd input[type="text"]{flex:1;max-width:none} }
 
   /* ---------- News ---------- */
   .totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
@@ -11216,7 +11218,7 @@ function renderJK(){
   var sub=$("jk-sub"), list=$("jk-list"), sum=$("jk-summary");
   if(!state.jk.length){
     sub.textContent=reg.label+" Region";
-    list.innerHTML='<div style="padding:18px"><p style="margin:0;color:var(--dim)">No centers yet for this region. Add the first one with the form below — it will also appear in the Editor\'s KPI grid.</p></div>';
+    list.innerHTML='<div style="padding:18px"><p style="margin:0;color:var(--dim)">No centers yet for this region. Add the first one with + Add center — it will also appear in the Editor\'s KPI grid.</p></div>';
     sum.innerHTML='<div class="big">0</div><div style="color:var(--dim);font-size:13px">Jamatkhanas</div>';
     renderMetros();
     return;
@@ -11315,17 +11317,17 @@ function renderMetroList(){
   var groups=metroGroups(), byKey={};
   groups.forEach(function(g){ byKey[g.name.toLowerCase()]=g; });
   var unassigned=state.jk.filter(function(c){ return !(c.metro||"").trim(); }).length;
-  var html='<h3>Metros</h3>';
-  html+='<p class="metrointro">This region&rsquo;s metro list. Create a metro here once &mdash; centers then pick it from the dropdown in the Add center window, so names stay consistent. Renaming or deleting a metro updates every center that carries it.</p>';
+  var w=canWrite();
+  var html='<div class="mline"><h3 title="Create a metro here once; centers then pick it in the Add center window. Renaming or deleting a metro updates every center that carries it.">Metros</h3>';
   html+=list.map(function(name,i){
     var g=byKey[name.toLowerCase()], n=g? g.centers.length : 0;
-    return '<div class="metrorow"><div class="metroinfo"><strong>'+esc(name)+'</strong><span>'+n+' center'+(n===1?"":"s")+'</span></div>'+
-      '<div class="metoractions"><button type="button" class="btn small" data-metrorename="'+i+'">Rename</button> '+
-      '<button type="button" class="btn small danger" data-metrodelete="'+i+'">Delete metro</button></div></div>';
+    return '<span class="mchip"><strong>'+esc(name)+'</strong><em>'+n+'</em>'+
+      (w? '<button type="button" class="mico" data-metrorename="'+i+'" title="Rename '+esc(name)+'" aria-label="Rename '+esc(name)+'">✎</button>'+
+      '<button type="button" class="mico del" data-metrodelete="'+i+'" title="Delete metro '+esc(name)+'" aria-label="Delete metro '+esc(name)+'">✕</button>' : '')+'</span>';
   }).join("");
-  html+='<div class="metrorow"><div class="metroinfo"><strong>Unassigned</strong><span>'+unassigned+' center'+(unassigned===1?"":"s")+' with no metro</span></div><span class="metrostatic">Not editable</span></div>';
-  html+='<div class="metrorow"><div class="metroinfo"><strong>New metro</strong><span>Create it here, then assign it from the Add center window.</span></div>'+
-    '<div class="metoractions"><input type="text" id="jk-metro-new" placeholder="e.g. Austin" aria-label="New metro name" /> <button type="button" class="btn small" id="jk-metro-add">Add metro</button></div></div>';
+  html+='<span class="mchip muted" title="Centers with no metro"><strong>Unassigned</strong><em>'+unassigned+'</em></span>';
+  if(w) html+='<span class="madd"><input type="text" id="jk-metro-new" placeholder="New metro" aria-label="New metro name" /><button type="button" class="btn small" id="jk-metro-add">Add</button></span>';
+  html+='</div>';
   html+='<p class="statusline err" id="jk-metro-error"></p>';
   host.innerHTML=html;
   host.querySelectorAll("[data-metrorename]").forEach(function(b){ b.addEventListener("click",function(){
