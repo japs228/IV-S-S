@@ -5027,13 +5027,16 @@ function renderUserStats(){
   var roles=usersCache.roles||{}, users=usersCache.users||[], pending=usersCache.pending||[];
   var total=users.filter(function(u){ return roles[u.uid] && roles[u.uid].role; }).length;
   var req=users.length-total;
-  var tile=function(k,n,l,warn){ return '<button type="button" class="ustat'+(warn && n? ' warn':'')+'" data-ustat="'+k+'" aria-pressed="'+((k==="req" && usersRole==="none") || (k==="total" && usersRole==="has") || (k==="pending" && usersRole==="pending"))+'"><b>'+n+'</b><span>'+l+'</span></button>'; };
-  host.innerHTML= tile("total",total,"Total users")+tile("pending",pending.length,"Pending sign-in")+(isRegionAdmin()? "" : tile("req",req,"Requests",true));
+  var tile=function(k,n,l,warn){ return '<button type="button" class="ustat'+(warn && n? ' warn':'')+'" data-ustat="'+k+'" aria-pressed="'+((k==="all" && !usersRole && !usersRegion && !usersQuery.trim()) || (k==="req" && usersRole==="none") || (k==="total" && usersRole==="has") || (k==="pending" && usersRole==="pending"))+'"><b>'+n+'</b><span>'+l+'</span></button>'; };
+  /* All users = everyone signed in plus everyone added who has not signed in yet;
+     Current users = signed in and holding access. */
+  host.innerHTML= tile("all",users.length+pending.length,"All users")+tile("total",total,"Current users")+tile("pending",pending.length,"Pending sign-in")+(isRegionAdmin()? "" : tile("req",req,"Requests",true));
   host.querySelectorAll("[data-ustat]").forEach(function(b){
     b.addEventListener("click",function(){
       var k=b.getAttribute("data-ustat");
       usersTab="users"; renderUsersTab();
-      if(k==="req"){ usersRole= usersRole==="none"? "" : "none"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
+      if(k==="all"){ usersRole=""; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
+      else if(k==="req"){ usersRole= usersRole==="none"? "" : "none"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
       else if(k==="total"){ usersRole= usersRole==="has"? "" : "has"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
       else { usersRole= usersRole==="pending"? "" : "pending"; usersRegion=""; usersQuery=""; rerenderUsers(); renderUserStats(); }
     });
