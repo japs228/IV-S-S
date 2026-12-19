@@ -4800,7 +4800,7 @@ function accessFormHtml(acc){
   var sw=function(name,label,checked,disabled,title){ return '<label class="aswitch'+(disabled?' dis':'')+'" title="'+esc(title||"")+'"><input type="checkbox" data-acc="'+name+'"'+(checked?' checked':'')+(disabled?' disabled':'')+'><i></i>'+label+'</label>'; };
   var chips= r!=="editor"? "" : '<div class="afield"><span class="alab">Sections</span><div class="acchips">'+
     '<label class="acchip all"><input type="checkbox" data-acc-all'+(secs?'':' checked')+'><span>All sections</span></label>'+
-    SECTIONS.map(function(sec){ return '<label class="acchip"><input type="checkbox" data-acc-sec value="'+sec[0]+'"'+((!secs || secs.indexOf(sec[0])>=0)?' checked':'')+(secs?'':' disabled')+'><span>'+esc(sec[1])+'</span></label>'; }).join("")+'</div></div>';
+    SECTIONS.map(function(sec){ return '<label class="acchip"><input type="checkbox" data-acc-sec value="'+sec[0]+'"'+((!secs || secs.indexOf(sec[0])>=0)?' checked':'')+'><span>'+esc(sec[1])+'</span></label>'; }).join("")+'</div></div>';
   var c= adm? "national" : (acc.cal||"view");
   var seg=[["none","None"],["view","View"],["edit","Edit"],["national","National"]].map(function(o){
     var dis= adm || (o[0]==="national" && !isAdmin());
@@ -4843,8 +4843,16 @@ function wireAccessForm(host, onChange){
       host.innerHTML=accessFormHtml(a);
     }
     if(t.matches("[data-acc-cal]")){ host.querySelectorAll(".asegs .aseg").forEach(function(l){ l.classList.toggle("on", l.querySelector("input").checked); }); }
-    if(t.matches("[data-acc-all]")){
-      host.querySelectorAll("[data-acc-sec]").forEach(function(c){ c.disabled=t.checked; c.checked=true; });
+    /* Sections: every chip is clickable. "All sections" ticks them all;
+       unticking it clears them to pick a few; clicking a chip toggles
+       just that one, and ticking every chip turns All back on. */
+    if(t.matches("[data-acc-all]")){ /* All on: every chip; All off: clear them, to pick a few */
+      host.querySelectorAll("[data-acc-sec]").forEach(function(c){ c.disabled=false; c.checked=t.checked; });
+    }
+    if(t.matches("[data-acc-sec]")){
+      var boxes=[].slice.call(host.querySelectorAll("[data-acc-sec]")), allBox=host.querySelector("[data-acc-all]");
+      var nOn=boxes.filter(function(c){ return c.checked; }).length;
+      if(allBox) allBox.checked=(nOn===boxes.length);
     }
     if(onChange) onChange(readAccessForm(host));
   });
