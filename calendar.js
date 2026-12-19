@@ -516,9 +516,11 @@ function calCalHtml(){
   var h='<div class="c2-bar">'+(CAL.view==="year"? '' : '<div class="c2-nav"><button class="btn" data-cnav="-1" aria-label="Previous">‹</button><button class="btn" data-cnav="1" aria-label="Next">›</button><h2>'+title+'</h2></div>')+
     '<label class="c2-sel"><span>Work stream</span><select id="cal-fvert"><option value="">All work streams</option>'+calVertOpts(CAL.vert)+'</select></label>'+
     '<label class="c2-sel"><span>Type</span><select id="cal-ftype"><option value="">All types</option>'+Object.keys(CAL_TYPES).map(function(k){ return '<option value="'+k+'"'+(CAL.ftype===k? ' selected' : '')+'>'+CAL_TYPES[k]+'</option>'; }).join("")+'</select></label>'+
-    '<div class="cal-views" role="tablist" style="margin-left:auto">'+[["month","Month"],["quarter","Quarter"],["year","Year"]].map(function(v){ return '<button type="button" data-cview="'+v[0]+'" aria-selected="'+(CAL.view===v[0])+'">'+v[1]+'</button>'; }).join("")+'</div></div>';
+    '<span class="cal-out" style="margin-left:auto"><button type="button" class="btn small" id="cal-print" title="Print this calendar" aria-label="Print">Print</button><button type="button" class="btn small" id="cal-pdf" title="Download this calendar as a PDF" aria-label="Download PDF">&#8681; PDF</button></span>'+
+    '<div class="cal-views" role="tablist">'+[["month","Month"],["quarter","Quarter"],["year","Year"]].map(function(v){ return '<button type="button" data-cview="'+v[0]+'" aria-selected="'+(CAL.view===v[0])+'">'+v[1]+'</button>'; }).join("")+'</div>'+
+    '</div>';
   if(CAL.msg && !calPendCount()) h+='<div class="c2-moved">'+CAL.msg+'</div>';
-  return h+(CAL.view==="month"? calMonthList() : calBars());
+  return h+'<div id="cal-capture">'+(CAL.view==="month"? calMonthList() : calBars())+'</div>';
 }
 function calMonthList(){
   var a=CAL.m, r=CAL.slot, items=calCalItems().filter(function(it){ var f=calEff(it, r); return it.step!=="theme" && f.e>=a && f.s<=a; });
@@ -905,6 +907,74 @@ function calStart(how){
 }
 
 /* ---------- wiring ---------- */
+/* Print or download the calendar as it is shown (view, filters, unsaved
+   changes included). It is drawn to an image at full width, so months
+   cut off by scrolling on screen still come out. */
+function calExportTitle(){
+  var R=calRange(), who= CAL.slot? calRegLabel(CAL.slot) : "National";
+  var when= CAL.view==="month"? MONTHS[CAL.m]+" "+CAL.year : CAL.view==="quarter"? "Q"+(R[0]/3+1)+" "+CAL.year : String(CAL.year);
+  var f=[]; if(CAL.vert){ var v=calV(CAL.vert); if(v && v.label) f.push(v.label); } if(CAL.ftype && CAL_TYPES[CAL.ftype]) f.push(CAL_TYPES[CAL.ftype]);
+  return {title: who+" calendar \u2014 "+when, sub: f.length? "Showing: "+f.join(", ") : "", file:(who+" calendar "+when).replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+".pdf"};
+}
+/* html2canvas cannot read color-mix() results (Chrome reports them as
+   color(srgb …)), so the copy it draws gets plain rgba() values. */
+function calFixColors(doc){
+  var rx=/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.e-]+))?\)/g;
+  var fix=function(v){ return v.replace(rx, function(_, r, g, b, a){ return "rgba("+Math.round(r*255)+","+Math.round(g*255)+","+Math.round(b*255)+","+(a==null? 1 : +a)+")"; }); };
+  var props=["color","background-color","background-image","border-top-color","border-right-color","border-bottom-color","border-left-color","outline-color","box-shadow","text-decoration-color","fill","stroke"];
+  var root=doc.getElementById("cal-capture")||doc.body, win=doc.defaultView;
+  [root].concat([].slice.call(root.querySelectorAll("*"))).forEach(function(n){
+    var cs=win.getComputedStyle(n);
+    props.forEach(function(p){ var v=cs.getPropertyValue(p); if(v && v.indexOf("color(")>=0) n.style.setProperty(p, fix(v), "important"); });
+    /* inset shadows come out as thick frames there: draw them as borders */
+    var sh=fix(cs.getPropertyValue("box-shadow")||"");
+    if(sh.indexOf("inset")>=0){
+      var m=sh.match(/(rgba?\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/);
+      if(m){ var col=m[1], x=+m[2], y=+m[3], sp=+m[5];
+        n.style.setProperty("box-shadow","none","important");
+        if(sp>0) n.style.setProperty("border", sp+"px solid "+col, "important");
+        else if(x>0) n.style.setProperty("border-left", x+"px solid "+col, "important");
+        else if(x<0) n.style.setProperty("border-right", (-x)+"px solid "+col, "important");
+        else if(y<0) n.style.setProperty("border-bottom", (-y)+"px solid "+col, "important");
+        else if(y>0) n.style.setProperty("border-top", y+"px solid "+col, "important");
+      }
+    }
+  });
+}
+function calSnap(){
+  var el=$("cal-capture"); if(!el || !window.html2canvas) return Promise.reject(new Error("The print tools are unavailable."));
+  var wide=el.querySelectorAll(".pb, .bc"), saved=[];
+  wide.forEach(function(w){ saved.push([w, w.style.width, w.style.overflow]); var sw=w.scrollWidth; w.style.width=sw+"px"; w.style.overflow="visible"; });
+  var W=Math.max(el.scrollWidth, el.offsetWidth);
+  calStackThemes();
+  return window.html2canvas(el, {scale:2, backgroundColor:"#ffffff", width:W, windowWidth:Math.max(document.documentElement.clientWidth, W+80), logging:false, onclone:calFixColors})
+    .then(function(cv){ saved.forEach(function(s){ s[0].style.width=s[1]; s[0].style.overflow=s[2]; }); calStackThemes(); return cv; },
+          function(e){ saved.forEach(function(s){ s[0].style.width=s[1]; s[0].style.overflow=s[2]; }); calStackThemes(); throw e; });
+}
+function calExport(kind, btn){
+  var t=calExportTitle(), lab=btn.innerHTML; btn.disabled=true; btn.textContent= kind==="pdf"? "Preparing\u2026" : "Preparing\u2026";
+  calSnap().then(function(cv){
+    var img=cv.toDataURL("image/png");
+    if(kind==="pdf"){
+      if(!(window.jspdf && window.jspdf.jsPDF)) throw new Error("The PDF tools are unavailable.");
+      var pdf=new window.jspdf.jsPDF({orientation:"landscape", unit:"pt", format:"letter"});
+      var pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight(), m=30, top=m+34;
+      pdf.setFont("helvetica","bold"); pdf.setFontSize(16); pdf.setTextColor(18,41,74); pdf.text(t.title, m, m+12);
+      pdf.setFont("helvetica","normal"); pdf.setFontSize(9); pdf.setTextColor(110,120,135);
+      pdf.text((t.sub? t.sub+"   \u00b7   " : "")+"Printed "+new Date().toLocaleDateString(undefined,{month:"long", day:"numeric", year:"numeric"}), m, m+26);
+      var k=Math.min((pw-2*m)/cv.width, (ph-top-m)/cv.height);
+      pdf.addImage(img, "PNG", m, top, cv.width*k, cv.height*k);
+      var blob=pdf.output("blob");
+      if(typeof saveBlobAs==="function") saveBlobAs(blob, t.file); else { var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=t.file; a.click(); }
+    } else {
+      var fr=document.createElement("iframe"); fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0"; document.body.appendChild(fr);
+      var d=fr.contentWindow.document;
+      d.open(); d.write('<!doctype html><html><head><title>'+esc(t.title)+'</title><style>@page{size:landscape;margin:12mm}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#12294a}h1{font-size:18px;margin:0 0 2px}p{font-size:11px;color:#6e7887;margin:0 0 10px}img{width:100%;height:auto;max-height:165mm;object-fit:contain;object-position:left top}</style></head><body><h1>'+esc(t.title)+'</h1>'+(t.sub? '<p>'+esc(t.sub)+'</p>' : '<p>&nbsp;</p>')+'<img src="'+img+'"></body></html>'); d.close();
+      var go=function(){ try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){} setTimeout(function(){ fr.remove(); }, 60000); };
+      var im=d.querySelector("img"); if(im.complete) setTimeout(go, 50); else im.onload=go;
+    }
+  }).catch(function(e){ calErr(e); }).then(function(){ btn.disabled=false; btn.innerHTML=lab; });
+}
 function calWire(){
   var rp=$("cal-regpick");
   if(rp) rp.onchange=function(){
@@ -961,6 +1031,8 @@ function calWire(){
   q("[data-cpset]", function(s){ s.onchange=function(){ db.collection("userroles").doc(s.getAttribute("data-cpset")).update({cal:s.value, updatedAt:serverNow()}).then(function(){ CAL.people=null; calRender(); }).catch(calErr); }; });
   q("[data-cpdel]", function(b){ b.onclick=function(){ db.collection("pendingroles").doc(b.getAttribute("data-cpdel")).delete().then(function(){ CAL.people=null; calRender(); }).catch(calErr); }; });
   if(CAL.tab==="cal" && CAL.view!=="month") calWireDrag(root);
+  var cpr=$("cal-print"); if(cpr) cpr.onclick=function(){ calExport("print", cpr); };
+  var cpd=$("cal-pdf"); if(cpd) cpd.onclick=function(){ calExport("pdf", cpd); };
   var ps=$("cal-psave"); if(ps) ps.onclick=function(){ ps.disabled=true; calSavePend().catch(function(){ ps.disabled=false; }); };
   var psh=$("cal-pshare"); if(psh) psh.onclick=function(){ psh.disabled=true; calSharePend().catch(function(){ psh.disabled=false; }); };
   var pd=$("cal-pdisc"); if(pd) pd.onclick=function(){ CAL.pend={}; CAL.msg=""; calRender(); };
