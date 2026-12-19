@@ -723,7 +723,19 @@
   /* --- Bulletin status bar: one stepper + the next action --- */
   #bulletin-topbar{border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow)}
   #ed-statusbar .statuspill{display:none} /* the stepper already says it */
-  #preview-status{display:none}            /* was a second copy of the stepper on Preview */
+  #preview-status{display:none}
+  /* Status bar: stepper and its actions on the left, Download PDF and
+     Email on the right (Preview only); kept to one slim row. */
+  #bulletin-topbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:6px 12px}
+  #bulletin-topbar #ed-statusbar{flex:1 1 auto;min-width:0;gap:8px !important}
+  .bt-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+  .bt-actions[hidden]{display:none}
+  .bt-actions .bt{display:inline-flex;align-items:center;gap:6px;background:#12294a;color:#fff;border:1.5px solid #12294a;border-radius:7px;padding:5px 12px;font:600 13px 'Inter',sans-serif;cursor:pointer;text-decoration:none;min-height:2.1rem}
+  .bt-actions .bt:hover{background:#1d4f86;border-color:#1d4f86}
+  .bt-actions .bt.mail{background:#fff;color:#12294a}
+  .bt-actions .bt.mail:hover{background:#e8f0fc}
+  .bt-actions .bt[hidden]{display:none}
+  #panel-preview > .btoolbar{display:none}            /* was a second copy of the stepper on Preview */
   .stepper .step.current{background:#1d4a7f;border-color:#1d4a7f}
   /* --- Cards --- */
   .card{border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);scroll-margin-top:calc(var(--tbh,71px) + 60px)}
@@ -1624,6 +1636,7 @@
   </div>
   <div id="bulletin-topbar" class="no-print" hidden>
     <div class="rowflex" id="ed-statusbar" style="align-items:center;gap:10px"></div>
+    <div class="bt-actions" id="bt-actions"></div>
   </div>
 
   <!-- ===== NO REGION SELECTED (empty state) ===== -->
@@ -8897,6 +8910,7 @@ function markActiveView(){
 function syncTopbar(){
   var bar=$("bulletin-topbar"); if(!bar) return;
   bar.hidden= !(state.slot && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active) && (state.view==="editor" || state.view==="preview"));
+  var ba=$("bt-actions"); if(ba) ba.hidden= state.view!=="preview";
   paintBulHead();
 }
 /* The bulletin page heading (see #bul-head). Its options are the shell's
@@ -8913,6 +8927,13 @@ function syncTopbar(){
     sel.value=String(state.slot||"");
     guardLeave(function(){ openRegionCurrent(v); });
   });
+})();
+/* Download PDF and Email live in the status bar (right side), shown on the Preview. */
+(function initBtActions(){
+  var host=$("bt-actions"); if(!host) return;
+  ["btn-download-print","btn-download-pdf","btn-email-bulletin"].forEach(function(id){ var el=$(id); if(el) host.appendChild(el); });
+  var dp=$("btn-download-print"); if(dp) dp.title="Saves a US Letter PDF of just the bulletin; extra news continues onto more pages.";
+  var em=$("btn-email-bulletin"); if(em) em.title="On a phone, pick Mail to send the PDF. On a computer it opens your mail app: attach the downloaded PDF.";
 })();
 function paintBulHead(){
   var h=$("bul-head"); if(!h) return;
