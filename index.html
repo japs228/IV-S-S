@@ -702,13 +702,23 @@
   @media (min-width:1024px){ .topbar{margin:0 -32px 20px;padding:14px 32px} }
   .tb-title{min-width:0;flex:1}
   .tb-k{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+  .bul-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 18px;flex-wrap:wrap;margin:0 0 14px}
+  .bh-l{min-width:0}
+  .bh-t{margin:0 0 3px;font-size:20px;font-weight:800;letter-spacing:-.2px}
+  .bh-t .bh-m{color:var(--dim);font-weight:700}
+  .bh-sub .tb-s{font-size:13.5px;margin:0}
+  .bh-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .bh-pick{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--dim);margin:0}
+  .bh-pick select{width:170px;min-height:2.3rem}
+  .bh-opts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  @media (max-width:700px){ .bh-r{align-items:stretch;width:100%} .bh-pick select{flex:1;width:auto} .bh-opts{justify-content:flex-start} }
   .tb-sub{font-size:13.5px;font-weight:600;color:var(--dim);line-height:1.3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tb-t{font-size:19px;font-weight:800;letter-spacing:-.2px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .topbar .views{display:inline-flex;gap:2px;border:1px solid var(--border);background:var(--surface2);border-radius:10px;padding:3px;margin:0;flex-wrap:nowrap}
-  .topbar .views button{border:0;border-radius:7px;min-height:2.1rem;padding:4px 16px;font-size:14px;color:var(--body);margin:0}
-  .topbar .views button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(16,30,50,.14)}
-  .topbar .views [data-view="news"]{display:none} /* News Feed is its own page in the sidebar */
-  body:not(.view-editor):not(.view-preview) .topbar .views{display:none !important}
+  .bh-opts .views{display:inline-flex;gap:2px;border:1px solid var(--border);background:var(--surface2);border-radius:10px;padding:3px;margin:0;flex-wrap:nowrap}
+  .bh-opts .views button{border:0;border-radius:7px;min-height:2.1rem;padding:4px 16px;font-size:14px;color:var(--body);margin:0}
+  .bh-opts .views button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(16,30,50,.14)}
+  .bh-opts .views [data-view="news"]{display:none} /* News Feed is its own page in the sidebar */
+  body:not(.view-editor):not(.view-preview) .bh-opts .views{display:none !important}
   #app .topbar .who{display:none}
   /* --- Bulletin status bar: one stepper + the next action --- */
   #bulletin-topbar{border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow)}
@@ -944,8 +954,8 @@
     .tb-t{font-size:17px}
   }
   @media (max-width:560px){
-    .topbar .views{width:100%}
-    .topbar .views button{flex:1}
+    .bh-opts .views{width:100%}
+    .bh-opts .views button{flex:1}
     .totals{grid-template-columns:repeat(2,1fr)}
     .savebar{bottom:8px;padding:8px 8px 8px 14px}
   }
@@ -1598,6 +1608,13 @@
        Approve / admin override). It is visible on both the Editor and
        the Preview, so approval never requires scrolling into the
        editor form. renderStatusBars() paints it (id ed-statusbar). -->
+  <!-- Bulletin page heading, like the Calendar's: region + month on the
+       left; the region View picker, the in-progress months and Edit /
+       Preview on the right. -->
+  <div id="bul-head" class="bul-head no-print" hidden>
+    <div class="bh-l"><h3 class="bh-t" id="bh-title"></h3><div class="bh-sub" id="bh-subslot"></div></div>
+    <div class="bh-r"><label class="bh-pick" id="bh-pickwrap">View <select id="bh-region" aria-label="Which region's bulletin to view"></select></label><div class="bh-opts" id="bh-opts"></div></div>
+  </div>
   <div id="bulletin-topbar" class="no-print" hidden>
     <div class="rowflex" id="ed-statusbar" style="align-items:center;gap:10px"></div>
   </div>
@@ -4465,6 +4482,7 @@ function setHeader(main, sub){
 }
 function syncHeaderRegion(){
   if(!$("hdr-region")) return;
+  if(typeof paintBulHead==="function") paintBulHead();
   if(onSettingsPage()){ setHeader("Settings", state.view==="users"? "Roles & Users" : "Setup"); return; }
   if(typeof CAL!=="undefined" && CAL.active){ setHeader("Calendar", calHeaderText()); return; }
   if(ANA.active && isAdmin()){ setHeader("Bulletin", "Analytics · "+(state.slot? regionBySlot(state.slot).label : "National")); return; }
@@ -4475,6 +4493,7 @@ function syncHeaderRegion(){
   }
   setHeader("Bulletin", isAdmin()? "Status by Region" : "Select a region");
 }
+
 function renderDrawer(){
   var rp=$("dr-region");
   if(rp){
@@ -8807,6 +8826,32 @@ function markActiveView(){
 function syncTopbar(){
   var bar=$("bulletin-topbar"); if(!bar) return;
   bar.hidden= !(state.slot && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active) && (state.view==="editor" || state.view==="preview"));
+  paintBulHead();
+}
+/* The bulletin page heading (see #bul-head). Its options are the shell's
+   own Edit / Preview switch and in-progress months, moved in once, so
+   all their existing wiring keeps working. */
+(function initBulHead(){
+  var opts=$("bh-opts"), sel=$("bh-region"); if(!opts || !sel) return;
+  var ds=$("draft-switch"), vw=document.querySelector(".topbar .views"), cv=$("hdr-covers");
+  if(ds) opts.appendChild(ds);
+  if(vw) opts.appendChild(vw);
+  if(cv) $("bh-subslot").appendChild(cv);
+  REGIONS.forEach(function(r){ var o=document.createElement("option"); o.value=String(r.slot); o.textContent=r.label; sel.appendChild(o); });
+  sel.addEventListener("change",function(){
+    var v=+sel.value; if(!v || v===state.slot){ return; }
+    sel.value=String(state.slot||"");
+    guardLeave(function(){ openRegionCurrent(v); });
+  });
+})();
+function paintBulHead(){
+  var h=$("bul-head"); if(!h) return;
+  var on= !!(state.slot && !NAT.active && !ANA.active && !(typeof CAL!=="undefined" && CAL.active) && (state.view==="editor" || state.view==="preview"));
+  h.hidden=!on; if(!on) return;
+  $("bh-title").innerHTML=esc(regionBySlot(state.slot).label)+' bulletin'+(state.cur && state.cur.monthLabel? ' <span class="bh-m">· '+esc(state.cur.monthLabel)+'</span>' : '');
+  var sel=$("bh-region"), pw=$("bh-pickwrap");
+  if(pw) pw.hidden=!!lockedRegion();
+  if(sel) sel.value=String(state.slot);
 }
 document.querySelectorAll("[data-view]").forEach(function(b){
   b.addEventListener("click",function(){ setView(b.getAttribute("data-view")); });
