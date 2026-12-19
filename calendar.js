@@ -496,6 +496,23 @@ function calMonthList(){
   });
   return h+'</div>';
 }
+/* Stack theme pills like bricks: each one drops only as far as the
+   pills already sitting in its own months, not a whole lane. */
+function calStackThemes(){
+  document.querySelectorAll(".calx .pb-tgrid").forEach(function(g){
+    var sky=[], gap=4, top=0;
+    g.querySelectorAll(".pb-pill").forEach(function(p){
+      var s=+p.dataset.ts, e=+p.dataset.te, y=0, i;
+      for(i=s;i<=e;i++) y=Math.max(y, sky[i]||0);
+      p.style.marginTop=y+"px";
+      var b=y+p.offsetHeight+gap;
+      for(i=s;i<=e;i++) sky[i]=b;
+      top=Math.max(top,b);
+    });
+    g.style.height=Math.max(0,top-gap)+"px";
+  });
+}
+if(!window.__calStackRs){ window.__calStackRs=1; window.addEventListener("resize", function(){ calStackThemes(); }); }
 function calBars(){
   var R=calRange(), a=R[0], b=R[1], n=b-a+1, r=CAL.slot, t=calToday();
   var h='<div class="pb n'+n+'" style="--n:'+n+'"><div class="pb-row pb-head"><div class="pb-l">'+(n===12? CAL.year : 'Q'+(a/3+1)+' '+CAL.year)+'</div>';
@@ -505,12 +522,9 @@ function calBars(){
   var vcol={}; calVerts().forEach(function(v){ vcol[v.k]=v.color; });
   var thm=calCalItems().filter(function(it){ var f=calEff(it, r); return it.step==="theme" && (!CAL.vert || it.v===CAL.vert) && f.e>=a && f.s<=b; })
     .sort(function(x,y){ var fx=calEff(x, r), fy=calEff(y, r); return fx.s-fy.s || (fy.e-fy.s)-(fx.e-fx.s); });
-  var tl=[];
-  thm.forEach(function(it){ var f=calEff(it, r); for(var i=0;i<tl.length;i++){ if(tl[i].every(function(q){ var g=calEff(q, r); return g.e<f.s || g.s>f.e; })){ tl[i].push(it); return; } } tl.push([it]); });
-  if(tl.length) h+='<div class="pb-hthm"><div class="pb-lanes">'+tl.map(function(l){
-    return '<div class="pb-lane">'+l.map(function(it){ var f=calEff(it, r), s=Math.max(f.s,a), e=Math.min(f.e,b), cl=f.s<a, cr=f.e>b;
-      return '<button type="button" class="pb-pill" data-cid="'+esc(it.id)+'" style="--vc:'+esc(vcol[it.v]||"#8a6d1f")+';grid-column:'+(s-a+1)+' / '+(e-a+2)+'" title="Theme: '+esc(it.title)+(f.e!==f.s? ' ('+calSpan(f.s,f.e)+')' : '')+'">'+(cl? '‹ ' : '')+esc(it.title)+(cr? ' ›' : '')+'</button>'; }).join("")+'</div>';
-  }).join("")+'</div></div>';
+  if(thm.length){ h+='<div class="pb-hthm"><div class="pb-tgrid">'+thm.map(function(it){ var f=calEff(it, r), s=Math.max(f.s,a), e=Math.min(f.e,b), cl=f.s<a, cr=f.e>b;
+      return '<button type="button" class="pb-pill" data-cid="'+esc(it.id)+'" data-ts="'+(s-a)+'" data-te="'+(e-a)+'" style="--vc:'+esc(vcol[it.v]||"#8a6d1f")+';grid-column:'+(s-a+1)+' / '+(e-a+2)+'" title="Theme: '+esc(it.title)+(f.e!==f.s? ' ('+calSpan(f.s,f.e)+')' : '')+'">'+(cl? '‹ ' : '')+esc(it.title)+(cr? ' ›' : '')+'</button>'; }).join("")+'</div></div>';
+    setTimeout(calStackThemes, 0); }
   h+='</div>'; /* end of the month header, which carries the theme pills */
   calVerts().filter(function(v){ return !CAL.vert || CAL.vert===v.k; }).forEach(function(v){
     var items=calCalItems().filter(function(it){ var f=calEff(it, r); return it.v===v.k && it.step!=="theme" && f.e>=a && f.s<=b; });
