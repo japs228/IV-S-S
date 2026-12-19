@@ -723,6 +723,12 @@
   .umodal .box h3{margin:0}
   .umodal .ufoot{position:sticky;bottom:0;z-index:1;background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:12px 0 16px;border-top:1px solid var(--border)}
   .umodal .ufoot .btns{display:flex;gap:8px;margin-left:auto}
+  .umodal .jkbox{max-width:620px}
+  .jkgrid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:10px}
+  @media (max-width:640px){ .jkgrid3{grid-template-columns:1fr 1fr} .jkgrid3>div:first-child{grid-column:1/-1} }
+  .jkhead{position:relative}
+  .jkhead .jk-addbtn{position:absolute;right:0;bottom:0}
+  @media (max-width:640px){ .jkhead .jk-addbtn{position:static;margin-top:10px} }
   .umodal .usub{font-size:13px;color:var(--dim);margin:-2px 0 12px}
   .umodal .arow1{display:grid;grid-template-columns:3fr 2fr;gap:12px}
   @media (max-width:640px){ .umodal .arow1{grid-template-columns:1fr} }
@@ -1376,6 +1382,27 @@
 </div>
 
 <!-- ============ UNSAVED-CHANGES REMINDER ============ -->
+<!-- Add / edit a JK center: a window opened from "+ Add center" or a
+     center's Edit button on Setup → JK List. -->
+<div id="jk-modal" class="umodal" role="dialog" aria-modal="true" aria-labelledby="jk-form-title" hidden>
+  <div class="box jkbox" id="jk-form-card">
+    <div class="uhead"><h3 id="jk-form-title">Add a center</h3><button type="button" class="btn small" id="jk-close" aria-label="Close">&#10005;</button></div>
+    <p class="usub" id="jk-form-sub"></p>
+    <div class="afield"><label class="alab" for="jk-name">Name</label><input type="text" id="jk-name" placeholder="e.g. Dallas HQ" /></div>
+    <div class="afield" style="margin-top:10px"><label class="alab" for="jk-address">Address</label><input type="text" id="jk-address" placeholder="Street address" /></div>
+    <div class="jkgrid3">
+      <div class="afield"><label class="alab" for="jk-city">City</label><input type="text" id="jk-city" /></div>
+      <div class="afield"><label class="alab" for="jk-state">State</label><input type="text" id="jk-state" maxlength="2" placeholder="TX" /></div>
+      <div class="afield"><label class="alab" for="jk-zip">ZIP</label><input type="text" id="jk-zip" inputmode="numeric" /></div>
+    </div>
+    <div class="afield" style="margin-top:10px"><label class="alab" for="jk-metro">Metro</label><select id="jk-metro"></select></div>
+    <p class="statusline err" id="jk-error"></p>
+    <div class="ufoot">
+      <span class="accsum"></span>
+      <div class="btns"><button type="button" class="btn" id="jk-cancel">Cancel</button><button type="button" class="btn primary" id="jk-save">Save center</button></div>
+    </div>
+  </div>
+</div>
 <div id="adduser-modal" class="umodal" role="dialog" aria-modal="true" aria-labelledby="adduser-title" hidden>
   <div class="box">
     <div class="uhead"><h3 id="adduser-title">Add user</h3><button type="button" class="btn small" id="pu-close" aria-label="Close">&#10005;</button></div>
@@ -1712,27 +1739,12 @@
       <div class="k">Jamatkhanas</div>
       <h2 class="disp">Jamatkhanas Across the Region</h2>
       <div class="sub" id="jk-sub"></div>
+      <button type="button" class="btn primary jk-addbtn" id="jk-add-btn">+ Add center</button>
     </div>
     <div class="card jkmetros" id="jk-metros" aria-label="Metros in this region"></div>
     <div class="jkgrid">
       <div class="jkcard" id="jk-list"></div>
       <aside class="summary" id="jk-summary" aria-label="JK list summary"></aside>
-    </div>
-    <div class="card" style="margin-top:14px" id="jk-form-card">
-      <h3 id="jk-form-title">Add a center</h3>
-      <label class="fl">Name</label><input type="text" id="jk-name" />
-      <label class="fl">Address</label><input type="text" id="jk-address" />
-      <div class="rowflex">
-        <div><label class="fl">City</label><input type="text" id="jk-city" /></div>
-        <div><label class="fl">State</label><input type="text" id="jk-state" maxlength="2" /></div>
-        <div><label class="fl">ZIP</label><input type="text" id="jk-zip" /></div>
-      </div>
-      <label class="fl">Metro</label><select id="jk-metro"></select>
-      <div class="rowflex" style="margin-top:12px">
-        <div><button type="button" class="btn primary" id="jk-save">Save center</button></div>
-        <div><button type="button" class="btn" id="jk-cancel">Clear</button></div>
-      </div>
-      <p class="statusline err" id="jk-error"></p>
     </div>
   </section>
 
@@ -4311,7 +4323,7 @@ function applyRoleUI(){
   disp("btn-sync-update", w);
   disp("btn-refresh", w);
   disp("jk-metros", w);
-  disp("jk-form-card", w);
+  disp("jk-add-btn", w);
   disp("ni-card", w);
   disp("ns-add", w);
   var edTab=document.querySelector('[data-view="editor"]');
@@ -11222,7 +11234,7 @@ function renderJK(){
     state.jkEditId=c.id; $("jk-form-title").textContent="Edit center — "+c.name;
     $("jk-name").value=c.name||""; setMetroSelectValue(c.metro||""); $("jk-address").value=c.address||"";
     $("jk-city").value=c.city||""; $("jk-state").value=c.state||""; $("jk-zip").value=c.zip||"";
-    $("jk-name").focus();
+    openJKModal(true);
   }); });
   list.querySelectorAll("[data-jkdel]").forEach(function(b){ b.addEventListener("click",function(){
     var c=state.jk.filter(function(x){ return x.id===b.getAttribute("data-jkdel"); })[0]; if(!c) return;
@@ -11304,7 +11316,7 @@ function renderMetroList(){
   groups.forEach(function(g){ byKey[g.name.toLowerCase()]=g; });
   var unassigned=state.jk.filter(function(c){ return !(c.metro||"").trim(); }).length;
   var html='<h3>Metros</h3>';
-  html+='<p class="metrointro">This region&rsquo;s metro list. Create a metro here once &mdash; centers then pick it from the dropdown in the form below, so names stay consistent. Renaming or deleting a metro updates every center that carries it.</p>';
+  html+='<p class="metrointro">This region&rsquo;s metro list. Create a metro here once &mdash; centers then pick it from the dropdown in the Add center window, so names stay consistent. Renaming or deleting a metro updates every center that carries it.</p>';
   html+=list.map(function(name,i){
     var g=byKey[name.toLowerCase()], n=g? g.centers.length : 0;
     return '<div class="metrorow"><div class="metroinfo"><strong>'+esc(name)+'</strong><span>'+n+' center'+(n===1?"":"s")+'</span></div>'+
@@ -11312,7 +11324,7 @@ function renderMetroList(){
       '<button type="button" class="btn small danger" data-metrodelete="'+i+'">Delete metro</button></div></div>';
   }).join("");
   html+='<div class="metrorow"><div class="metroinfo"><strong>Unassigned</strong><span>'+unassigned+' center'+(unassigned===1?"":"s")+' with no metro</span></div><span class="metrostatic">Not editable</span></div>';
-  html+='<div class="metrorow"><div class="metroinfo"><strong>New metro</strong><span>Create it here, then assign it from the form below.</span></div>'+
+  html+='<div class="metrorow"><div class="metroinfo"><strong>New metro</strong><span>Create it here, then assign it from the Add center window.</span></div>'+
     '<div class="metoractions"><input type="text" id="jk-metro-new" placeholder="e.g. Austin" aria-label="New metro name" /> <button type="button" class="btn small" id="jk-metro-add">Add metro</button></div></div>';
   html+='<p class="statusline err" id="jk-metro-error"></p>';
   host.innerHTML=html;
@@ -11385,7 +11397,22 @@ function clearJKForm(){
   ["jk-name","jk-metro","jk-address","jk-city","jk-state","jk-zip"].forEach(function(id){ $(id).value=""; });
   renderMetros(); /* rebuild the Metro dropdown from the region's list alone */
 }
-$("jk-cancel").addEventListener("click",clearJKForm);
+/* The center form is a window: "+ Add center" opens it empty, a
+   center's Edit opens it filled in; Save or Cancel closes it. */
+function openJKModal(editing){
+  if(!canWrite() || !state.slot) return;
+  if(!editing) clearJKForm();
+  $("jk-error").textContent="";
+  var sb=$("jk-form-sub"); if(sb) sb.textContent= regionBySlot(state.slot).label+" Region"+(editing? "" : " · it is added to this region's JK List");
+  $("jk-modal").hidden=false;
+  setTimeout(function(){ $("jk-name").focus(); },0);
+}
+function closeJKModal(){ $("jk-modal").hidden=true; clearJKForm(); }
+$("jk-add-btn").addEventListener("click",function(){ openJKModal(false); });
+$("jk-cancel").addEventListener("click",closeJKModal);
+$("jk-close").addEventListener("click",closeJKModal);
+$("jk-modal").addEventListener("click",function(e){ if(e.target===this) closeJKModal(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !$("jk-modal").hidden) closeJKModal(); });
 $("jk-save").addEventListener("click",function(){
   if(!requireWrite()) return;
   var data={ slot:state.slot, name:$("jk-name").value.trim(), metro:$("jk-metro").value.trim(),
@@ -11397,7 +11424,7 @@ $("jk-save").addEventListener("click",function(){
   data.updatedAt=serverNow();
   var p = state.jkEditId ? db.collection("jkcenters").doc(state.jkEditId).set(data)
                          : db.collection("jkcenters").add(data);
-  p.then(clearJKForm).catch(function(e){ $("jk-error").textContent="Save failed: "+e.message; });
+  p.then(closeJKModal).catch(function(e){ $("jk-error").textContent="Save failed: "+e.message; });
 });
 
 /* ================= News tab ================= */
