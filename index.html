@@ -1589,8 +1589,8 @@
     </div>
     <div class="draftswitch" id="draft-switch" role="group" aria-label="Bulletins in progress"></div>
     <div class="views" role="tablist" aria-label="View">
-      <button type="button" role="tab" data-view="editor" aria-selected="true">Edit</button>
-      <button type="button" role="tab" data-view="preview" aria-selected="false">Preview</button>
+      <button type="button" role="tab" data-view="editor" aria-selected="false">Edit</button>
+      <button type="button" role="tab" data-view="preview" aria-selected="true">Preview</button>
       <button type="button" role="tab" data-view="news" aria-selected="false">News Feed</button>
     </div>
     <div class="who" hidden><span id="who-email"></span> <button type="button" class="btn small" id="btn-users" hidden>Users</button> <button type="button" class="btn small" id="btn-signout">Sign out</button></div>
@@ -1760,7 +1760,7 @@
   <div id="seed-slot"></div>
 
   <!-- ===== EDITOR ===== -->
-  <section class="panel" id="panel-editor">
+  <section class="panel" id="panel-editor" hidden>
     <nav class="ednav no-print" id="ednav" aria-label="Jump to bulletin section"></nav>
     <div class="scopebanner no-print" id="sec-scope" hidden></div>
     <div class="card" id="sec-month" data-navlabel="Month">
@@ -1821,7 +1821,7 @@
   </section>
 
   <!-- ===== PREVIEW ===== -->
-  <section class="panel" id="panel-preview" hidden>
+  <section class="panel" id="panel-preview">
     <div class="btoolbar no-print">
       <button type="button" class="bt" id="btn-download-print">&#8681; Download PDF</button>
       <a class="bt" id="btn-download-pdf" href="#" download hidden>&#8681; Download PDF</a>
@@ -4273,7 +4273,7 @@ function stamp(data){ var o={}; for(var k in data){ o[k]=data[k]; } o.updatedAt=
 
 /* ================= State ================= */
 var state={
-  slot:null, view:"editor", /* no region selected until the user picks one in the drawer dropdown */
+  slot:null, view:"preview", /* a bulletin always opens in Preview; Edit is a deliberate click */ /* no region selected until the user picks one in the drawer dropdown */
   bulletins:{},        /* monthKey -> bulletin doc data */
   jk:[],               /* jk centers for current slot */
   jkRetired:[],        /* removed (retired) centers, kept for history */
@@ -8899,7 +8899,7 @@ function renderDraftSwitch(){
   host.querySelectorAll("[data-openmk]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var b=state.bulletins[btn.getAttribute("data-openmk")]; if(!b || (state.cur && state.cur.monthKey===b.monthKey)) return;
-      guardLeave(function(){ loadIntoEditor(b); if(state.view==="preview") renderPreview(); });
+      guardLeave(function(){ loadIntoEditor(b); if(state.view==="preview") renderPreview(); else setView("preview"); }); /* another month opens in Preview */
     });
   });
 }
