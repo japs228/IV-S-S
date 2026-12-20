@@ -1,5 +1,61 @@
 [
   {
+    "id": 695,
+    "category": "local",
+    "title": "Bay Area Christians, Jews support Muslims after Milwaukee mosque shooting",
+    "summary": "Members of the Abrahamic Alliance, a South Bay interfaith group of Christians, Jews and Muslims, stood watch at mosques across the South Bay during Friday prayers on Dec 18 after the Milwaukee mosque shooting, NBC Bay Area reported. They greeted worshipers and stood guard in solidarity. It is a local support network the Santa Clara Valley center can connect with.",
+    "sourceName": "www.nbcbayarea.com",
+    "sourceUrl": "https://www.nbcbayarea.com/news/local/christians-jews-muslims-milwaukee-shooting/4193271/",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "South Bay, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 5
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-20"
+  },
+  {
+    "id": 696,
+    "category": "weather",
+    "title": "Huge storm threatening Christmas travels in US East Coast: What to know",
+    "summary": "A winter storm warning covered over 1.2 million people in the West on Dec 19, and a large storm moves inland from the West Coast on Sunday, Dec 21, affecting Seattle and San Francisco before crossing the Great Basin and Rockies, Al Jazeera reported Dec 20. Expect travel delays and possible power outages. Seattle and Bay Area centers should check weather before weekend events.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/huge-storm-threatening-xmas-travels-in-us-east-coast-what-to-know",
+    "dateLabel": "Dec 20, 2026",
+    "locality": "Seattle, San Francisco, the West",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 63,
+        "name": "Seattle",
+        "miles": 10
+      },
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 10
+      },
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 25
+      },
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 45
+      }
+    ],
+    "addedAt": "2026-12-20"
+  },
+  {
     "id": 685,
     "category": "national",
     "title": "CAIR and NAIT Urge Mosques to Request Police Presence at Friday Prayers, Enhance Private Security",

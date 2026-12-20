@@ -1,5 +1,55 @@
 [
   {
+    "id": 690,
+    "category": "weather",
+    "title": "Huge storm threatening Christmas travels in US East Coast: What to know",
+    "summary": "A large storm crossing the country is expected to bring snow to Minnesota, Wisconsin and Michigan, with multiple inches around Minneapolis, and rain and gusty winds to Chicago and Detroit on Wednesday, Dec 23, Al Jazeera reported Dec 20. It arrives during peak Christmas travel, with delays and power outages possible into Christmas Day. Centers should plan for snow removal, outages and lower attendance around Christmas Eve.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/huge-storm-threatening-xmas-travels-in-us-east-coast-what-to-know",
+    "dateLabel": "Dec 20, 2026",
+    "locality": "Minnesota, Wisconsin, Michigan, Chicago",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 75,
+        "name": "Minneapolis",
+        "miles": 0
+      },
+      {
+        "id": 76,
+        "name": "Milwaukee",
+        "miles": 0
+      },
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 0
+      },
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 0
+      },
+      {
+        "id": 72,
+        "name": "Naperville",
+        "miles": 0
+      },
+      {
+        "id": 69,
+        "name": "Detroit",
+        "miles": 0
+      },
+      {
+        "id": 73,
+        "name": "Lansing",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-20"
+  },
+  {
     "id": 677,
     "category": "local",
     "title": "Benson calls for security funding at houses of worship after deadly mosque shooting",

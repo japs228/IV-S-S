@@ -1,5 +1,81 @@
 [
   {
+    "id": 686,
+    "category": "local",
+    "title": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting",
+    "summary": "North Texas Islamic Council president Mujeeb Kazi told CBS Texas on Dec 18 that some North Texas mosques have received threats and are spending more on security after the Milwaukee mosque attack and the suspected arson at two South Texas mosques. The council plans a public meeting and wants to meet local police chiefs to ask for more protection. DFW centers should coordinate with the council and their local police departments.",
+    "sourceName": "www.cbsnews.com",
+    "sourceUrl": "https://www.cbsnews.com/texas/news/north-texas-muslim-community-safety-concerns-mosque-shooting-fires-december-2026/",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "Dallas-Fort Worth, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 15
+      },
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 18
+      },
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 18
+      },
+      {
+        "id": 8,
+        "name": "Tri-Cities",
+        "miles": 22
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 23
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-20"
+  },
+  {
+    "id": 687,
+    "category": "weather",
+    "title": "Huge storm threatening Christmas travels in US East Coast: What to know",
+    "summary": "A large storm moves inland from the West Coast on Dec 21 and crosses the Rockies and central U.S. on Dec 22 and 23, with eastern Texas and Oklahoma hit on Tuesday, Al Jazeera reported Dec 20; Denver, New Mexico and Arkansas are in its path. Severe thunderstorms and possible tornadoes are expected in the South mid-week, during peak Christmas travel. Centers should plan for power outages and road problems around Christmas Eve gatherings.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/huge-storm-threatening-xmas-travels-in-us-east-coast-what-to-know",
+    "dateLabel": "Dec 20, 2026",
+    "locality": "Colorado, Oklahoma, New Mexico, Arkansas",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 2,
+        "name": "Denver",
+        "miles": 0
+      },
+      {
+        "id": 6,
+        "name": "Oklahoma",
+        "miles": 0
+      },
+      {
+        "id": 4,
+        "name": "Little Rock",
+        "miles": 0
+      },
+      {
+        "id": 1,
+        "name": "Albuquerque",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-20"
+  },
+  {
     "id": 672,
     "category": "local",
     "title": "Plano mosque vandalism stemmed from traffic-related incident, not a hate crime, police say",

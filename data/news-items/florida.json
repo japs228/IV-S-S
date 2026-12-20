@@ -1,5 +1,43 @@
 [
   {
+    "id": 688,
+    "category": "local",
+    "title": "St. Petersburg man arrested after making mass casualty threats against Jewish and Black communities",
+    "summary": "St. Petersburg police arrested Sean Allen, 26, on Dec 17 after he allegedly posted threats on Dec 15 and 16 in neo-Nazi and true-crime Telegram groups to carry out a mass shooting targeting Jewish and Black people in the Tampa Bay area, with images of an AK-style rifle. Police said a loaded rifle was found at his home and they are still checking whether he acted alone. The Tampa center should stay alert to extremist threats in the Bay area.",
+    "sourceName": "www.tampabay28.com",
+    "sourceUrl": "https://www.tampabay28.com/news/region-pinellas/st-petersburg-man-arrested-after-making-mass-casualty-threats-against-jewish-and-black-communities",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "St. Petersburg, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 31,
+        "name": "Tampa",
+        "miles": 22
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-20"
+  },
+  {
+    "id": 689,
+    "category": "national",
+    "title": "Florida man released on bond after admitting to violent threats against Muslims",
+    "summary": "The Lee County Sheriff's Office said Derek Cray, 56, posted on Facebook that he wanted to execute Muslims and blow up mosques, and told detectives he meant it, WSVN reported Dec 19. Nine guns were removed from his home under a protective order, and he was released on bond with an ankle monitor and an internet ban. No specific mosque was named, but it adds to a run of threats against Florida Muslim communities this month.",
+    "sourceName": "wsvn.com",
+    "sourceUrl": "https://wsvn.com/news/local/florida/florida-man-released-on-bond-after-admitting-to-violent-threats-against-muslims/",
+    "dateLabel": "Dec 19, 2026",
+    "locality": "Lee County, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-20"
+  },
+  {
     "id": 675,
     "category": "local",
     "title": "South Florida Muslim leaders start security task force after Milwaukee shooting",

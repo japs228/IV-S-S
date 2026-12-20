@@ -1,5 +1,50 @@
 [
   {
+    "id": 693,
+    "category": "weather",
+    "title": "Huge storm threatening Christmas travels in US East Coast: What to know",
+    "summary": "A large storm is expected to bring heavy rain to the Southeast, including Atlanta and Nashville, from Wednesday, Dec 23, with severe thunderstorms and possible tornadoes in the South, Al Jazeera reported Dec 20. Coastal Georgia and the Carolinas and parts of Tennessee and the Appalachians are hit Wednesday, at the peak of Christmas travel. Centers should check flooding and power plans before Christmas Eve.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/huge-storm-threatening-xmas-travels-in-us-east-coast-what-to-know",
+    "dateLabel": "Dec 20, 2026",
+    "locality": "Atlanta, Nashville, Georgia, Tennessee",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 0
+      },
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 6
+      },
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 20
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 17
+      },
+      {
+        "id": 26,
+        "name": "Atlanta South",
+        "miles": 22
+      },
+      {
+        "id": 21,
+        "name": "Nashville",
+        "miles": 12
+      }
+    ],
+    "addedAt": "2026-12-20"
+  },
+  {
     "id": 682,
     "category": "local",
     "title": "Islamic centers stiffen security as anti-Muslim incidents rise",

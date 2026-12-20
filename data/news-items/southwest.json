@@ -1,5 +1,30 @@
 [
   {
+    "id": 694,
+    "category": "weather",
+    "title": "Huge storm threatening Christmas travels in US East Coast: What to know",
+    "summary": "A large storm crossing the country is expected to reach eastern Texas on Tuesday, Dec 22, with severe thunderstorms and possible tornadoes spreading across the South mid-week, Al Jazeera reported Dec 20. It arrives during peak Christmas travel. Beaumont and Houston area centers should watch NWS warnings and plan for power outages.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/huge-storm-threatening-xmas-travels-in-us-east-coast-what-to-know",
+    "dateLabel": "Dec 20, 2026",
+    "locality": "Eastern Texas",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 85,
+        "name": "Beaumont",
+        "miles": 0
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-20"
+  },
+  {
     "id": 684,
     "category": "national",
     "title": "CAIR and NAIT Urge Mosques to Request Police Presence at Friday Prayers, Enhance Private Security",

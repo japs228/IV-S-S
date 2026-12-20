@@ -1,5 +1,77 @@
 [
   {
+    "id": 691,
+    "category": "local",
+    "title": "FBI investigating pork delivery to Center City mosque; second incident possible",
+    "summary": "The FBI is investigating a package of bacon and a handwritten note delivered to the Center City mosque on Walnut Street in Philadelphia, 6ABC reported Dec 18. Sources say another Philadelphia mosque and a mosque in Montgomery County were also targeted in the past two days. The King of Prussia center is in Montgomery County: screen incoming mail and packages and report anything suspicious to police and the FBI.",
+    "sourceName": "6abc.com",
+    "sourceUrl": "https://6abc.com/post/philadelphia-police-investigate-possible-hate-crime-mosque-receives-disturbing-package/20170628/",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 18
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-20"
+  },
+  {
+    "id": 692,
+    "category": "weather",
+    "title": "Huge storm threatening Christmas travels in US East Coast: What to know",
+    "summary": "NYC Emergency Management warned of strong winds, rain and minor to moderate coastal flooding from Wednesday, Dec 23, through Christmas Eve, with gusts near 60 mph on the coast, Al Jazeera reported Dec 20; Boston and Washington also expect rain. The storm hits at the peak of Christmas travel, so delays and power outages are possible. New York area centers should plan for outages and flooded roads around Christmas Eve.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/huge-storm-threatening-xmas-travels-in-us-east-coast-what-to-know",
+    "dateLabel": "Dec 20, 2026",
+    "locality": "New York City, Boston, Washington DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 5
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 8
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 15
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 30
+      },
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2026-12-20"
+  },
+  {
     "id": 680,
     "category": "local",
     "title": "'We are brothers and sisters in humanity': Philly religious leaders and officials condemn threats to Muslims",
