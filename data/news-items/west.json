@@ -1,5 +1,71 @@
 [
   {
+    "id": 703,
+    "category": "local",
+    "title": "San Diegans rally to end hate after deadly Milwaukee Islamic center shooting",
+    "summary": "CAIR San Diego held an anti-hate rally in Balboa Park on Saturday, Dec 19, in solidarity with the victims of the Dec 11 Milwaukee Islamic center shooting. Speakers including the Muslim Leadership Council of San Diego and a city councilmember called for an end to Islamophobia; the rally came about eight months after the deadly Islamic Center of San Diego shooting. No incidents were reported, but the San Diego center should expect continued community gatherings and attention on mosque security.",
+    "sourceName": "www.nbcsandiego.com",
+    "sourceUrl": "https://www.nbcsandiego.com/news/local/san-diegans-rally-to-end-hate-after-deadly-milwaukee-islamic-center-shooting/4116196/",
+    "dateLabel": "Dec 19, 2026",
+    "locality": "San Diego, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 62,
+        "name": "San Diego",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": 704,
+    "category": "weather",
+    "title": "'Significant' Christmas week storm to hit huge swath of U.S.",
+    "summary": "Forecasters expect a second storm Dec 24-26 to bring heavy rain and high winds to the Pacific Northwest and Northern California, with more than a foot of high-elevation snow in the Cascades and northern Sierra (USA Today, updated Dec 18). King tides around Christmas could also flood low-lying coastal streets on the West Coast. Portland, Seattle and Northern California centers should plan for flooded roads and outages around Christmas Eve and Christmas Day.",
+    "sourceName": "www.spokesman.com",
+    "sourceUrl": "https://www.spokesman.com/stories/2026/dec/17/significant-christmas-week-storm-to-hit-huge-swath/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Pacific Northwest and Northern California",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 54,
+        "name": "Portland",
+        "miles": 0
+      },
+      {
+        "id": 63,
+        "name": "Seattle",
+        "miles": 0
+      },
+      {
+        "id": 65,
+        "name": "Sacramento",
+        "miles": 0
+      },
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 0
+      },
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 0
+      },
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-21"
+  },
+  {
     "id": 695,
     "category": "local",
     "title": "Bay Area Christians, Jews support Muslims after Milwaukee mosque shooting",

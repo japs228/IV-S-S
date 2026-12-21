@@ -1,5 +1,81 @@
 [
   {
+    "id": 699,
+    "category": "local",
+    "title": "Milwaukee-area mosque leaders emphasize safety after shooting",
+    "summary": "One week after the deadly Dec 11 attack on the Milwaukee Islamic Dawah Center, the Ahmadiyya Muslim Community held Friday prayers on Dec 18 at its Glendale, Wis., mosque, which already uses cameras, locked doors and guards and reports no new threats. CAIR urged mosques nationwide to step up security, citing more than 70 incidents targeting Islamic places of worship this year, double last year. Milwaukee-area centers should keep heightened Friday-prayer measures in place through the holidays.",
+    "sourceName": "spectrumnews1.com",
+    "sourceUrl": "https://spectrumnews1.com/wi/madison/news/2026/12/19/milwaukee-islamic-dawah-center-shooting-security-safety",
+    "dateLabel": "Dec 19, 2026",
+    "locality": "Glendale, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 76,
+        "name": "Milwaukee",
+        "miles": 8
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": 700,
+    "category": "weather",
+    "title": "'Significant' Christmas week storm to hit huge swath of U.S.",
+    "summary": "Forecasters expect a powerful storm to ramp up Tuesday, Dec 22, bringing heavy rain and thunderstorms to the South, snow to the Southern Rockies and Plains, and snow and high winds to the Upper Midwest and Great Lakes before it moves up the East Coast Dec 23-24 (USA Today, updated Dec 18). Severe storms with possible tornadoes are forecast for the South and the Gulf and southern Atlantic coasts Tuesday into Wednesday, and significant flight delays are likely. Midwest centers should expect travel disruption, possible power outages and snow around Christmas Eve gatherings.",
+    "sourceName": "www.spokesman.com",
+    "sourceUrl": "https://www.spokesman.com/stories/2026/dec/17/significant-christmas-week-storm-to-hit-huge-swath/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Upper Midwest and Great Lakes",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 0
+      },
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 0
+      },
+      {
+        "id": 72,
+        "name": "Naperville",
+        "miles": 0
+      },
+      {
+        "id": 76,
+        "name": "Milwaukee",
+        "miles": 0
+      },
+      {
+        "id": 75,
+        "name": "Minneapolis",
+        "miles": 0
+      },
+      {
+        "id": 69,
+        "name": "Detroit",
+        "miles": 0
+      },
+      {
+        "id": 73,
+        "name": "Lansing",
+        "miles": 0
+      },
+      {
+        "id": 68,
+        "name": "Cleveland",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-21"
+  },
+  {
     "id": 690,
     "category": "weather",
     "title": "Huge storm threatening Christmas travels in US East Coast: What to know",
