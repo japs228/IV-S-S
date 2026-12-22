@@ -1,5 +1,132 @@
 [
   {
+    "id": 713,
+    "category": "local",
+    "title": "Massachusetts Target temporarily evacuated after bomb threat as shoppers scramble before Christmas",
+    "summary": "The Target at the Watertown Mall, about six miles west of Boston, was evacuated Saturday, Dec 19, after a caller phoned in a bomb threat around 10:45 a.m. (CBS Boston). Police said the caller did not seem credible, searched the property and later let shoppers return; the investigation continues. The Boston center should make sure staff know how to handle a phoned-in threat during the holiday period.",
+    "sourceName": "cbsnews.com",
+    "sourceUrl": "https://cbsnews.com/boston/news/watertown-mall-target-bomb-threat-evacuated-massachusetts",
+    "dateLabel": "Dec 19, 2026",
+    "locality": "Watertown, MA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 5
+      }
+    ],
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 714,
+    "category": "weather",
+    "title": "Christmas Eve storm threatens holiday travel with rain, wind",
+    "summary": "Heavy rain is forecast from Wednesday afternoon, Dec 23, through Christmas Eve, with 2 to 3 inches in the New York metro area, isolated spots near 4 inches, and gusts up to 40 mph across Pennsylvania and New Jersey (The Record, Dec 21). The Weather Service expects the greatest impacts on Christmas Eve, with coastal flooding possible around New York City and Long Island. Centers should check drains and basements and plan for slow holiday travel.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/weather-news/articles/christmas-eve-storm-threatens-holiday-172556660.html",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "New York, New Jersey and eastern Pennsylvania",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 715,
+    "category": "national",
+    "title": "Suspect in Gambrills mosque hate crime also linked to Christmas vandalism",
+    "summary": "Ian McCarthy, 32, of Odenton, Maryland, was arrested and charged with defacing religious property, felony theft and property destruction after a crescent symbol was allegedly stolen in November from the Makkah Learning Center mosque in Gambrills (The Baltimore Banner, Dec 18). Police also tied him to December damage to a Christmas tree in a shop and to lights and a religious statue at a home. It shows how one person can target several faiths, so centers should report even minor damage.",
+    "sourceName": "www.thebanner.com",
+    "sourceUrl": "https://www.thebanner.com/article/hate-crime-mosque-gambrills-christmas-VLIWYEIZD5GPPN3USOXTXI2YHY/",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "Gambrills, MD",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 716,
+    "category": "national",
+    "title": "CAIR Maryland Welcomes Arrest, Hate Crime Charges in Sawing Down of Diwali Prayer Flags",
+    "summary": "Baltimore County police reportedly arrested a 57-year-old woman accused of entering a Hindu family's yard in Pikesville, Maryland, on Nov 5 and cutting down four prayer flags. She faces hate crime, property destruction, trespassing and disturbing the peace charges, with trial set for Feb 24, 2027. The case is a reminder that visible religious symbols at homes, not only at places of worship, can be targeted.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-maryland-welcomes-arrest-hate-crime-charges-in-sawing-down-of-diwali-prayer-flags/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Pikesville, MD",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 717,
+    "category": "agency",
+    "title": "Security grants for Pa. nonprofits, houses of worship used to protect at-risk institutions",
+    "summary": "Pennsylvania's latest Nonprofit Security Grant round awarded more than $10 million, with many awards going to churches, mosques and synagogues (WITF, Dec 21). About 700 organizations asked for nearly $30 million and 200 were funded. Requests of $5,000 to $25,000 need no matching funds, so the Philadelphia and Lancaster centers may want to prepare an application for the next round.",
+    "sourceName": "www.witf.org",
+    "sourceUrl": "https://www.witf.org/2026/12/21/security-grants-for-pa-nonprofits-houses-of-worship-used-to-protect-at-risk-institutions/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Pennsylvania",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 729,
+    "category": "agency",
+    "title": "Senate Passes Pray Safe Act to Help Shuls Access Federal Security Help",
+    "summary": "The Senate passed the Pray Safe Act by unanimous consent on Friday, Dec 18, and the bill now goes to the President for signature (5 Towns Central, Dec 21). It would create a single Homeland Security clearinghouse where houses of worship of every faith can find security best practices, federal grants and help applying. If signed, it would give centers one place to look for federal security support.",
+    "sourceName": "5townscentral.com",
+    "sourceUrl": "https://5townscentral.com/2026/12/21/senate-passes-pray-safe-act-to-help-shuls-access-federal-security-help",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-22"
+  },
+  {
     "id": 691,
     "category": "local",
     "title": "FBI investigating pork delivery to Center City mosque; second incident possible",

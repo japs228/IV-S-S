@@ -1,5 +1,97 @@
 [
   {
+    "id": 721,
+    "category": "weather",
+    "title": "Houston Weather: 2 rounds of storms Tuesday and Wednesday... some storms severe",
+    "summary": "All of Southeast Texas is at level 2 of 5 for severe storms, with a first round between 2 and 6 p.m. Tuesday, Dec 22, and a second late Tuesday night into Wednesday morning (KPRC). Strong winds and large hail are the main threats, with a secondary tornado risk, and the Wednesday morning commute could be affected. Houston-area centers should review Tuesday evening gatherings and early Wednesday prayers.",
+    "sourceName": "www.click2houston.com",
+    "sourceUrl": "https://www.click2houston.com/weather/2026/12/22/houston-weather-2-rounds-of-storms-tuesday-and-wednesday-some-storms-severe/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 0
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 0
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 0
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 0
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 0
+      },
+      {
+        "id": 77,
+        "name": "Harvest Green",
+        "miles": 0
+      },
+      {
+        "id": 84,
+        "name": "Clear Lake",
+        "miles": 0
+      },
+      {
+        "id": 78,
+        "name": "Spring",
+        "miles": 0
+      },
+      {
+        "id": 85,
+        "name": "Beaumont",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 722,
+    "category": "national",
+    "title": "Antisemitic incidents in Texas remain 68% above 2021 levels as Jew-hatred normalizes, report finds",
+    "summary": "Texas recorded 188 antisemitic incidents in 2025, below the 2023 and 2024 peaks but 68% above 2021, according to Anti-Defamation League figures reported Dec 20 by The Jerusalem Post. Harris (Houston), Dallas and Travis (Austin) counties account for nearly two-thirds of them, and 33 took place at Jewish institutions and schools. The figures show that threats to faith communities are concentrated in the metros where most Texas centers are located.",
+    "sourceName": "jpost.com",
+    "sourceUrl": "https://jpost.com/diaspora/antisemitism/article-918798",
+    "dateLabel": "Dec 20, 2026",
+    "locality": "Texas",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 731,
+    "category": "agency",
+    "title": "Senate Passes Pray Safe Act to Help Shuls Access Federal Security Help",
+    "summary": "The Senate passed the Pray Safe Act by unanimous consent on Friday, Dec 18, and the bill now goes to the President for signature (5 Towns Central, Dec 21). It would create a single Homeland Security clearinghouse where houses of worship of every faith can find security best practices, federal grants and help applying. If signed, it would give centers one place to look for federal security support.",
+    "sourceName": "5townscentral.com",
+    "sourceUrl": "https://5townscentral.com/2026/12/21/senate-passes-pray-safe-act-to-help-shuls-access-federal-security-help",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-22"
+  },
+  {
     "id": 694,
     "category": "weather",
     "title": "Huge storm threatening Christmas travels in US East Coast: What to know",

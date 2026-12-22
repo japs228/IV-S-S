@@ -1,5 +1,159 @@
 [
   {
+    "id": 705,
+    "category": "local",
+    "title": "North Texas Muslim leaders call for action over threats, vandalism, anti-Muslim rhetoric",
+    "summary": "North Texas Muslim leaders met Monday, Dec 21, to ask for action after what the North Texas Islamic Council described as five credible threats across the region, including against mosques in Fort Worth and West Dallas (CBS Texas). Vandalism at a Plano mosque was also cited; police have said that damage was not a hate crime. Dallas-area centers should keep heightened security in place and report suspicious messages or visitors promptly.",
+    "sourceName": "www.cbsnews.com",
+    "sourceUrl": "https://www.cbsnews.com/texas/news/north-texas-muslim-leaders-call-for-action-threats-vandalism-anti-muslim-rhetoric-12-21-26/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Dallas-Fort Worth, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 15
+      },
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 18
+      },
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 18
+      },
+      {
+        "id": 8,
+        "name": "Tri-Cities",
+        "miles": 22
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 23
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 706,
+    "category": "weather",
+    "title": "TIMELINE: Storms with tornado and hail risk possible Tuesday in Oklahoma",
+    "summary": "Severe storms are possible in the Oklahoma City metro from about 3 to 11 p.m. Tuesday, Dec 22, with hail up to about 2 inches, wind gusts up to 70 mph and a low tornado risk (KOCO). The metro is at level 2 of 5. The Oklahoma center should consider ending evening activities early and confirm its shelter area and weather alerts.",
+    "sourceName": "www.koco.com",
+    "sourceUrl": "https://www.koco.com/article/oklahoma-weather-storm-snow-chances-tornado-hail-mesonet/74758621",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Oklahoma City, OK",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 6,
+        "name": "Oklahoma",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 707,
+    "category": "weather",
+    "title": "Dallas Weather: Storms and strong cold front to bring holiday chill",
+    "summary": "A line of storms is expected across Dallas-Fort Worth from 6 p.m. to midnight Tuesday, Dec 22, with a low severe risk: gusts of 50 to 60 mph and quarter-size hail in one or two storms, mainly north of I-20 (FOX 4). A hard freeze with lows in the 20s follows Wednesday night into Christmas Eve morning. Centers should protect exposed pipes and plan for icy cold at early gatherings.",
+    "sourceName": "www.fox4news.com",
+    "sourceUrl": "https://www.fox4news.com/weather/dallas-weather-storms-strong-cold-front-bring-holiday-chill",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Dallas-Fort Worth, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 0
+      },
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 0
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 0
+      },
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 0
+      },
+      {
+        "id": 8,
+        "name": "Tri-Cities",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 708,
+    "category": "weather",
+    "title": "Snowy, blustery overnight across Colorado; sunny, dry Christmas Day",
+    "summary": "Denver was forecast to get a dusting to 2 inches of snow by Tuesday morning, Dec 22, enough to make roads slick, with a sharp temperature drop and overnight lows in the single digits and low teens on the plains (Denver7). Winds could gust 40 to 50 mph across the plains Wednesday, and Christmas Day looks sunny and dry. The Denver center should clear and treat walkways and allow extra travel time.",
+    "sourceName": "www.denver7.com",
+    "sourceUrl": "https://www.denver7.com/weather/denver-weather/one-more-warm-day-before-a-strong-cold-front-rolls-through-colorado",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Denver, CO",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 2,
+        "name": "Denver",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 723,
+    "category": "national",
+    "title": "Antisemitic incidents in Texas remain 68% above 2021 levels as Jew-hatred normalizes, report finds",
+    "summary": "Texas recorded 188 antisemitic incidents in 2025, below the 2023 and 2024 peaks but 68% above 2021, according to Anti-Defamation League figures reported Dec 20 by The Jerusalem Post. Harris (Houston), Dallas and Travis (Austin) counties account for nearly two-thirds of them, and 33 took place at Jewish institutions and schools. The figures show that threats to faith communities are concentrated in the metros where most Texas centers are located.",
+    "sourceName": "jpost.com",
+    "sourceUrl": "https://jpost.com/diaspora/antisemitism/article-918798",
+    "dateLabel": "Dec 20, 2026",
+    "locality": "Texas",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 726,
+    "category": "agency",
+    "title": "Senate Passes Pray Safe Act to Help Shuls Access Federal Security Help",
+    "summary": "The Senate passed the Pray Safe Act by unanimous consent on Friday, Dec 18, and the bill now goes to the President for signature (5 Towns Central, Dec 21). It would create a single Homeland Security clearinghouse where houses of worship of every faith can find security best practices, federal grants and help applying. If signed, it would give centers one place to look for federal security support.",
+    "sourceName": "5townscentral.com",
+    "sourceUrl": "https://5townscentral.com/2026/12/21/senate-passes-pray-safe-act-to-help-shuls-access-federal-security-help",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-22"
+  },
+  {
     "id": 697,
     "category": "weather",
     "title": "'Significant' Christmas week storm to hit huge swath of U.S.",

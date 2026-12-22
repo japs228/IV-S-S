@@ -1,5 +1,103 @@
 [
   {
+    "id": 709,
+    "category": "local",
+    "title": "Lawmakers and community gather in Detroit to pledge solidarity against hate for houses of worship",
+    "summary": "Elected officials and faith leaders gathered at Masjid Wali Muhammad, a historic Detroit mosque, after the deadly Dec 11 attack on a Milwaukee mosque (WDET, Dec 21). Governor-elect Jocelyn Benson said she would work with lawmakers to fund security for houses of worship, and the mosque's imam called for the Milwaukee shooting to be fully investigated as a hate crime. Michigan centers should watch for new state security funding.",
+    "sourceName": "wdet.org",
+    "sourceUrl": "https://wdet.org/2026/12/21/lawmakers-and-community-gather-in-detroit-to-pledge-solidarity-against-hate-for-houses-of-worship/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Detroit, MI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 69,
+        "name": "Detroit",
+        "miles": 12
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 710,
+    "category": "local",
+    "title": "CAIR-Minnesota, 40+ Groups to Rally at State Capitol Against Anti-Muslim and Anti-Somali Hate",
+    "summary": "More than 40 faith, labor and civil rights groups organized a Dec 19 rally at the Minnesota State Capitol in St. Paul against anti-Muslim and anti-Somali hate. Organizers sought justice for Mohamed Yusuf, a Somali American Uber driver who died Nov 28 after an attack in Hopkins, and a full investigation into any bias motive. Hopkins is close to the Minneapolis center, and tensions in the Twin Cities may bring further gatherings.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-minnesota-40-groups-to-rally-at-state-capitol-against-anti-muslim-and-anti-somali-hate-2/",
+    "dateLabel": "Dec 19, 2026",
+    "locality": "St. Paul, MN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 75,
+        "name": "Minneapolis",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 711,
+    "category": "weather",
+    "title": "Minneapolis weather: how much snow Wednesday? Winter storm warning for 5 to 8 inches before Christmas",
+    "summary": "The National Weather Service issued a winter storm warning for the Twin Cities, including Hennepin County, with 5 to 8 inches of snow and locally higher amounts from early Wednesday, Dec 23, into Thursday, Dec 24. Gusts up to 40 mph could cause blowing snow and very poor visibility. The Minneapolis center should review Wednesday and Christmas Eve gatherings, snow clearing and travel plans.",
+    "sourceName": "www.nacionale.com",
+    "sourceUrl": "https://www.nacionale.com/en/articles/minneapolis-weather-how-much-snow-twin-cities-christmas-week-storm-wednesday",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Minneapolis, MN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 75,
+        "name": "Minneapolis",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 712,
+    "category": "weather",
+    "title": "Spring-like 60s & severe risk today, First Warn Weather Day for snow Wednesday",
+    "summary": "Kansas City faces storms from about 4 p.m. Tuesday, Dec 22, to 2 a.m., with gusts up to 60 mph and hail (level 2 of 5), then rain changing to snow around 6 a.m. Wednesday (KCTV5). A winter weather advisory covers Johnson County, Kansas, from 3 a.m. to 3 p.m. Wednesday for 1 to 2 inches, with gusts of 35 to 45 mph. The Kansas center should expect slick roads and blowing snow Wednesday morning.",
+    "sourceName": "www.kctv5.com",
+    "sourceUrl": "https://www.kctv5.com/2026/12/22/spring-like-60s-severe-risk-today-first-warn-weather-day-snow-wednesday/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Kansas City metro, KS and MO",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 74,
+        "name": "Kansas",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-22"
+  },
+  {
+    "id": 728,
+    "category": "agency",
+    "title": "Senate Passes Pray Safe Act to Help Shuls Access Federal Security Help",
+    "summary": "The Senate passed the Pray Safe Act by unanimous consent on Friday, Dec 18, and the bill now goes to the President for signature (5 Towns Central, Dec 21). It would create a single Homeland Security clearinghouse where houses of worship of every faith can find security best practices, federal grants and help applying. If signed, it would give centers one place to look for federal security support.",
+    "sourceName": "5townscentral.com",
+    "sourceUrl": "https://5townscentral.com/2026/12/21/senate-passes-pray-safe-act-to-help-shuls-access-federal-security-help",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-22"
+  },
+  {
     "id": 699,
     "category": "local",
     "title": "Milwaukee-area mosque leaders emphasize safety after shooting",
