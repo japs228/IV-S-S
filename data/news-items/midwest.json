@@ -1,5 +1,73 @@
 [
   {
+    "id": 736,
+    "category": "national",
+    "title": "CAIR-Chicago Calls for Hate Crime Probe After 'Pray to Jesus' Attack Outside Urbana Mosque",
+    "summary": "A man followed a worshipper from the parking lot of the Central Illinois Mosque and Islamic Center in Urbana before dawn prayer on Friday, Dec 18, told him to pray to Jesus, then chased him and threw punches, according to CAIR-Chicago. The mosque had received a threat about two weeks earlier, and CAIR is asking for a hate crime investigation. Centers should have someone watching parking lots and entrances during early morning prayers.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-chicago-calls-for-hate-crime-probe-after-pray-to-jesus-attack-outside-urbana-mosque/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Urbana, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 737,
+    "category": "local",
+    "title": "CAIR-MI Calls for Dismissal of Dearborn Heights Officer Over Racist Comments",
+    "summary": "CAIR's Michigan chapter called on Dec 21 for the firing of a Dearborn Heights police lieutenant who was reportedly suspended over a slur against Arab Americans and Muslims in a group chat. A former officer released the messages, and CAIR says other department employees were in the chat. The case could affect community trust in local police, which matters to the Detroit center when it relies on police for security support.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-mi-calls-for-dismissal-of-dearborn-heights-officer-over-racist-comments/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Dearborn Heights, MI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 69,
+        "name": "Detroit",
+        "miles": 10
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 738,
+    "category": "weather",
+    "title": "Chicago weather forecast: Severe storms possible Wednesday afternoon, including tornado risk",
+    "summary": "Most of the Chicago area is under a level 2 of 5 severe weather risk on Wednesday, Dec 23, with high winds and possible tornadoes in the afternoon (ABC7 Chicago). Temperatures then drop into the 20s, with single-digit wind chills by Thursday morning. The Chicago-area centers should confirm shelter areas, review Wednesday evening gatherings and watch for ice at entrances overnight.",
+    "sourceName": "abc7chicago.com",
+    "sourceUrl": "https://abc7chicago.com/post/chicago-weather-forecast-severe-storms-possible-wednesday-afternoon-including-tornado-risk/20190286/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Chicago, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 0
+      },
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 0
+      },
+      {
+        "id": 72,
+        "name": "Naperville",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-23"
+  },
+  {
     "id": 709,
     "category": "local",
     "title": "Lawmakers and community gather in Detroit to pledge solidarity against hate for houses of worship",

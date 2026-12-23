@@ -1,5 +1,63 @@
 [
   {
+    "id": 733,
+    "category": "local",
+    "title": "Tarrant faith leaders gather at Southlake mosque in solidarity with Muslim community",
+    "summary": "About two dozen Christian pastors joined an interfaith open house at the Islamic Center of Southlake before the sunset prayer, reported Dec 21 by the Fort Worth Report. The imam said it was meant to ease fears after the Milwaukee mosque killing and the arson attacks on two South Texas mosques. No incident was reported; the gathering shows local faith partners that the Colleyville and other DFW centers can work with on security.",
+    "sourceName": "fortworthreport.org",
+    "sourceUrl": "https://fortworthreport.org/2026/12/21/tarrant-faith-leaders-gather-at-southlake-mosque-in-solidarity-with-muslim-community/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Southlake, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 8,
+        "name": "Tri-Cities",
+        "miles": 5
+      },
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 9
+      },
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 16
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 17
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 734,
+    "category": "local",
+    "title": "‘We are grieving, but we are exhausted’: Anti-hatred vigil fills Aurora mosque",
+    "summary": "A vigil on Friday, Dec 18, filled the Colorado Muslim Society on Parker Road in support of the Milwaukee Islamic center where a volunteer guard was killed on Dec 11 (Denverite, Dec 21). The governor-elect and the mayors of Denver and Aurora were among those present, and one speaker described a bias-motivated choking attack in Denver's Washington Park on Oct 6. The Denver center should expect continued community gatherings and attention on mosque safety.",
+    "sourceName": "denverite.com",
+    "sourceUrl": "https://denverite.com/2026/12/21/aurora-vigil-milwaukee-shooting/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Aurora, CO",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 2,
+        "name": "Denver",
+        "miles": 8
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-23"
+  },
+  {
     "id": 705,
     "category": "local",
     "title": "North Texas Muslim leaders call for action over threats, vandalism, anti-Muslim rhetoric",

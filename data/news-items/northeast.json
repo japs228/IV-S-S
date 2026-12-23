@@ -1,5 +1,132 @@
 [
   {
+    "id": 739,
+    "category": "local",
+    "title": "CAIR-CT Condemns Distribution of White Supremacist Propaganda in Westport",
+    "summary": "Stickers promoting Patriot Front, a white supremacist group, were reportedly found in downtown Westport over the weekend of Dec 19 and 20, and Westport police are investigating (CAIR Connecticut, Dec 21). No threat to a specific place was reported. The Westport center should check its property for stickers or flyers, photograph anything found and report it to police.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-ct-condemns-distribution-of-white-supremacist-propaganda-in-westport-2/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Westport, CT",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 46,
+        "name": "Westport Jamatkhana",
+        "miles": 1
+      }
+    ],
+    "hateCrime": true,
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 740,
+    "category": "local",
+    "title": "Bronx Man Charged With Federal Hate Crimes For Subway Attack",
+    "summary": "Federal prosecutors charged a 46-year-old Bronx man on Dec 22 with a hate crime over an Aug 24 assault on a Manhattan subway car. He is accused of using anti-gay slurs, ordering a rider off the train and punching him repeatedly; he was arrested the same day and is presumed innocent. The case is a reminder for New York area centers to encourage members to stay alert on transit and report bias incidents.",
+    "sourceName": "www.justice.gov",
+    "sourceUrl": "https://www.justice.gov/usao-sdny/pr/bronx-man-charged-federal-hate-crimes-subway-attack",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "New York, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 2
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 9
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 15
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 27
+      },
+      {
+        "id": 46,
+        "name": "Westport Jamatkhana",
+        "miles": 43
+      }
+    ],
+    "hateCrime": true,
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 741,
+    "category": "national",
+    "title": "CAIR-NY Welcomes Federal Hate Crime Conviction of Buffalo Supermarket Mass Shooter",
+    "summary": "The gunman who killed 10 Black people at a Buffalo supermarket in 2022 was found guilty of more than 20 federal charges, including hate crimes (CAIR New York, Dec 21). A jury returns early next year to decide on the death penalty. The attacker was reportedly inspired by the 2019 Christchurch mosque attacks, and the coming penalty phase may bring renewed attention to that kind of extremist violence.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-ny-welcomes-federal-hate-crime-conviction-of-buffalo-supermarket-mass-shooter/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Buffalo, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "hateCrime": true,
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 742,
+    "category": "weather",
+    "title": "Damaging Winds, Flooding Downpours Near: Up To 4.5 Inches In 24 Hours Possible Christmas Eve",
+    "summary": "The New York City area forecast rose to 2 to 4 inches of rain, with the heaviest downpours on Thursday, Dec 24, and coastal gusts of 50 to 60 mph that could cause outages into Christmas Day (Daily Voice, updated Dec 22). Flood watches cover eastern New York, including the Capital District around Albany. New York, New Jersey and Albany centers should check drains, basements and backup power before Christmas Eve.",
+    "sourceName": "dailyvoice.com",
+    "sourceUrl": "https://dailyvoice.com/article/christmas-eve-storm-could-upend-plans-even-if-you-stay-home-especially-after-dark/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "New York City area, New Jersey and Albany, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 38,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-23"
+  },
+  {
     "id": 713,
     "category": "local",
     "title": "Massachusetts Target temporarily evacuated after bomb threat as shoppers scramble before Christmas",

@@ -1,5 +1,66 @@
 [
   {
+    "id": 743,
+    "category": "local",
+    "title": "CAIR-Georgia Files Open Records Request to Investigate Loganville Building Moratorium, Possible Religious Discrimination",
+    "summary": "CAIR-Georgia has asked the City of Loganville for records on a citywide building moratorium, approved 4 to 2 on Dec 10 and running through Mar 31, 2027, that it says could delay expansion of the Loganville Islamic Center. The city says it needs time to update its development rules. The same mosque was vandalized in late November, so Atlanta-area centers should watch for further tension or gatherings around it.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-georgia-files-open-records-request-to-investigate-loganville-building-moratorium-possible-religious-discrimination/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Loganville, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 17
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 17
+      },
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 22
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 32
+      },
+      {
+        "id": 26,
+        "name": "Atlanta South",
+        "miles": 41
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 744,
+    "category": "weather",
+    "title": "Storms expected to impact travel in Alabama Wednesday",
+    "summary": "Two rounds of storms are expected in Alabama on Wednesday, Dec 23: one overnight into the morning, and a second from about noon to 6 p.m. (WVTM 13). The severe threat around Birmingham appears limited, with the greater risk to the south, but strong winds, hail or a tornado cannot be ruled out. The Birmingham center should keep weather alerts on and review Wednesday afternoon activities.",
+    "sourceName": "www.wvtm13.com",
+    "sourceUrl": "https://www.wvtm13.com/article/alabama-weather-severe-storms-rain-christmas-forecast/74771316",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Birmingham, AL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 17,
+        "name": "Birmingham",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-23"
+  },
+  {
     "id": 718,
     "category": "local",
     "title": "CAIR-Georgia Joins Call for Probe, Protection Following Threats Against Madinah Wadi Village in Commerce",

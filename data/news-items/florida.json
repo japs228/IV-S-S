@@ -1,5 +1,30 @@
 [
   {
+    "id": 735,
+    "category": "weather",
+    "title": "Christmas Eve cold front brings severe storm threat, much colder Christmas Day to Central Florida",
+    "summary": "Central Florida has a level 1 of 5 severe weather risk on Thursday, Dec 24, with isolated damaging gusts and storms reaching the I-4 corridor around 2 to 3 p.m. (News 6 Orlando). Isolated rain totals of 2 to 3 inches are possible while the St. Johns River is still flooding, and wind chills could fall into the 30s on Christmas morning. The Orlando and Ocala centers should review Thursday afternoon and evening gatherings.",
+    "sourceName": "www.clickorlando.com",
+    "sourceUrl": "https://www.clickorlando.com/weather/2026/12/23/christmas-eve-cold-front-brings-severe-storm-threat-much-colder-christmas-day-to-central-florida/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Central Florida",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 28,
+        "name": "Orlando",
+        "miles": 0
+      },
+      {
+        "id": 29,
+        "name": "Ocala",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-23"
+  },
+  {
     "id": 727,
     "category": "agency",
     "title": "Senate Passes Pray Safe Act to Help Shuls Access Federal Security Help",

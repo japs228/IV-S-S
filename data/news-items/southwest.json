@@ -1,5 +1,50 @@
 [
   {
+    "id": 745,
+    "category": "local",
+    "title": "H-E-B in Cedar Park, Texas, evacuated after caller threatens to kill anyone he sees",
+    "summary": "Shoppers were evacuated from the H-E-B in the 2800 block of East Whitestone Boulevard on Tuesday, Dec 22, after two callers around 12:42 p.m. reported a planned shooting, one claiming to have a rifle and explosives. Police searched the store and now believe it was a hoax; a criminal investigation is open. The store is close to the Austin Main center, which should review how it would respond to a hoax threat call.",
+    "sourceName": "bnonews.com",
+    "sourceUrl": "https://bnonews.com/index.php/2026/12/h-e-b-in-cedar-park-texas-evacuated-after-caller-threatens-to-kill-anyone-he-sees/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Cedar Park, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 86,
+        "name": "Austin Main (Cedar Park)",
+        "miles": 3
+      },
+      {
+        "id": 87,
+        "name": "Austin Downtown",
+        "miles": 18
+      }
+    ],
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 746,
+    "category": "weather",
+    "title": "One dead, more than 100 homes damaged in Jasper County tornado, sheriff says",
+    "summary": "A tornado struck the Evadale and Buna area north of Beaumont on Tuesday, Dec 22, killing one person at a paper mill, injuring several others and damaging an estimated 100 to 150 homes (ABC13 Houston). Damage is still being assessed. The Beaumont center should check on members who live or work north of the city and confirm its own shelter plan.",
+    "sourceName": "abc13.com",
+    "sourceUrl": "https://abc13.com/post/dead-more-100-homes-damaged-jasper-county-tornado-sheriff-says/20189719/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Evadale, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 85,
+        "name": "Beaumont",
+        "miles": 25
+      }
+    ],
+    "addedAt": "2026-12-23"
+  },
+  {
     "id": 721,
     "category": "weather",
     "title": "Houston Weather: 2 rounds of storms Tuesday and Wednesday... some storms severe",

@@ -1,5 +1,90 @@
 [
   {
+    "id": 747,
+    "category": "weather",
+    "title": "Nearly 150,000 remain without power across WA as storm recovery continues",
+    "summary": "About 149,000 customers in Washington were still without power at 6 a.m. Tuesday, Dec 22, including more than 90,000 in King County, down from a peak above 470,000 after Sunday's snowstorm (MyNorthwest). Puget Sound Energy called it a multi-day effort and gave no firm restoration time. The Seattle center in Kirkland should confirm power, heat, alarms and cameras before holiday gatherings.",
+    "sourceName": "mynorthwest.com",
+    "sourceUrl": "https://mynorthwest.com/pacific-northwest-weather/power-washington/4314493",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "King County, WA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 63,
+        "name": "Seattle",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 748,
+    "category": "weather",
+    "title": "Starting Christmas Eve, Barrage of El Niño-Fueled Storms Set to Hit California",
+    "summary": "A series of storms is due to reach the Bay Area around nightfall on Thursday, Dec 24, bringing heavy rain and a higher risk of flooding and landslides to the Bay Area and Sacramento Valley (SFist). The Weather Service says Dec 29 to Jan 3 could be particularly stormy, and San Francisco could get more than 10 inches in under two weeks. Northern California centers should clear drains, check roofs and plan for closures over New Year's.",
+    "sourceName": "sfist.com",
+    "sourceUrl": "https://sfist.com/2026/12/22/starting-christmas-eve-barrage-of-el-nino-fueled-storms-set-to-hit-california/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Bay Area and Sacramento Valley, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 0
+      },
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 0
+      },
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 0
+      },
+      {
+        "id": 65,
+        "name": "Sacramento",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-23"
+  },
+  {
+    "id": 749,
+    "category": "weather",
+    "title": "SoCal Braces for Cold, Wet and Windy Christmas",
+    "summary": "King tides above 8 feet are expected from Wednesday, Dec 23, through Christmas Day, peaking Christmas Eve, with a coastal flood watch for Orange County through Thursday afternoon (MyNewsLA). High surf and rip currents are also expected, and snow or ice could close I-5 at the Grapevine. Santa Monica, Torrance and Orange County members should avoid low-lying beach roads and check routes before holiday travel.",
+    "sourceName": "mynewsla.com",
+    "sourceUrl": "https://mynewsla.com/weather/2026/12/21/christmas-week-to-see-wind-cold-coastal-flooding-risk-in-southern-california/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Los Angeles and Orange counties, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 0
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 0
+      },
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-23"
+  },
+  {
     "id": 724,
     "category": "national",
     "title": "Male Juvenile Arrested on Suspicion of Online Threats to Coachella Mosque",
