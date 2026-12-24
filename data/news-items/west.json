@@ -1,5 +1,72 @@
 [
   {
+    "id": 761,
+    "category": "local",
+    "title": "Portland area Muslim community leaders react to Wisconsin mosque attack, rising Islamophobia",
+    "summary": "Leaders from the Muslim Educational Trust in Tigard and the Rizwan Mosque in Portland spoke on OPB on Dec 23 about the deadly Milwaukee mosque attack and rising anti-Muslim hate. The Trust hosted a summit against anti-Muslim hate last week. No local incident was reported; the groups are useful local partners for the Portland center.",
+    "sourceName": "www.opb.org",
+    "sourceUrl": "https://www.opb.org/article/2026/12/23/portland-area-muslim-community-leaders-react-to-wisconsin-mosque-attack-rising-islamophobia/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Portland, OR",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 54,
+        "name": "Portland",
+        "miles": 5
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-24"
+  },
+  {
+    "id": 762,
+    "category": "weather",
+    "title": "Nearly 43K remain without power across WA days before Christmas",
+    "summary": "About 30,000 Puget Sound Energy customers were still without power on Wednesday afternoon, Dec 23, most of them in King County (FOX 13 Seattle). Most outages carried an estimated repair time of late Saturday, Dec 26. The Seattle center in Kirkland should confirm it has power and heat, and check on members who may still be without either.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/weather-news/articles/wa-outages-thousands-remain-dark-151414672.html",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "King County, WA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 63,
+        "name": "Seattle",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-24"
+  },
+  {
+    "id": 763,
+    "category": "weather",
+    "title": "Live Updates: Bay Area braces for Christmas storms and king tides with potential flooding",
+    "summary": "A coastal flood warning is in place for the Bay Area, with very high tides in Marin County on the mornings of Dec 24 and 25 and around midday on Saturday, Dec 26 (ABC7 San Francisco). Novato is among the low-lying areas named, and flooding can start two hours before high tide. Heavy rain and gusty winds are due overnight into Christmas, so the Marin County and Alameda centers should check access roads before opening.",
+    "sourceName": "abc7news.com",
+    "sourceUrl": "https://abc7news.com/live-updates/live-updates-san-francisco-bay-area-braces-christmas-storms-king-tides-potential-flooding/20188730/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "San Francisco Bay Area, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 0
+      },
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-24"
+  },
+  {
     "id": 747,
     "category": "weather",
     "title": "Nearly 150,000 remain without power across WA as storm recovery continues",

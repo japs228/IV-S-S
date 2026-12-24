@@ -1,5 +1,60 @@
 [
   {
+    "id": 760,
+    "category": "weather",
+    "title": "CenterPoint Energy Restores Power to Essentially All Customers Impacted by the Overnight Severe Weather in Greater Houston",
+    "summary": "Thunderstorms with gusts of 50 to 60 mph crossed Greater Houston early on Wednesday, Dec 23, and about 205,000 customers had their power restored during the day (The Katy News). Fewer than 2,000 were still out by the evening. Houston-area centers should confirm that alarms, cameras and door access came back on properly after any outage.",
+    "sourceName": "thekatynews.com",
+    "sourceUrl": "https://thekatynews.com/2026/12/23/centerpoint-energy-restores-power-to-essentially-all-customers-impacted-by-the-overnight-severe-weather-in-greater-houston/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 0
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 0
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 0
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 0
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 0
+      },
+      {
+        "id": 77,
+        "name": "Harvest Green",
+        "miles": 0
+      },
+      {
+        "id": 84,
+        "name": "Clear Lake",
+        "miles": 0
+      },
+      {
+        "id": 78,
+        "name": "Spring",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-24"
+  },
+  {
     "id": 745,
     "category": "local",
     "title": "H-E-B in Cedar Park, Texas, evacuated after caller threatens to kill anyone he sees",

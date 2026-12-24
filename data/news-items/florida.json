@@ -1,5 +1,27 @@
 [
   {
+    "id": 752,
+    "category": "local",
+    "title": "St. Petersburg faith leaders respond to thwarted mass shooting",
+    "summary": "A rabbi and a Christian pastor in St. Petersburg urged religious communities not to retreat from public life after police said they stopped a planned mass shooting aimed at Jewish and Black residents (WUSF, Dec 23). Sean Allen, 26, was arrested on Dec 17 after a tip from the regional intelligence center, and is charged with written threats with a hate crime enhancement and illegal gun possession. The Tampa center should keep its police contacts current through the holidays.",
+    "sourceName": "www.wusf.org",
+    "sourceUrl": "https://www.wusf.org/courts-law/2026-12-23/st-petersburg-faith-leaders-respond-thwarted-mass-shooting",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "St. Petersburg, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 31,
+        "name": "Tampa",
+        "miles": 22
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-24"
+  },
+  {
     "id": 735,
     "category": "weather",
     "title": "Christmas Eve cold front brings severe storm threat, much colder Christmas Day to Central Florida",

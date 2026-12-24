@@ -1,5 +1,45 @@
 [
   {
+    "id": 759,
+    "category": "weather",
+    "title": "Georgia weather: Rain moves out ahead of frigid Christmas Day",
+    "summary": "Wednesday's storms, Dec 23, pushed Snapfinger Creek in DeKalb County past 17 feet and into moderate flooding, and caused hundreds of flight delays at the Atlanta airport (FOX 5 Atlanta). The rain has moved out, with a sharp drop in temperature due for Christmas Day. The Atlanta HQ center in Decatur should check for water damage, and all Atlanta centers should protect pipes from freezing.",
+    "sourceName": "www.fox5atlanta.com",
+    "sourceUrl": "https://www.fox5atlanta.com/live-blog/news/live-blog-stormy-weather-moves-north-georgia-wednesday",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Atlanta and DeKalb County, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 0
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 0
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 0
+      },
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 0
+      },
+      {
+        "id": 26,
+        "name": "Atlanta South",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-24"
+  },
+  {
     "id": 743,
     "category": "local",
     "title": "CAIR-Georgia Files Open Records Request to Investigate Loganville Building Moratorium, Possible Religious Discrimination",

@@ -1,5 +1,67 @@
 [
   {
+    "id": 750,
+    "category": "local",
+    "title": "Garland mosque adds security amid threats, attacks on Muslim houses of worship",
+    "summary": "The Garland Makkah Masjid, which draws 400 to 500 worshippers each Friday, is putting more resources into security during prayers (NBC 5, Dec 21). The North Texas Islamic Council says it has received reports of threats against area mosques since the two South Texas mosque arsons. The Plano and Dallas centers should keep added security in place for large gatherings.",
+    "sourceName": "www.nbcdfw.com",
+    "sourceUrl": "https://www.nbcdfw.com/news/local/garland-mosque-adds-security-amid-threats-attacks-on-muslim-houses-of-worship/4120604/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Garland, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 11
+      },
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 15
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 19
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-24"
+  },
+  {
+    "id": 751,
+    "category": "local",
+    "title": "Dallas Church Seeks Help After Thieves Steal Christmas Toys",
+    "summary": "Thieves kicked in a warehouse door at Dallas International Street Church in South Dallas and took about half of the toys and bicycles collected for some 1,700 children; the burglary was reported on Tuesday evening, Dec 22 (Dallas Express). No arrests have been made, and nothing reported points to a hate motive. Centers storing donations or equipment over the holidays should check doors, alarms and cameras.",
+    "sourceName": "dallasexpress.com",
+    "sourceUrl": "https://dallasexpress.com/crime/dallas-church-seeks-help-after-thieves-steal-christmas-toys/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Dallas, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 16
+      },
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 20
+      },
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 20
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-24"
+  },
+  {
     "id": 733,
     "category": "local",
     "title": "Tarrant faith leaders gather at Southlake mosque in solidarity with Muslim community",

@@ -1,5 +1,41 @@
 [
   {
+    "id": 753,
+    "category": "national",
+    "title": "Central Illinois Muslim community reckons with rising hate, threats to local mosque",
+    "summary": "Dozens of people rallied outside the Central Illinois Mosque and Islamic Center in Urbana after it received a threat of violence in early December (IPM News, Dec 21). The mosque's longtime security lead called it one of only two serious threats he has seen in 25 years. On the day of the rally, a man also tried to punch a student arriving to pray, a reminder for centers to watch parking lots and arrival areas.",
+    "sourceName": "ipmnewsroom.org",
+    "sourceUrl": "https://ipmnewsroom.org/central-illinois-muslim-community-reckons-with-rising-hate-threats-to-local-mosque/",
+    "dateLabel": "Dec 21, 2026",
+    "locality": "Urbana, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-24"
+  },
+  {
+    "id": 754,
+    "category": "weather",
+    "title": "Minnesota's 1st major winter storm underway: Latest forecast, travel impacts and more",
+    "summary": "The Twin Cities metro was forecast to get 6 to 10 inches of snow, tapering off around 9 to 10 a.m. on Thursday, Dec 24, with blowing snow in the morning (CBS Minnesota, updated late Dec 23). State Patrol counted 364 crashes on Wednesday, one of them fatal, and Minneapolis, St. Paul and Bloomington declared snow emergencies. The Minneapolis center should clear entrances and parking before any Christmas Eve gathering.",
+    "sourceName": "www.cbsnews.com",
+    "sourceUrl": "https://www.cbsnews.com/minnesota/live-updates/minnesota-weather-winter-storm-dec-23-2026/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Minneapolis-St. Paul, MN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 75,
+        "name": "Minneapolis",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-24"
+  },
+  {
     "id": 736,
     "category": "national",
     "title": "CAIR-Chicago Calls for Hate Crime Probe After 'Pray to Jesus' Attack Outside Urbana Mosque",

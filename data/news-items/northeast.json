@@ -1,5 +1,125 @@
 [
   {
+    "id": 755,
+    "category": "weather",
+    "title": "Gov. Sherrill declares NJ state of emergency for Christmas Eve storm, closes state offices Dec. 24",
+    "summary": "New Jersey's state of emergency began at 10 p.m. on Wednesday, Dec 23, and state offices are closed on Thursday, Dec 24 (FOX 5 New York). Two to 4 inches of rain are forecast, with river and coastal flooding possible and gusts up to 50 mph near the coast. Travel is not banned, but the governor asked people to avoid driving on Christmas Eve, so the Edison center should reconsider in-person gatherings that day.",
+    "sourceName": "www.fox5ny.com",
+    "sourceUrl": "https://www.fox5ny.com/news/gov-sherrill-declares-nj-state-emergency-christmas-eve-storm-closes-state-offices-dec-24",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "New Jersey",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-24"
+  },
+  {
+    "id": 756,
+    "category": "weather",
+    "title": "Christmas Eve storm brings heavy rain, flood threats to Philadelphia region. Here's the weather forecast.",
+    "summary": "About 4 inches of rain and gusts up to 50 mph are expected in the Philadelphia region through the evening of Thursday, Dec 24 (CBS Philadelphia). A flood watch runs through 7 a.m. Friday, and tidal flooding is possible along the Delaware River around the 1 p.m. high tide. The King of Prussia center should check drains and basements and plan for flooded roads.",
+    "sourceName": "cbsnews.com",
+    "sourceUrl": "https://cbsnews.com/philadelphia/news/christmas-eve-storm-philadelphia-weather-forecast-december-24-2026",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-24"
+  },
+  {
+    "id": 757,
+    "category": "weather",
+    "title": "The latest: When to expect the heaviest rain around Boston on Christmas Eve",
+    "summary": "Two to 4 inches of rain, possibly more than 5, are forecast around Boston, with the heaviest downpours on the afternoon of Thursday, Dec 24, and a flood watch for much of the area (GBH). Gusts could top 60 mph along the coast into the overnight, and power outages are likely in places. The Boston center should confirm backup lighting, alarms and drainage before the afternoon.",
+    "sourceName": "www.wgbh.org",
+    "sourceUrl": "https://www.wgbh.org/news/local/2026-12-24/the-latest-when-to-expect-the-heaviest-rain-around-boston-on-christmas-eve",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Boston, MA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-24"
+  },
+  {
+    "id": 758,
+    "category": "weather",
+    "title": "Potential East Coast bomb cyclone could bring high winds, flooding",
+    "summary": "A second strong storm could affect the Northeast from late Sunday, Dec 27, through Tuesday, Dec 29, with Monday the likely peak (weather.com, Dec 23). High winds, power outages, flash flooding on already soaked ground and coastal flooding are possible from Washington to Boston, though the track is still uncertain. Centers should use the days after Christmas to fix any storm damage and recheck the forecast by Saturday.",
+    "sourceName": "weather.com",
+    "sourceUrl": "https://weather.com/2026/12/23/sports-recreation/ski/east-coast-bomb-cyclone-winds-flooding-northeast",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Washington, DC to Boston, MA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 46,
+        "name": "Westport Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-24"
+  },
+  {
     "id": 739,
     "category": "local",
     "title": "CAIR-CT Condemns Distribution of White Supremacist Propaganda in Westport",
