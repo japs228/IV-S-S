@@ -1,5 +1,119 @@
 [
   {
+    "id": 779,
+    "category": "local",
+    "title": "L.A. influencer charged with hate crime over Scientology 'speed running' incident",
+    "summary": "Derrek Miranda, 31, faces two counts of vandalizing a religious property, two counts of battery and a hate crime enhancement over April incidents in which people rushed into Church of Scientology buildings in Hollywood to film it (published Dec 24). The church says the online trend led to 36 arrests between March and August. It shows how social media stunts can target a house of worship, so front-door greeters at the Los Angeles centers should have a plan for groups who rush in.",
+    "sourceName": "www.aol.co.uk",
+    "sourceUrl": "https://www.aol.co.uk/articles/l-influencer-charged-hate-crime-021050000.html",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Los Angeles, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 10
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 16
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 18
+      },
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 20
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-25"
+  },
+  {
+    "id": 780,
+    "category": "weather",
+    "title": "'Rain train' headed for Southern California to end 2026",
+    "summary": "The National Weather Service expects a series of storms in Southern California from Monday night, Dec 28, through Saturday, Jan 2, with 3 to 6 inches of rain in the Los Angeles area and the heaviest on Wednesday and Thursday (KTLA, Dec 24). Timing and totals could still change. The Los Angeles centers should clear drains and plan for difficult travel around New Year's Eve and the Rose Parade in Pasadena.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/weather-news/articles/rain-train-headed-southern-california-175527919.html",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Los Angeles, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 0
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 0
+      },
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 0
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-25"
+  },
+  {
+    "id": 781,
+    "category": "weather",
+    "title": "Christmas Eve rain and the year's highest king tides are hitting the Bay Area. Where flooding is expected through New Year",
+    "summary": "A coastal flood warning covers the San Francisco Bay shoreline until 3 p.m. on Saturday, Dec 26, as the year's highest tides combine with rain (The Bay Area Brief, Dec 24). A stronger storm late Friday into Saturday could bring flash flooding and gusts above 45 mph, with more storms from Monday into early January. The Alameda and Marin centers should check low-lying access roads and parking before weekend gatherings.",
+    "sourceName": "thebayareabrief.com",
+    "sourceUrl": "https://thebayareabrief.com/articles/bay-area-christmas-eve-storm-king-tides-coastal-flood-warning-new-year-rain-dec-2026",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "San Francisco Bay Area, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 0
+      },
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-25"
+  },
+  {
+    "id": 782,
+    "category": "national",
+    "title": "YEAR-ENDER - Historic gains, mounting threats mark 2026 for American Muslims",
+    "summary": "A year-end review by Anadolu Agency cites CAIR figures showing 70 incidents aimed at Islamic places of worship from Jan 1 to Dec 3, more than double the 33 recorded in 2025. They include 24 cases of intimidation, 16 of property damage and 12 of harassment. It also recalls the Dec 11 shooting at a Milwaukee Islamic center that killed a volunteer security guard, and the threatening emails sent to mosques and schools in several states this month. The trend supports keeping heightened security in place at every center into the new year.",
+    "sourceName": "www.aa.com.tr",
+    "sourceUrl": "https://www.aa.com.tr/en/americas/year-ender-historic-gains-mounting-threats-mark-2026-for-american-muslims/4169568",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-25"
+  },
+  {
     "id": 761,
     "category": "local",
     "title": "Portland area Muslim community leaders react to Wisconsin mosque attack, rising Islamophobia",

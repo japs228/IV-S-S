@@ -1,5 +1,79 @@
 [
   {
+    "id": 776,
+    "category": "local",
+    "title": "San Antonio rallies around halal restaurant facing wave of hate",
+    "summary": "The Halal Project says it has received threats, hateful messages and a stream of one-star reviews since announcing a new location at 13670 IH-10 West, near the UTSA campus (CultureMap, Dec 23). CAIR-Texas condemned the campaign, and Mayor Gina Ortiz Jones pledged the city's support and said she will attend the ribbon-cutting. The site is in the same part of the city as the San Antonio center, so the center should report any similar messages to police.",
+    "sourceName": "sanantonio.culturemap.com",
+    "sourceUrl": "https://sanantonio.culturemap.com/news/restaurants-bars/halal-project-combats-islamophobia/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "San Antonio, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 88,
+        "name": "San Antonio",
+        "miles": 10
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-25"
+  },
+  {
+    "id": 777,
+    "category": "weather",
+    "title": "Texas freeze on Christmas Eve and Christmas morning, then 60s",
+    "summary": "Freezing lows were forecast for Christmas morning, Dec 25, at about 28 in Austin and 32 in San Antonio, with Houston staying just above freezing near 35 (Texas Storm Chasers, Dec 23). Most of the state was expected to warm into the 60s on Christmas Day. The Austin and San Antonio centers should check for frozen or leaking pipes before weekend gatherings.",
+    "sourceName": "texasstormchasers.com",
+    "sourceUrl": "https://texasstormchasers.com/forecast/texas-weather-roundup-2026-12-23-christmas-freeze-fire-danger/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Austin and San Antonio, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 87,
+        "name": "Austin Downtown",
+        "miles": 0
+      },
+      {
+        "id": 86,
+        "name": "Austin Main (Cedar Park)",
+        "miles": 0
+      },
+      {
+        "id": 89,
+        "name": "Austin South",
+        "miles": 0
+      },
+      {
+        "id": 88,
+        "name": "San Antonio",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-25"
+  },
+  {
+    "id": 778,
+    "category": "national",
+    "title": "YEAR-ENDER - Historic gains, mounting threats mark 2026 for American Muslims",
+    "summary": "A year-end review by Anadolu Agency cites CAIR figures showing 70 incidents aimed at Islamic places of worship from Jan 1 to Dec 3, more than double the 33 recorded in 2025. They include 24 cases of intimidation, 16 of property damage and 12 of harassment. It also recalls the Dec 11 shooting at a Milwaukee Islamic center that killed a volunteer security guard, and the threatening emails sent to mosques and schools in several states this month. The trend supports keeping heightened security in place at every center into the new year.",
+    "sourceName": "www.aa.com.tr",
+    "sourceUrl": "https://www.aa.com.tr/en/americas/year-ender-historic-gains-mounting-threats-mark-2026-for-american-muslims/4169568",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-25"
+  },
+  {
     "id": 760,
     "category": "weather",
     "title": "CenterPoint Energy Restores Power to Essentially All Customers Impacted by the Overnight Severe Weather in Greater Houston",

@@ -1,5 +1,138 @@
 [
   {
+    "id": 769,
+    "category": "local",
+    "title": "Man charged with burglarizing Pennsylvania synagogue",
+    "summary": "Police in Newtown Township, Bucks County, charged a man with burglary, criminal trespass, criminal mischief, theft and possessing an instrument of crime after a Dec 19 break-in at Shir Ami Synagogue in Richboro (JNS, Dec 23). The report does not describe it as a hate crime. It is a reminder for the Philadelphia-area center to check locks, alarms and cameras while buildings are quiet over the holidays.",
+    "sourceName": "www.jns.org",
+    "sourceUrl": "https://www.jns.org/news/u-s-news/man-charged-with-burglarizing-pennsylvania-synagogue",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Richboro, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 21
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 43
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-25"
+  },
+  {
+    "id": 770,
+    "category": "weather",
+    "title": "Raging storm leaves more than 250,000 US homes powerless before Christmas",
+    "summary": "The Christmas Eve storm set daily rainfall records in New York's Central Park (1.78 inches by late morning) and at Philadelphia's airport (1.88 inches), and knocked out power to about 42,000 customers in New York and 36,000 in Connecticut (Al Jazeera, Dec 24). Full power restoration in the hardest-hit states could run into the weekend. Centers in the New York, Philadelphia and Westport areas should confirm power, alarms and drainage before reopening for gatherings.",
+    "sourceName": "www.aljazeera.com",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/24/raging-storm-leaves-more-than-250000-us-homes-powerless-before-christmas",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "New York, Philadelphia and Connecticut",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 46,
+        "name": "Westport Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-25"
+  },
+  {
+    "id": 771,
+    "category": "weather",
+    "title": "Winter storm brings flooding and power outages to Northeast, disrupts thousands of flights nationwide",
+    "summary": "Behind the Christmas Eve storm, gusts up to 40 mph, icy patches and a temperature drop of 30 degrees or more were possible on Christmas Day in Washington, Philadelphia, New York and Boston (NBC5, Dec 25). Norwich, Connecticut ordered some residents near the Yantic River to evacuate because of a dam failure risk. Centers should check walkways and parking lots for ice before members arrive.",
+    "sourceName": "www.mynbc5.com",
+    "sourceUrl": "https://www.mynbc5.com/article/winter-storm-flooding-outages-northeast-disrupt-flights-nationwide/74792864",
+    "dateLabel": "Dec 25, 2026",
+    "locality": "Washington, Philadelphia, New York and Boston",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 13
+      },
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 14
+      }
+    ],
+    "addedAt": "2026-12-25"
+  },
+  {
+    "id": 772,
+    "category": "national",
+    "title": "YEAR-ENDER - Historic gains, mounting threats mark 2026 for American Muslims",
+    "summary": "A year-end review by Anadolu Agency cites CAIR figures showing 70 incidents aimed at Islamic places of worship from Jan 1 to Dec 3, more than double the 33 recorded in 2025. They include 24 cases of intimidation, 16 of property damage and 12 of harassment. It also recalls the Dec 11 shooting at a Milwaukee Islamic center that killed a volunteer security guard, and the threatening emails sent to mosques and schools in several states this month. The trend supports keeping heightened security in place at every center into the new year.",
+    "sourceName": "www.aa.com.tr",
+    "sourceUrl": "https://www.aa.com.tr/en/americas/year-ender-historic-gains-mounting-threats-mark-2026-for-american-muslims/4169568",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-25"
+  },
+  {
     "id": 755,
     "category": "weather",
     "title": "Gov. Sherrill declares NJ state of emergency for Christmas Eve storm, closes state offices Dec. 24",

@@ -1,5 +1,62 @@
 [
   {
+    "id": 764,
+    "category": "weather",
+    "title": "Warming shelters open in North Texas ahead of Christmas Eve freeze",
+    "summary": "North Texas had a hard freeze on Christmas Eve morning, and another freeze was forecast for Christmas morning, with lows near 33 in DFW and in the mid-20s in colder spots (FOX 4, Dec 23). Warming shelters opened in Dallas, Fort Worth, Arlington and Lewisville. Highs were expected to return to the low 60s on Christmas Day, so the Dallas-area centers mainly need to check for frozen pipes and icy walkways.",
+    "sourceName": "www.fox4news.com",
+    "sourceUrl": "https://www.fox4news.com/news/warming-shelters-open-north-texas-ahead-christmas-eve-freeze",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Dallas-Fort Worth, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 0
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 0
+      },
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 0
+      },
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 0
+      },
+      {
+        "id": 8,
+        "name": "Tri-Cities",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-25"
+  },
+  {
+    "id": 765,
+    "category": "national",
+    "title": "YEAR-ENDER - Historic gains, mounting threats mark 2026 for American Muslims",
+    "summary": "A year-end review by Anadolu Agency cites CAIR figures showing 70 incidents aimed at Islamic places of worship from Jan 1 to Dec 3, more than double the 33 recorded in 2025. They include 24 cases of intimidation, 16 of property damage and 12 of harassment. It also recalls the Dec 11 shooting at a Milwaukee Islamic center that killed a volunteer security guard, and the threatening emails sent to mosques and schools in several states this month. The trend supports keeping heightened security in place at every center into the new year.",
+    "sourceName": "www.aa.com.tr",
+    "sourceUrl": "https://www.aa.com.tr/en/americas/year-ender-historic-gains-mounting-threats-mark-2026-for-american-muslims/4169568",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-25"
+  },
+  {
     "id": 750,
     "category": "local",
     "title": "Garland mosque adds security amid threats, attacks on Muslim houses of worship",
