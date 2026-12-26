@@ -1,5 +1,25 @@
 [
   {
+    "id": 783,
+    "category": "local",
+    "title": "NLRPD investigating early Christmas morning mass shooting",
+    "summary": "Six adults were shot around 1 a.m. on Christmas Day at The Homes at Pine Crossing apartments, 1818 North Locust Street, North Little Rock (KATV). One was reported in critical condition and five were stable. Police said they had identified persons of interest and were interviewing them, and no arrest had been reported at the time. The Little Rock center is across the river, about 13 miles away, and there is no reported link to any faith community.",
+    "sourceName": "katv.com",
+    "sourceUrl": "https://katv.com/news/local/nlrpd-investigating-early-christmas-morning-mass-shooting",
+    "dateLabel": "Dec 25, 2026",
+    "locality": "North Little Rock, AR",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 4,
+        "name": "Little Rock",
+        "miles": 13
+      }
+    ],
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": 764,
     "category": "weather",
     "title": "Warming shelters open in North Texas ahead of Christmas Eve freeze",

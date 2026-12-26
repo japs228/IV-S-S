@@ -1,5 +1,87 @@
 [
   {
+    "id": 786,
+    "category": "local",
+    "title": "New York prosecutor charges 31-year-old man with hate crimes after vandalism of Catholic church",
+    "summary": "The Queens District Attorney charged a 31-year-old Long Island City man over vandalism at two local churches: graffiti at a Pentecostal church on March 21, and graffiti and a Virgin Mary statue smashed with a hammer at St. Rita Catholic Church on March 24 and August 1 (Catholic World Report, Dec 23). Charges include criminal mischief as a hate crime. The return visit to the same church shows why centers should report even minor graffiti and keep camera footage.",
+    "sourceName": "www.catholicworldreport.com",
+    "sourceUrl": "https://www.catholicworldreport.com/2026/12/23/new-york-prosecutor-charges-31-year-old-man-with-hate-crimes-after-vandalism-of-catholic-church/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "Long Island City, Queens, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 2
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 5
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 9
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 14
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-26"
+  },
+  {
+    "id": 787,
+    "category": "weather",
+    "title": "Is another storm coming to NYC and New Jersey? Yes: heavy rain Sunday night into Monday",
+    "summary": "National Weather Service forecasts call for 1 to 2 inches of rain, locally up to 3, across the New York, New Jersey and Philadelphia area from late Sunday, Dec 27, into Monday, Dec 28 (Nacionale, Dec 25). The ground is already soaked from the Christmas Eve storm, so smaller totals could cause flooding. No flood watch had been issued as of Friday morning and the storm track could still shift. Centers should clear drains, check basements and review Monday morning travel.",
+    "sourceName": "www.nacionale.com",
+    "sourceUrl": "https://www.nacionale.com/en/articles/is-another-storm-coming-nyc-sunday-monday-noreaster-rain-new-jersey-flooding",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "New York City, New Jersey and Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": 769,
     "category": "local",
     "title": "Man charged with burglarizing Pennsylvania synagogue",

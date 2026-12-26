@@ -1,5 +1,30 @@
 [
   {
+    "id": 784,
+    "category": "weather",
+    "title": "Florida faces another freeze after unusually cold Christmas",
+    "summary": "A freeze was forecast for inland North Florida from Friday night into Saturday, Dec 26, with some inland spots in the 20s and a Freeze Watch covering Marion County, where the Ocala center is located (Tallahassee Democrat, Dec 25). Moderate to major flooding also continues along the St. Johns River. The Ocala center should check pipes and heating, and the Orlando center should watch for flooded roads on river routes. Another cool spell is expected early next week.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/weather-news/articles/florida-faces-another-freeze-unusually-151045221.html",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "North and Central Florida",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 29,
+        "name": "Ocala",
+        "miles": 0
+      },
+      {
+        "id": 28,
+        "name": "Orlando",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": 766,
     "category": "national",
     "title": "YEAR-ENDER - Historic gains, mounting threats mark 2026 for American Muslims",

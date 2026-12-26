@@ -1,5 +1,70 @@
 [
   {
+    "id": 788,
+    "category": "weather",
+    "title": "King tides, post-Christmas Day storm could create dangerous flooding on Saturday",
+    "summary": "A storm was forecast to reach the Bay Area around midday Saturday, Dec 26, at the same time as a very high tide, with up to 2.3 feet of flooding possible in low-lying shoreline areas and gusts up to 50 mph (San Francisco Chronicle). A coastal flood warning runs through 3 p.m. Saturday. A stronger storm with several inches of rain is expected in the following week. The Alameda and Marin County centers should check shoreline routes, parking lots and backup power.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/weather-news/articles/king-tides-post-christmas-day-002847157.html",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "San Francisco Bay Area, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 0
+      },
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-26"
+  },
+  {
+    "id": 789,
+    "category": "weather",
+    "title": "Governor Newsom expands state of emergency to San Diego and Imperial counties for storm recovery",
+    "summary": "Governor Newsom added San Diego and Imperial counties on Dec 24 to the state of emergency for the storm that began Dec 1, which already covered Los Angeles and Ventura counties (CBS 8 San Diego). San Diego crews made 11 water rescues in that storm. The order opens state recovery funding. With more rain forecast in Southern California around New Year's, the San Diego center should review drainage and flood-prone access roads.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/weather-news/articles/governor-newsom-expands-state-emergency-203713376.html",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "San Diego, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 62,
+        "name": "San Diego",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-26"
+  },
+  {
+    "id": 790,
+    "category": "weather",
+    "title": "Seattle issues king tide flood alert for South Park neighborhood",
+    "summary": "Seattle Public Utilities warned of street flooding near the Duwamish River in South Park during very high tides from Dec 24 through Dec 30, with the highest on Dec 26 and 27 (FOX 13 Seattle). Free sandbag stations are open in the neighborhood. No direct effect on the Kirkland center is expected, but families and volunteers traveling from south Seattle may meet closed streets around high tide.",
+    "sourceName": "www.fox13seattle.com",
+    "sourceUrl": "https://www.fox13seattle.com/news/king-tide-flood-alert-issued",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "Seattle, WA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 63,
+        "name": "Seattle",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": 779,
     "category": "local",
     "title": "L.A. influencer charged with hate crime over Scientology 'speed running' incident",
