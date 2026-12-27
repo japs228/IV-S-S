@@ -1,5 +1,87 @@
 [
   {
+    "id": 791,
+    "category": "national",
+    "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",
+    "summary": "Roya News reports that mosques across the U.S. are adding armed guards at Friday prayers, police patrols and cameras after the December 11 Milwaukee mosque shooting. CAIR and the North American Islamic Trust urged mosques to request police presence on Fridays, though some leaders have struggled to get security grants. Centers can compare their own Friday coverage with these steps.",
+    "sourceName": "en.royanews.tv",
+    "sourceUrl": "https://en.royanews.tv/news/77646/US-mosques-boost-security-with-armed-guards-following-deadly-Milwaukee-shooting",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 792,
+    "category": "national",
+    "title": "5 U.S. churches damaged by fires this month as Christmas approaches",
+    "summary": "Fires damaged five U.S. churches between December 7 and 16, in Pennsylvania (two), Massachusetts, Virginia and Georgia. Philadelphia's was found to be intentionally set and a man is charged with arson in Georgia; the Virginia fire was electrical and the other two remain under investigation. The mix of causes supports checking both overnight security and electrical and sprinkler systems at every center.",
+    "sourceName": "heartlandernews.com",
+    "sourceUrl": "https://heartlandernews.com/5-u-s-churches-damaged-by-fires-this-month-as-christmas-approaches/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 793,
+    "category": "national",
+    "title": "‘They spew hate’: Texas Muslims on edge after mosque attacks and Islamophobic threats",
+    "summary": "The Guardian reports that Muslim communities across Texas remain on edge after suspected arson badly damaged two Rio Grande Valley mosques this month. The North Texas Islamic Council says local mosques documented five credible threats in December. Texas centers should keep heightened security in place and report every threat to police.",
+    "sourceName": "www.theguardian.com",
+    "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/26/texas-muslims-islamphobia",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "Texas",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 794,
+    "category": "local",
+    "title": "Dallas police unveil New Year's Eve safety plan after gunfire, traffic chaos",
+    "summary": "Dallas police will add patrols, barriers, park closures and controlled access around the Margaret Hunt Hill Bridge and Trinity Overlook Park on December 31. Last New Year's Eve brought more than 750 celebratory gunfire calls and major gridlock. Centers with evening programs should plan routes away from downtown and keep people indoors around midnight.",
+    "sourceName": "www.nbcdfw.com",
+    "sourceUrl": "https://www.nbcdfw.com/news/local/dallas-police-2026-new-years-eve-safety-plan/4118365/",
+    "dateLabel": "Dec 14, 2026",
+    "locality": "Dallas, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 13
+      },
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 16
+      },
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 20
+      },
+      {
+        "id": 11,
+        "name": "Lewisville",
+        "miles": 20
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
     "id": 783,
     "category": "local",
     "title": "NLRPD investigating early Christmas morning mass shooting",

@@ -1,5 +1,153 @@
 [
   {
+    "id": 808,
+    "category": "national",
+    "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",
+    "summary": "Roya News reports that mosques across the U.S. are adding armed guards at Friday prayers, police patrols and cameras after the December 11 Milwaukee mosque shooting. CAIR and the North American Islamic Trust urged mosques to request police presence on Fridays, though some leaders have struggled to get security grants. Centers can compare their own Friday coverage with these steps.",
+    "sourceName": "en.royanews.tv",
+    "sourceUrl": "https://en.royanews.tv/news/77646/US-mosques-boost-security-with-armed-guards-following-deadly-Milwaukee-shooting",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 809,
+    "category": "national",
+    "title": "5 U.S. churches damaged by fires this month as Christmas approaches",
+    "summary": "Fires damaged five U.S. churches between December 7 and 16, in Pennsylvania (two), Massachusetts, Virginia and Georgia. Philadelphia's was found to be intentionally set and a man is charged with arson in Georgia; the Virginia fire was electrical and the other two remain under investigation. The mix of causes supports checking both overnight security and electrical and sprinkler systems at every center.",
+    "sourceName": "heartlandernews.com",
+    "sourceUrl": "https://heartlandernews.com/5-u-s-churches-damaged-by-fires-this-month-as-christmas-approaches/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 810,
+    "category": "local",
+    "title": "‘Churches are a refuge’: House of worship vandalized on Christmas Eve",
+    "summary": "A vandal cut through a fence and spray-painted National Divine Spiritual Church in Atlanta's Sweet Auburn neighborhood at about 3:15 a.m. on Christmas Eve, the third time it has been hit. Two nearby churches have also been tagged repeatedly. Police had no suspect as of Saturday night, and the motive is unknown. Centers should check fences, lighting and overnight cameras.",
+    "sourceName": "www.wsbtv.com",
+    "sourceUrl": "https://www.wsbtv.com/news/local/churches-are-refuge-house-worship-vandalized-christmas-eve/WK43JRAE4VHQ5DMODWYJBKKE7I/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Atlanta, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 7
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 9
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 16
+      },
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 20
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 811,
+    "category": "local",
+    "title": "‘We pray for him’: Man accused of setting fire inside Forsyth County church",
+    "summary": "John Clay Lamb, 59, is jailed on arson and burglary charges after a fire at Vision Baptist Church in south Forsyth County on the morning of December 16. Video shows a man burning a banner and chairs in a youth room; sprinklers caused heavy water damage. He had no known tie to the church and gave no motive. The case shows the value of locked doors, alarms and working sprinklers when a center is empty.",
+    "sourceName": "www.wsbtv.com",
+    "sourceUrl": "https://www.wsbtv.com/news/local/forsyth-county/we-pray-him-man-accused-setting-fire-inside-forsyth-county-church/2HP34MQ7GRBZ3C3T26TV6ERITI/",
+    "dateLabel": "Dec 18, 2026",
+    "locality": "Alpharetta, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 9
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 13
+      },
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 20
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 812,
+    "category": "events",
+    "title": "Peach Drop returns to Underground Atlanta as drone show",
+    "summary": "Atlanta's Peach Drop returns to Underground Atlanta on December 31, starting at 7 p.m. with a drone show at midnight. Surrounding roads will be closed and guests will go through metal detectors. Members traveling near downtown should expect crowds and detours late into the night.",
+    "sourceName": "www.atlantanewsfirst.com",
+    "sourceUrl": "https://www.atlantanewsfirst.com/2026/12/14/peach-drop-returns-underground-atlanta-drone-show/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Atlanta, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 7
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 9
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 16
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 813,
+    "category": "events",
+    "title": "New Year's Eve Live: Nashville's Big Bash Fact Sheet 2026",
+    "summary": "Nashville expects more than 200,000 people at Bicentennial Capitol Mall State Park on December 31, with gates opening at 5:30 p.m. The site is fenced with metal detectors and a clear-bag rule, and more roads close on December 27, 30 and 31. Members should avoid downtown unless attending and allow extra travel time.",
+    "sourceName": "www.visitmusiccity.com",
+    "sourceUrl": "https://www.visitmusiccity.com/media/press-release/2026/new-years-eve-live-nashvilles-big-bash-fact-sheet-2026",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Nashville, TN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 21,
+        "name": "Nashville",
+        "miles": 12
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
     "id": 773,
     "category": "local",
     "title": "Leaders condemn menorah vandalism in Dunwoody Village, police investigating",

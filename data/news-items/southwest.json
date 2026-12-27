@@ -1,5 +1,172 @@
 [
   {
+    "id": 814,
+    "category": "national",
+    "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",
+    "summary": "Roya News reports that mosques across the U.S. are adding armed guards at Friday prayers, police patrols and cameras after the December 11 Milwaukee mosque shooting. CAIR and the North American Islamic Trust urged mosques to request police presence on Fridays, though some leaders have struggled to get security grants. Centers can compare their own Friday coverage with these steps.",
+    "sourceName": "en.royanews.tv",
+    "sourceUrl": "https://en.royanews.tv/news/77646/US-mosques-boost-security-with-armed-guards-following-deadly-Milwaukee-shooting",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 815,
+    "category": "national",
+    "title": "5 U.S. churches damaged by fires this month as Christmas approaches",
+    "summary": "Fires damaged five U.S. churches between December 7 and 16, in Pennsylvania (two), Massachusetts, Virginia and Georgia. Philadelphia's was found to be intentionally set and a man is charged with arson in Georgia; the Virginia fire was electrical and the other two remain under investigation. The mix of causes supports checking both overnight security and electrical and sprinkler systems at every center.",
+    "sourceName": "heartlandernews.com",
+    "sourceUrl": "https://heartlandernews.com/5-u-s-churches-damaged-by-fires-this-month-as-christmas-approaches/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 816,
+    "category": "national",
+    "title": "‘They spew hate’: Texas Muslims on edge after mosque attacks and Islamophobic threats",
+    "summary": "The Guardian reports that Muslim communities across Texas remain on edge after suspected arson badly damaged two Rio Grande Valley mosques this month. The North Texas Islamic Council says local mosques documented five credible threats in December. Texas centers should keep heightened security in place and report every threat to police.",
+    "sourceName": "www.theguardian.com",
+    "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/26/texas-muslims-islamphobia",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "Texas",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 817,
+    "category": "local",
+    "title": "Weekend 'youth curfew' in effect at Memorial City Mall",
+    "summary": "Memorial City Mall required anyone under 18 to be with an adult on December 26 and 27 after social media posts about an unauthorized gathering. It follows a December 19-20 weekend \"teen takeover\" at Discovery Green that drew at least 300 minors, with fights and one arrest. Families should know these gatherings can form quickly, and centers should watch for posts naming nearby venues.",
+    "sourceName": "www.fox26houston.com",
+    "sourceUrl": "https://www.fox26houston.com/news/memorial-city-mall-curfew-december-2026",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 7
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 8
+      },
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 8
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 11
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 16
+      },
+      {
+        "id": 77,
+        "name": "Harvest Green",
+        "miles": 17
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 818,
+    "category": "local",
+    "title": "Man killed on Christmas Day in shooting in southeast Houston, police investigating possible celebratory gunfire",
+    "summary": "A man was killed at about 5 p.m. on Christmas Day when a bullet came through a second-floor window of a southeast Houston home. Police are looking at whether it was celebratory gunfire, which is not confirmed, and no one is in custody. With New Year's Eve days away, centers should keep evening gatherings indoors around midnight.",
+    "sourceName": "www.click2houston.com",
+    "sourceUrl": "https://www.click2houston.com/news/local/2026/12/26/man-killed-in-shooting-in-southeast-houston-police-investigating-possible-celebratory-gunfire/",
+    "dateLabel": "Dec 25, 2026",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 84,
+        "name": "Clear Lake",
+        "miles": 10
+      },
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 10
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 819,
+    "category": "events",
+    "title": "Celebrate the Holidays in Downtown San Antonio",
+    "summary": "San Antonio's free official New Year's Eve party, Celebrate SA, runs downtown from 6 p.m. to midnight on December 31, with live music, rides and fireworks. The city directs visitors to its downtown travel page for closures and parking. Members should plan for heavy traffic downtown that night.",
+    "sourceName": "www.sa.gov",
+    "sourceUrl": "https://www.sa.gov/Directory/News-Releases/Celebrate-the-Holidays-in-Downtown-San-Antonio-2026",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "San Antonio, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 88,
+        "name": "San Antonio",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 820,
+    "category": "events",
+    "title": "New Year’s Eve in Austin, 2026: the city’s countdown, shows, parties, and New Year’s Day",
+    "summary": "Austin's free New Year's Eve celebration opens at 6 p.m. December 31 at Auditorium Shores, with fireworks at midnight. West Riverside Drive closes from 9 a.m., and the South First Street Bridge closes from 8 p.m., with roads expected to reopen by about 1:30 a.m. The Austin centers should share detours with members for that evening.",
+    "sourceName": "theaustinnewsletter.com",
+    "sourceUrl": "https://theaustinnewsletter.com/guides/new-years-eve-in-austin",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Austin, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 87,
+        "name": "Austin Downtown",
+        "miles": 2
+      },
+      {
+        "id": 89,
+        "name": "Austin South",
+        "miles": 7
+      },
+      {
+        "id": 86,
+        "name": "Austin Main (Cedar Park)",
+        "miles": 17
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
     "id": 776,
     "category": "local",
     "title": "San Antonio rallies around halal restaurant facing wave of hate",

@@ -1,5 +1,83 @@
 [
   {
+    "id": 798,
+    "category": "national",
+    "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",
+    "summary": "Roya News reports that mosques across the U.S. are adding armed guards at Friday prayers, police patrols and cameras after the December 11 Milwaukee mosque shooting. CAIR and the North American Islamic Trust urged mosques to request police presence on Fridays, though some leaders have struggled to get security grants. Centers can compare their own Friday coverage with these steps.",
+    "sourceName": "en.royanews.tv",
+    "sourceUrl": "https://en.royanews.tv/news/77646/US-mosques-boost-security-with-armed-guards-following-deadly-Milwaukee-shooting",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 799,
+    "category": "national",
+    "title": "5 U.S. churches damaged by fires this month as Christmas approaches",
+    "summary": "Fires damaged five U.S. churches between December 7 and 16, in Pennsylvania (two), Massachusetts, Virginia and Georgia. Philadelphia's was found to be intentionally set and a man is charged with arson in Georgia; the Virginia fire was electrical and the other two remain under investigation. The mix of causes supports checking both overnight security and electrical and sprinkler systems at every center.",
+    "sourceName": "heartlandernews.com",
+    "sourceUrl": "https://heartlandernews.com/5-u-s-churches-damaged-by-fires-this-month-as-christmas-approaches/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 800,
+    "category": "local",
+    "title": "Man in Santa suit leaves anti-Muslim messages at 2 Bolingbrook businesses on Christmas Day",
+    "summary": "Security video shows a person in an apparent Santa suit leaving an item at Barka Halal Market early on Christmas Day, where staff found a sign with an anti-Muslim message and what they believed was feces. A second business in the same strip mall was also targeted. Bolingbrook police are investigating, and CAIR-Chicago wants the FBI to treat it as a hate crime. Nearby centers should check entrances each morning and save overnight video.",
+    "sourceName": "www.cbsnews.com",
+    "sourceUrl": "https://www.cbsnews.com/chicago/news/anti-muslim-messages-left-2-bolingbrook-businesses/",
+    "dateLabel": "Dec 25, 2026",
+    "locality": "Bolingbrook, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 72,
+        "name": "Naperville",
+        "miles": 8
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 801,
+    "category": "events",
+    "title": "Chicago Plans Free Overnight Transit and River Bridge Closures for New Year's Eve Fireworks",
+    "summary": "Chicago will hold fireworks at Navy Pier and along the Chicago River on December 31, with a national TV broadcast from the pier. Six downtown bridges close fully from 11:30 p.m. to 12:30 a.m., with partial closures from 4:30 p.m., and CTA rides are free from 10 p.m. to 4 a.m. Expect crowds, detours and bag checks downtown.",
+    "sourceName": "travelprnews.com",
+    "sourceUrl": "https://travelprnews.com/article/chicago-plans-free-overnight-transit-and-river-bridge-closures-for-new-years-eve-fireworks/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Chicago, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 7
+      },
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 16
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
     "id": 785,
     "category": "national",
     "title": "Edwardsville restaurant owners harassed by callers amid national surge in anti-Muslim hate",

@@ -1,5 +1,126 @@
 [
   {
+    "id": 821,
+    "category": "national",
+    "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",
+    "summary": "Roya News reports that mosques across the U.S. are adding armed guards at Friday prayers, police patrols and cameras after the December 11 Milwaukee mosque shooting. CAIR and the North American Islamic Trust urged mosques to request police presence on Fridays, though some leaders have struggled to get security grants. Centers can compare their own Friday coverage with these steps.",
+    "sourceName": "en.royanews.tv",
+    "sourceUrl": "https://en.royanews.tv/news/77646/US-mosques-boost-security-with-armed-guards-following-deadly-Milwaukee-shooting",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 822,
+    "category": "national",
+    "title": "5 U.S. churches damaged by fires this month as Christmas approaches",
+    "summary": "Fires damaged five U.S. churches between December 7 and 16, in Pennsylvania (two), Massachusetts, Virginia and Georgia. Philadelphia's was found to be intentionally set and a man is charged with arson in Georgia; the Virginia fire was electrical and the other two remain under investigation. The mix of causes supports checking both overnight security and electrical and sprinkler systems at every center.",
+    "sourceName": "heartlandernews.com",
+    "sourceUrl": "https://heartlandernews.com/5-u-s-churches-damaged-by-fires-this-month-as-christmas-approaches/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 823,
+    "category": "weather",
+    "title": "California braces for major storms, flooding and Sierra snow",
+    "summary": "After a short break on December 27, up to three more storms could reach California between December 28 and early January. The Los Angeles lowlands could get 3 to 6 inches of rain and the mountains 6 to 12 inches, with rain chances of 60 to 80 percent each day from December 30 to January 2. Centers should clear drains, check roofs and confirm backup plans for New Year's programs.",
+    "sourceName": "www.aol.com",
+    "sourceUrl": "https://www.aol.com/articles/california-braces-major-storms-flooding-162308000.html",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "California",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 0
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 0
+      },
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 0
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 0
+      },
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 0
+      },
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 824,
+    "category": "weather",
+    "title": "Huge waves and peak king tides flood Bay Area shoreline roads as Saturday storm triggers street closures",
+    "summary": "King tides and a storm flooded shoreline roads around San Francisco Bay on Saturday, including low-lying parts of Mill Valley and Sausalito, and led to local street closures. A High Surf Advisory runs through Sunday afternoon and another storm is expected early next week. Members of the Marin and Alameda centers should avoid flooded shoreline routes.",
+    "sourceName": "thebayareabrief.com",
+    "sourceUrl": "https://thebayareabrief.com/articles/bay-area-huge-waves-king-tides-flood-roads-street-closures-saturday-storm-dec-26-2026",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "Marin County, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 15
+      },
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 16
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 825,
+    "category": "weather",
+    "title": "Seattle's South Park hit by holiday King Tide flooding as Duwamish River levels climb",
+    "summary": "King tides flooded Seattle's South Park neighborhood on Saturday, with the peak at about 7:30 a.m. The city closed a flood wall, set up pumps and handed out sandbags, and says the risk stays elevated through Wednesday, December 30. Members traveling through the Duwamish area should check road conditions around morning high tides.",
+    "sourceName": "mynorthwest.com",
+    "sourceUrl": "https://mynorthwest.com/local/seattles-south-park-hit-by-holiday-king-tide-flooding-as-duwamish-river-levels-climb/4316101",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "Seattle, WA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 63,
+        "name": "Seattle",
+        "miles": 14
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
     "id": 788,
     "category": "weather",
     "title": "King tides, post-Christmas Day storm could create dangerous flooding on Saturday",

@@ -1,5 +1,161 @@
 [
   {
+    "id": 802,
+    "category": "national",
+    "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",
+    "summary": "Roya News reports that mosques across the U.S. are adding armed guards at Friday prayers, police patrols and cameras after the December 11 Milwaukee mosque shooting. CAIR and the North American Islamic Trust urged mosques to request police presence on Fridays, though some leaders have struggled to get security grants. Centers can compare their own Friday coverage with these steps.",
+    "sourceName": "en.royanews.tv",
+    "sourceUrl": "https://en.royanews.tv/news/77646/US-mosques-boost-security-with-armed-guards-following-deadly-Milwaukee-shooting",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 803,
+    "category": "national",
+    "title": "5 U.S. churches damaged by fires this month as Christmas approaches",
+    "summary": "Fires damaged five U.S. churches between December 7 and 16, in Pennsylvania (two), Massachusetts, Virginia and Georgia. Philadelphia's was found to be intentionally set and a man is charged with arson in Georgia; the Virginia fire was electrical and the other two remain under investigation. The mix of causes supports checking both overnight security and electrical and sprinkler systems at every center.",
+    "sourceName": "heartlandernews.com",
+    "sourceUrl": "https://heartlandernews.com/5-u-s-churches-damaged-by-fires-this-month-as-christmas-approaches/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 804,
+    "category": "local",
+    "title": "Shooting at NJ American Dream Mall leads to evacuation; police say nobody in custody",
+    "summary": "New Jersey State Police say one of three men fired at least one round inside the American Dream mall at about 7:35 p.m. Saturday, sending shoppers fleeing. No injuries were reported, the building was cleared at about 12:37 a.m., and the shooter had not been caught. It shows how fast a crowd can panic, so centers should review evacuation and shelter steps before holiday gatherings.",
+    "sourceName": "abc7.com",
+    "sourceUrl": "https://abc7.com/story/american-dream-mall-shooting-gunfire-jd-sports-east-rutherford-new-jersey-leads-evacuation-police-say-shooter-not-custody/20199318/",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "East Rutherford, NJ",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 12
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 13
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 19
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 805,
+    "category": "weather",
+    "title": "Major nor'easter forecast to bring heavy rain from Washington to Boston and heavy snow inland, U.S.",
+    "summary": "A nor'easter is forecast from Sunday night, December 27, into Tuesday, with the heaviest rain in New Jersey on Monday. New Jersey could get 1.5 to 2.5 inches on already swollen rivers, and eastern Massachusetts has a High Wind Warning for gusts up to 65 mph from 10 a.m. to 10 p.m. Monday. Centers should check drains, basements and backup power, and be ready to move Monday programs online.",
+    "sourceName": "watchers.news",
+    "sourceUrl": "https://watchers.news/2026/12/27/major-noreaster-forecast-to-bring-heavy-rain-from-washington-to-boston-and-heavy-snow-inland-u-s",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Washington, DC to Boston, MA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 806,
+    "category": "weather",
+    "title": "Nor'easter brings flooding rain and 60 mph wind gusts to DMV as holiday travelers return",
+    "summary": "Fairfax County is under a Flood Watch from 1 a.m. to 7 p.m. Monday, December 28, and a High Wind Watch. Forecasters expect 1.5 to 2.5 inches of rain, up to 4 inches in spots, with gusts of 40 to 60 mph strongest from mid-morning to mid-afternoon. The Fairfax center should plan for outages, downed trees and flooded roads on Monday.",
+    "sourceName": "www.fox5dc.com",
+    "sourceUrl": "https://www.fox5dc.com/news/dc-area-noreaster-flood-high-wind-watches-dec-27-28",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Fairfax, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 807,
+    "category": "weather",
+    "title": "Virginia Storm: Richmond, Norfolk and Virginia Beach Under a Flood Watch From Sunday Night",
+    "summary": "Richmond and neighboring Henrico County are under a flood watch from 7 p.m. Sunday, December 27, to 1 p.m. Monday, with about 2 inches of rain expected, mostly overnight. The James River was just above flood level on Saturday and is forecast to rise again. The Glen Allen center should check drainage and warn members about flooded roads early Monday.",
+    "sourceName": "adigitalboom.com",
+    "sourceUrl": "https://adigitalboom.com/news/virginia-storm-forecast/",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "Richmond, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 43,
+        "name": "Richmond Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
     "id": 786,
     "category": "local",
     "title": "New York prosecutor charges 31-year-old man with hate crimes after vandalism of Catholic church",

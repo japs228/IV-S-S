@@ -1,5 +1,61 @@
 [
   {
+    "id": 795,
+    "category": "national",
+    "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",
+    "summary": "Roya News reports that mosques across the U.S. are adding armed guards at Friday prayers, police patrols and cameras after the December 11 Milwaukee mosque shooting. CAIR and the North American Islamic Trust urged mosques to request police presence on Fridays, though some leaders have struggled to get security grants. Centers can compare their own Friday coverage with these steps.",
+    "sourceName": "en.royanews.tv",
+    "sourceUrl": "https://en.royanews.tv/news/77646/US-mosques-boost-security-with-armed-guards-following-deadly-Milwaukee-shooting",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 796,
+    "category": "national",
+    "title": "5 U.S. churches damaged by fires this month as Christmas approaches",
+    "summary": "Fires damaged five U.S. churches between December 7 and 16, in Pennsylvania (two), Massachusetts, Virginia and Georgia. Philadelphia's was found to be intentionally set and a man is charged with arson in Georgia; the Virginia fire was electrical and the other two remain under investigation. The mix of causes supports checking both overnight security and electrical and sprinkler systems at every center.",
+    "sourceName": "heartlandernews.com",
+    "sourceUrl": "https://heartlandernews.com/5-u-s-churches-damaged-by-fires-this-month-as-christmas-approaches/",
+    "dateLabel": "Dec 23, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-27"
+  },
+  {
+    "id": 797,
+    "category": "events",
+    "title": "Fort Lauderdale's New Year's Eve road closures start Dec. 30 on SW Second Street",
+    "summary": "The free Orange Bowl Downtown Countdown runs from 4:30 p.m. December 31 to 1 a.m. at SW Second Street and Fifth Avenue. Closures begin at 7 a.m. December 30, expand December 31, and lift at 9 a.m. January 1. Centers should allow extra travel time and avoid downtown that evening.",
+    "sourceName": "ftlreview.com",
+    "sourceUrl": "https://ftlreview.com/city/fort-lauderdale-new-years-eve-downtown-countdown-road-closures-2026/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Fort Lauderdale, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 30,
+        "name": "Fort Lauderdale",
+        "miles": 11
+      },
+      {
+        "id": 32,
+        "name": "Miami HQ",
+        "miles": 12
+      }
+    ],
+    "addedAt": "2026-12-27"
+  },
+  {
     "id": 784,
     "category": "weather",
     "title": "Florida faces another freeze after unusually cold Christmas",
