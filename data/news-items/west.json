@@ -1,5 +1,165 @@
 [
   {
+    "id": 832,
+    "category": "national",
+    "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",
+    "summary": "Six people were taken to the hospital after a shooting shortly after 5 p.m. Sunday, December 27, at a Sikh temple (gurdwara) in French Camp, California, near Stockton. The San Joaquin County Sheriff's Office arrested one person; early reports say it appears targeted and isolated, and no motive has been released. It happened with many people inside, so centers should review entry control and medical response for large gatherings.",
+    "sourceName": "abcnews.com",
+    "sourceUrl": "https://abcnews.com/US/6-hospitalized-after-shooting-sikh-temple-california-sheriff/story?id=139203332",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 839,
+    "category": "national",
+    "title": "Muslim leaders urge tighter mosque security amid rising threats, but grants remain elusive",
+    "summary": "Mosque leaders say they need armed guards, cameras and fencing after the December 11 Milwaukee shooting but are often turned down for security grants, including the San Diego mosque attacked in May. CAIR says Muslim groups received 3.8 percent of $850 million in federal safety grants from January 2017 to May 2026, and counted 89 incidents targeting Islamic institutions through December 17. Centers planning upgrades should prepare grant applications early and not rely on them as the only funding.",
+    "sourceName": "wisconsinwatch.org",
+    "sourceUrl": "https://wisconsinwatch.org/2026/12/muslim-leaders-urge-tighter-mosque-security-amid-rising-threats-but-grants-remain-elusive/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 854,
+    "category": "weather",
+    "title": "Is there a flood watch in Sacramento and the Bay Area? Yes, from Tuesday to Saturday, with 60 mph gusts",
+    "summary": "Flood watches run from Tuesday afternoon, December 29, to 4 a.m. Saturday, January 2, for Sacramento, the Bay Area and the San Joaquin Valley down to Bakersfield. Many Bay Area spots could get 5 to 8 inches of rain, and gusts up to 60 mph are possible Tuesday and Wednesday. Centers should clear drains, secure outdoor items, test backup power and decide early on New Year's Eve programs.",
+    "sourceName": "www.nacionale.com",
+    "sourceUrl": "https://www.nacionale.com/en/articles/is-there-a-flood-watch-sacramento-bay-area-high-wind-watch-tuesday-new-years-storm",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "Sacramento, Bay Area and San Joaquin Valley, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 65,
+        "name": "Sacramento",
+        "miles": 0
+      },
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 0
+      },
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 0
+      },
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 0
+      },
+      {
+        "id": 66,
+        "name": "Visalia",
+        "miles": 0
+      },
+      {
+        "id": 53,
+        "name": "Bakersfield",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 855,
+    "category": "weather",
+    "title": "Southern California Storm: Rain by Day, LA to San Diego",
+    "summary": "A multi-day storm is forecast to bring the greatest flood risk to Southern California on Thursday, December 31, and Friday, January 1. Los Angeles could get 2 to 5 inches, the Pasadena foothills 5 to 8 inches in places, and Orange County and San Diego 2 to 8 inches. No flood watch had been issued for Los Angeles or San Diego as of Sunday night. Officials want people in flood-prone and burned areas ready to leave by Tuesday, so centers should settle New Year's plans now.",
+    "sourceName": "adigitalboom.com",
+    "sourceUrl": "https://adigitalboom.com/news/southern-california-storm-forecast/",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Southern California",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 0
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 0
+      },
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 0
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 0
+      },
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 0
+      },
+      {
+        "id": 62,
+        "name": "San Diego",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 856,
+    "category": "events",
+    "title": "Rose Parade 2027 Weather Forecast: 97 Percent Chance Of Rain As New Year’s Storm Closes In On Pasadena",
+    "summary": "The Rose Parade starts at 8 a.m. Friday, January 1, in Pasadena, with a 97 percent chance of rain. Colorado Boulevard closes at 10 p.m. Thursday, and overnight camping along the route begins that day. The San Gabriel Valley center should expect closed roads, heavy traffic and possible flooding from Thursday noon through Friday afternoon.",
+    "sourceName": "southpasadenan.com",
+    "sourceUrl": "https://southpasadenan.com/rose-parade-2027-weather-forecast-97-percent-chance-of-rain-as-new-years-storm-closes-in-on-pasadena/",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Pasadena, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 7
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 857,
+    "category": "events",
+    "title": "Las Vegas New Year's Eve 2026: Fireworks, Road Closures, Rules and Parties",
+    "summary": "The Las Vegas Strip closes to traffic at 6 p.m. on December 31 and reopens around 2 a.m., with midnight fireworks from nine rooftops and a large downtown party. Buses start detouring around the Strip at 5 p.m. The Las Vegas center should expect heavy traffic nearby and advise members to avoid the Strip corridor that evening.",
+    "sourceName": "busyradar.com",
+    "sourceUrl": "https://busyradar.com/events/las-vegas-new-years-eve-2026-guide/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Las Vegas, NV",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 55,
+        "name": "Las Vegas",
+        "miles": 7
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
     "id": 821,
     "category": "national",
     "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",

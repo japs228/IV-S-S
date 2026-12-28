@@ -1,5 +1,70 @@
 [
   {
+    "id": 830,
+    "category": "national",
+    "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",
+    "summary": "Six people were taken to the hospital after a shooting shortly after 5 p.m. Sunday, December 27, at a Sikh temple (gurdwara) in French Camp, California, near Stockton. The San Joaquin County Sheriff's Office arrested one person; early reports say it appears targeted and isolated, and no motive has been released. It happened with many people inside, so centers should review entry control and medical response for large gatherings.",
+    "sourceName": "abcnews.com",
+    "sourceUrl": "https://abcnews.com/US/6-hospitalized-after-shooting-sikh-temple-california-sheriff/story?id=139203332",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 837,
+    "category": "national",
+    "title": "Muslim leaders urge tighter mosque security amid rising threats, but grants remain elusive",
+    "summary": "Mosque leaders say they need armed guards, cameras and fencing after the December 11 Milwaukee shooting but are often turned down for security grants, including the San Diego mosque attacked in May. CAIR says Muslim groups received 3.8 percent of $850 million in federal safety grants from January 2017 to May 2026, and counted 89 incidents targeting Islamic institutions through December 17. Centers planning upgrades should prepare grant applications early and not rely on them as the only funding.",
+    "sourceName": "wisconsinwatch.org",
+    "sourceUrl": "https://wisconsinwatch.org/2026/12/muslim-leaders-urge-tighter-mosque-security-amid-rising-threats-but-grants-remain-elusive/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 851,
+    "category": "national",
+    "title": "Arson Hits a North Carolina Church on Christmas Eve; West Virginia Pastor Charged With Kidnapping",
+    "summary": "This weekly church security roundup reports that someone threw an object through a window at John Wesley United Methodist Church in Fayetteville, North Carolina, on Christmas Eve and started a fire; a nearby funeral home also burned. A person of interest was being questioned. A separate fire destroyed Covenant Presbyterian Church in Durham on December 26, cause unknown. Centers should check overnight cameras, ground-floor windows and alarm monitoring over the holidays.",
+    "sourceName": "www.christianwarriortraining.com",
+    "sourceUrl": "https://www.christianwarriortraining.com/p/arson-hits-a-north-carolina-church",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Fayetteville, NC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 852,
+    "category": "local",
+    "title": "Rep.-elect urges action after Wolfchase fight",
+    "summary": "A fight at Wolfchase Galleria in Memphis on Saturday, December 26, led dozens of people to evacuate the mall. Police detained five teens, ages 15 and 16. Witnesses said a gun was pulled, but police did not report a gun or a shooting. The mall is within 20 miles of the Memphis center; large teen disturbances hit several U.S. malls the same day.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/articles/rep-elect-urges-action-wolfchase-235440222.html",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "Memphis, TN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 20,
+        "name": "Memphis",
+        "miles": 14
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
     "id": 808,
     "category": "national",
     "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",

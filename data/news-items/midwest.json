@@ -1,5 +1,102 @@
 [
   {
+    "id": 828,
+    "category": "national",
+    "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",
+    "summary": "Six people were taken to the hospital after a shooting shortly after 5 p.m. Sunday, December 27, at a Sikh temple (gurdwara) in French Camp, California, near Stockton. The San Joaquin County Sheriff's Office arrested one person; early reports say it appears targeted and isolated, and no motive has been released. It happened with many people inside, so centers should review entry control and medical response for large gatherings.",
+    "sourceName": "abcnews.com",
+    "sourceUrl": "https://abcnews.com/US/6-hospitalized-after-shooting-sikh-temple-california-sheriff/story?id=139203332",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 835,
+    "category": "national",
+    "title": "Muslim leaders urge tighter mosque security amid rising threats, but grants remain elusive",
+    "summary": "Mosque leaders say they need armed guards, cameras and fencing after the December 11 Milwaukee shooting but are often turned down for security grants, including the San Diego mosque attacked in May. CAIR says Muslim groups received 3.8 percent of $850 million in federal safety grants from January 2017 to May 2026, and counted 89 incidents targeting Islamic institutions through December 17. Centers planning upgrades should prepare grant applications early and not rely on them as the only funding.",
+    "sourceName": "wisconsinwatch.org",
+    "sourceUrl": "https://wisconsinwatch.org/2026/12/muslim-leaders-urge-tighter-mosque-security-amid-rising-threats-but-grants-remain-elusive/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 843,
+    "category": "local",
+    "title": "Chicago law firm Romanucci and Blandin to represent Milwaukee mosque shooting victims",
+    "summary": "A Chicago law firm will represent the mother of David Dawood Alston, 21, the volunteer guard killed in the December 11 attack on the Milwaukee Islamic Dawah Center, and a second guard who was wounded. The gunman wore body armor marked with a swastika and opened fire outside while people prayed inside. The case may bring more public detail about the attack and keep attention on how mosques protect guards and entrances.",
+    "sourceName": "chicago.suntimes.com",
+    "sourceUrl": "https://chicago.suntimes.com/news/2026/12/27/chicago-law-firm-to-represent-milwaukee-mosque-shooting-victims",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 76,
+        "name": "Milwaukee",
+        "miles": 6
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 844,
+    "category": "local",
+    "title": "Minnesota outlet mall shooting leaves man dead, suspect arrested",
+    "summary": "A 47-year-old man was shot and killed around 7:12 p.m. Saturday, December 26, in the parking lot of Twin Cities Premium Outlets in Eagan after a fight that began inside a store. A 25-year-old suspect surrendered that night and was booked on a murder charge. Police say the two did not appear to know each other. The mall is within 20 miles of the Minneapolis center.",
+    "sourceName": "abcnews.com",
+    "sourceUrl": "https://abcnews.com/US/minnesota-outlet-mall-shooting-leaves-man-dead-suspect/story?id=139198063",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "Eagan, MN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 75,
+        "name": "Minneapolis",
+        "miles": 9
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 845,
+    "category": "local",
+    "title": "6 dead, 10 hurt in shootings across Chicago during Christmas weekend, according to CPD",
+    "summary": "Chicago police report at least six people killed and others wounded in shootings across the city from December 23 over the Christmas weekend. Most cases had no arrests when reported. None is linked to a house of worship, but members attending evening programs should stay alert when arriving and leaving.",
+    "sourceName": "www.cbsnews.com",
+    "sourceUrl": "https://www.cbsnews.com/chicago/news/shootings-across-chicago-during-christmas-weekend-dec-23-to-28/",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "Chicago, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 8
+      },
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 17
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
     "id": 798,
     "category": "national",
     "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",

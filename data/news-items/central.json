@@ -1,5 +1,55 @@
 [
   {
+    "id": 826,
+    "category": "national",
+    "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",
+    "summary": "Six people were taken to the hospital after a shooting shortly after 5 p.m. Sunday, December 27, at a Sikh temple (gurdwara) in French Camp, California, near Stockton. The San Joaquin County Sheriff's Office arrested one person; early reports say it appears targeted and isolated, and no motive has been released. It happened with many people inside, so centers should review entry control and medical response for large gatherings.",
+    "sourceName": "abcnews.com",
+    "sourceUrl": "https://abcnews.com/US/6-hospitalized-after-shooting-sikh-temple-california-sheriff/story?id=139203332",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 833,
+    "category": "national",
+    "title": "Muslim leaders urge tighter mosque security amid rising threats, but grants remain elusive",
+    "summary": "Mosque leaders say they need armed guards, cameras and fencing after the December 11 Milwaukee shooting but are often turned down for security grants, including the San Diego mosque attacked in May. CAIR says Muslim groups received 3.8 percent of $850 million in federal safety grants from January 2017 to May 2026, and counted 89 incidents targeting Islamic institutions through December 17. Centers planning upgrades should prepare grant applications early and not rely on them as the only funding.",
+    "sourceName": "wisconsinwatch.org",
+    "sourceUrl": "https://wisconsinwatch.org/2026/12/muslim-leaders-urge-tighter-mosque-security-amid-rising-threats-but-grants-remain-elusive/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 840,
+    "category": "events",
+    "title": "Denver Sets Two New Year's Eve Fireworks Shows With Free Transit Overnight",
+    "summary": "Downtown Denver will hold free fireworks at 9 p.m. and midnight on December 31, with 16th Street the suggested viewing area. Buses and trains are free from 7 p.m. to 7 a.m. Expect heavy crowds and slow traffic downtown; members of the Denver center traveling that way should plan extra time.",
+    "sourceName": "travelprnews.com",
+    "sourceUrl": "https://travelprnews.com/article/denver-sets-two-new-years-eve-fireworks-shows-with-free-transit-overnight/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Denver, CO",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 2,
+        "name": "Denver",
+        "miles": 13
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
     "id": 791,
     "category": "national",
     "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",

@@ -1,5 +1,76 @@
 [
   {
+    "id": 827,
+    "category": "national",
+    "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",
+    "summary": "Six people were taken to the hospital after a shooting shortly after 5 p.m. Sunday, December 27, at a Sikh temple (gurdwara) in French Camp, California, near Stockton. The San Joaquin County Sheriff's Office arrested one person; early reports say it appears targeted and isolated, and no motive has been released. It happened with many people inside, so centers should review entry control and medical response for large gatherings.",
+    "sourceName": "abcnews.com",
+    "sourceUrl": "https://abcnews.com/US/6-hospitalized-after-shooting-sikh-temple-california-sheriff/story?id=139203332",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 834,
+    "category": "national",
+    "title": "Muslim leaders urge tighter mosque security amid rising threats, but grants remain elusive",
+    "summary": "Mosque leaders say they need armed guards, cameras and fencing after the December 11 Milwaukee shooting but are often turned down for security grants, including the San Diego mosque attacked in May. CAIR says Muslim groups received 3.8 percent of $850 million in federal safety grants from January 2017 to May 2026, and counted 89 incidents targeting Islamic institutions through December 17. Centers planning upgrades should prepare grant applications early and not rely on them as the only funding.",
+    "sourceName": "wisconsinwatch.org",
+    "sourceUrl": "https://wisconsinwatch.org/2026/12/muslim-leaders-urge-tighter-mosque-security-amid-rising-threats-but-grants-remain-elusive/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 841,
+    "category": "local",
+    "title": "Boynton Beach man arrested after allegedly threatening to burn down Delray Beach church",
+    "summary": "A 34-year-old Boynton Beach man was arrested December 17 after a church member said he circled the parking lot of Our Lady of Perpetual Help in Delray Beach on December 13, got out with a lighter and threatened to burn down that church and other Catholic churches. About 20 young adults were rehearsing for a holiday performance. He denies making the threat. It is a reminder to watch parking lots and report repeat visitors during youth programs.",
+    "sourceName": "www.wpbf.com",
+    "sourceUrl": "https://www.wpbf.com/article/delray-beach-church-burn-threat-boynton-beach-man/74749073",
+    "dateLabel": "Dec 19, 2026",
+    "locality": "Delray Beach, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 30,
+        "name": "Fort Lauderdale",
+        "miles": 18
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 842,
+    "category": "events",
+    "title": "ICON Park’s New Year’s Eve: Noon Balloons or Midnight Beach Balls?",
+    "summary": "ICON Park on International Drive in Orlando will host a free outdoor party from 7 p.m. on December 31 with a midnight beach ball drop. Parking is free, but the report warns that finding a space and leaving after the countdown may take time. The Orlando center is close by, so evening programs should allow for heavy traffic.",
+    "sourceName": "deeparrival.com",
+    "sourceUrl": "https://deeparrival.com/news/icon-park-orlando-new-years-eve-beach-ball-drop-december-2026/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Orlando, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 28,
+        "name": "Orlando",
+        "miles": 3
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
     "id": 795,
     "category": "national",
     "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",

@@ -1,5 +1,80 @@
 [
   {
+    "id": 831,
+    "category": "national",
+    "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",
+    "summary": "Six people were taken to the hospital after a shooting shortly after 5 p.m. Sunday, December 27, at a Sikh temple (gurdwara) in French Camp, California, near Stockton. The San Joaquin County Sheriff's Office arrested one person; early reports say it appears targeted and isolated, and no motive has been released. It happened with many people inside, so centers should review entry control and medical response for large gatherings.",
+    "sourceName": "abcnews.com",
+    "sourceUrl": "https://abcnews.com/US/6-hospitalized-after-shooting-sikh-temple-california-sheriff/story?id=139203332",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 838,
+    "category": "national",
+    "title": "Muslim leaders urge tighter mosque security amid rising threats, but grants remain elusive",
+    "summary": "Mosque leaders say they need armed guards, cameras and fencing after the December 11 Milwaukee shooting but are often turned down for security grants, including the San Diego mosque attacked in May. CAIR says Muslim groups received 3.8 percent of $850 million in federal safety grants from January 2017 to May 2026, and counted 89 incidents targeting Islamic institutions through December 17. Centers planning upgrades should prepare grant applications early and not rely on them as the only funding.",
+    "sourceName": "wisconsinwatch.org",
+    "sourceUrl": "https://wisconsinwatch.org/2026/12/muslim-leaders-urge-tighter-mosque-security-amid-rising-threats-but-grants-remain-elusive/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 853,
+    "category": "local",
+    "title": "1 killed, 3 others wounded in shooting during possible robbery at west Houston apartment",
+    "summary": "One person was killed and three were wounded around 5:30 p.m. Saturday, December 26, at an apartment complex in the 3400 block of Walnut Bend Lane in west Houston. Police say everyone involved is 16 to 18 and that it may have been a robbery; two suspects were in custody and two were still at large when reported. Several Houston centers are within 20 miles, so members should stay alert in parking areas in the evening.",
+    "sourceName": "www.click2houston.com",
+    "sourceUrl": "https://www.click2houston.com/news/local/2026/12/27/teen-killed-3-others-wounded-in-shooting-during-possible-robbery-at-west-houston-apartment/",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 5
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 9
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 9
+      },
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 11
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 11
+      },
+      {
+        "id": 77,
+        "name": "Harvest Green",
+        "miles": 14
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
     "id": 814,
     "category": "national",
     "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",

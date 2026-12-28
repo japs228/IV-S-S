@@ -1,5 +1,217 @@
 [
   {
+    "id": 829,
+    "category": "national",
+    "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",
+    "summary": "Six people were taken to the hospital after a shooting shortly after 5 p.m. Sunday, December 27, at a Sikh temple (gurdwara) in French Camp, California, near Stockton. The San Joaquin County Sheriff's Office arrested one person; early reports say it appears targeted and isolated, and no motive has been released. It happened with many people inside, so centers should review entry control and medical response for large gatherings.",
+    "sourceName": "abcnews.com",
+    "sourceUrl": "https://abcnews.com/US/6-hospitalized-after-shooting-sikh-temple-california-sheriff/story?id=139203332",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 836,
+    "category": "national",
+    "title": "Muslim leaders urge tighter mosque security amid rising threats, but grants remain elusive",
+    "summary": "Mosque leaders say they need armed guards, cameras and fencing after the December 11 Milwaukee shooting but are often turned down for security grants, including the San Diego mosque attacked in May. CAIR says Muslim groups received 3.8 percent of $850 million in federal safety grants from January 2017 to May 2026, and counted 89 incidents targeting Islamic institutions through December 17. Centers planning upgrades should prepare grant applications early and not rely on them as the only funding.",
+    "sourceName": "wisconsinwatch.org",
+    "sourceUrl": "https://wisconsinwatch.org/2026/12/muslim-leaders-urge-tighter-mosque-security-amid-rising-threats-but-grants-remain-elusive/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 846,
+    "category": "weather",
+    "title": "East Coast storm to become bomb cyclone with winds, flooding",
+    "summary": "The nor'easter peaks Monday, December 28, with 1 to 4 inches of rain, damaging winds and coastal flooding from North Carolina to New England, easing Tuesday. High wind warnings cover the I-95 corridor from Maryland to coastal Maine, flood watches cover about 65 million people, and more than 300,000 customers had already lost power. Centers in the path should check power, drains and trees, and confirm evening programs before members travel.",
+    "sourceName": "weather.com",
+    "sourceUrl": "https://weather.com/2026/12/28/sports-recreation/ski/noreaster-bomb-cyclone-winds-flooding-northeast",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Mid-Atlantic to New England",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 46,
+        "name": "Westport Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 847,
+    "category": "weather",
+    "title": "Thousands without power across DMV as strong winds and rain move through",
+    "summary": "The nor'easter cut power to thousands in Northern Virginia and Maryland early Monday, December 28. As of 4:45 a.m., Dominion Energy showed more than 4,000 customers out in Northern Virginia, including 1,133 in Fairfax County, and Pepco reported about 1,200 out in Montgomery County. The Fairfax center should confirm power and check for flooded roads before opening.",
+    "sourceName": "wjla.com",
+    "sourceUrl": "https://wjla.com/news/local/thousands-without-power-dmv-northern-virginia-maryland-strong-winds-rain-powerful-wind-gusts-fairfax-stafford-downed-trees-damages-impact-dc-outages-lines-pepco-dominion",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Fairfax County, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 848,
+    "category": "local",
+    "title": "Police Investigate Vandalism of Historic Nativity Scene at New York City Church",
+    "summary": "Video shows a man jumping a fence at the Church of St. Anthony of Padua in SoHo, Manhattan, around 2 a.m. on Christmas Day, then taking and smashing the Baby Jesus figure from the nativity scene. A city councilwoman asked police to look at it as a possible hate crime; the pastor said the man may have been in a mental health crisis. No arrest had been made as of Saturday. The church had been hit twice before, which shows the value of better cameras and lighting on outdoor displays.",
+    "sourceName": "frnt.com",
+    "sourceUrl": "https://frnt.com/story/108284/police-investigate-vandalism-of-historic-nativity-scene-at-new-york-city-church",
+    "dateLabel": "Dec 26, 2026",
+    "locality": "New York, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 2
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 6
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 16
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 849,
+    "category": "local",
+    "title": "Christmas Eve fire leaves Christ the Redeemer Church in Pelham without use of its buildings",
+    "summary": "A fire broke out in the library of Christ the Redeemer Church in Pelham, New York, during Christmas Eve Family Mass. The library was destroyed, and the office and parish hall may stay closed for most of 2027. The report gives no cause. Because the building was full, it is a useful prompt to check exits, alarms and evacuation roles before large services.",
+    "sourceName": "westchester.news12.com",
+    "sourceUrl": "https://westchester.news12.com/2026/12/25/christmas-eve-fire-leaves-christ-the-redeemer-church-in-pelham-without-use-of-its-buildings/A6yjjIA5qN0IVjYM8lrdQ",
+    "dateLabel": "Dec 25, 2026",
+    "locality": "Pelham, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 9
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 13
+      },
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 13
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-28"
+  },
+  {
+    "id": 850,
+    "category": "events",
+    "title": "A 12,350-pound crystal ball, 3,000 pounds of confetti and zero bathrooms: everything to know about the free 2027 Times Square ball drop",
+    "summary": "About 1 million people are expected in Times Square on December 31. Seventh Avenue closes from 42nd to 48th Streets around 4 a.m., Broadway and Seventh close from 38th to 59th around 11 a.m., and Sixth and Eighth Avenues close around 4 p.m. Police screen everyone and ban large bags. Members of the Manhattan center should expect closed streets, packed trains and heavy police presence all day.",
+    "sourceName": "secretnyc.co",
+    "sourceUrl": "https://secretnyc.co/times-square-ball-drop-new-years-eve-guide-2027/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "New York, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 1
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 9
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2026-12-28"
+  },
+  {
     "id": 802,
     "category": "national",
     "title": "US mosques boost security with armed guards following deadly Milwaukee shooting",
