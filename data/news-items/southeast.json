@@ -1,5 +1,84 @@
 [
   {
+    "id": 862,
+    "category": "national",
+    "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",
+    "summary": "One man was killed and five others were wounded in the Sunday, December 27, shooting at a Sikh temple (gurdwara) in French Camp, California, where hundreds had gathered for a remembrance week. The sheriff's office says it was an isolated incident with no sign that the Sikh community was targeted. The person first arrested has been released and no one is in custody. An earlier altercation at the temple was not reported to police, so centers should report disputes early and not wait for them to escalate.",
+    "sourceName": "news4jax.com",
+    "sourceUrl": "https://news4jax.com/news/national/2026/12/28/shooting-at-northern-california-sikh-temple-leaves-6-hospitalized",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 869,
+    "category": "national",
+    "title": "Exclusive: Hate crimes jump in multiple categories in 2026",
+    "summary": "Preliminary FBI data for January to November 2026 show anti-Muslim hate crimes up 22.5% to 234, the most for that period since 2017, and anti-Sikh hate crimes up 27.2% to 206, a record. Hate crimes overall fell 9.1% to 9,276, and anti-Jewish incidents fell nearly 18% but are still 55% of religion-based cases. The figures may change and do not yet include the deaths in the San Diego mosque attack or the Milwaukee mosque attack. They support keeping security raised at the centers.",
+    "sourceName": "www.axios.com",
+    "sourceUrl": "https://www.axios.com/2026/12/28/muslim-lds-sikh-hate-crimes-2026",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 876,
+    "category": "agency",
+    "title": "Bomb Threat Guide (CISA and FBI)",
+    "summary": "CISA and the FBI offer a joint guide on preparing for and responding to bomb threats, and it was reported revised on December 8, 2026, a day before emailed threats hit mosques and Islamic schools. A summary of the revised guide says to set up a local police contact in advance, keep the original threat email, train staff on when to search or evacuate, and report threats to 911 and the FBI. Centers can use it to check their own bomb threat plan.",
+    "sourceName": "www.cisa.gov",
+    "sourceUrl": "https://www.cisa.gov/resources-tools/resources/bomb-threat-guide",
+    "dateLabel": "Dec 8, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 886,
+    "category": "local",
+    "title": "Metro Atlanta sees string of vandalism incidents targeting places, symbols of worship",
+    "summary": "Three recent cases in metro Atlanta hit places or symbols of worship. Vandals cut a fence and spray-painted a Sweet Auburn church on Christmas Eve, a public menorah was smashed in Dunwoody, and a burned Quran and two dead pigs were found at the Loganville Islamic Center in late November. The pattern crosses faiths, so Atlanta centers should check fences, cameras and storage buildings.",
+    "sourceName": "www.atlantanewsfirst.com",
+    "sourceUrl": "https://www.atlantanewsfirst.com/2026/12/28/metro-atlanta-sees-string-vandalism-incidents-targeting-places-symbols-worship/",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Atlanta, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 27,
+        "name": "Atlanta HQ",
+        "miles": 6
+      },
+      {
+        "id": 23,
+        "name": "Atlanta Northwest",
+        "miles": 9
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 16
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-29"
+  },
+  {
     "id": 830,
     "category": "national",
     "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",

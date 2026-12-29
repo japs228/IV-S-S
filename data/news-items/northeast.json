@@ -1,5 +1,190 @@
 [
   {
+    "id": 861,
+    "category": "national",
+    "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",
+    "summary": "One man was killed and five others were wounded in the Sunday, December 27, shooting at a Sikh temple (gurdwara) in French Camp, California, where hundreds had gathered for a remembrance week. The sheriff's office says it was an isolated incident with no sign that the Sikh community was targeted. The person first arrested has been released and no one is in custody. An earlier altercation at the temple was not reported to police, so centers should report disputes early and not wait for them to escalate.",
+    "sourceName": "news4jax.com",
+    "sourceUrl": "https://news4jax.com/news/national/2026/12/28/shooting-at-northern-california-sikh-temple-leaves-6-hospitalized",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 868,
+    "category": "national",
+    "title": "Exclusive: Hate crimes jump in multiple categories in 2026",
+    "summary": "Preliminary FBI data for January to November 2026 show anti-Muslim hate crimes up 22.5% to 234, the most for that period since 2017, and anti-Sikh hate crimes up 27.2% to 206, a record. Hate crimes overall fell 9.1% to 9,276, and anti-Jewish incidents fell nearly 18% but are still 55% of religion-based cases. The figures may change and do not yet include the deaths in the San Diego mosque attack or the Milwaukee mosque attack. They support keeping security raised at the centers.",
+    "sourceName": "www.axios.com",
+    "sourceUrl": "https://www.axios.com/2026/12/28/muslim-lds-sikh-hate-crimes-2026",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 875,
+    "category": "agency",
+    "title": "Bomb Threat Guide (CISA and FBI)",
+    "summary": "CISA and the FBI offer a joint guide on preparing for and responding to bomb threats, and it was reported revised on December 8, 2026, a day before emailed threats hit mosques and Islamic schools. A summary of the revised guide says to set up a local police contact in advance, keep the original threat email, train staff on when to search or evacuate, and report threats to 911 and the FBI. Centers can use it to check their own bomb threat plan.",
+    "sourceName": "www.cisa.gov",
+    "sourceUrl": "https://www.cisa.gov/resources-tools/resources/bomb-threat-guide",
+    "dateLabel": "Dec 8, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 882,
+    "category": "local",
+    "title": "Investigation underway after Germantown mosque receives threatening voicemail",
+    "summary": "Philadelphia police are investigating a threatening voicemail left over the weekend at the Masjid Dawah Center in the Germantown neighborhood. The caller made threats aimed at the Muslim faith, and no suspect has been identified. The mosque also received one of the threatening emails sent to dozens of mosques nationwide. Centers should save threatening messages and report them to police right away.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/investigation-underway-germantown-mosque-receives-234930401.html",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 12
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 883,
+    "category": "local",
+    "title": "NYC Muslim leaders press Mamdani team, NYPD for 24-hour mosque security",
+    "summary": "New York City Muslim leaders asked the mayor's team, the NYPD and elected officials for government-funded 24-hour security at mosques and Islamic schools. They also want offices focused on Islamophobia and direct security grants that small mosques can get without a competitive application. The requests were made at a December 13 online meeting. Any new funding could help the New York City centers.",
+    "sourceName": "bushwickdaily.com",
+    "sourceUrl": "https://bushwickdaily.com/politics/nyc-muslim-leaders-press-mamdani-team-nypd-for-24-hour-mosque-security/",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "New York, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 884,
+    "category": "weather",
+    "title": "680,000+ lose power as nor'easter 'bombs out' along East Coast",
+    "summary": "The nor'easter on Monday, December 28, cut power to more than 680,000 homes and businesses, including about 268,000 in Virginia and 68,000 in New Jersey. Many areas got 3 to 7 inches of rain, and flood watches covered Washington, Philadelphia, New York City and Boston. This follows the Christmas Eve storm that also brought flooding and outages, so centers should check for water damage, confirm power and review backup plans.",
+    "sourceName": "weather.com",
+    "sourceUrl": "https://weather.com/2026/12/28/news/weather/liveblogs/east-coast-noreaster-updates",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "U.S. East Coast",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 43,
+        "name": "Richmond Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 50,
+        "name": "Wash DC Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 0
+      },
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 885,
+    "category": "weather",
+    "title": "Crews work to restore power after storms in Richmond area",
+    "summary": "About 21,000 Dominion Energy customers in the Richmond and Tri-Cities areas were still without power at 5 p.m. Monday, December 28, down from a peak near 30,000. Dominion expected most to be restored by the end of Monday, but full repairs could take a couple of days. The Richmond-area center should confirm power before opening and keep people at least 30 feet from downed lines.",
+    "sourceName": "www.12onyourside.com",
+    "sourceUrl": "https://www.12onyourside.com/2026/12/28/crews-work-restore-power-after-storms-richmond-area/",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Richmond, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 43,
+        "name": "Richmond Jamatkhana",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-29"
+  },
+  {
     "id": 829,
     "category": "national",
     "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",

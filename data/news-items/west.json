@@ -1,5 +1,169 @@
 [
   {
+    "id": 864,
+    "category": "national",
+    "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",
+    "summary": "One man was killed and five others were wounded in the Sunday, December 27, shooting at a Sikh temple (gurdwara) in French Camp, California, where hundreds had gathered for a remembrance week. The sheriff's office says it was an isolated incident with no sign that the Sikh community was targeted. The person first arrested has been released and no one is in custody. An earlier altercation at the temple was not reported to police, so centers should report disputes early and not wait for them to escalate.",
+    "sourceName": "news4jax.com",
+    "sourceUrl": "https://news4jax.com/news/national/2026/12/28/shooting-at-northern-california-sikh-temple-leaves-6-hospitalized",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "French Camp, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 871,
+    "category": "national",
+    "title": "Exclusive: Hate crimes jump in multiple categories in 2026",
+    "summary": "Preliminary FBI data for January to November 2026 show anti-Muslim hate crimes up 22.5% to 234, the most for that period since 2017, and anti-Sikh hate crimes up 27.2% to 206, a record. Hate crimes overall fell 9.1% to 9,276, and anti-Jewish incidents fell nearly 18% but are still 55% of religion-based cases. The figures may change and do not yet include the deaths in the San Diego mosque attack or the Milwaukee mosque attack. They support keeping security raised at the centers.",
+    "sourceName": "www.axios.com",
+    "sourceUrl": "https://www.axios.com/2026/12/28/muslim-lds-sikh-hate-crimes-2026",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 878,
+    "category": "agency",
+    "title": "Bomb Threat Guide (CISA and FBI)",
+    "summary": "CISA and the FBI offer a joint guide on preparing for and responding to bomb threats, and it was reported revised on December 8, 2026, a day before emailed threats hit mosques and Islamic schools. A summary of the revised guide says to set up a local police contact in advance, keep the original threat email, train staff on when to search or evacuate, and report threats to 911 and the FBI. Centers can use it to check their own bomb threat plan.",
+    "sourceName": "www.cisa.gov",
+    "sourceUrl": "https://www.cisa.gov/resources-tools/resources/bomb-threat-guide",
+    "dateLabel": "Dec 8, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 888,
+    "category": "local",
+    "title": "San Diego Police failed to respond to mosque attack, new legal claims allege",
+    "summary": "New legal claims say San Diego police did not send officers or warn the Islamic Center of San Diego in time before the May 18 shooting that killed three people. They allege a mother reported her armed son that morning, that the call was rated non-emergency, and that the mosque was never added to a police alert list as promised. Police and the city declined to comment. Centers should confirm they are on their local police alert lists.",
+    "sourceName": "timesofsandiego.com",
+    "sourceUrl": "https://timesofsandiego.com/crime/2026/12/27/san-diego-police-failed-to-respond-to-mosque-attack-new-legal-claim-alleges",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "San Diego, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 62,
+        "name": "San Diego",
+        "miles": 8
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 889,
+    "category": "weather",
+    "title": "Heavy rain, snow and more to hit SoCal this week, drenching New Year's festivities",
+    "summary": "A flood watch now covers Los Angeles, Ventura and Santa Barbara counties from Wednesday, December 30, into Saturday, January 2. The Los Angeles metro area could get 4 to 8 inches of rain and Orange County 5 to 7 inches, with the heaviest rain possibly on New Year's Eve and gusts up to 70 mph in the mountains and foothills. Los Angeles and Orange County centers should decide now on New Year's Eve programs and check drains and roofs.",
+    "sourceName": "laist.com",
+    "sourceUrl": "https://laist.com/news/climate-environment/heavy-rain-snow-socal-new-year",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Southern California",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 0
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 0
+      },
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 0
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 0
+      },
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 890,
+    "category": "weather",
+    "title": "Northern California storm could bring 70 mph gusts to Bay Area, up to 11 feet of snow to Sierra peaks",
+    "summary": "High wind warnings begin at 1 p.m. Tuesday, December 29, in the Sacramento region, where gusts up to 60 mph could bring down trees and cause widespread outages. Gusts could reach 70 mph in the Bay Area. Flood watches run from Tuesday afternoon through early Saturday, and parts of the Sacramento Valley could get more than 4 inches of rain. Centers should secure outdoor items and test backup power before Tuesday afternoon.",
+    "sourceName": "cbsnews.com",
+    "sourceUrl": "https://cbsnews.com/sacramento/news/northern-california-atmospheric-river-new-years",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Sacramento and Bay Area, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 65,
+        "name": "Sacramento",
+        "miles": 0
+      },
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 0
+      },
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 0
+      },
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": 891,
+    "category": "weather",
+    "title": "Seattle Coastal Flood Warning: Homes and Roads Could Flood Tuesday From 6 a.m. to Noon",
+    "summary": "A coastal flood warning covers Seattle and most of Puget Sound from 6 a.m. to noon Tuesday, December 29, when high tide and storm surge could flood low-lying homes and roads. The South Park neighborhood is expected to peak around 9:30 a.m., and some industrial-area streets may stay flooded through Thursday. Members should avoid shoreline roads during morning high tides.",
+    "sourceName": "adigitalboom.com",
+    "sourceUrl": "https://adigitalboom.com/news/seattle-coastal-flooding/",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "Seattle, WA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 63,
+        "name": "Seattle",
+        "miles": 10
+      }
+    ],
+    "addedAt": "2026-12-29"
+  },
+  {
     "id": 832,
     "category": "national",
     "title": "6 hospitalized after shooting at Sikh temple in California: Sheriff",
