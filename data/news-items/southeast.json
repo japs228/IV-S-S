@@ -1,5 +1,46 @@
 [
   {
+    "id": 896,
+    "category": "national",
+    "title": "As anti-Muslim threats rise, a mosque security guard stands watch",
+    "summary": "A Washington Post report from Dar Al-Hijrah mosque in Falls Church, Virginia, describes a congregation on edge after a mailed bomb threat the week before and a man photographing the building in August. It counts more than 100 bomb threats against U.S. Muslim institutions in roughly two months, and says the mosque expects about $300,000 in added security costs in 2027. Security consultants report a surge in calls, so centers seeking guards may face more competition for them.",
+    "sourceName": "spokesman.com",
+    "sourceUrl": "https://spokesman.com/stories/2026/dec/29/as-anti-muslim-threats-rise-a-mosque-security-guar",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Falls Church, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 906,
+    "category": "local",
+    "title": "Small Community of Black Muslims in Rural Georgia Pushes Back After One Man's Viral Video Sparks Harassment",
+    "summary": "Residents of Madinah Village, a Muslim community near Commerce, Georgia, report death threats and harassment after a Florida man filmed a confrontation at their gate on Dec. 13 and posted videos calling the site a \"militia compound.\" Franklin County deputies now patrol regularly and have intercepted several people approaching the property. It shows how online videos can quickly bring hostile visitors to a Muslim site.",
+    "sourceName": "atlantablackstar.com",
+    "sourceUrl": "https://atlantablackstar.com/2026/12/27/black-muslims-in-rural-georgia-push-back-after-viral-video/",
+    "dateLabel": "Dec 27, 2026",
+    "locality": "Commerce, GA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 24,
+        "name": "Atlanta Duluth",
+        "miles": 42
+      },
+      {
+        "id": 25,
+        "name": "Atlanta Northeast",
+        "miles": 47
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
     "id": 862,
     "category": "national",
     "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",

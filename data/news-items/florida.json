@@ -1,5 +1,40 @@
 [
   {
+    "id": 893,
+    "category": "national",
+    "title": "As anti-Muslim threats rise, a mosque security guard stands watch",
+    "summary": "A Washington Post report from Dar Al-Hijrah mosque in Falls Church, Virginia, describes a congregation on edge after a mailed bomb threat the week before and a man photographing the building in August. It counts more than 100 bomb threats against U.S. Muslim institutions in roughly two months, and says the mosque expects about $300,000 in added security costs in 2027. Security consultants report a surge in calls, so centers seeking guards may face more competition for them.",
+    "sourceName": "spokesman.com",
+    "sourceUrl": "https://spokesman.com/stories/2026/dec/29/as-anti-muslim-threats-rise-a-mosque-security-guar",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Falls Church, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 908,
+    "category": "local",
+    "title": "Tampa Police Investigating Shooting",
+    "summary": "Three people were shot shortly before 6 p.m. on Dec. 29 in the 5000 block of North 34th Street in Tampa. Two were taken to the hospital with non-life-threatening injuries and a third arrived there on their own shortly after. Police are still looking for witnesses and have not said what led to the shooting.",
+    "sourceName": "www.tampa.gov",
+    "sourceUrl": "https://www.tampa.gov/news/2026-12/tampa-police-investigating-shooting-200001",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "Tampa, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 31,
+        "name": "Tampa",
+        "miles": 13
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
     "id": 859,
     "category": "national",
     "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",

@@ -1,5 +1,50 @@
 [
   {
+    "id": 897,
+    "category": "national",
+    "title": "As anti-Muslim threats rise, a mosque security guard stands watch",
+    "summary": "A Washington Post report from Dar Al-Hijrah mosque in Falls Church, Virginia, describes a congregation on edge after a mailed bomb threat the week before and a man photographing the building in August. It counts more than 100 bomb threats against U.S. Muslim institutions in roughly two months, and says the mosque expects about $300,000 in added security costs in 2027. Security consultants report a surge in calls, so centers seeking guards may face more competition for them.",
+    "sourceName": "spokesman.com",
+    "sourceUrl": "https://spokesman.com/stories/2026/dec/29/as-anti-muslim-threats-rise-a-mosque-security-guar",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Falls Church, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 910,
+    "category": "events",
+    "title": "New Year's Eve 2027 Celebration and Downtown Safety Tips",
+    "summary": "Austin's New Year's Eve event at Auditorium Shores is expected to draw thousands on Dec. 31. Police say entertainment district streets begin closing at 6 p.m., with vehicle barriers downtown, more visible officers and joint police, fire and EMS teams. Bags are subject to search under a clear bag policy. Expect traffic delays near downtown centers through the evening.",
+    "sourceName": "www.austintexas.gov",
+    "sourceUrl": "https://www.austintexas.gov/police/news/new-years-eve-2027-celebration-and-downtown-safety-tips",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Austin, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 87,
+        "name": "Austin Downtown",
+        "miles": 2
+      },
+      {
+        "id": 89,
+        "name": "Austin South",
+        "miles": 7
+      },
+      {
+        "id": 86,
+        "name": "Austin Main (Cedar Park)",
+        "miles": 17
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
     "id": 863,
     "category": "national",
     "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",

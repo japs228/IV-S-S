@@ -1,5 +1,231 @@
 [
   {
+    "id": 895,
+    "category": "national",
+    "title": "As anti-Muslim threats rise, a mosque security guard stands watch",
+    "summary": "A Washington Post report from Dar Al-Hijrah mosque in Falls Church, Virginia, describes a congregation on edge after a mailed bomb threat the week before and a man photographing the building in August. It counts more than 100 bomb threats against U.S. Muslim institutions in roughly two months, and says the mosque expects about $300,000 in added security costs in 2027. Security consultants report a surge in calls, so centers seeking guards may face more competition for them.",
+    "sourceName": "spokesman.com",
+    "sourceUrl": "https://spokesman.com/stories/2026/dec/29/as-anti-muslim-threats-rise-a-mosque-security-guar",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Falls Church, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 7
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 899,
+    "category": "local",
+    "title": "76-year-old man arrested for allegedly sending hate mail to two Philly mosques",
+    "summary": "Philadelphia police arrested Eugene Charrington, 76, on Monday on two counts each of ethnic intimidation, stalking and harassment. He is accused of mailing derogatory letters, pork and other items to the Center City Mosque (1328 Walnut St.) and Masjid Al-Jamia (4228 Walnut St.) on Dec. 16 and Dec. 19. Police do not believe anyone else was involved. Centers should have a plan for handling suspicious mail and reporting it.",
+    "sourceName": "www.phillyvoice.com",
+    "sourceUrl": "https://www.phillyvoice.com/mosques-hate-mail-pork-philadelphia-arrest/",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 15
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 900,
+    "category": "local",
+    "title": "Muslim leaders press for thorough investigation into 'suspicious' fire at Siddiq's Water Ice",
+    "summary": "A fire on Saturday night damaged the front entrance of a Muslim-owned shop at 938 Market St. in Center City Philadelphia, and inspectors declared it unsafe. The Fire Department has not released a cause or motive. CAIR and the owner fear it may be part of a wave of anti-Muslim intimidation; a mosque blocks away was mailed pork on Dec. 16, and 18 Muslim institutions in Pennsylvania and Delaware received threatening emails this month.",
+    "sourceName": "www.phillyvoice.com",
+    "sourceUrl": "https://www.phillyvoice.com/siddiqs-water-ice-fire-arson-anti-muslim-crime/",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 17
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 901,
+    "category": "local",
+    "title": "Man who smashed baby Jesus statue in NYC charged with hate crime: 'Angry at God'",
+    "summary": "Police charged Tristan Gaynor, 45, on Dec. 28 with burglary, grand larceny and criminal mischief as hate crimes. Security video showed a man climbing the fence of the Church of St. Anthony of Padua in SoHo just after 2 a.m. on Christmas and smashing the baby Jesus figure from its Nativity scene. The case shows the value of overnight cameras at houses of worship during holidays.",
+    "sourceName": "christianpost.com",
+    "sourceUrl": "https://christianpost.com/news/man-who-smashed-baby-jesus-statue-in-nyc-charged-with-hate-crime.html",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "New York, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 2
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 6
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 16
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 902,
+    "category": "local",
+    "title": "Baby Jesus statue stolen from Catholic League Nativity scene in Central Park; NYPD investigating as hate crime",
+    "summary": "A baby Jesus statue bolted to a crib was reported stolen on Sunday from the Catholic League's Nativity scene at Fifth Avenue and 59th Street in Manhattan. The NYPD Hate Crimes Task Force is investigating, and no arrests had been made as of Tuesday. It is the second attack on a Nativity display in Manhattan within days.",
+    "sourceName": "abc7.com",
+    "sourceUrl": "https://abc7.com/story/baby-jesus-statue-stolen-catholic-league-nativity-scene-central-park-nypd-investigating-hate-crime/20204623",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "New York, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 2
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 6
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 10
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 14
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 903,
+    "category": "local",
+    "title": "Two men accused of antisemitic attacks in NYC cite mental-health issues in court",
+    "summary": "Larry Montes is accused of disrupting Shabbat services at Central Synagogue in Manhattan in August, striking a 63-year-old congregant and assaulting a security guard; he faces federal hate-crime and state charges. In a separate case, Alazim Baker, 29, pleaded guilty to a federal hate crime for attacking an Israeli visitor in Manhattan in October 2025. The synagogue case shows how quickly a disruption during services can turn physical.",
+    "sourceName": "www.jns.org",
+    "sourceUrl": "https://www.jns.org/news/u-s-news/two-men-accused-of-antisemitic-attacks-in-nyc-cite-mental-health-issues-in-court",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "New York, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 1
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 6
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 9
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 14
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 904,
+    "category": "local",
+    "title": "Brooklyn church arson case paused after judge finds accused unfit for trial",
+    "summary": "A federal magistrate judge found John Jones, charged with arson over a June fire that badly damaged the South Bushwick Reformed Church in Brooklyn, currently unable to take part in his defense because of mental illness. He was ordered into a Bureau of Prisons facility while the case is assessed. Prosecutors say video shows him buying a lighter nearby and walking around the church before the fire.",
+    "sourceName": "gothamist.com",
+    "sourceUrl": "https://gothamist.com/news/brooklyn-church-arson-case-paused-after-judge-finds-accused-unfit-for-trial",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "Brooklyn, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 4
+      },
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 4
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 7
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 13
+      }
+    ],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 905,
+    "category": "national",
+    "title": "CAIR Md. Joins IMAN Network, Community Partners in Launching Statewide Islamic Schools Alliance to Strengthen Safety, Emergency Preparedness and Coordination",
+    "summary": "Maryland Muslim groups launched SANAD, a statewide alliance of Islamic schools, in response to threats against mosques and Islamic schools nationwide. It will share verified alerts, improve school safety and emergency planning, coordinate with police and help find security grants. Full-time, weekend and early childhood programs can join, so it may be a useful contact for centers in the Washington area.",
+    "sourceName": "www.cair.com",
+    "sourceUrl": "https://www.cair.com/press_releases/cair-md-joins-iman-network-community-partners-in-launching-statewide-islamic-schools-alliance-to-strengthen-safety-emergency-preparedness-and-coordination/",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Maryland",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
     "id": 861,
     "category": "national",
     "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",

@@ -1,5 +1,35 @@
 [
   {
+    "id": 894,
+    "category": "national",
+    "title": "As anti-Muslim threats rise, a mosque security guard stands watch",
+    "summary": "A Washington Post report from Dar Al-Hijrah mosque in Falls Church, Virginia, describes a congregation on edge after a mailed bomb threat the week before and a man photographing the building in August. It counts more than 100 bomb threats against U.S. Muslim institutions in roughly two months, and says the mosque expects about $300,000 in added security costs in 2027. Security consultants report a surge in calls, so centers seeking guards may face more competition for them.",
+    "sourceName": "spokesman.com",
+    "sourceUrl": "https://spokesman.com/stories/2026/dec/29/as-anti-muslim-threats-rise-a-mosque-security-guar",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Falls Church, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 907,
+    "category": "agency",
+    "title": "Jewish, Muslim groups seek more funding for security grants amid rise in hate crimes",
+    "summary": "Illinois faith groups are asking the state for more money for its Nonprofit Security Grant Program, which offers up to $150,000 per organization for security. Funding has fallen from $20 million in 2023 to $5 million in fiscal 2027, and nearly 400 nonprofits have used it. Another round is expected in early 2027, so Illinois centers may want to prepare applications now.",
+    "sourceName": "www.cbsnews.com",
+    "sourceUrl": "https://www.cbsnews.com/chicago/news/jewish-muslim-groups-more-funding-security-grants-hate-crimes/",
+    "dateLabel": "Dec 22, 2026",
+    "locality": "Illinois",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
     "id": 860,
     "category": "national",
     "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",

@@ -1,5 +1,45 @@
 [
   {
+    "id": 892,
+    "category": "national",
+    "title": "As anti-Muslim threats rise, a mosque security guard stands watch",
+    "summary": "A Washington Post report from Dar Al-Hijrah mosque in Falls Church, Virginia, describes a congregation on edge after a mailed bomb threat the week before and a man photographing the building in August. It counts more than 100 bomb threats against U.S. Muslim institutions in roughly two months, and says the mosque expects about $300,000 in added security costs in 2027. Security consultants report a surge in calls, so centers seeking guards may face more competition for them.",
+    "sourceName": "spokesman.com",
+    "sourceUrl": "https://spokesman.com/stories/2026/dec/29/as-anti-muslim-threats-rise-a-mosque-security-guar",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Falls Church, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 909,
+    "category": "local",
+    "title": "UPDATED: 2 minors arrested in police officer shooting case on Garland Road near Lochwood",
+    "summary": "A Dallas police officer was shot in an ambush around 2 a.m. on Dec. 29 while answering a random gunfire call near Garland Road and Flamingo Lane in East Dallas. The officer had surgery and is expected to recover. Two minors were arrested in a traffic stop that afternoon after an all-day search that closed part of Garland Road.",
+    "sourceName": "lakewood.advocatemag.com",
+    "sourceUrl": "https://lakewood.advocatemag.com/dallas-police-officer-wounded-shooting-garland-road-lochwood/",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "Dallas, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 3,
+        "name": "Dallas HQ",
+        "miles": 14
+      },
+      {
+        "id": 7,
+        "name": "Plano",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
     "id": 858,
     "category": "national",
     "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",

@@ -1,5 +1,197 @@
 [
   {
+    "id": 898,
+    "category": "national",
+    "title": "As anti-Muslim threats rise, a mosque security guard stands watch",
+    "summary": "A Washington Post report from Dar Al-Hijrah mosque in Falls Church, Virginia, describes a congregation on edge after a mailed bomb threat the week before and a man photographing the building in August. It counts more than 100 bomb threats against U.S. Muslim institutions in roughly two months, and says the mosque expects about $300,000 in added security costs in 2027. Security consultants report a surge in calls, so centers seeking guards may face more competition for them.",
+    "sourceName": "spokesman.com",
+    "sourceUrl": "https://spokesman.com/stories/2026/dec/29/as-anti-muslim-threats-rise-a-mosque-security-guar",
+    "dateLabel": "Dec 28, 2026",
+    "locality": "Falls Church, VA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 911,
+    "category": "weather",
+    "title": "California atmospheric river floods Bay Area",
+    "summary": "Flash flooding late on Dec. 29 brought evacuation orders and road closures to the Bay Area. Downtown San Anselmo in Marin County had 1 to 2 feet of water, four people were rescued from vehicles in Rodeo, and about 29,300 PG&E customers lost power. Marin County later lifted its orders. More rain is due this week, with the highest-level flash flood risk for parts of Ventura, Los Angeles and San Bernardino counties on Jan. 1.",
+    "sourceName": "watchers.news",
+    "sourceUrl": "https://watchers.news/2026/12/30/california-atmospheric-river-flooding/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "San Anselmo, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 10
+      },
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 19
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 912,
+    "category": "weather",
+    "title": "LA County issues evacuation warnings ahead of New Year's storm",
+    "summary": "Evacuation warnings cover communities near 14 wildfire burn areas in Los Angeles County, including Altadena and Malibu, from 6 p.m. on Dec. 30 to 8 a.m. on Jan. 2. Forecasts call for 3 to 8 inches of rain on the coast and in valleys and 8 to 16 inches in foothills and mountains, heaviest from late New Year's Eve through Friday evening. Centers should consider whether to hold in-person programs on those days.",
+    "sourceName": "asianjournal.com",
+    "sourceUrl": "https://asianjournal.com/usa/southerncalifornia/los-angeles/la-county-issues-evacuation-warnings-ahead-of-new-years-storm/",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "Los Angeles County, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 8
+      },
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 13
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 13
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 913,
+    "category": "weather",
+    "title": "Sheriff's Department Announces Eaton Fire Area Evacuation Warning for Altadena Foothills Starting Wednesday at 6 p.m.",
+    "summary": "Seven zones in the Altadena foothills are under an evacuation warning from 6 p.m. on Dec. 30 because of mud and debris flow risk below the Eaton Fire burn area. Mandatory orders are planned for the most vulnerable properties until 8 a.m. on Jan. 2. The debris-flow forecast also covers Pasadena, Arcadia and Sierra Madre, close to the Monrovia center, and flows could block roads.",
+    "sourceName": "pasadenanow.com",
+    "sourceUrl": "https://pasadenanow.com/main/sheriffs-department-announces-eaton-fire-area-evacuation-warning-for-altadena-foothills-starting-wednesday-at-6-p-m",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "Altadena, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 8
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 914,
+    "category": "weather",
+    "title": "Evacuation warning issued for Palisades Fire burn scar",
+    "summary": "The Los Angeles Fire Department issued an evacuation warning for the Palisades, Sunset and Hurst fire burn areas from 6 p.m. on Dec. 30 through at least 8 a.m. on Jan. 2 because debris flows are possible. Members living in or driving through these hillside areas should check their zone and plan other routes.",
+    "sourceName": "abc7.com",
+    "sourceUrl": "https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/entry/20205232/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "Pacific Palisades, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 5
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 9
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 915,
+    "category": "weather",
+    "title": "Nearly 2 Million Orange County Residents Expected to be Under Flood Watch",
+    "summary": "A flood watch covers almost 2 million Orange County residents, including Irvine, Costa Mesa, Santa Ana and Anaheim, from the evening of Dec. 30 until Friday, Jan. 1. Some coastal areas could get 5 to 6 inches, heaviest late New Year's Eve and early New Year's Day. No evacuations had been ordered as of Tuesday morning. Officials suggest coming home early from New Year's events or staying put overnight.",
+    "sourceName": "voiceofoc.org",
+    "sourceUrl": "https://voiceofoc.org/2026/12/nearly-2-million-orange-county-residents-expected-to-be-under-flood-watch/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "Irvine, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 1
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 916,
+    "category": "events",
+    "title": "Rose Parade officials weigh possible changes amid storm forecast; decision expected within 24 hours",
+    "summary": "Organizers of the New Year's Day Rose Parade in Pasadena said late on Dec. 29 that they would decide within 24 hours whether to change the event because of the storm, citing wind and lightning. The Rose Bowl game was still set for 5 p.m. on Jan. 1. Any schedule change would shift large crowds and road closures near the Monrovia center.",
+    "sourceName": "abc7.com",
+    "sourceUrl": "https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/entry/20206262/",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Pasadena, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 7
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 917,
+    "category": "events",
+    "title": "Nevada Guard to assist with New Year's Eve security on Las Vegas Strip",
+    "summary": "More than 100 Nevada National Guard members will support police on the Las Vegas Strip and downtown from Dec. 31 through Jan. 1, including medical triage at two hospitals. State emergency officials say there is no specific threat to any event or site in southern Nevada. The Guard has supported this event since 1999.",
+    "sourceName": "www.fox5vegas.com",
+    "sourceUrl": "https://www.fox5vegas.com/2026/12/28/nevada-guard-assist-with-new-years-eve-security-las-vegas-strip/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Las Vegas, NV",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 55,
+        "name": "Las Vegas",
+        "miles": 7
+      }
+    ],
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": 918,
+    "category": "national",
+    "title": "Hate crimes in Los Angeles edge up in 2026",
+    "summary": "Los Angeles police recorded 596 hate crimes through Nov. 14, 2026, 15 more than in the same period of 2025. Nearly half were assaults, followed by criminal threats and vandalism, and four vandalism cases hit houses of worship. Separate county figures for 2025 show anti-immigrant hate crimes up 75 percent to 152 victims, the highest on record.",
+    "sourceName": "xtown.la",
+    "sourceUrl": "https://xtown.la/2026/12/09/hate-crime-los-angeles-2026/",
+    "dateLabel": "Dec 9, 2026",
+    "locality": "Los Angeles, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2026-12-30"
+  },
+  {
     "id": 864,
     "category": "national",
     "title": "Man dies after California Sikh temple shooting. Police say no evidence of faith-based hate crime",
