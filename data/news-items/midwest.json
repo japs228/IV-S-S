@@ -1,5 +1,45 @@
 [
   {
+    "id": 922,
+    "category": "agency",
+    "title": "New Law Will Give Shuls And Mosdos One Federal Stop For Security Help",
+    "summary": "The White House announced on December 30 that the President signed the Pray Safe Act. It gives the Department of Homeland Security 270 days to set up one place where mosques, synagogues, churches, temples and nonprofits can find security checklists, building-protection advice, a list of federal grants and a named contact for help. It adds no new grant money, so centers should keep applying through existing programs and watch for the new site around late September 2027.",
+    "sourceName": "thelakewoodscoop.com",
+    "sourceUrl": "https://thelakewoodscoop.com/news/new-law-will-give-shuls-and-mosdos-one-federal-stop-for-security-help/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 923,
+    "category": "events",
+    "title": "Officials promise vigilance with thousands expected downtown for Chicago New Year’s Eve celebration",
+    "summary": "Chicago police have canceled days off and will have a heavy presence downtown on December 31. Up to 70,000 people are expected at Navy Pier, with fireworks there and along the Chicago River. Traffic is likely to be heavy or rerouted, and CTA buses and trains are free from 10 p.m. to 4 a.m., so members should allow extra travel time or avoid downtown.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/articles/officials-promise-vigilance-thousands-expected-175700180.html",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Chicago, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 7
+      },
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 16
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
     "id": 894,
     "category": "national",
     "title": "As anti-Muslim threats rise, a mosque security guard stands watch",

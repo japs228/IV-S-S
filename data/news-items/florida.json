@@ -1,5 +1,40 @@
 [
   {
+    "id": 920,
+    "category": "agency",
+    "title": "New Law Will Give Shuls And Mosdos One Federal Stop For Security Help",
+    "summary": "The White House announced on December 30 that the President signed the Pray Safe Act. It gives the Department of Homeland Security 270 days to set up one place where mosques, synagogues, churches, temples and nonprofits can find security checklists, building-protection advice, a list of federal grants and a named contact for help. It adds no new grant money, so centers should keep applying through existing programs and watch for the new site around late September 2027.",
+    "sourceName": "thelakewoodscoop.com",
+    "sourceUrl": "https://thelakewoodscoop.com/news/new-law-will-give-shuls-and-mosdos-one-federal-stop-for-security-help/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 921,
+    "category": "events",
+    "title": "Tampa police to increase patrols for New Year's Eve with 'Operation Safe Start'",
+    "summary": "Tampa police are adding uniformed and plainclothes officers across the city from December 31 through January 3, as thousands arrive for holiday events and the ReliaQuest Bowl on December 31. The focus is impaired and reckless driving, and police are urging people not to fire guns in celebration. Members of the Tampa center should expect heavier traffic and more police activity; the non-emergency number is 813-231-6130.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/articles/tampa-police-increase-patrols-years-161926561.html",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Tampa, FL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 31,
+        "name": "Tampa",
+        "miles": 14
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
     "id": 893,
     "category": "national",
     "title": "As anti-Muslim threats rise, a mosque security guard stands watch",

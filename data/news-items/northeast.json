@@ -1,5 +1,95 @@
 [
   {
+    "id": 924,
+    "category": "agency",
+    "title": "New Law Will Give Shuls And Mosdos One Federal Stop For Security Help",
+    "summary": "The White House announced on December 30 that the President signed the Pray Safe Act. It gives the Department of Homeland Security 270 days to set up one place where mosques, synagogues, churches, temples and nonprofits can find security checklists, building-protection advice, a list of federal grants and a named contact for help. It adds no new grant money, so centers should keep applying through existing programs and watch for the new site around late September 2027.",
+    "sourceName": "thelakewoodscoop.com",
+    "sourceUrl": "https://thelakewoodscoop.com/news/new-law-will-give-shuls-and-mosdos-one-federal-stop-for-security-help/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 925,
+    "category": "agency",
+    "title": "New York City Ramps Up Times Square Security For New Year's Eve",
+    "summary": "A joint FBI and DHS assessment calls large events such as the Times Square celebration attractive targets for foreign terrorist groups and their supporters. Officials say there is no specific, credible threat, but the NYPD says the threat picture has been heightened since hostilities with Iran began, with lone individuals or small groups the main concern. New York City centers should stay alert over the holiday weekend and report anything suspicious.",
+    "sourceName": "www.iheart.com",
+    "sourceUrl": "https://www.iheart.com/content/2026-12-30-new-york-city-ramps-up-times-square-security-for-new-years-eve/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "New York, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 1
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 6
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 9
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 926,
+    "category": "events",
+    "title": "Boston prepares for First Night 2027 with extra police, transit advice",
+    "summary": "Boston's First Night New Year's Eve celebration returns to Copley Square on December 31, with activities across the city. Police and fire departments are adding staff and are asking people to use public transit and report suspicious behavior. The Boston center is close by, so members should expect crowds, parking limits and street closures through the evening.",
+    "sourceName": "www.wcvb.com",
+    "sourceUrl": "https://www.wcvb.com/article/michelle-wu-to-discuss-first-night-2027-public-safety-preparations/74810189",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Boston, MA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 48,
+        "name": "NYHQ Jamatkhana",
+        "miles": 2
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 927,
+    "category": "events",
+    "title": "Mandate for Change March & Rally in DC January 3",
+    "summary": "The Backbone Campaign and allied groups plan a march on Sunday, January 3, as the new Congress takes office. People gather on the National Mall at 7th Street at 9 a.m., march at 9:30 a.m. and rally near the west side of the U.S. Capitol at 10 a.m. Members near the Washington area center should expect crowds, closures and extra police downtown that morning.",
+    "sourceName": "www.backbonecampaign.org",
+    "sourceUrl": "https://www.backbonecampaign.org/01032027",
+    "dateLabel": "Jan 3, 2027",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 13
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
     "id": 895,
     "category": "national",
     "title": "As anti-Muslim threats rise, a mosque security guard stands watch",

@@ -1,5 +1,120 @@
 [
   {
+    "id": 934,
+    "category": "agency",
+    "title": "New Law Will Give Shuls And Mosdos One Federal Stop For Security Help",
+    "summary": "The White House announced on December 30 that the President signed the Pray Safe Act. It gives the Department of Homeland Security 270 days to set up one place where mosques, synagogues, churches, temples and nonprofits can find security checklists, building-protection advice, a list of federal grants and a named contact for help. It adds no new grant money, so centers should keep applying through existing programs and watch for the new site around late September 2027.",
+    "sourceName": "thelakewoodscoop.com",
+    "sourceUrl": "https://thelakewoodscoop.com/news/new-law-will-give-shuls-and-mosdos-one-federal-stop-for-security-help/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 935,
+    "category": "weather",
+    "title": "Rare 'high risk' of excessive rainfall warning issued for LA on New Year's Day",
+    "summary": "The National Weather Service issued its highest flood-risk level for the Los Angeles basin on Friday, January 1, and warns of life-threatening flash flooding. Rain builds Thursday evening and peaks on New Year's Day, with mudslide danger in canyons and below the Palisades and Eaton fire areas, where some neighborhoods are under evacuation warnings. Los Angeles area centers should review whether to hold or move Friday gatherings and tell members to avoid flooded roads.",
+    "sourceName": "www.nbclosangeles.com",
+    "sourceUrl": "https://www.nbclosangeles.com/weather-news/high-risk-excessive-rainfall-la-storm-rain/3987459/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "Los Angeles, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 0
+      },
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 0
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 0
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 0
+      },
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 936,
+    "category": "weather",
+    "title": "San Diego County on Flood Watch through New Year’s: See projected rainfall totals",
+    "summary": "A Flood Watch covers much of San Diego County from Thursday evening, December 31, through Saturday morning, January 2. About 4 to 5 inches of rain is projected in San Diego, with high surf and coastal flooding advisories also in effect. The San Diego center should check drains and entrances, and plan for flooded roads and possible closures on New Year's Day.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/weather-news/articles/san-diego-county-flood-watch-043318503.html",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "San Diego, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 62,
+        "name": "San Diego",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 937,
+    "category": "weather",
+    "title": "US 50 closed as winter storm warnings span the West",
+    "summary": "A Flood Watch reaches the Las Vegas Valley on January 1 as the storm moves inland. Blizzard warnings cover the Lake Tahoe area and much of the Sierra through January 2, with US 50 closed between Pollock Pines and Meyers early on December 31 and chain controls on I-80. Las Vegas members should watch for flooded streets on New Year's Day, and anyone driving between Sacramento and Nevada should delay the trip.",
+    "sourceName": "watchers.news",
+    "sourceUrl": "https://watchers.news/2026/12/31/western-us-winter-storm-warnings/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Las Vegas, NV and Sierra Nevada, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 55,
+        "name": "Las Vegas",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 938,
+    "category": "events",
+    "title": "Rose Parade postponed because of storms; will now be on Saturday",
+    "summary": "The Rose Parade will not be held on Friday, January 1, because of the dangerous storm, its first weather postponement. Organizers hope for Saturday, January 2, but had not confirmed that date as of Wednesday night. The Rose Bowl game was still set for 5 p.m. Friday. Members of the San Gabriel Valley center should expect Pasadena road closures and crowds to shift to Saturday if the new date holds.",
+    "sourceName": "weather.com",
+    "sourceUrl": "https://weather.com/2026/12/31/news/weather/rose-parade-postponed",
+    "dateLabel": "Jan 2, 2027",
+    "locality": "Pasadena, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 7
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
     "id": 898,
     "category": "national",
     "title": "As anti-Muslim threats rise, a mosque security guard stands watch",

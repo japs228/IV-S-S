@@ -1,5 +1,80 @@
 [
   {
+    "id": 931,
+    "category": "agency",
+    "title": "New Law Will Give Shuls And Mosdos One Federal Stop For Security Help",
+    "summary": "The White House announced on December 30 that the President signed the Pray Safe Act. It gives the Department of Homeland Security 270 days to set up one place where mosques, synagogues, churches, temples and nonprofits can find security checklists, building-protection advice, a list of federal grants and a named contact for help. It adds no new grant money, so centers should keep applying through existing programs and watch for the new site around late September 2027.",
+    "sourceName": "thelakewoodscoop.com",
+    "sourceUrl": "https://thelakewoodscoop.com/news/new-law-will-give-shuls-and-mosdos-one-federal-stop-for-security-help/",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "United States",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 932,
+    "category": "events",
+    "title": "Preparations underway for Houston New Year’s Eve celebration",
+    "summary": "Post Houston in downtown Houston hosts a large New Year's Eve party from 9 p.m. on December 31 to 2 a.m., with fireworks at midnight. Franklin Street will be closed, and people without tickets can gather there to watch. The Harris County Sheriff's Office is stepping up drunk-driving enforcement and reminds residents that celebratory gunfire is illegal. Members should expect downtown crowds and delays.",
+    "sourceName": "spectrumlocalnews.com",
+    "sourceUrl": "https://spectrumlocalnews.com/tx/austin/news/2026/12/30/preparations-underway-for-texas--houston-new-year-s-eve-celebrations",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 3
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 15
+      },
+      {
+        "id": 84,
+        "name": "Clear Lake",
+        "miles": 15
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 16
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 18
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
+    "id": 933,
+    "category": "local",
+    "title": "San Antonio police warn about dangers of celebratory gunfire ahead of New Year’s",
+    "summary": "San Antonio police are urging people not to fire guns into the air over the New Year's holiday, which is illegal and can bring jail time. Last New Year's Day a 9-year-old boy was hit by a stray bullet on his front porch and later recovered. Any late-evening gathering at the center should keep people indoors around midnight. Gunfire can be reported at 210-207-7273.",
+    "sourceName": "ksat.com",
+    "sourceUrl": "https://ksat.com/news/local/2026/12/31/san-antonio-police-warn-about-dangers-of-celebratory-gunfire-ahead-of-new-years",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "San Antonio, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 88,
+        "name": "San Antonio",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2026-12-31"
+  },
+  {
     "id": 897,
     "category": "national",
     "title": "As anti-Muslim threats rise, a mosque security guard stands watch",
