@@ -1,5 +1,212 @@
 [
   {
+    "id": 965,
+    "category": "national",
+    "title": "In their words: 5 Muslim leaders reflect on deadly Milwaukee mosque attack",
+    "summary": "Three weeks after the December 11 shooting outside the Milwaukee Islamic Da'wa Center, the Milwaukee Journal Sentinel interviewed five Muslim leaders about its effect. Volunteer guard David Alston, 21, was killed and another man was wounded before a second volunteer shot the gunman. The attack remains a key reference point for how centers use trained volunteers at the door during prayers.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/words-5-muslim-leaders-reflect-110223161.html",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 966,
+    "category": "national",
+    "title": "Trends affecting Jews to track in 2027",
+    "summary": "A year-ahead review says an ADL tally counted 37 attacks and other incidents at synagogues worldwide in 2026, up from 10 the year before. It cites FBI data showing Jews were the target of 64% of religiously motivated hate crimes reported in 2025, and says American Jewish institutions spend more than $1 billion a year on security. The figures show the wider threat level facing houses of worship going into 2027.",
+    "sourceName": "www.jns.org",
+    "sourceUrl": "https://www.jns.org/wire/the-focus-project/trends-affecting-jews-to-track-in-2027",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 967,
+    "category": "national",
+    "title": "Jake Lang Cancels \"Crusader Cross March\" On DC",
+    "summary": "Activist Jake Lang, known for anti-Muslim rallies, has called off the \"Million Crusader Cross March\" planned for the U.S. Capitol on January 3, citing undisclosed legal reasons. He told supporters not to travel, but also said that \"in 2027 we will make those Invaders pay.\" Centers should stay alert for new rallies or hostile visits in the coming months.",
+    "sourceName": "www.joemygod.com",
+    "sourceUrl": "https://www.joemygod.com/2026/12/jake-lang-cancels-crusader-cross-march-on-dc/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 968,
+    "category": "agency",
+    "title": "Governor Newsom Signs Safe Worship Zone Act at the Same Synagogue Where Protesters Stormed a Community Event Last Year",
+    "summary": "California's Safe Worship Zone Act (AB 2664) takes effect January 1, 2027. Within 100 feet of a house of worship's entrance, no one may come within 8 feet of a congregant without consent to hand out literature, display a sign, or obstruct, harass or intimidate them. California centers can brief their security volunteers and local police contacts on the new rule.",
+    "sourceName": "www.jewishcal.org",
+    "sourceUrl": "https://www.jewishcal.org/press-room/governor-newsom-signs-safe-worship-zone-act-at-the-same-synagogue-where-protesters-stormed-a-community-event-last-year",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "California",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 969,
+    "category": "weather",
+    "title": "California storm brings dangerous, level 4 of 4 flood risk for LA",
+    "summary": "Forecasters placed the Los Angeles area and San Diego under the highest flood risk level for New Year's Day, with rain of 1 inch per hour or more possible. Most lower areas of Southern California are expected to get 3 to 8 inches. Another storm is due in Northern California Saturday into Sunday, so centers statewide should check conditions before opening this weekend.",
+    "sourceName": "weather.com",
+    "sourceUrl": "https://weather.com/2027/01/01/forecast/regional/california-storm-new-years-flood-danger",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Los Angeles and San Diego, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 14
+      },
+      {
+        "id": 62,
+        "name": "San Diego",
+        "miles": 14
+      },
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 15
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 16
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 23
+      },
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 34
+      }
+    ],
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 970,
+    "category": "weather",
+    "title": "LA Steps Up Storm Response as Forecasters Warn of Life-Threatening Flooding",
+    "summary": "Los Angeles raised its property evacuation orders to 227, and evacuation warnings cover the Palisades, Hurst, Sunset and Eaton fire areas until at least Saturday morning. Orange County ordered everyone out of the Trabuco Creek, Hot Springs Canyon and Bell Canyon areas from 3 p.m. Thursday. Flood watches run through late Friday in Los Angeles County and 8 a.m. Saturday in Orange County.",
+    "sourceName": "mynewsla.com",
+    "sourceUrl": "https://mynewsla.com/orange-county/2026/12/31/la-steps-up-storm-response-as-forecasters-warn-of-life-threatening-flooding-6/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Los Angeles and Orange Counties, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 5
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 8
+      },
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 8
+      },
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 971,
+    "category": "weather",
+    "title": "Dramatic swift water rescues unfold as floodwaters rise across LA County",
+    "summary": "Crews rescued several families and their pets from flooded homes in Topanga, and three people from vehicles in about two feet of water near Littlerock. A mudslide in Camarillo Heights also put 14 homes under an evacuation order. Members near the Woodland Hills and Santa Monica centers should avoid canyon roads.",
+    "sourceName": "abc7.com",
+    "sourceUrl": "https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/entry/20216385/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Topanga, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 6
+      },
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 9
+      }
+    ],
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 972,
+    "category": "weather",
+    "title": "Tornado touches down in Altadena, NWS confirms, as storm continues to drench Southern California",
+    "summary": "The National Weather Service confirmed a weak tornado (EF0, winds up to about 75 mph) in an Altadena neighborhood on December 31. Video shows debris blowing down a street and a tree falling. The area is about 8 miles from the Monrovia center, so leaders there should check the building and trees for wind damage.",
+    "sourceName": "abc7.com",
+    "sourceUrl": "https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/entry/20215122/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "Altadena, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 8
+      }
+    ],
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 973,
+    "category": "weather",
+    "title": "Bay Area storm updates: Body recovered from river, flooding forces highway closures",
+    "summary": "A body was recovered from the Guadalupe River in San Jose on December 30 as storms flooded homes and businesses on the Peninsula and closed highways across the Bay Area. San Mateo County asked residents to stay home that evening. With another storm forecast for Northern California this weekend, the Bay Area centers should confirm travel routes before gatherings.",
+    "sourceName": "www.ktvu.com",
+    "sourceUrl": "https://www.ktvu.com/live-blog/news/bay-area-storm-dates-series-storms-isnt-letting-up",
+    "dateLabel": "Dec 30, 2026",
+    "locality": "San Jose, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 6
+      }
+    ],
+    "addedAt": "2027-01-01"
+  },
+  {
     "id": 934,
     "category": "agency",
     "title": "New Law Will Give Shuls And Mosdos One Federal Stop For Security Help",

@@ -1,5 +1,127 @@
 [
   {
+    "id": 960,
+    "category": "national",
+    "title": "In their words: 5 Muslim leaders reflect on deadly Milwaukee mosque attack",
+    "summary": "Three weeks after the December 11 shooting outside the Milwaukee Islamic Da'wa Center, the Milwaukee Journal Sentinel interviewed five Muslim leaders about its effect. Volunteer guard David Alston, 21, was killed and another man was wounded before a second volunteer shot the gunman. The attack remains a key reference point for how centers use trained volunteers at the door during prayers.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/words-5-muslim-leaders-reflect-110223161.html",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 961,
+    "category": "national",
+    "title": "Trends affecting Jews to track in 2027",
+    "summary": "A year-ahead review says an ADL tally counted 37 attacks and other incidents at synagogues worldwide in 2026, up from 10 the year before. It cites FBI data showing Jews were the target of 64% of religiously motivated hate crimes reported in 2025, and says American Jewish institutions spend more than $1 billion a year on security. The figures show the wider threat level facing houses of worship going into 2027.",
+    "sourceName": "www.jns.org",
+    "sourceUrl": "https://www.jns.org/wire/the-focus-project/trends-affecting-jews-to-track-in-2027",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 962,
+    "category": "national",
+    "title": "Jake Lang Cancels \"Crusader Cross March\" On DC",
+    "summary": "Activist Jake Lang, known for anti-Muslim rallies, has called off the \"Million Crusader Cross March\" planned for the U.S. Capitol on January 3, citing undisclosed legal reasons. He told supporters not to travel, but also said that \"in 2027 we will make those Invaders pay.\" Centers should stay alert for new rallies or hostile visits in the coming months.",
+    "sourceName": "www.joemygod.com",
+    "sourceUrl": "https://www.joemygod.com/2026/12/jake-lang-cancels-crusader-cross-march-on-dc/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 963,
+    "category": "local",
+    "title": "8-year-old critically injured, 5 others shot during New Year's celebrations in Houston",
+    "summary": "Six people were shot at a northwest Houston apartment complex on the 8500 block of Pitner Road during New Year's celebrations with fireworks and celebratory gunfire. An 8-year-old child and a 29-year-old man are in critical condition. Police believe one man fired all the shots that hit people, and he was still at large at the time of the report.",
+    "sourceName": "www.click2houston.com",
+    "sourceUrl": "https://www.click2houston.com/news/local/2027/01/01/8-year-old-critically-injured-5-others-shot-during-new-years-celebrations-in-houston/",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 7
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 9
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 11
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 13
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 18
+      },
+      {
+        "id": 77,
+        "name": "Harvest Green",
+        "miles": 20
+      }
+    ],
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 964,
+    "category": "local",
+    "title": "Houston man killed by apparent celebratory gunfire shortly after midnight on New Year's Day",
+    "summary": "A man celebrating with his family in the 1400 block of Laskey Street in southeast Houston was killed around 12:01 a.m. by what police believe was a falling bullet from celebratory gunfire. No shooter has been identified. The location is close to the Clear Lake center, and it shows the danger of being outdoors at midnight on holidays.",
+    "sourceName": "www.click2houston.com",
+    "sourceUrl": "https://www.click2houston.com/news/local/2027/01/01/houston-man-killed-by-apparent-celebratory-gunfire-shortly-after-midnight-on-new-years-day/",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Houston, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 84,
+        "name": "Clear Lake",
+        "miles": 3
+      },
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 12
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 19
+      }
+    ],
+    "addedAt": "2027-01-01"
+  },
+  {
     "id": 931,
     "category": "agency",
     "title": "New Law Will Give Shuls And Mosdos One Federal Stop For Security Help",

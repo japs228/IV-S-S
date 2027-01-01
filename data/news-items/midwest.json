@@ -1,5 +1,73 @@
 [
   {
+    "id": 945,
+    "category": "national",
+    "title": "In their words: 5 Muslim leaders reflect on deadly Milwaukee mosque attack",
+    "summary": "Three weeks after the December 11 shooting outside the Milwaukee Islamic Da'wa Center, the Milwaukee Journal Sentinel interviewed five Muslim leaders about its effect. Volunteer guard David Alston, 21, was killed and another man was wounded before a second volunteer shot the gunman. The attack remains a key reference point for how centers use trained volunteers at the door during prayers.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/words-5-muslim-leaders-reflect-110223161.html",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 946,
+    "category": "national",
+    "title": "Trends affecting Jews to track in 2027",
+    "summary": "A year-ahead review says an ADL tally counted 37 attacks and other incidents at synagogues worldwide in 2026, up from 10 the year before. It cites FBI data showing Jews were the target of 64% of religiously motivated hate crimes reported in 2025, and says American Jewish institutions spend more than $1 billion a year on security. The figures show the wider threat level facing houses of worship going into 2027.",
+    "sourceName": "www.jns.org",
+    "sourceUrl": "https://www.jns.org/wire/the-focus-project/trends-affecting-jews-to-track-in-2027",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 947,
+    "category": "national",
+    "title": "Jake Lang Cancels \"Crusader Cross March\" On DC",
+    "summary": "Activist Jake Lang, known for anti-Muslim rallies, has called off the \"Million Crusader Cross March\" planned for the U.S. Capitol on January 3, citing undisclosed legal reasons. He told supporters not to travel, but also said that \"in 2027 we will make those Invaders pay.\" Centers should stay alert for new rallies or hostile visits in the coming months.",
+    "sourceName": "www.joemygod.com",
+    "sourceUrl": "https://www.joemygod.com/2026/12/jake-lang-cancels-crusader-cross-march-on-dc/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 948,
+    "category": "national",
+    "title": "Fire engulfs Emmanuel Lutheran Church in Sheboygan County; cause under investigation",
+    "summary": "A late-night fire on December 28 destroyed the sanctuary and chapel of Emmanuel Lutheran Church in Adell, Wisconsin, about 40 miles north of the Milwaukee center. No injuries were reported. County investigators and the State Fire Marshal are examining the scene, and no cause has been announced.",
+    "sourceName": "tmj4.com",
+    "sourceUrl": "https://tmj4.com/news/local-news/fire-engulfs-emmanuel-lutheran-church-in-sheboygan-county-cause-under-investigation",
+    "dateLabel": "Dec 29, 2026",
+    "locality": "Adell, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 76,
+        "name": "Milwaukee",
+        "miles": 38
+      }
+    ],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
     "id": 922,
     "category": "agency",
     "title": "New Law Will Give Shuls And Mosdos One Federal Stop For Security Help",

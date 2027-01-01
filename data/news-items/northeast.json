@@ -1,5 +1,130 @@
 [
   {
+    "id": 949,
+    "category": "national",
+    "title": "In their words: 5 Muslim leaders reflect on deadly Milwaukee mosque attack",
+    "summary": "Three weeks after the December 11 shooting outside the Milwaukee Islamic Da'wa Center, the Milwaukee Journal Sentinel interviewed five Muslim leaders about its effect. Volunteer guard David Alston, 21, was killed and another man was wounded before a second volunteer shot the gunman. The attack remains a key reference point for how centers use trained volunteers at the door during prayers.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/us/articles/words-5-muslim-leaders-reflect-110223161.html",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Milwaukee, WI",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 950,
+    "category": "national",
+    "title": "Trends affecting Jews to track in 2027",
+    "summary": "A year-ahead review says an ADL tally counted 37 attacks and other incidents at synagogues worldwide in 2026, up from 10 the year before. It cites FBI data showing Jews were the target of 64% of religiously motivated hate crimes reported in 2025, and says American Jewish institutions spend more than $1 billion a year on security. The figures show the wider threat level facing houses of worship going into 2027.",
+    "sourceName": "www.jns.org",
+    "sourceUrl": "https://www.jns.org/wire/the-focus-project/trends-affecting-jews-to-track-in-2027",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "hateCrime": true,
+    "report": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 951,
+    "category": "national",
+    "title": "Jake Lang Cancels \"Crusader Cross March\" On DC",
+    "summary": "Activist Jake Lang, known for anti-Muslim rallies, has called off the \"Million Crusader Cross March\" planned for the U.S. Capitol on January 3, citing undisclosed legal reasons. He told supporters not to travel, but also said that \"in 2027 we will make those Invaders pay.\" Centers should stay alert for new rallies or hostile visits in the coming months.",
+    "sourceName": "www.joemygod.com",
+    "sourceUrl": "https://www.joemygod.com/2026/12/jake-lang-cancels-crusader-cross-march-on-dc/",
+    "dateLabel": "Dec 24, 2026",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 952,
+    "category": "events",
+    "title": "Two Rallies Planned for Washington Ahead of January 6 Anniversary",
+    "summary": "A group called Back the Badge Wisconsin has advertised a \"Million Man March to Stop Muslims from Invading\" in Washington, DC on January 2, with January 3 also listed. The report could not confirm a permit, an exact site or expected turnout. The second rally it describes, Jake Lang's January 3 march, has since been canceled. Members near the Washington area center should be cautious downtown this weekend.",
+    "sourceName": "quintonretort.substack.com",
+    "sourceUrl": "https://quintonretort.substack.com/p/two-rallies-planned-for-washington",
+    "dateLabel": "Jan 2, 2027",
+    "locality": "Washington, DC",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 49,
+        "name": "Richmond Jamatkhana",
+        "miles": 13
+      }
+    ],
+    "faith": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 953,
+    "category": "local",
+    "title": "Queensbridge Houses man charged with hate crimes for allegedly vandalizing churches as his 11-year-old daughter watched: DA",
+    "summary": "Queens prosecutors charged a 31-year-old man with hate crimes over vandalism at two churches and a school in the Long Island City area in March, July and August 2026. He is accused of spray-painting hateful words and smashing a Virgin Mary statue with a hammer at Saint Rita's Catholic Church. He pleaded not guilty and is due back in court on February 2, 2027.",
+    "sourceName": "qns.com",
+    "sourceUrl": "https://qns.com/2026/12/queehate-crimes-vandalizing-churches/",
+    "dateLabel": "Dec 14, 2026",
+    "locality": "Long Island City, NY",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 41,
+        "name": "Lancaster Jamatkhana",
+        "miles": 2
+      },
+      {
+        "id": 44,
+        "name": "Albany Jamatkhana",
+        "miles": 5
+      },
+      {
+        "id": 40,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 9
+      },
+      {
+        "id": 45,
+        "name": "Brooklyn Jamatkhana",
+        "miles": 12
+      }
+    ],
+    "faith": true,
+    "hateCrime": true,
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": 954,
+    "category": "local",
+    "title": "2 killed in Feltonville triple shooting marks Philadelphia's 1st homicides of 2027",
+    "summary": "A 22-year-old man and a 24-year-old woman were killed and a third person was wounded in a shooting around 4:30 a.m. on New Year's Day on the 4800 block of Rising Sun Avenue in Philadelphia. Police are investigating and have not described a suspect. There is no reported link to any faith community.",
+    "sourceName": "6abc.com",
+    "sourceUrl": "https://6abc.com/post/2-killed-feltonville-triple-shooting-marks-philadelphias-1st-homicides-2027/20217327/",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Philadelphia, PA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 42,
+        "name": "Philadelphia Jamatkhana",
+        "miles": 15
+      }
+    ],
+    "addedAt": "2027-01-01"
+  },
+  {
     "id": 924,
     "category": "agency",
     "title": "New Law Will Give Shuls And Mosdos One Federal Stop For Security Help",
