@@ -1,5 +1,75 @@
 [
   {
+    "id": 989,
+    "category": "national",
+    "title": "From Synagogues to Water Utilities: 10 Ways Iran Waged a Global Shadow War in 2026",
+    "summary": "A year-end review recalls that U.S. prosecutors announced terrorism charges in November against three Iran-backed operatives over nearly 20 attacks and attempted attacks in Europe and the U.S. Court filings say the intended American targets included a synagogue in Manhattan and Jewish institutions in Los Angeles and Scottsdale, Arizona. It shows that houses of worship and community sites in cities with centers have been named as targets.",
+    "sourceName": "www.algemeiner.com",
+    "sourceUrl": "https://www.algemeiner.com/2026/12/31/synagogues-water-utilities-10-ways-iran-waged-global-shadow-war-2026/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 990,
+    "category": "local",
+    "title": "At least 10 struck by suspected celebratory gunfire across Texas on New Year's Day, 1 dead and 3 children hurt",
+    "summary": "One man was killed and six people were hurt in Houston, and a 13-year-old girl and a 67-year-old woman were hit by suspected falling bullets in San Antonio, all shortly after midnight on January 1. A 9-year-old boy was also critically hurt in Arlington. The pattern supports keeping people under cover around midnight at holiday gatherings.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/articles/least-10-struck-suspected-celebratory-180736891.html",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Houston and San Antonio, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 84,
+        "name": "Clear Lake",
+        "miles": 3
+      },
+      {
+        "id": 82,
+        "name": "Darkhana",
+        "miles": 7
+      },
+      {
+        "id": 83,
+        "name": "Katy",
+        "miles": 9
+      },
+      {
+        "id": 80,
+        "name": "Houston South",
+        "miles": 11
+      },
+      {
+        "id": 79,
+        "name": "Sugar Land",
+        "miles": 13
+      },
+      {
+        "id": 88,
+        "name": "San Antonio",
+        "miles": 18
+      },
+      {
+        "id": 81,
+        "name": "Houston Headquarters",
+        "miles": 18
+      },
+      {
+        "id": 77,
+        "name": "Harvest Green",
+        "miles": 20
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
     "id": 960,
     "category": "national",
     "title": "In their words: 5 Muslim leaders reflect on deadly Milwaukee mosque attack",

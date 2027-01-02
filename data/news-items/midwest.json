@@ -1,5 +1,65 @@
 [
   {
+    "id": 980,
+    "category": "national",
+    "title": "From Synagogues to Water Utilities: 10 Ways Iran Waged a Global Shadow War in 2026",
+    "summary": "A year-end review recalls that U.S. prosecutors announced terrorism charges in November against three Iran-backed operatives over nearly 20 attacks and attempted attacks in Europe and the U.S. Court filings say the intended American targets included a synagogue in Manhattan and Jewish institutions in Los Angeles and Scottsdale, Arizona. It shows that houses of worship and community sites in cities with centers have been named as targets.",
+    "sourceName": "www.algemeiner.com",
+    "sourceUrl": "https://www.algemeiner.com/2026/12/31/synagogues-water-utilities-10-ways-iran-waged-global-shadow-war-2026/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 981,
+    "category": "local",
+    "title": "Chicago New Year's Day crime: 3 killed, 8 wounded in first hours of 2027",
+    "summary": "Three people were killed and eight wounded in 10 incidents across Chicago in the first hours of January 1, most on the South and West Sides. Five people were shot within 30 minutes of midnight. Chicago police data show 2026 ended with fewer shootings and murders than 2025.",
+    "sourceName": "www.fox32chicago.com",
+    "sourceUrl": "https://www.fox32chicago.com/news/chicago-new-years-day-crime-recap",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Chicago, IL",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 70,
+        "name": "Chicago Downtown",
+        "miles": 8
+      },
+      {
+        "id": 71,
+        "name": "Chicago Headquarter",
+        "miles": 17
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 982,
+    "category": "local",
+    "title": "Minneapolis police investigating 2 New Year's Day shootings",
+    "summary": "Three people were shot in two separate incidents in Minneapolis early on January 1. One was inside a home on the 5000 block of Upton Avenue South, a few miles from the Minneapolis center; that suspect was arrested around 5 a.m. and is also linked to a hit-and-run in the area of Franlo Road and Grant Drive. No arrest had been made in the second shooting, on Bryant Avenue North.",
+    "sourceName": "fox9.com",
+    "sourceUrl": "https://fox9.com/news/minneapolis-police-investigating-2-new-years-day-shootings",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Minneapolis, MN",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 75,
+        "name": "Minneapolis",
+        "miles": 4
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
     "id": 945,
     "category": "national",
     "title": "In their words: 5 Muslim leaders reflect on deadly Milwaukee mosque attack",

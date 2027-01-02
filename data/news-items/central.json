@@ -1,5 +1,105 @@
 [
   {
+    "id": 974,
+    "category": "national",
+    "title": "From Synagogues to Water Utilities: 10 Ways Iran Waged a Global Shadow War in 2026",
+    "summary": "A year-end review recalls that U.S. prosecutors announced terrorism charges in November against three Iran-backed operatives over nearly 20 attacks and attempted attacks in Europe and the U.S. Court filings say the intended American targets included a synagogue in Manhattan and Jewish institutions in Los Angeles and Scottsdale, Arizona. It shows that houses of worship and community sites in cities with centers have been named as targets.",
+    "sourceName": "www.algemeiner.com",
+    "sourceUrl": "https://www.algemeiner.com/2026/12/31/synagogues-water-utilities-10-ways-iran-waged-global-shadow-war-2026/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 975,
+    "category": "local",
+    "title": "9-year-old boy shot during possible celebratory gunfire on New Year's, Arlington police say",
+    "summary": "A 9-year-old boy was critically injured in his backyard on Harriett Street in Arlington shortly after midnight on January 1. Police say the shot was possibly celebratory gunfire and are still investigating. It is a reminder to keep families indoors or under cover around midnight at holiday gatherings.",
+    "sourceName": "www.cbsnews.com",
+    "sourceUrl": "https://www.cbsnews.com/texas/news/9-year-old-boy-shot-celebratory-gunfire-new-years-arlington-police/",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Arlington, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 5,
+        "name": "Mid-Cities",
+        "miles": 10
+      },
+      {
+        "id": 8,
+        "name": "Tri-Cities",
+        "miles": 12
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 976,
+    "category": "local",
+    "title": "Denver Police investigate 5 separate shootings on New Year's Day",
+    "summary": "Five people were injured in five separate shootings across Denver between about 1:20 a.m. and 7:30 a.m. on January 1, including three in the southwest part of the city. Police have not linked the shootings or released suspect information. The southwest locations are roughly 12 miles from the Denver center.",
+    "sourceName": "www.yahoo.com",
+    "sourceUrl": "https://www.yahoo.com/news/articles/denver-police-investigate-4-seperate-120453141.html",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Denver, CO",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 2,
+        "name": "Denver",
+        "miles": 12
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 977,
+    "category": "weather",
+    "title": "Severe Storms Expected Late Saturday Into Early Sunday Across Oklahoma",
+    "summary": "The Oklahoma City area is under a Level 1 of 5 severe storm risk from 10 p.m. Saturday, January 2, to 5 a.m. Sunday, with the best chance in the city between 2 and 4 a.m. Wind gusts of 60 to 70 mph are the main concern; the tornado risk is low. The Oklahoma center should check for wind damage and power loss before opening on Sunday.",
+    "sourceName": "bytewire.news",
+    "sourceUrl": "https://bytewire.news/severe-storms-expected-late-saturday-early-sunday-across-oklahoma/",
+    "dateLabel": "Jan 2, 2027",
+    "locality": "Oklahoma City, OK",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 6,
+        "name": "Oklahoma",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 978,
+    "category": "weather",
+    "title": "Texas weekend storms arrive Saturday night, with gusty winds",
+    "summary": "East and Northeast Texas, including Tyler, are under a Level 1 of 5 severe storm risk on Sunday, January 3. Gusts of 60 to 70 mph are the main concern, and a brief tornado is not fully ruled out. Rain should end from west to east on Sunday afternoon and evening, so the Tyler center should watch conditions for Sunday activities.",
+    "sourceName": "texasstormchasers.com",
+    "sourceUrl": "https://texasstormchasers.com/forecast/texas-weather-roundup-2027-01-01-weekend-storms-gusty-winds/",
+    "dateLabel": "Jan 3, 2027",
+    "locality": "Tyler, TX",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 9,
+        "name": "Tyler",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
     "id": 939,
     "category": "national",
     "title": "In their words: 5 Muslim leaders reflect on deadly Milwaukee mosque attack",

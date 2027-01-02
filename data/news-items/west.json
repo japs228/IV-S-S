@@ -1,5 +1,110 @@
 [
   {
+    "id": 991,
+    "category": "national",
+    "title": "From Synagogues to Water Utilities: 10 Ways Iran Waged a Global Shadow War in 2026",
+    "summary": "A year-end review recalls that U.S. prosecutors announced terrorism charges in November against three Iran-backed operatives over nearly 20 attacks and attempted attacks in Europe and the U.S. Court filings say the intended American targets included a synagogue in Manhattan and Jewish institutions in Los Angeles and Scottsdale, Arizona. It shows that houses of worship and community sites in cities with centers have been named as targets.",
+    "sourceName": "www.algemeiner.com",
+    "sourceUrl": "https://www.algemeiner.com/2026/12/31/synagogues-water-utilities-10-ways-iran-waged-global-shadow-war-2026/",
+    "dateLabel": "Dec 31, 2026",
+    "locality": "National",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [],
+    "faith": true,
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 992,
+    "category": "local",
+    "title": "3 injured in shooting in downtown Portland",
+    "summary": "Three people were shot at Southwest 4th Avenue and Ankeny Street in downtown Portland just after 4:30 a.m. on January 1. Their injuries are not believed to be life-threatening, and no arrests had been reported. Several downtown blocks were closed during the investigation, about 5 miles from the Portland center.",
+    "sourceName": "www.kptv.com",
+    "sourceUrl": "https://www.kptv.com/2027/01/01/3-injured-shooting-downtown-portland/",
+    "dateLabel": "Jan 1, 2027",
+    "locality": "Portland, OR",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 54,
+        "name": "Portland",
+        "miles": 5
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 993,
+    "category": "weather",
+    "title": "Rose Bowl game postponed as storm deluges Southern California, leading to flooding",
+    "summary": "Los Angeles County crews rescued 34 people from homes and vehicles over 36 hours, two homes collapsed into the Santa Clara River, and more than 50 residents were displaced. Rain was forecast to end by sunrise on Saturday, January 2, when the Rose Parade (8 a.m.) and Rose Bowl (1 p.m.) are now being held in Pasadena. Centers should check for water damage and expect closed roads and heavy traffic around Pasadena.",
+    "sourceName": "abcnews.com",
+    "sourceUrl": "https://abcnews.com/US/millions-extreme-flood-mudslide-threats-amid-west-coast/story?id=139296613",
+    "dateLabel": "Jan 2, 2027",
+    "locality": "Los Angeles, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 60,
+        "name": "San Gabriel Valley",
+        "miles": 8
+      },
+      {
+        "id": 59,
+        "name": "LAHQ-Headquarters",
+        "miles": 14
+      },
+      {
+        "id": 67,
+        "name": "Torrance",
+        "miles": 16
+      },
+      {
+        "id": 61,
+        "name": "San Fernando Valley",
+        "miles": 23
+      },
+      {
+        "id": 52,
+        "name": "Orange County",
+        "miles": 34
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
+    "id": 994,
+    "category": "weather",
+    "title": "Bay Area enters Level 2 flood risk Saturday; Southern California warnings continue tonight",
+    "summary": "The San Francisco Bay Area is at Level 2 of 4 flood risk on Saturday, January 2, just after a week of flooding and road closures. The Sierra is expected to get 1 to 3 feet of snow from Sunday into Monday, including Donner Summit on I-80. Bay Area centers should check drains and access roads, and people driving over the Sierra should plan for delays.",
+    "sourceName": "ryanhallyall.com",
+    "sourceUrl": "https://ryanhallyall.com/news/bay-area-enters-level-2-flood-risk-saturday-southern-california-warnings-continue-tonight",
+    "dateLabel": "Jan 2, 2027",
+    "locality": "San Francisco Bay Area, CA",
+    "status": "new",
+    "usedMonthLabel": "",
+    "nearCenters": [
+      {
+        "id": 57,
+        "name": "Alameda",
+        "miles": 0
+      },
+      {
+        "id": 58,
+        "name": "Marin County",
+        "miles": 0
+      },
+      {
+        "id": 64,
+        "name": "Santa Clara Valley",
+        "miles": 0
+      }
+    ],
+    "addedAt": "2027-01-02"
+  },
+  {
     "id": 965,
     "category": "national",
     "title": "In their words: 5 Muslim leaders reflect on deadly Milwaukee mosque attack",
